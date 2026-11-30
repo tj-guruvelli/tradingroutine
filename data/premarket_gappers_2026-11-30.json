@@ -1,43 +1,180 @@
 {
-  "scanned_at": "2026-11-30T14:16:27Z",
-  "run_label": "09:00 ET firing (platform jitter -> 09:16 ET)",
-  "universe": "69 watchlist symbols via scripts/gappers-alpaca.sh watchlist, GAP_THRESHOLD=5.0, feed delayed_sip",
-  "raw_hits": 2,
-  "qualified": 1,
-  "tradable": 0,
+  "scanned_at": "2026-11-30T15:21:43.456219+00:00",
   "deep_dive_cap": 5,
-  "deep_dive_cap_binding": false,
-  "quick_scan_only_ranks": [],
+  "scan_time_et": "10:09",
+  "session_state": "regular session open (~40 min elapsed)",
+  "universe": "watchlist via scripts/gappers-alpaca.sh watchlist, GAP_THRESHOLD=5.0, feed delayed_sip",
+  "raw_hits": 13,
+  "qualified": 9,
+  "tradable": 0,
+  "filters_applied": "abs(gap_pct)>=5.0, price>=3.00; premarket_volume gate is a known no-op (script emits only `volume`)",
+  "volume_note": "`premarket_volume` here is today's in-progress regular-session volume (~40 min), NOT premarket: at 10:09 ET Alpaca's dailyBar is today's forming bar. Compare against the 30-day average FULL-DAY volume recorded in avg_vol_30d_sip.",
+  "avg_vol_30d_sip": {
+    "LUNR": 9116896,
+    "NBIS": 30356074,
+    "CRWV": 72577296,
+    "BE": 17620315,
+    "ASTS": 17859668,
+    "RKLB": 18364471,
+    "AMPX": 5839112,
+    "BW": 5057593,
+    "RDW": 12502835
+  },
+  "decision": "NO ACTION - research only. All 9 fail the 200-SMA long-bias filter (-27% to -63%), all 9 are >5% up on the day so the no-chase rule bars entry, and ATR(14) is 12.7-18.9% of price on all 5 deep-dive names, putting the mandatory 10% trailing stop inside 1 ATR for every one.",
   "gappers": [
     {
       "rank": 1,
-      "symbol": "ZIM",
-      "price": 29.0719,
-      "gap_pct": -5.06,
-      "premarket_volume": 24349,
-      "dividend_adjusted_gap_pct": 1.62,
-      "catalyst": "FALSE POSITIVE - ex-dividend today (2026-11-30) for a $2.01/share regular Q3 cash dividend, payable 2026-12-08. The entire gap is the dividend adjustment; adjusted, ZIM is +1.62%, the opposite sign.",
+      "symbol": "LUNR",
+      "price": 11.04,
+      "gap_pct": 10.4,
+      "premarket_volume": 2002466,
+      "catalyst": "No LUNR-specific news today; moving as space/AI high-beta in a broad risk-on rebound. Standing fundamentals: Q3 record revenue $269M, $1.9B backlog, NASA Next-Generation Lunar Delivery (CLPS 2) award Nov 3; insider record is 9 transactions in 90 days, all sells (AltIndex).",
       "headlines": [
-        "ZIM Updates on Withholding Tax Procedures on December 2026 Cash Dividend (PR Newswire, 2026-11-30 12:00Z) - confirms $2.01/sh to holders of record as of November 30, 2026, payable December 8, 2026",
-        "ZIM Reports Industry Leading Third Quarter 2026 Profitability (ZIM IR, 2026-11-18) - declared dividend of $2.01/sh ($243m), 30% of 9-month aggregate net income",
-        "ZIM to be Acquired by Hapag-Lloyd for $35.00 per Share in Cash, ~$4.2bn (ZIM IR, 2026-02-16) - all-cash merger agreement still pending"
+        "Intuitive Machines selected for NASA's Next-Generation Lunar Delivery Contract to support Moon base (Nov 3, 2026) \u2014 stocktitan.net",
+        "Record Q3 revenue $269M, $1.9B backlog, FY guidance $920-950M",
+        "LUNR insider transactions: 9 in past 90 days, all sells; most recent Crain Timothy Price II sold 50,000 shares \u2014 altindex.com"
       ],
-      "catalyst_detail": "Today is ZIM's ex-dividend AND record date for a $2.01/share regular Q3 cash dividend, payable 2026-12-08. Confirmed authoritatively two ways: Alpaca's corporate-actions API (ex_date 2026-11-30, record_date 2026-11-30, payable_date 2026-12-08, rate 2.01, special false, cusip M9T951109) and ZIM's own PR Newswire release issued today at 12:00Z, which states the dividend is payable 'to holders of ordinary shares as of November 30, 2026'. The dividend was declared on 2026-11-18 alongside Q3 results ($2.01bn revenue, $296m net income, 42.4% EBIT margin) and a second FY26 guidance raise (adj. EBITDA $2.7-3.0bn). The only live deal news is procedural: Hapag-Lloyd's $35.00/share all-cash acquisition, signed 2026-02-16, has cleared Turkey but remains under Brazilian review and must be re-filed with the Israeli government, with closing now slated for Q1 2027. Nothing bearish broke over the weekend.",
-      "why": "Mechanical, not informational. $2.01 against Friday's $30.62 close is a 6.56% adjustment, so the stock reopens roughly a dividend lower because that cash leaves the company. The scanner compares an UNADJUSTED prior close against today's premarket print and manufactures a phantom -5.06% gap. Against the theoretical ex-div price of $28.61 ($30.62 - $2.01), today's $29.07 is actually +1.62% - the opposite sign from what the scan reports.",
-      "impact": "Not sustainable as a directional signal because it is not directional. Participation is negligible: 24,349 premarket shares across 23 one-minute bars through 08:55 ET versus 1,543,323 on Friday's half session - and that 24,349 FAILS the routine's own 50,000-share premarket liquidity gate by more than 2x. Price is set by 100-300 share prints on a 29.06/29.17 book. No shipping-sector read-through: peers are quiet (MATX, GSL, DAC all show stale Friday-close last trades with no premarket prints), and the live structural story for the group is projected 2027 overcapacity plus a potential Red Sea reopening, not a Nov 30 event.",
+      "catalyst_detail": "No company-specific news broke for Intuitive Machines today. The move is sector beta: Bloomberg and WSJ both frame Nov 30 as the AI trade extending its comeback, with chip and data-center names leading premarket and a Nvidia conference in focus, and the space complex (RKLB, RDW, ASTS, RDW) rallying alongside it. LUNR's standing fundamentals are genuinely strong \u2014 record Q3 revenue of $269M, a $1.9B backlog, FY26 guidance of $920-950M, and selection on Nov 3 for NASA's Next-Generation Lunar Delivery (CLPS 2) contract supporting a Moon base. But all of that was already public before November's 14.5% drawdown in the name, so none of it is today's trigger.",
+      "why": "High-beta rotation, not information. With SPY only +0.22% and QQQ +0.58%, a 10.4% move in a $10 space name is the market re-risking into the most-shorted, most-drawn-down corner of the tape. Nothing changed at the company; the discount rate applied to it changed.",
+      "impact": "Reads as a one-day beta spike, not a sustainable breakout. Volume is the tell: 2.00M shares in the first ~40 minutes against a 9.12M 30-day average full-day volume, roughly 22% of a normal day, which is about what the opening 40 minutes delivers anyway \u2014 so participation is ordinary, not confirming. Sector read-through is wide but equally unconfirmed: RKLB +5.9%, RDW +5.1%, ASTS +7.5% all moved on similarly ordinary volume, which marks this as an index-level risk-on bid rather than space-specific repricing. The insider record actively argues against follow-through: 9 of 9 insider transactions in the last 90 days were sells.",
       "horizon": "SHORT_TERM",
-      "horizon_reasoning": "No catalyst to hold - a data artifact to discard, not a swing candidate; and as a pending all-cash acquiree ZIM has no momentum thesis available at any horizon.",
-      "opportunity_cost": "Effectively zero - nothing to displace. The account is flat (0 positions, $100,000 equity, $100,000 cash, 0 open orders), so no holding is given up and the weekly budget stays 0/3 for the week of Nov 30. ZIM also cannot clear the 2:1 R:R minimum at any sane stop: ATR(14) is $0.74 (2.55%), so the mandatory 10% trailing stop sits ~3.9 ATR away, and a 2:1 target needs a ~20% move to ~$34.88 - which is above the 60-day high of $31.10 and capped in practice by the $35.00 all-cash deal price. This is the same category SYNA was excluded for in today's pre-market run: a capped merger arb whose R:R is arithmetically impossible. ZIM was independently disqualified on RSI/200-SMA in that run too."
+      "horizon_reasoning": "No catalyst dated today and no durable thesis change; price sits 47.2% below its 200-SMA with a declining 50-SMA overhead at $12.08, so this is a bounce inside a downtrend, not a trend join.",
+      "opportunity_cost": "Account is flat \u2014 0 positions, $100,000 equity, all cash, 0 open orders \u2014 so nothing in the book is displaced and the weekly budget is untouched at 0/3. The real cost is one of three weekly trade slots spent on the weakest-quality name on today's own list: BE has an actual dated catalyst and is only 27% below its 200-SMA, versus LUNR's 47% with insiders selling into it. Decisive blocker: ATR(14) is $1.31, or 13.1% of price, so the strategy's mandatory 10% trailing stop sits at just 0.76 ATR \u2014 inside one day's normal range. The stop would be taken out by routine noise rather than thesis failure, so the nominal 2:1 target of ~$13.25 (reachable in principle, below the 60-day high of $16.26) is not achievable in practice. Cannot clear 2:1 R:R at a sane stop distance."
     },
     {
-      "rank": null,
-      "symbol": "AGMH",
-      "price": 0.3798,
-      "gap_pct": 5.59,
-      "premarket_volume": null,
-      "catalyst": null,
-      "headlines": [],
-      "excluded_by_filter": "price $0.3798 < $3.00 minimum"
+      "rank": 2,
+      "symbol": "NBIS",
+      "price": 98.0,
+      "gap_pct": 9.55,
+      "premarket_volume": 8313657,
+      "catalyst": "No single-stock catalyst \u2014 Finviz states outright 'No clear catalyst identified; Nebius tracks a broad AI-stock rebound' after the stock fell 42% in November.",
+      "headlines": [
+        "'No clear catalyst identified; Nebius tracks a broad AI-stock rebound' \u2014 finviz.com",
+        "Nebius Q3 2026: revenue $980.8M, +571% y/y, incl. $325.1M partnership revenue; operating income $50.4M; RPO $38.7B; 2027 outlook $12-13B \u2014 sec-api.io, nebius.com (Nov 12)",
+        "Q3 call: 'Our long-term agreements with Microsoft and Meta can be used for further asset-backed financing'; $7.4B cash \u2014 tickertrends.io",
+        "Nebius down 42% over November, averaging 9.2% daily moves \u2014 r/NBIS_Stock"
+      ],
+      "catalyst_detail": "Nothing company-specific dated today. Finviz's own quote page says it plainly: no clear catalyst identified, Nebius is tracking a broad AI-stock rebound. The last real news was Q3 on Nov 12 \u2014 revenue $980.8M (+571% y/y) including $325.1M of partnership revenue, operating income $50.4M, remaining performance obligations of $38.7B, $7.4B of cash, long-term Microsoft and Meta agreements management flagged as collateral for further asset-backed financing, and a 2027 revenue outlook of $12-13B against FY2026 landing at the low end of guidance. The stock then fell 42% over November regardless, averaging 9.2% daily moves.",
+      "why": "Mechanically the highest-beta liquid expression of the AI-infrastructure trade, so it moves most when that trade is bid. Bloomberg frames today as AI shares clawing back November's losses; a name that gave up 42% in a month and routinely moves 9% a day mathematically produces the largest bounce without any new information.",
+      "impact": "Most volume-confirmed of the nine, and still not conclusive: 8.31M shares in the first ~40 minutes against a 30.36M 30-day average, about 27% of a full day \u2014 modestly elevated but short of the 2-3x relative volume a real breakout wants. RSI(14) at 36.6 is the lowest of the top five, so some of this is genuine oversold mechanics rather than pure chase. Sector read-through is strong and simultaneous (CRWV +9.6%, BE +9.0%), which is exactly what marks it as a group bid rather than a Nebius revaluation. Against a 50-SMA of $171.55 and a 200-SMA of $179.75, a $98 print is still deep in a downtrend and 42% of November's loss remains unrecovered.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The structural case (RPO $38.7B, Microsoft/Meta contracts, $12-13B 2027 outlook) is real and could support a LONG_TERM hold, but today's move is explicitly catalyst-free and the stock trades 50.2% below its 200-SMA \u2014 a thesis this good deserves an entry off a built base, not off a 9.5% gap in a 9%-daily-range name.",
+      "opportunity_cost": "Nothing to displace: flat book, $100,000 cash, weekly budget 0/3. NBIS is the best structural thesis on this list and the strongest claim on a trade slot, which is precisely why spending the slot on an uncatalyzed gap day is the expensive choice \u2014 it is the one name worth waiting to enter properly. Decisive blocker: ATR(14) is $16.94, or 18.9% of price, the widest of the group, so the mandatory 10% trailing stop sits at 0.53 ATR \u2014 roughly half a single day's normal range. A stop-out is close to certain from ordinary volatility alone. The 2:1 target of ~$117.60 sits far below the 60-day high of $255.10 and is reachable on paper, but the arithmetic of the required stop makes the 2:1 minimum unattainable. Cannot clear 2:1 R:R at a sane stop distance."
+    },
+    {
+      "rank": 3,
+      "symbol": "CRWV",
+      "price": 48.37,
+      "gap_pct": 9.55,
+      "premarket_volume": 15660104,
+      "catalyst": "No fresh catalyst; rebound off a base roughly 54% below the 52-week high, with Q3 (revenue $3.66B, +168% y/y) offset by a $709M net loss, a ~$50B debt load and a backlog that converts only slowly.",
+      "headlines": [
+        "CoreWeave Q3 2026: revenue $3.66B, +168% y/y; consolidated net loss widened to $709M \u2014 linkedin.com/Earnings Anatomy (Nov 12)",
+        "Backlog hit $132.5B but only about a third becomes revenue in the next two years; stock fell 6% Friday \u2014 instagram.com (Nov 16)",
+        "CoreWeave shares fall amid growing debt concerns over a ~$50B debt load \u2014 investing.com",
+        "Convertible debt offering raised from $3B to $3.7B \u2014 intellectia.ai"
+      ],
+      "catalyst_detail": "No CoreWeave-specific news today. The name closed Nov 27 at $44.15, up 3.7%, on 37.8M shares against a 75.0M 30-day average \u2014 i.e. Friday's gain was already thin. Q3, reported Nov 10, was a genuine split decision: revenue $3.66B (+168% y/y) with a consolidated net loss widening to $709M. Backlog reached $132.5B, but reporting around it notes only about a third converts to revenue within two years, and the dominant narrative through October and November was a roughly $50B debt load, with the convertible offering upsized from $3B to $3.7B. The stock sits about 54% below its 52-week high.",
+      "why": "Pure duration-and-leverage beta. CoreWeave is the market's cleanest proxy for how AI infrastructure gets valued when the cost of capital moves; a risk-on session compresses the risk premium on its debt-funded buildout and the equity re-rates hardest, with no operational news required.",
+      "impact": "One-day spike characteristics. 15.66M shares in the first ~40 minutes against a 72.58M 30-day average is about 22% of a full day \u2014 ordinary for the opening stretch, so the largest raw share count on this list is not actually elevated participation. The debt overhang is unresolved and is a rate story, not a sentiment story, so it reasserts itself on any yield backup. Read-through to NBIS (+9.6%) is immediate and confirms a group bid rather than company-specific repricing. Price remains 49.2% below the 200-SMA with the 50-SMA at $65 as overhead supply.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The catalyst is an absent-news bounce against an intact leverage overhang; a 2026 net loss of $709M per quarter and a ~$50B debt load are structural headwinds, not a guidance reset in the stock's favour.",
+      "opportunity_cost": "Flat book, so nothing is given up and the week stays 0/3. Within today's list it would displace BE, the only name here with a dated catalyst and a near-flat 200-SMA. Decisive blocker: ATR(14) is $6.89, or 15.6% of price, so the mandatory 10% trailing stop sits at 0.64 ATR \u2014 well inside one day's range. The 2:1 target of ~$58.04 is below the 60-day high of $104.59 and so reachable in principle, but with the stop inside a single ATR the position would be closed by noise long before it. Cannot clear 2:1 R:R at a sane stop distance."
+    },
+    {
+      "rank": 4,
+      "symbol": "BE",
+      "price": 177.72,
+      "gap_pct": 9.01,
+      "premarket_volume": 3217654,
+      "catalyst": "Continued digestion of Quanta Computer's ~$367M order for Bloom fuel-cell microgrids, disclosed Nov 25, on top of the Google/AEP Wyoming fuel-cell data-center buildout; stock still ~53% off its record high.",
+      "headlines": [
+        "'The primary catalyst is the digestion of Quanta Computer's roughly $367 million order for Bloom fuel cell microgrids, disclosed on Nov. 25' \u2014 tickeron.com (Nov 27)",
+        "Google plans a $17 billion Wyoming data center run on fuel-cell power; Bloom Energy will make the fuel cells in the US \u2014 forbes.com (Nov 7)",
+        "Data center power suppliers post backlog and guidance updates alongside a fuel cell deal; initial shipments flagged \u2014 prnewswire.com (Nov 12)",
+        "Bloom Energy 1 GW AEP supply agreement; Oracle 2.85 GW agreement \u2014 enkiai.com",
+        "Zacks (Nov 9): new restrictions on data center construction could delay projects and raise costs"
+      ],
+      "catalyst_detail": "Bloom is the one name on this list with a real, recent, dated catalyst chain rather than pure beta. Quanta Computer placed a roughly $367M order for Bloom fuel-cell microgrids, disclosed Nov 25, and that order was already credited with Friday's +4.94% move \u2014 today extends the same digestion. Behind it sits a genuine structural buildout: Google's planned $17B Wyoming data center running on fuel-cell power with Bloom manufacturing the cells in the US (Forbes, Nov 7), a 1 GW AEP supply agreement, an Oracle 2.85 GW agreement, and a Nov 12 industry release flagging backlog and guidance updates with initial shipments underway. The stock nonetheless trades roughly 53% below its record high after a 26.7% November decline.",
+      "why": "A dated, sized order converting a thematic story (fuel cells as the answer to the AI data-center power bottleneck) into contracted revenue, arriving while the AI complex is being re-bid. Momentum buyers get a catalyst they can point to, which is why BE participates in a sector move with its own justification rather than purely as beta.",
+      "impact": "The most plausibly sustainable of the five, with the caveat that today's participation does not yet prove it: 3.22M shares in the first ~40 minutes against a 17.62M 30-day average is about 18% of a full day \u2014 ordinary. Friday's +6.6% also came on 8.98M against a 17.45M average, i.e. light. Technically it is the least broken name here by a wide margin: the 50-SMA ($225.46) and 200-SMA ($224.07) are essentially converged and price is 27.2% below the 200-SMA versus 47-62% for the rest. Sector read-through runs to the data-center power complex (BW +5.3% on this same list). Principal risk is the Zacks Nov 9 flag that new restrictions on data-center construction could delay projects and raise costs \u2014 a direct threat to the order pipeline.",
+      "horizon": "LONG_TERM",
+      "horizon_reasoning": "The catalyst is structural rather than a headline \u2014 a sized purchase order plus multi-gigawatt supply agreements with Google/AEP and Oracle \u2014 and it sits in Industrials/Electrical Equipment, which aligns with the Technology/Industrials leadership of the early-cycle phase in the sector-rotation table, so it is the one name here that merits a multi-week swing if it later clears the Confluence rule.",
+      "opportunity_cost": "Flat book, 0/3 trades used, so nothing is displaced \u2014 and on quality grounds BE is the name that should displace the others rather than be displaced, being the only one with a dated catalyst and a near-converged 50/200-SMA. It is still blocked today on two counts. First, ATR(14) is $20.68, or 12.7% of price \u2014 the tightest of the five, and still wide enough that the mandatory 10% trailing stop sits at 0.79 ATR, inside one day's range, so the nominal 2:1 target of ~$213.26 (below the 60-day high of $302.35) is not reachable before a noise stop-out. Second, price is 9.0% up on the session, so the no-chase rule bars entry within 3% of a print more than 5% up on the day. The correct handling is to carry BE as the list's one Tier-2 watch item for a pullback entry, not to buy this print."
+    },
+    {
+      "rank": 5,
+      "symbol": "ASTS",
+      "price": 28.87,
+      "gap_pct": 7.52,
+      "premarket_volume": 3544563,
+      "catalyst": "No fresh catalyst; space-beta bounce after Q3 (revenue $42.3M, +187% y/y, ~$3.2B cash, $1.0B non-dilutive financing) and a pushed-back 45-satellite target.",
+      "headlines": [
+        "AST SpaceMobile Q3 2026: revenue $42.3M, +187% y/y from $14.7M, +34% vs Q2's $31.5M; 45-satellite target moved back \u2014 mlq.ai",
+        "Q3 results Nov 9, 2026; BlueBird satellites in orbit; ~$3.2B cash \u2014 stocktitan.net, investors.ast-science.com",
+        "$1.0 billion in non-dilutive manufacturing and launch financing for midband satellites \u2014 SEC EX-99.1 (Nov 9)"
+      ],
+      "catalyst_detail": "No ASTS-specific news dated today; it is moving with the space complex (LUNR +10.4%, RKLB +5.9%, RDW +5.1%). The most recent substantive news is Q3 on Nov 9: revenue $42.3M, up 187% from $14.7M a year earlier and 34% above Q2's $31.5M, roughly $3.2B of cash, BlueBird satellites in orbit, and $1.0B of non-dilutive manufacturing and launch financing for midband satellites per the company's own SEC exhibit. Against that, the 45-satellite target was pushed back \u2014 a schedule slip in a company whose entire valuation is a function of constellation deployment pace. Insider and institutional-ownership figures surfaced only on finance.yahoo.com and were discarded unsourced per the no-Yahoo rule.",
+      "why": "Longest-duration cash-flow profile in the space group, so it carries the highest sensitivity to the discount rate. A risk-on session that re-bids speculative growth lifts it most, and nothing about the business changed overnight.",
+      "impact": "One-day spike. 3.54M shares in the first ~40 minutes against a 17.86M 30-day average is about 20% of a full day \u2014 ordinary participation, no confirmation. This is the most technically broken name on the entire list: price sits 61.7% below its 200-SMA of $70.15, with the 50-SMA at $43.32 standing as heavy overhead supply roughly 50% above the current print, after a 37.6% November decline. The pushed-back satellite target is an unresolved negative that a sector bid does not repair. Read-through is the whole space complex moving together on ordinary volume, which again indicates index-level risk appetite rather than a repricing of AST's constellation.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "No catalyst today, and the one recent company-specific development \u2014 the 45-satellite target slipping \u2014 cuts against the thesis rather than for it; a stock 61.7% below its 200-SMA with the 50-SMA 50% overhead is in a downtrend, and a 7.5% day does not change that.",
+      "opportunity_cost": "Flat book, 0/3 weekly trades used, nothing displaced. On this list it is the weakest claim on a trade slot alongside LUNR: taking it would displace BE's dated catalyst and NBIS's contracted $38.7B RPO in favour of the most broken chart in the group. Decisive blocker: ATR(14) is $3.49, or 13.0% of price, so the mandatory 10% trailing stop sits at 0.77 ATR, inside a single day's range. The 2:1 target of ~$34.64 is well below the 60-day high of $67.20 and reachable in principle, but the stop distance makes the 2:1 minimum unattainable in practice, and the first real resistance is the 50-SMA at $43.32. Cannot clear 2:1 R:R at a sane stop distance."
+    },
+    {
+      "rank": 6,
+      "symbol": "RKLB",
+      "price": 53.89,
+      "gap_pct": 5.92,
+      "premarket_volume": 2841459,
+      "catalyst": "Only name on the list with a clean company-specific catalyst: stock rising after its 101st Electron launch, a record $3.57B backlog, and CFO comments projecting strong Electron demand and pricing upside as customers look beyond SpaceX rideshare (Benzinga, Nov 23/27). Mizuho initiated Nov 24 at $40, below market; consensus PT $83.54.",
+      "headlines": [
+        "'Why Is Rocket Lab Stock Rising Today?' \u2014 Rocket Lab stock rises after its 101st Electron launch, with a record $3.57B backlog and CFO projecting strong demand and pricing upside \u2014 benzinga.com (Nov 27)",
+        "'RKLB Stock Soars Pre-Market: Rocket Lab CFO Sees Very Strong Electron Demand Ahead, Predicts Potential Pricing Surge as Customers Look Beyond SpaceX Rideshare Launches' \u2014 benzinga.com (Nov 23)",
+        "Mizuho initiated coverage Nov 24, 2026 at $40 PT; consensus PT $83.54; a wave of PT cuts Nov 10-11 (Piper Sandler $83->$58, Needham $120->$100, Morgan Stanley $105->$103)"
+      ],
+      "headlines_note": "Quick-scan only (rank 6 of 9, deep-dive cap is 5). Flagged as the strongest catalyst outside the deep-dive set; RSI 49, volume 3.13M vs 19.57M average, short interest 7.23%."
+    },
+    {
+      "rank": 7,
+      "symbol": "AMPX",
+      "price": 6.51,
+      "gap_pct": 5.68,
+      "premarket_volume": 685371,
+      "catalyst": "No news dated today; most recent items are Q3 on Nov 10 ('Amprius Stock Dives After Wider-Than-Expected Q3 Loss', EPS -$0.02 vs -$0.01 est.) and a $75M defense grant for US drone battery production back on Sep 28. Short interest 15.63% with 3.51 days to cover, so the bounce is plausibly a squeeze; B. Riley cut its PT $22->$16 on Nov 12 and Needham $20->$15 on Nov 11.",
+      "headlines": [
+        "'Amprius Stock Dives After Wider-Than-Expected Q3 Loss' \u2014 benzinga.com (Nov 10)",
+        "'Amprius Lands $75 Million Defense Grant to Supercharge US Drone Battery Production' \u2014 benzinga.com (Sep 28)",
+        "Short interest 15.63%, days to cover 3.51; volume 894.54K vs 5.56M average; RSI 42"
+      ],
+      "headlines_note": "Quick-scan only (rank 7 of 9). Lowest RSI in the full scan at 28.2 on daily closes, i.e. the only genuinely oversold name; also 52.5% below its 200-SMA."
+    },
+    {
+      "rank": 8,
+      "symbol": "BW",
+      "price": 4.27,
+      "gap_pct": 5.31,
+      "premarket_volume": 364093,
+      "catalyst": "No company-specific catalyst; Tickeron noted of a recent 9.42% move that 'no company-specific catalyst was found: there was no earnings release, guidance change, financing or analyst revision'. Q3 on Nov 9 missed (GAAP EPS $0.02 vs $0.03 est., revenue $290.8M). Reads as data-center-power sympathy with BE.",
+      "headlines": [
+        "'Why Is Babcock & Wilcox Enterprises (BW) Stock Down 9.42% Today?' \u2014 'No company-specific catalyst was found: there was no earnings release, guidance change, financing or analyst revision' \u2014 tickeron.com (Nov 25)",
+        "Q3 2026: GAAP EPS $0.02 misses by $0.01, revenue $290.8M \u2014 stockmarketwatch.com (Nov 9)",
+        "Consensus price target lowered 26.14% to $16.58 \u2014 fintel.io (Nov 10)"
+      ],
+      "headlines_note": "Quick-scan only (rank 8 of 9). Thinnest participation in the entire scan \u2014 364,093 shares in the first ~40 minutes against a 5.06M 30-day average, about 7% of a normal day; also the only name in the scan with RSI above 50 (59.4)."
+    },
+    {
+      "rank": 9,
+      "symbol": "RDW",
+      "price": 6.76,
+      "gap_pct": 5.05,
+      "premarket_volume": 1502401,
+      "catalyst": "Explicitly confirmed as rotation, not news: 'Redwire shares rebounded roughly 8% as investors rotated into smaller-cap, higher-beta growth names amid a broad risk-on rally led by AI and tech stocks' (Perplexity Finance). Trading ~$6.76 against a 52-week high of $26.64.",
+      "headlines": [
+        "'Redwire shares rebounded roughly 8% as investors rotated into smaller-cap, higher-beta growth names amid a broad risk-on rally led by AI and tech stocks (Nasdaq...)' \u2014 perplexity.ai/finance",
+        "Current share price US$6.43, 52-week high US$26.64 \u2014 simplywall.st"
+      ],
+      "headlines_note": "Quick-scan only (rank 9 of 9). The single most useful datapoint of the run: an independent source stating the mechanism behind the whole list is a rotation into smaller-cap high-beta growth, not company news."
     }
   ]
 }

@@ -26869,3 +26869,160 @@ the quote-sanity bug flagged earlier today on BWLP reproduces here. Prefer `/sto
 **Yahoo block:** enforced on all 5 Apify queries this run; 2 finance.yahoo.com results still
 surfaced unprompted (ZIM dividend query, positions 2 and 4) and were **discarded** — every fact
 above is sourced from PR Newswire, investors.zim.com, Hapag-Lloyd, or Alpaca's own API.
+
+### Gappers (auto-scan 10:09 ET, cloud)
+
+Universe: watchlist symbols via `scripts/gappers-alpaca.sh watchlist`, GAP_THRESHOLD=5.0, feed
+`delayed_sip`. Raw hits 13, qualified 9, **tradable 0**. Deep-dive cap is **5** — ranks 6-9
+(RKLB, AMPX, BW, RDW) got **quick-scan only** and are not silently dropped; their catalysts are
+in the table and the JSON. This is the 10:00 ET firing (platform jitter → 10:09), logged
+separately per the four-runs-a-day cadence rule.
+
+**Regime change vs the first three runs today.** The 07:10 / 08:10 / 09:16 ET runs each found a
+single qualifying hit (ZIM, a dividend artifact) and zero real gappers. **This run found 9 real
+ones**, all in the same two sectors. The market is open (~40 min elapsed), and high-beta
+AI-infrastructure and space names are being re-bid hard while the indices barely move: SPY
++0.22% ($730.47 vs $728.86), QQQ +0.58% ($654.61 vs $650.81). Bloomberg: "Global Stocks Rise as
+AI Trade Extends Comeback … AI shares clawing back more of November's losses." WSJ: indexes
+"led by a premarket rise in chip and data-center stocks," Nvidia conference in focus.
+
+**One mechanism explains the entire list, and it is not company news.** Of the 9, only **RKLB**
+(101st Electron launch, record $3.57B backlog, CFO guiding to strong Electron demand and pricing
+upside) and **BE** (Quanta Computer's ~$367M fuel-cell microgrid order, disclosed Nov 25) have a
+dated catalyst. For the rest the sources say so outright — Finviz on NBIS: *"No clear catalyst
+identified; Nebius tracks a broad AI-stock rebound."* Perplexity Finance on RDW: *"Redwire shares
+rebounded roughly 8% as investors rotated into smaller-cap, higher-beta growth names amid a broad
+risk-on rally led by AI and tech stocks."* This is a rotation into the most-drawn-down corner of
+the tape, sized by beta.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | LUNR | 11.04 | +10.40 | 2,002,466 (22% of avg day) | No own news — space/AI beta. Standing: Q3 record rev $269M, $1.9B backlog, NASA CLPS 2 award Nov 3. **Insiders: 9 of 9 transactions in 90d were sells.** |
+| 2 | NBIS | 98.00 | +9.55 | 8,313,657 (27% of avg day) | **"No clear catalyst identified; Nebius tracks a broad AI-stock rebound"** (Finviz) after −42% in November. Q3 (Nov 12): rev $980.8M +571%, RPO $38.7B, $7.4B cash. |
+| 3 | CRWV | 48.37 | +9.55 | 15,660,104 (22% of avg day) | No fresh catalyst; ~54% below 52wk high. Q3: rev $3.66B +168% but net loss widened to $709M; ~$50B debt load unresolved. |
+| 4 | BE | 177.72 | +9.01 | 3,217,654 (18% of avg day) | **Real, dated catalyst** — digestion of Quanta Computer's ~$367M fuel-cell microgrid order (Nov 25), atop Google's $17B Wyoming fuel-cell DC, AEP 1GW, Oracle 2.85GW. |
+| 5 | ASTS | 28.87 | +7.52 | 3,544,563 (20% of avg day) | No fresh catalyst; space beta. Q3 (Nov 9): rev $42.3M +187%, ~$3.2B cash, $1.0B non-dilutive financing — but **45-satellite target pushed back**. |
+| 6 | RKLB | 53.89 | +5.92 | 2,841,459 (15% of avg day) | **Cleanest catalyst in the scan** — 101st Electron launch, record **$3.57B backlog**, CFO sees "very strong" Electron demand + pricing upside as customers look past SpaceX rideshare. Mizuho initiated $40 (Nov 24) vs $83.54 consensus. |
+| 7 | AMPX | 6.51 | +5.68 | 685,371 (12% of avg day) | No news today; last was Q3 miss Nov 10 (EPS −$0.02 vs −$0.01). **Short interest 15.63%, 3.51 days to cover** → plausible squeeze. B. Riley $22→$16, Needham $20→$15. |
+| 8 | BW | 4.27 | +5.31 | 364,093 (**7% of avg day**) | No catalyst (Tickeron on a recent 9.4% move: "no earnings release, guidance change, financing or analyst revision"). Q3 missed. Data-center-power sympathy with BE. |
+| 9 | RDW | 6.76 | +5.05 | 1,502,401 (12% of avg day) | **"Investors rotated into smaller-cap, higher-beta growth names amid a broad risk-on rally led by AI and tech stocks"** (Perplexity Finance) — the mechanism for the whole list, stated plainly. |
+
+Excluded by the price ≥ $3.00 filter: AGMH ($0.39, +9.51), SATL ($2.82, +6.42), DPRO ($2.61,
++8.75), RCAT ($2.03, +7.71).
+
+#### The three findings that settle this scan
+
+**(1) All 9 fail the 200-SMA long-bias filter — every single one.** TRADING-STRATEGY.md:
+"only long when price > 200-SMA on daily." Distance below the 200-SMA: ASTS −61.7%, BW −62.9%,
+AMPX −52.5%, NBIS −50.2%, CRWV −49.2%, LUNR −47.2%, RDW −39.8%, RKLB −34.1%, BE −27.2%. There is
+no cherry-picking available here; the long-bias filter blocks the entire list.
+
+**(2) All 9 are >5% up on the day, so the no-chase rule independently bars entry.** "No entry
+within 3% of a print > 5% up on the day." Gaps run +5.05% to +10.40%. Two independent hard rules
+each block all nine.
+
+**(3) The mandatory 10% trailing stop is inside 1 ATR on every deep-dive name.** This is the one
+worth keeping. ATR(14) as a share of price: NBIS 18.9%, CRWV 15.6%, LUNR 13.1%, ASTS 13.0%,
+BE 12.7%. The strategy requires a 10% trailing GTC stop on every position, which therefore sits
+at **0.53 ATR (NBIS), 0.64 (CRWV), 0.76 (LUNR), 0.77 (ASTS), 0.79 (BE)** — inside a single day's
+normal range in all five cases. A stop-out would come from routine volatility, not thesis
+failure. The nominal 2:1 targets are all reachable on paper (LUNR ~$13.25 vs 60d high $16.26;
+NBIS ~$117.60 vs $255.10; CRWV ~$58.04 vs $104.59; BE ~$213.26 vs $302.35; ASTS ~$34.64 vs
+$67.20) but **none can clear the 2:1 R:R minimum at a survivable stop distance.** In a tape where
+the watchlist's high-beta cohort carries 13-19% daily ranges, the 10% trailing-stop rule and the
+2:1 R:R rule are mutually unsatisfiable — worth the operator's attention as a structural point,
+not just a one-day observation.
+
+**Volume confirms nothing.** First ~40 minutes of session volume against each name's 30-day
+average full-day volume: NBIS 27%, LUNR 22%, CRWV 22%, ASTS 20%, BE 18%, RKLB 15%, AMPX 12%,
+RDW 12%, BW 7%. The opening 40 minutes ordinarily delivers 15-20% of a day's volume, so only
+NBIS is even modestly elevated and none shows the 2-3x relative volume a real breakout wants.
+The largest raw share count on the list (CRWV, 15.7M) is unremarkable against its 72.6M average.
+
+#### Deep dive: LUNR $11.04 +10.40%
+- Catalyst: No company-specific news for Intuitive Machines today. The move is sector beta — Bloomberg and WSJ both frame Nov 30 as the AI trade extending its comeback with chip and data-center names leading, and the space complex rallying alongside. LUNR's standing fundamentals are strong: record Q3 revenue $269M, $1.9B backlog, FY26 guidance $920-950M, and selection on Nov 3 for NASA's Next-Generation Lunar Delivery (CLPS 2) contract supporting a Moon base. All of that was public before November's 14.5% drawdown in the name, so none of it is today's trigger.
+- Why: High-beta rotation, not information. With SPY +0.22% and QQQ +0.58%, a 10.4% move in a $10 space name is the market re-risking into the most-shorted, most-drawn-down corner of the tape. Nothing changed at the company; the discount rate applied to it did.
+- Impact: One-day beta spike, not a sustainable breakout. 2.00M shares in the first ~40 min vs a 9.12M 30-day average full day — about 22%, which is roughly what the opening stretch delivers anyway, so participation is ordinary. Sector read-through is wide but equally unconfirmed (RKLB +5.9%, RDW +5.1%, ASTS +7.5%, all on ordinary volume), marking an index-level risk-on bid rather than space-specific repricing. The insider record argues against follow-through: **9 of 9 insider transactions in 90 days were sells** (AltIndex).
+- Horizon: **SHORT_TERM** — no catalyst dated today and no thesis change; price is 47.2% below its 200-SMA with a declining 50-SMA overhead at $12.08, so this is a bounce inside a downtrend, not a trend join.
+- Opportunity cost: Account is flat — 0 positions, $100,000 equity, all cash, 0 open orders — so nothing in the book is displaced and the weekly budget is untouched at **0/3**. The real cost is one of three weekly slots spent on the weakest-quality name on today's list: BE has a dated catalyst and is only 27% below its 200-SMA, versus LUNR's 47% with insiders selling into it. Decisive blocker: ATR(14) $1.31 = 13.1% of price, so the mandatory 10% trailing stop sits at **0.76 ATR**, inside one day's normal range. Cannot clear 2:1 R:R at a sane stop distance.
+
+#### Deep dive: NBIS $98.00 +9.55%
+- Catalyst: Nothing company-specific dated today — Finviz's own quote page states *"No clear catalyst identified; Nebius tracks a broad AI-stock rebound."* The last real news was Q3 on Nov 12: revenue $980.8M (+571% y/y) including $325.1M partnership revenue, operating income $50.4M, remaining performance obligations of **$38.7B**, $7.4B cash, long-term Microsoft and Meta agreements management flagged as usable for further asset-backed financing, and a 2027 outlook of $12-13B against FY2026 landing at the low end of guidance. The stock still fell 42% over November, averaging 9.2% daily moves.
+- Why: Mechanically the highest-beta liquid expression of the AI-infrastructure trade, so it moves most when that trade is bid. A name that gave up 42% in a month and routinely moves 9% a day mathematically produces the largest bounce without any new information.
+- Impact: Most volume-confirmed of the nine and still not conclusive — 8.31M shares in the first ~40 min vs a 30.36M average (27% of a full day): modestly elevated, short of the 2-3x a real breakout wants. RSI(14) 36.6 is the lowest of the top five, so some of this is genuine oversold mechanics rather than pure chase. Simultaneous read-through (CRWV +9.6%, BE +9.0%) marks it as a group bid. Against a 50-SMA of $171.55 and 200-SMA of $179.75, a $98 print is still deep in a downtrend.
+- Horizon: **SHORT_TERM** — the structural case (RPO $38.7B, Microsoft/Meta contracts, $12-13B 2027 outlook) is real and could support a LONG_TERM hold, but today's move is explicitly catalyst-free and the stock trades 50.2% below its 200-SMA. A thesis this good deserves entry off a built base, not off a 9.5% gap in a 9%-daily-range name.
+- Opportunity cost: Nothing to displace — flat book, $100,000 cash, 0/3 weekly. NBIS is the best structural thesis on this list and the strongest claim on a trade slot, which is exactly why spending the slot on an uncatalyzed gap day is the expensive choice: it is the one name worth waiting to enter properly. Decisive blocker: ATR(14) $16.94 = 18.9% of price, the widest in the group, so the mandatory 10% stop sits at **0.53 ATR** — about half a single day's range. Cannot clear 2:1 R:R at a sane stop distance.
+
+#### Deep dive: CRWV $48.37 +9.55%
+- Catalyst: No CoreWeave-specific news today. It closed Nov 27 at $44.15 (+3.7%) on 37.8M shares against a 75.0M average, so Friday's gain was already thin. Q3 (Nov 10) was a split decision: revenue $3.66B (+168% y/y) with consolidated net loss widening to $709M. Backlog reached $132.5B, but only about a third converts to revenue within two years, and the dominant October-November narrative was a ~$50B debt load with the convertible offering upsized from $3B to $3.7B. The stock sits ~54% below its 52-week high.
+- Why: Pure duration-and-leverage beta. CoreWeave is the cleanest proxy for how AI infrastructure gets valued when the cost of capital moves; a risk-on session compresses the risk premium on its debt-funded buildout and the equity re-rates hardest, with no operational news required.
+- Impact: One-day spike characteristics. 15.66M shares in the first ~40 min vs a 72.58M average is ~22% of a full day — ordinary, so the largest raw share count on this list is not actually elevated participation. The debt overhang is unresolved and is a rate story, not a sentiment story, so it reasserts itself on any yield backup. Immediate NBIS read-through (+9.6%) confirms a group bid. Price remains 49.2% below the 200-SMA with the 50-SMA at $65 as overhead supply.
+- Horizon: **SHORT_TERM** — an absent-news bounce against an intact leverage overhang; a $709M quarterly net loss and ~$50B of debt are structural headwinds, not a guidance reset in the stock's favour.
+- Opportunity cost: Flat book, week stays 0/3, nothing given up. Within today's list it would displace BE, the only name with a dated catalyst and a near-flat 200-SMA. Decisive blocker: ATR(14) $6.89 = 15.6% of price, so the mandatory 10% stop sits at **0.64 ATR**, well inside one day's range. Cannot clear 2:1 R:R at a sane stop distance.
+
+#### Deep dive: BE $177.72 +9.01%
+- Catalyst: The one name here with a real, dated catalyst chain rather than pure beta. Quanta Computer placed a **~$367M order for Bloom fuel-cell microgrids, disclosed Nov 25**, already credited with Friday's +4.94%; today extends the same digestion. Behind it: Google's planned **$17B Wyoming data center running on fuel-cell power with Bloom manufacturing the cells in the US** (Forbes, Nov 7), a 1 GW AEP supply agreement, an Oracle 2.85 GW agreement, and a Nov 12 industry release flagging backlog/guidance updates with initial shipments underway. The stock still trades ~53% below its record high after a 26.7% November decline.
+- Why: A dated, sized order converting a thematic story — fuel cells as the answer to the AI data-center power bottleneck — into contracted revenue, arriving while the AI complex is being re-bid. Momentum buyers get a catalyst they can point to, so BE participates with its own justification rather than purely as beta.
+- Impact: The most plausibly sustainable of the five, with the caveat that today's participation does not yet prove it — 3.22M shares in the first ~40 min vs a 17.62M average is ~18% of a full day, ordinary; Friday's +6.6% also came on 8.98M vs a 17.45M average, i.e. light. Technically the least broken name here by a wide margin: the 50-SMA ($225.46) and 200-SMA ($224.07) are essentially converged and price is 27.2% below the 200-SMA versus 47-62% for the rest. Read-through runs to the data-center power complex (BW +5.3% on this same list). Principal risk is the Zacks (Nov 9) flag that new restrictions on data-center construction could delay projects and raise costs — a direct threat to the order pipeline.
+- Horizon: **LONG_TERM** — the catalyst is structural rather than a headline (a sized purchase order plus multi-gigawatt Google/AEP and Oracle agreements) and it sits in Industrials/Electrical Equipment, aligning with the Technology/Industrials leadership of the early-cycle phase in the sector-rotation table. The one name here meriting a multi-week swing if it later clears the Confluence rule.
+- Opportunity cost: Flat book, 0/3 used, nothing displaced — and on quality grounds BE is the name that should displace the others rather than be displaced, being the only one with both a dated catalyst and a near-converged 50/200-SMA. Still blocked today on two counts. First, ATR(14) $20.68 = 12.7% of price — the tightest of the five, and still wide enough that the mandatory 10% stop sits at **0.79 ATR**, inside one day's range, so the nominal 2:1 target of ~$213.26 is not reachable before a noise stop-out. Second, price is 9.0% up on the session, so the no-chase rule bars entry within 3% of a print >5% up. **Correct handling: carry BE as this list's one Tier-2 watch item for a pullback entry — do not buy this print.**
+
+#### Deep dive: ASTS $28.87 +7.52%
+- Catalyst: No ASTS-specific news dated today; it is moving with the space complex (LUNR +10.4%, RKLB +5.9%, RDW +5.1%). Most recent substantive news is Q3 on Nov 9: revenue $42.3M (+187% from $14.7M, +34% vs Q2's $31.5M), ~$3.2B cash, BlueBird satellites in orbit, and $1.0B of non-dilutive manufacturing and launch financing for midband satellites per the company's own SEC exhibit. Against that, the **45-satellite target was pushed back** — a schedule slip in a company whose valuation is a function of constellation deployment pace.
+- Why: Longest-duration cash-flow profile in the space group, so it carries the highest sensitivity to the discount rate. A risk-on session that re-bids speculative growth lifts it most; nothing about the business changed overnight.
+- Impact: One-day spike. 3.54M shares in the first ~40 min vs a 17.86M average is ~20% of a full day — ordinary, no confirmation. The most technically broken name on the list: 61.7% below its 200-SMA of $70.15, with the 50-SMA at $43.32 as heavy overhead supply ~50% above the current print, after a 37.6% November decline. The pushed-back satellite target is an unresolved negative a sector bid does not repair.
+- Horizon: **SHORT_TERM** — no catalyst today, and the one recent company-specific development (the 45-satellite target slipping) cuts against the thesis rather than for it.
+- Opportunity cost: Flat book, 0/3 used, nothing displaced. On this list it is the weakest claim on a slot alongside LUNR: taking it would displace BE's dated catalyst and NBIS's contracted $38.7B RPO in favour of the most broken chart in the group. Decisive blocker: ATR(14) $3.49 = 13.0% of price, so the mandatory 10% stop sits at **0.77 ATR**. First real resistance is the 50-SMA at $43.32. Cannot clear 2:1 R:R at a sane stop distance.
+
+**DECISION: no action.** 9 real gappers, **0 tradable.** Each one fails the 200-SMA long-bias
+filter and each one is barred by the no-chase rule; the ATR arithmetic independently rules out a
+compliant stop on all five deep-dive names. Account stays flat (0 positions, $100,000 cash,
+0 open orders), weekly budget 0/3. No orders placed — research-only routine. **Carry-forward:
+BE is the single Tier-2 watch candidate from this scan** (dated catalyst, converged 50/200-SMA,
+least-broken chart); RKLB is second on catalyst quality (record $3.57B backlog) but sits 34%
+below its 200-SMA. Both want a pullback and a base, not this print.
+
+**Yahoo block — the query suffix failed, `blockedDomains` worked.** The suffix
+`-site:finance.yahoo.com …` was appended to every Apify query as required, and Google **ignored
+it on the ASTS query**, returning finance.yahoo.com at positions 2 and 5 and uk.finance.yahoo.com
+at position 4. All three were **discarded**; ASTS insider/institutional-ownership figures were
+available only from those results and so are deliberately absent above, logged here as a **data
+gap** rather than cited. Switching to the Apify `blockedDomains` parameter (array of hostnames)
+instead of in-query negation produced **zero Yahoo results across all subsequent queries**.
+**Recommendation: use `blockedDomains: ["finance.yahoo.com","uk.finance.yahoo.com",
+"sg.finance.yahoo.com"]` as the enforcement mechanism in every routine, and keep the suffix only
+as a belt-and-braces second layer.** The suffix alone is demonstrably not sufficient — this is
+the second consecutive day it has leaked (3 of 7 queries on 2026-07-27, 3 of 1 query here).
+
+**Defects — two new, three re-confirmed.**
+- **(NEW, d) `scripts/alpaca.sh bars` hardcodes `feed=iex`** (line 52), while
+  `gappers-alpaca.sh` uses `delayed_sip`. Volume figures from the two wrappers are therefore
+  **not comparable**: IEX prints a small fraction of consolidated tape. A first pass at this run's
+  volume ratios using `alpaca.sh bars` produced apparent 4.8-10x volume surges; recomputed on
+  `delayed_sip` the same names are at **7-27% of an average day**, i.e. ordinary. The IEX-based
+  reading would have manufactured a volume-confirmed breakout signal across all 9 names. Average
+  volumes above were computed against the `delayed_sip` daily bars endpoint directly for this
+  reason. Fix: add a feed argument to `alpaca.sh bars`, or default it to `delayed_sip` to match.
+- **(NEW, e) Stale comment in `gappers-alpaca.sh`** — the inline comment at the `volume` field
+  says it is "the most recent completed session's full-day volume, not today's premarket volume."
+  For intraday firings (10:00 / 11:00 ET) that is wrong: once today's bar is forming, `dailyBar`
+  **is today**, so `volume` is today's partial session volume. The gap-baseline logic above it
+  already handles this correctly and data-driven; only the comment is misleading. Any consumer
+  trusting the comment at 10:00 ET compares a 40-minute figure to a full-day expectation.
+- (b, re-confirmed) The routine's `premarket_volume >= 50000` gate remains a **silent no-op** —
+  the script emits only `volume`, never `premarket_volume`. All 9 names clear 50k on session
+  volume regardless, so it did not bind this run.
+- (a, re-confirmed) No dividend adjustment in `gappers-alpaca.sh` — did not bind this run (no
+  watchlist name went ex-div today; ZIM's artifact has rolled off).
+- (c, re-confirmed) `scripts/alpaca.sh quote` staleness — not exercised this run; prices above are
+  from the snapshot endpoint via the gapper script.
+- **(NEW, f) `scripts/telegram.sh` has no message-length handling.** Telegram's `sendMessage`
+  caps `text` at **4096 characters**; this run's full deep-dive message was **5,544** and the API
+  returned a bare `HTTP 400`. The wrapper then chained to ClickUp, which **also returned 400**, so
+  the alert was silently lost on both channels — the only signal was two `curl: (22)` lines. Sent
+  successfully after manual splitting into 2,564 + 3,035 char parts (message_id 479, 480). This
+  matters structurally: the routine spec requires the **full** deep-dive breakdown in the Telegram
+  body, so any run with 4-5 populated deep dives will exceed 4096 and lose its notification. Fix:
+  chunk at ~3,900 chars on paragraph boundaries inside `telegram.sh` with `[n/m]` part headers.
+  ClickUp's parallel 400 should be diagnosed separately — the documented fallback channel is not
+  currently a working fallback for long messages.
