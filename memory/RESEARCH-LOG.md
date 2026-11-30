@@ -26734,3 +26734,62 @@ liquidity check that its true 5,474 premarket shares **fail by 9x**. Suggested f
 script sum today's premarket 1-min bars into a real `premarket_volume` field (done ad-hoc this
 run via `/v2/stocks/{sym}/bars?timeframe=1Min`), or drop the field from the routine spec so the
 gate is not falsely assumed to be active.
+
+### Gappers (auto-scan 08:10 ET, cloud)
+
+Universe: 69 watchlist symbols via `scripts/gappers-alpaca.sh watchlist`, GAP_THRESHOLD=5.0,
+feed `delayed_sip`. Raw hits 2, qualified 1, **tradable 0**. Deep-dive cap is 5; only 1 name
+qualified, so the cap was not binding and there are no quick-scan-only ranks 6-10 this run.
+This is the 08:00 ET firing (platform jitter → 08:10); the 07:10 ET run reached the same
+conclusion on ZIM, and this entry is logged separately per the four-runs-a-day cadence rule.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ZIM | 28.86 | -5.75 | 20,795 pm | **FALSE POSITIVE** — ex-dividend today, $2.01/sh Q3 dividend (payable Dec 8). Entire gap is the dividend adjustment. |
+| — | AGMH | 0.3798 | +5.59 | 22,874 prior-sess | Excluded by filter: price $0.38 < $3.00 minimum. |
+
+#### Deep dive: ZIM $28.86 -5.75% (dividend-adjusted: **+0.87%**)
+- Catalyst: ZIM's ex-dividend date is **today, 2026-11-30**, for a **$2.01/share** regular Q3
+  cash dividend, record 2026-11-30, payable 2026-12-08 — confirmed authoritatively by
+  **Alpaca's own corporate-actions API** (`ex_date 2026-11-30`, `rate 2.01`, `special false`),
+  not a third-party aggregator. The dividend was declared alongside strong Q3 results and a
+  second FY26 guidance raise. Globes reported today (12:57 Israel time) that ZIM's Q3 EBIT
+  margin of **42.4%** was the second-highest in container shipping behind Wan Hai, and that
+  Fearnley Securities carries a **Buy with a $36 target**. The only live deal news is
+  procedural: MLex reported 11/27 that Hapag-Lloyd's $4.2bn / **$35-per-share** acquisition
+  **cleared Turkey** but remains under review in **Brazil** and must be **re-filed with the
+  Israeli government**, with closing slated for Q1 2027. Nothing bearish broke over the weekend.
+- Why: **Mechanical, not informational.** $2.01 against Friday's $30.62 close is a **6.56%**
+  adjustment; the stock reopens roughly a dividend lower because that cash leaves the company.
+  The scanner compares an **unadjusted** prior close to today's premarket print and so
+  manufactures a phantom −5.75% gap. Against the theoretical ex-div price of **$28.61**
+  ($30.62 − $2.01), today's $28.86 is actually **+0.87% — the opposite sign** from the scan.
+- Impact: Not sustainable as a directional signal because **it is not directional**.
+  Participation is negligible: **20,795 premarket shares across 14 one-minute bars** through
+  07:54 ET vs **1,543,323** on Friday's half session — and that 20,795 **fails the routine's
+  own 50,000-share premarket liquidity gate by more than 2x**. Price is set by 100–200 share
+  prints on a 28.95/29.17 book. No shipping-sector read-through: no peer moving, and the live
+  structural story is projected **2027 overcapacity**, not a Nov 30 event.
+- Horizon: **SHORT_TERM** — no catalyst to hold, so no durable thesis; a data artifact to
+  discard, not a swing candidate. The sector's one structural story argues against a long
+  shipping thesis regardless.
+- Opportunity cost: **Effectively zero — nothing to displace.** Account is flat (0 positions,
+  $100,000 equity, 0 open orders), so no holding is given up and the weekly budget stays
+  **0/3** for the week of Nov 30. ZIM also **cannot clear 2:1 R:R at any sane stop**: ATR(14)
+  $0.69 (2.4%), so the mandatory 10% trailing stop sits ~4 ATR away, and a 2:1 target needs a
+  ~20% move to **~$34.86** — above the 60-day adjusted high near $29.06 and capped in practice
+  by the **$35 all-cash deal price**. Same structural 10%-stop/2:1-R:R conflict flagged Jul 27.
+  ZIM was independently disqualified on RSI/200-SMA in today's earlier pre-market run.
+
+**DECISION: no action.** Zero tradable gappers. The one qualifying hit is a scanner artifact
+that also fails real premarket liquidity. No orders placed (research-only routine).
+
+**Defects still open from the 07:10 run** (unchanged, both re-confirmed this run, neither
+applied — operator call): (a) `scripts/gappers-alpaca.sh` has no dividend adjustment, so any
+watchlist name going ex-div prints a phantom gap equal to its yield; fix is to query
+`/v1/corporate-actions?symbols=<syms>&start=<today>&end=<today>` (proven working again this
+run) and subtract `rate` from `prev_close` when `ex_date` is today. (b) The routine's
+`premarket_volume >= 50000` gate is a silent no-op — the script emits only `volume` (prior
+full session), never `premarket_volume`; computed ad-hoc this run from `/v2/stocks/ZIM/bars?timeframe=1Min`.
+Note the bars endpoint returns **HTTP 403** if `end` is inside the last ~15 minutes (delayed-SIP
+entitlement), so pass `end = now − 20min`.
