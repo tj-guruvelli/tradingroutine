@@ -27037,3 +27037,14 @@ grade this run.
 
 No candidates — no table. No grade-A hits → no Telegram alert (rule: notify only on
 >=1 grade-A hit). Saved to `data/setup-scan_cloud_2026-11-30_1532ET.json`.
+
+### Setup Scan (17:32 ET, cloud)
+
+Full-universe scan, 60/60 symbols checked, 0 errors. `grade_a_possible: false` —
+17:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so Setup A was not
+evaluated this run (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`); a 0-grade-A
+result here reflects that window miss, not an absence of breakouts. 0 hits of any
+grade this run (unchanged since the 15:32 ET run).
+
+No candidates — no table. No grade-A hits → no Telegram alert (rule: notify only on
+>=1 grade-A hit). Saved to `data/setup-scan_cloud_2026-11-30_1732ET.json`.
