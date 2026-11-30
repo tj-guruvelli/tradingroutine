@@ -26657,3 +26657,12 @@ genuinely passes the trend filter but is **unexecutable on ~$430k/day of volume*
 is a capped merger arb that should be removed from the momentum universe. Weekly trade
 count **0/3** (week of Nov 30). Patience > activity. Next: market-open run re-checks
 BWLP against SMA50 $24.11 and the live 10:00–15:30 ET Setup-A window.
+
+**Notification-channel note (11/30).** `scripts/clickup.sh` is **DOWN** — the ClickUp
+v3 chat API returns **HTTP 400 `{"err":"Invalid workspace ID","ECODE":"SHARD_034"}`**.
+`CLICKUP_WORKSPACE_ID` *is* populated in the environment, so this is a bad/stale value
+or a revoked workspace, not a missing-var case; the wrapper's own fallback-to-file path
+does not trigger because the var is non-empty, so the routine would have failed silently
+on a `set -e` exit. STEP 5 was delivered via **`scripts/telegram.sh` instead (HTTP 200,
+message_id 475)**. `routines/pre-market.md` STEP 5 hardcodes ClickUp as the only channel
+and should fall back to Telegram (which CLAUDE.md already designates as *primary*).
