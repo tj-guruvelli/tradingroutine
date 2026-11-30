@@ -3199,3 +3199,52 @@ closes 13:00 ET today; no EOD/weekly-review action pending from this run.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-11-25`, buying power $400,000, 0 positions, 0 open orders). Matches the midday-scan snapshot exactly; no pre-market, market-open, or midday action today cleared the gate (BKSY/AMPX both failed Confluence). Trades today: none. Weekly trade count: 0/3 (week of Nov 23). Day counter holds at 101 — 165th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow: weekend, no session — next trading day Mon Nov 30, weekly-review due this afternoon/Friday per schedule.
+
+### Nov 30, Market-Open (Day 102, Monday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (line ~26652): **DECISION: HOLD — no orders.** Zero setups
+clear the full gate. BWLP lacks a company catalyst and sits below SMA50;
+LMT/RTX are clean MA-stacked but have no dated catalyst; ZIM/NOC disqualified
+on RSI/200-SMA; APT has a real catalyst but is unexecutable on ~$430k/day
+volume; SYNA is a capped merger arb (4.9% spread to $123 deal price, R:R
+arithmetically impossible) and should be excluded from momentum scanning.
+Structural blocker re-flagged: no ATR band satisfies the 10% stop + 2:1 R:R
++ 3%-proximity rule simultaneously (low-ATR names blocked by overhead
+supply, high-ATR names stopped out under 1 ATR of noise) — unresolved since
+Jul 27, operator decision pending. TRADE-LOG tail: weekly trade count 0/3
+(week of Nov 30).
+
+STEP 2: Live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00, buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-11-27`). Matches pre-market research exactly. BWLP
+quote: ap $26.87 / bp $19.78 (stale, timestamped 2026-11-27 — prior
+session's last two-sided quote, no fresh premarket print, and the ~27%-wide
+spread reproduces the known quote-sanity-check bug flagged in today's
+RESEARCH-LOG). No usable live price to re-check against SMA50 $24.11.
+
+STEP 3 — pass/fail:
+- BWLP: FAIL — no company catalyst (required by rule, independent of
+  technicals); live quote also unusable (stale/garbage spread).
+- LMT / RTX: FAIL — no dated catalyst.
+- ZIM / NOC: FAIL — disqualified on RSI/200-SMA.
+- APT: FAIL — real catalyst but unexecutable (daily volume too thin for
+  position size without excessive market impact).
+- SYNA: FAIL — merger arb, upside capped at $123 deal price, R:R
+  impossible; excluded from momentum universe going forward.
+
+6 candidates evaluated, 0 pass — STEPs 4-5 (orders/stops) skipped. No trade
+fired.
+
+STEP 7 notification: N/A — no trade placed this run (also note
+`scripts/clickup.sh` is down per today's RESEARCH-LOG, HTTP 400
+`SHARD_034`; would have used `scripts/telegram.sh` as primary channel
+had a trade fired).
+
+STEP 8: Skipped — no trades executed, nothing to commit.
+
+Weekly trade count: 0/3 (week of Nov 30). 102nd trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 166th+ straight session,
+operator review pending. Structural 10%-stop/2:1-R:R conflict remains the
+proximate cause and still needs an operator decision on which of the three
+rules to relax.
