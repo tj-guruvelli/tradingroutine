@@ -1,0 +1,37 @@
+{
+  "scanned_at": "2026-11-30T12:10:00Z",
+  "scanned_at_et": "2026-11-30 07:10 ET",
+  "run": "gappers-cloud",
+  "universe": "memory/WATCHLIST.md (69 symbols)",
+  "gap_threshold_pct": 5.0,
+  "deep_dive_cap": 5,
+  "raw_hits": 2,
+  "qualified_hits": 1,
+  "excluded": [
+    {"symbol": "AGMH", "price": 0.3798, "gap_pct": 5.59, "reason": "price 0.3798 < 3.00 minimum"}
+  ],
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "ZIM",
+      "price": 29.05,
+      "gap_pct": -5.13,
+      "gap_pct_dividend_adjusted": 1.54,
+      "premarket_volume": 5474,
+      "prior_session_volume": 1543323,
+      "data_quality_flag": "FALSE POSITIVE - mechanical ex-dividend adjustment, not a catalyst gap",
+      "catalyst": "ZIM trades ex-dividend today for a $2.01/share Q3 regular cash dividend (payable Dec 8); the entire reported gap is the dividend adjustment.",
+      "headlines": [
+        "ZIM Reports Industry Leading Third Quarter 2026 Profitability (investors.zim.com / PR Newswire, 2026-11-18)",
+        "ZIM Integrated Shipping Services Ltd. Declares Third Quarter 2026 Regular Cash Dividend, Payable December 8, 2026 (Simply Wall St, 2026-11-18)",
+        "Dividend is $2.01 per share, payable 8-Dec-2026 to shareholders of record on 30-Nov-2026 (Market Chameleon)"
+      ],
+      "catalyst_detail": "ZIM's ex-dividend date is today, 2026-11-30, for a $2.01/share Q3 regular cash dividend, record date 2026-11-30, payable 2026-12-08. Confirmed authoritatively by Alpaca's own corporate-actions API (ex_date 2026-11-30, rate 2.01, special false) and corroborated by Market Chameleon, Dividend.com and Simply Wall St. The dividend was declared 2026-11-18 alongside strong Q3 results: revenue +53% y/y to $2.71bn, net income +573% to $830m, adjusted EBITDA +124% to $1.33bn at a 49% margin, with FY2026 guidance raised to $3.3-3.5bn adjusted EBITDA and $2.0-2.2bn adjusted EBIT. The $243m payout equals 30% of nine-month 2026 net income. No new news hit the tape over the weekend.",
+      "why": "Mechanical, not informational. $2.01 against Friday's $30.62 close is a 6.56% adjustment; the stock reopens lower by approximately the dividend because that cash leaves the company. Alpaca's own dividend-adjusted daily series already prints Friday's close as $28.61 ($30.62 - $2.01), which is independent confirmation that the move is an accounting artifact rather than selling pressure. The scanner compares an unadjusted prior close to today's price and so manufactures a phantom -5.13% gap.",
+      "impact": "Not sustainable as a directional signal, because it is not directional. Dividend-adjusted, ZIM at $29.05 sits $0.44 ABOVE the theoretical $28.61 ex-dividend price, i.e. +1.54% FIRM - the opposite sign from what the scan reported, and right at the 60-day adjusted high of $29.06. Participation is nil: 5,474 shares across 8 one-minute premarket bars versus 1.54m in Friday's session, so the price is set by 150-share prints on a 29.00/29.18 book. No shipping-sector read-through; no peer is moving on this and the sector news flow is a 2027 overcapacity/rate-decline theme, not a Nov 30 event.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "There is no catalyst to hold, so no durable thesis exists; this is a data artifact to discard rather than a swing candidate, and the one real structural story in the sector (2027 overcapacity, projected ~30% spot-rate decline) argues against a long-term shipping thesis anyway.",
+      "opportunity_cost": "Effectively zero - there is nothing to displace. The account is flat (0 open positions, $100,000 equity), so no existing holding would be given up and the weekly budget is untouched at 0/3 new trades for the week of Nov 30. The setup also cannot clear the 2:1 R:R minimum at any sane stop: ATR14 is $0.69 (2.4%), so the mandatory 10% trailing stop sits ~4 ATR away and a 2:1 target requires a 20% move to ~$34.86, which is 20% above the 60-day high of $29.06 and therefore blocked by overhead supply. This is the same structural blocker flagged since Jul 27. ZIM was additionally disqualified on RSI/200-SMA in today's earlier pre-market run."
+    }
+  ]
+}

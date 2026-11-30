@@ -26666,3 +26666,71 @@ does not trigger because the var is non-empty, so the routine would have failed 
 on a `set -e` exit. STEP 5 was delivered via **`scripts/telegram.sh` instead (HTTP 200,
 message_id 475)**. `routines/pre-market.md` STEP 5 hardcodes ClickUp as the only channel
 and should fall back to Telegram (which CLAUDE.md already designates as *primary*).
+
+### Gappers (auto-scan 07:10 ET, cloud)
+
+Universe: 69 watchlist symbols via `scripts/gappers-alpaca.sh watchlist`, GAP_THRESHOLD=5.0,
+feed `delayed_sip`. Raw hits 2, qualified 1. Deep-dive cap is 5; only 1 name qualified, so
+there are no quick-scan-only ranks 6-10 this run.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ZIM | 29.05 | -5.13 | 5,474 pm | **FALSE POSITIVE** — ex-dividend today, $2.01/sh Q3 dividend (payable Dec 8). Entire gap is the dividend adjustment. |
+| — | AGMH | 0.3798 | +5.59 | 22,874 prior-sess | Excluded by filter: price $0.38 < $3.00 minimum. |
+
+#### Deep dive: ZIM $29.05 -5.13% (dividend-adjusted: **+1.54%**)
+- Catalyst: ZIM's ex-dividend date is **today, 2026-11-30**, for a **$2.01/share** Q3 regular
+  cash dividend, record 2026-11-30, payable 2026-12-08. Confirmed authoritatively by **Alpaca's
+  own corporate-actions API** (`ex_date 2026-11-30`, `rate 2.01`, `special false`) and
+  corroborated by Market Chameleon, Dividend.com and Simply Wall St. Declared 11/18 alongside
+  Q3 results: revenue **+53% y/y to $2.71bn**, net income **+573% to $830m**, adjusted EBITDA
+  **+124% to $1.33bn** (49% margin), FY26 guidance raised to **$3.3–3.5bn** adj. EBITDA /
+  **$2.0–2.2bn** adj. EBIT. The $243m payout is 30% of 9-month 2026 net income. No new weekend news.
+- Why: **Mechanical, not informational.** $2.01 on Friday's $30.62 close is a **6.56%**
+  adjustment; the stock reopens lower by roughly the dividend because that cash leaves the
+  company. Alpaca's dividend-adjusted daily series already prints Friday's close as **$28.61**
+  ($30.62 − $2.01) — independent confirmation this is an accounting artifact, not selling
+  pressure. The scanner compares an **unadjusted** prior close to today's price and so
+  manufactures a phantom −5.13% gap.
+- Impact: Not sustainable as a directional signal because **it is not directional**.
+  Dividend-adjusted, $29.05 sits **$0.44 ABOVE** the theoretical $28.61 ex-div price — i.e.
+  **+1.54% firm, the opposite sign** from what the scan reported — and right at the 60-day
+  adjusted high of **$29.06**. Participation is nil: **5,474 shares across 8 one-minute
+  premarket bars** vs 1.54m Friday, so price is set by 150-share prints on a 29.00/29.18 book.
+  No shipping-sector read-through; no peer moving, and the live sector story is 2027
+  overcapacity (projected ~30% spot-rate decline), not a Nov 30 event.
+- Horizon: **SHORT_TERM** — no catalyst to hold, so no durable thesis; a data artifact to
+  discard, not a swing candidate. The sector's one structural story argues against a long
+  shipping thesis regardless.
+- Opportunity cost: **Effectively zero — nothing to displace.** Account is flat (0 positions,
+  $100,000 equity), so no holding is given up and the weekly budget stays **0/3** for the week
+  of Nov 30. The setup also **cannot clear 2:1 R:R at any sane stop**: ATR14 $0.69 (2.4%), so
+  the mandatory 10% trailing stop is **~4 ATR** away and a 2:1 target needs a 20% move to
+  **~$34.86 — 20% above the 60-day high of $29.06**, blocked by overhead supply. Same
+  structural blocker flagged Jul 27. ZIM was also disqualified on RSI/200-SMA in today's
+  earlier pre-market run.
+
+**DECISION: no action.** Zero tradable gappers. The one qualifying hit is a scanner artifact.
+
+#### Two scanner defects found this run (both affect every future gappers run)
+
+**(a) `scripts/gappers-alpaca.sh` has no dividend adjustment — phantom gaps on every ex-div date.**
+`gap_pct` is computed from the raw unadjusted `prevDailyBar`/`dailyBar` close vs the latest
+trade, with no check against corporate actions. Any watchlist name going ex-dividend produces
+a spurious gap equal to its yield — here a 6.56% dividend produced a −5.13% "gap" that is
+actually **+1.54%**, a **sign error**, not just a magnitude error. A high-yield name could
+trip the 5% threshold on a totally quiet tape every quarter. Fix (**not applied** — it feeds
+the research/execution path, operator call): query
+`/v1/corporate-actions?symbols=<syms>&start=<today>&end=<today>` (already proven working this
+run, no extra entitlement needed), subtract `rate` from `prev_close` when `ex_date` is today,
+and tag the row. Cheap: one request covers the whole universe.
+
+**(b) The routine's `premarket_volume >= 50000` liquidity gate is a silent no-op.**
+`routines/gappers-cloud.md` STEP 1 filters on `premarket_volume`, but the script emits no such
+key — only `volume`, which its own comment (lines 152–154) documents as *"the most recent
+completed session's full-day volume, not today's premarket volume."* So the gate never fires,
+and worse, had it been read as premarket volume ZIM's 1,543,323 would have **passed** a
+liquidity check that its true 5,474 premarket shares **fail by 9x**. Suggested fix: have the
+script sum today's premarket 1-min bars into a real `premarket_volume` field (done ad-hoc this
+run via `/v2/stocks/{sym}/bars?timeframe=1Min`), or drop the field from the routine spec so the
+gate is not falsely assumed to be active.
