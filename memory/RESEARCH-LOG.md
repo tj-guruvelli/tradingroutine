@@ -27026,3 +27026,14 @@ the second consecutive day it has leaked (3 of 7 queries on 2026-07-27, 3 of 1 q
   chunk at ~3,900 chars on paragraph boundaries inside `telegram.sh` with `[n/m]` part headers.
   ClickUp's parallel 400 should be diagnosed separately — the documented fallback channel is not
   currently a working fallback for long messages.
+
+### Setup Scan (15:32 ET, cloud)
+
+Full-universe scan, 60/60 symbols checked, 0 errors. `grade_a_possible: false` —
+15:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so Setup A was not
+evaluated this run (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`); a 0-grade-A
+result here reflects that window miss, not an absence of breakouts. 0 hits of any
+grade this run.
+
+No candidates — no table. No grade-A hits → no Telegram alert (rule: notify only on
+>=1 grade-A hit). Saved to `data/setup-scan_cloud_2026-11-30_1532ET.json`.
