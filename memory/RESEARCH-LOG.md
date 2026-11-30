@@ -26474,3 +26474,186 @@ hits as the 15:32 ET run (unchanged since, post half-day close).
 
 No grade-A hits → no Telegram alert (rule: notify only on >=1 grade-A hit). Candidates
 only — no orders placed. Saved to `data/setup-scan_cloud_2026-11-27_1732ET.json`.
+
+## 2026-11-30 — Pre-Market Research (Day 102, Monday, cloud run)
+
+Run time **06:07–06:4x ET**. **Market OPEN today 09:30–16:00 ET (full session)** —
+confirmed from `/v2/clock` directly (`is_open:false`, `next_open: 2026-11-30T09:30:00-05:00`,
+`next_close: 2026-11-30T16:00:00-05:00`). First full session since Wed 11/25. Day
+counter advances to **Day 102**.
+
+Research tools: **Apify `apify--web-search` fully DOWN this run — 3 of 3 calls timed
+out at the 60s MCP ceiling** (oil, S&P futures, general catalysts), zero successful
+returns. All of STEP 3 re-sourced via native `WebSearch` per the fallback clause, with
+`blocked_domains` set on every query. `mcp__Apify__apify--rag-web-browser` **still does
+not exist (9th consecutive run)** — `routines/pre-market.md` STEP 3 names a tool that
+has never been available in this session type.
+`mcp__tradingview-data__*` **not registered** — all technicals (Wilder ATR14/RSI14,
+SMA20/50/200, EMA9/21) computed locally from Alpaca SIP daily bars.
+`alpaca.sh` still has **no `clock`/`calendar` subcommand**; `/v2/clock` was hit via
+`curl` against `$ALPACA_ENDPOINT` (which already includes `/v2` — appending another
+`/v2` 404s). `alpaca.sh bars` still hardcodes `feed=iex`/`adjustment=raw` (unfixed).
+**No Yahoo data in this entry** — no finance.yahoo.com URL surfaced or was cited.
+
+### Account snapshot
+| Field | Value |
+|---|---|
+| Equity | **$100,000.00** |
+| Cash | **$100,000.00** (100%) |
+| Buying power | $400,000 (regt $200,000; non-marginable $100,000) |
+| Positions | **0** |
+| Open orders | **0** |
+| Day-trade count | **0** (field absent from `/v2/account`; zero trades ever placed) |
+| `balance_asof` | 2026-11-27 (advanced from 11-25) |
+| Deployed | **0%** vs the 75–85% rule — 102nd straight session out of compliance |
+
+### Market context
+
+| Input | Reading | Note |
+|---|---|---|
+| S&P 500 | **7,297.49** Fri close, **+5.6% on the week** — best week since Apr 2025 | rebound off the November rout |
+| S&P futures | **+0.4–0.5%** (~7,342), Nasdaq 100 **+0.7–0.8%** | 2nd straight advance, first back-to-back in 3 weeks |
+| VIX | **23.81** (Fri close, −11.2% on the day) | still **elevated**; +22.6% on the month, hit 40.03 intra-month on 11/20 |
+| WTI | **~$83–84.5** | sources disagree; OPEC+ held output targets for Q1 2027 |
+| Brent | **~$92–96.6** | Brent–WTI spread ~$10, doubled since early November |
+| US 10-yr | **4.93%** (2-yr 4.72%) | **pressing toward 5%** |
+| Fed | **Dec 9 HIKE ~100% priced** | Nuveen looks for hikes Dec-26 **and** Mar-27, then pause. Target range now 3.75–4.00% |
+
+**Releases — today: none of consequence.** Week ahead: **JOLTS Tue 12/01 10:00 ET**;
+**November jobs report Fri 12/04 08:30 ET** (consensus ~+90k, u-rate 4.1%) — the last
+print before the FOMC. CPI 12/10, PPI 12/15, **FOMC 12/09** all fall *after* this week.
+Today's single named event is **Nvidia CEO Jensen Huang testifying before Congress**
+(NVDA −1% pre-market ~$149).
+
+**Regime call: late-cycle tightening.** A Fed hiking into a 4.93% 10-year with VIX ~24
+is not an early-cycle tape. Per the strategy's own sector-rotation table that favors
+**Energy / Materials / Financials** — and the YTD tape agrees: **Energy is the #1 S&P
+sector YTD at +33% to +39%** (methodology-dependent), with Communication Services worst
+(−10% to −13%). The AI/growth complex is the opposite of momentum: every AI, quantum and
+space name on the watchlist sits **39–64% below its own 60-day high** (NBIS −64%, ASTS
+−59%, QBTS −57%, BE −45%, AMKR −39%) and **below SMA20/50/200**. Friday's +5.6% week and
+today's gap-ups in that group are a bounce inside a downtrend, not a trend to join.
+
+### Scans run
+- `setup-scan-cloud.mjs` 06:10 ET — 60/60 symbols, 0 errors, **0 hits** (both Friday's
+  grade-B names dropped off on the fresh 11/27 bar). `grade_a_possible: false` —
+  06:10 ET is outside the 10:00–15:30 ET window, so Setup A was not evaluated.
+- `gappers-alpaca.sh watchlist` — leaders BW +5.8%, SATL +5.3%, **BE +5.2%**,
+  **NBIS +4.5%**, **ASTS +4.3%**, UMAC +4.3%, AMPX +3.4%, QBTS +3.2%, AMKR +3.2%;
+  ZIM **−4.8%**, WLDS −7.9%. Thin pre-market prints — treat as indicative.
+
+### Trade ideas (with catalyst + levels)
+
+**1. BWLP (BW LPG) — tanker/shipping, Energy complex. WATCH, no entry today.**
+- Catalyst: sector, not company-specific — Energy #1 YTD sector, OPEC+ holding Q1-27
+  output, Brent–WTI spread doubled to ~$10 since early Nov (constructive for seaborne
+  arbitrage volumes). **No dated company release found** → does not satisfy the
+  "documented catalyst" clause on its own.
+- Levels: px **$22.75** > SMA20 $22.41, > SMA200 $21.01, < SMA50 $24.11. RSI 60.
+  ATR14 $0.69 (**3.1%**). 13.6% below 60-day high. **Volume ratio 1.42 — the only
+  watchlist name printing above its 20-day average.**
+- Entry trigger: reclaim and hold **> SMA50 $24.11**. Stop 10% trail → $21.70.
+  2:1 target → $27.30 (above the $26.32 60-day high — see the R:R note below).
+- Verdict: **best-structured idea on the board, still not a buy.** Missing a company
+  catalyst and sitting under SMA50.
+
+**2. LMT / RTX — defense. WATCH, no entry today.**
+- The only names on the watchlist with **full bullish MA stacking**:
+  LMT $605.88 > SMA20 $595.67 > SMA200 $567.12 > SMA50 $563.07; RSI 64; ATR 2.6%;
+  5.9% below 60-day high.
+  RTX $198.48 > SMA20 $196.99 > SMA200 $195.17 > SMA50 $192.49; RSI 61.8; ATR 2.5%;
+  2.6% below 60-day high.
+- Catalyst: **none dated.** "NATO / WW3" is a standing theme, not a catalyst. Fails the
+  Entry Checklist on that line alone.
+- **NOC is disqualified**, not merely passed over: px $561.47 is **below SMA200 $578.05**
+  → fails the 200-SMA long-bias filter outright, and RSI 70.8 is overbought (canon:
+  no new long). It is 0.7% off its 60-day high — a chase, which the strategy forbids.
+
+**3. ZIM — containers. DISQUALIFIED today.**
+- px $30.62, above all MAs, 0.9% below the 60-day high — but **RSI 73.5 > 70**
+  (canon: no new long) and it is **gapping −4.8% pre-market**. Chasing a name 1% off its
+  high into a down gap is exactly the "no entry within 3% of a print" prohibition.
+
+### Corrections to prior entries — two real errors found
+
+**(a) APT was wrongly failed for three consecutive sessions. It actually PASSES the
+200-SMA filter.** The 11/26 market-open, 11/27 15:32 and 11/27 17:32 entries all record
+*"APT: FAIL — px $4.92/$4.94 < SMA200 $5.29."* That price is a **stale bid, not a
+close.** APT's actual 11/27 close is **$5.86** (SIP) / $5.895 (IEX) vs **SMA200 $5.28**
+— it clears the filter by 11%. Verified against raw bars on both feeds. Current real
+reading: px $5.86, SMA20 $5.92, SMA50 $5.64, SMA200 $5.28, RSI 59.1, ATR14 $0.35 (5.9%),
+11.9% below the 60-day high.
+- APT is also now **ticker-resolved**: **Alpha Pro Tech (NYSE American)** — the
+  WATCHLIST `⚠` ("Apha Pro Tech? AppTech? clarify") can be closed, and it is
+  **not** a real-estate name as the watchlist files it; it is protective apparel +
+  building supply.
+- It has a **genuine dated catalyst**: Q3 2026 (8-K, **Nov 10**) — net sales **+12.3% to
+  $16.6M**, net income **nearly doubled to $1.9M**, **$25.5M cash and no debt**, driven by
+  disposable protective apparel; building supply flat on weak housing starts. Stock
+  +12.6% on the print, then round-tripped the entire move over the following three weeks.
+- **Still not buyable, for a different reason than previously logged: liquidity.**
+  20-day average volume is **73,560 shares** (~$430k/day) and Friday printed **22,071**.
+  ATR-sized position would be a multi-day percentage of the entire float's daily turnover,
+  and the 06:08 ET book was **bid $4.94 / ask $0.00**. Unexecutable at size — that, not
+  the 200-SMA, is the correct reason to pass.
+
+**(b) SYNA is a merger arb, not a momentum setup — it should be excluded from
+momentum scanning entirely.** It has graded B on "momentum confluence" in every recent
+scan. In fact: **onsemi is acquiring SYNA for $123.00/share in cash**; the June all-stock
+deal was **restructured to all-cash on Oct 1**, and **shareholders approved it Nov 18**.
+SYNA has suspended earnings calls and guidance pending close. px **$117.27** → **4.9%
+gross spread** to the deal price, and **ATR14 is $1.19 = 1.0%** — the stock is pinned,
+which is what the "momentum confluence" grade is actually detecting.
+- Upside is **capped at $123**. A 10% trailing stop sits 10x the daily ATR away and will
+  never trigger; a 2:1 R:R target is **arithmetically impossible** against a 4.9% ceiling.
+  Also note the scan's own file is self-inconsistent here: `curr_px 119.36` is **above**
+  the same record's `today_hod 117.55`.
+
+**(c) Root cause of both — `setup-scan-cloud.mjs:268 currPxFromQuote()` has no spread
+sanity check.** It takes the raw bid/ask midpoint from `/v2/stocks/{sym}/quotes/latest`
+and falls through to a lone bid or ask when either side is 0. After hours on illiquid
+names the book is garbage, so:
+- APT 11/27: ask $0.00, bid $4.94 → returns **$4.94** (vs $5.86 close) → spurious
+  200-SMA FAIL, repeated across three entries.
+- SYNA today: bid $100.01 / ask $138.71 (**$38.70 wide**) → mid **$119.36** (vs $117.27
+  close) → a price above the day's own high.
+Suggested fix (**not applied this run** — it feeds execution gating, operator call):
+reject the quote and fall back to `prevDailyClose` when either side is 0 **or** when
+`(ap-bp)/mid` exceeds ~2%, and/or price from `/v2/stocks/{sym}/trades/latest` instead.
+The scan is making pass/fail trend calls on prices that are not trades.
+
+### Risk factors — today
+- **Fed is hiking, not cutting** — Dec 9 hike ~100% priced, 10-yr at 4.93% pressing 5%.
+  Multiple expansion is not available; long duration-growth risk is the wrong side.
+- **VIX 23.81 is elevated**, not calm. The index touched 40 on 11/20. A 10% trailing
+  stop in a 24-VIX tape on a 12%-ATR name is **under 1 ATR** — noise-stopped by design.
+- **Friday's +5.6% was a half session on holiday volume** with the equal-weight index
+  up only 1.2% vs the cap-weighted 1.6% — narrow, low-conviction breadth.
+- **Jobs 12/04 then FOMC 12/09** — any position opened this week carries two binary
+  macro events before it can mature.
+- NVDA CEO congressional testimony today is a headline risk for the whole AI complex,
+  which is where every gap-up on the watchlist sits.
+
+### Structural blocker — quantified, operator decision needed
+The reason 102 sessions have produced zero entries is not caution; **two hard rules are
+mutually unsatisfiable.** A 10% trailing stop plus a minimum 2:1 R:R requires a **20%
+move to target**. Against measured ATR:
+- **Low-ATR names** (LMT 2.6%, RTX 2.5%, BWLP 3.1%, ZIM 2.4%): a 20% target is **~8
+  ATR** away — a multi-month move, and in every case **above the 60-day high**, so the
+  reward leg is blocked by overhead supply. R:R never computes.
+- **High-ATR names** (NBIS 18.9%, BE 12.7%, ASTS 13.0%, QBTS 12.1%): a 10% stop is
+  **under 1 ATR** — stopped out by ordinary noise regardless of thesis.
+- There is **no ATR band** where a 10% stop, a 2:1 target and the 3%-proximity rule all
+  hold simultaneously. Flagged Jul 27, unresolved since; it will keep producing HOLD
+  every session until the operator changes one of the three.
+Also still open: the **$100,000 live equity vs the $10,000 documented baseline** mismatch
+(flagged Jul 27) — every ATR sizing calc in this log is against $100k.
+
+### DECISION: **HOLD — no orders.**
+Zero setups clear the full gate. Best-structured candidate (BWLP) lacks a company
+catalyst and sits below SMA50; the two clean MA-stacked names (LMT, RTX) have no dated
+catalyst; ZIM and NOC are disqualified on RSI/200-SMA; APT has a real catalyst and now
+genuinely passes the trend filter but is **unexecutable on ~$430k/day of volume**; SYNA
+is a capped merger arb that should be removed from the momentum universe. Weekly trade
+count **0/3** (week of Nov 30). Patience > activity. Next: market-open run re-checks
+BWLP against SMA50 $24.11 and the live 10:00–15:30 ET Setup-A window.
