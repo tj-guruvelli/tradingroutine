@@ -26793,3 +26793,79 @@ run) and subtract `rate` from `prev_close` when `ex_date` is today. (b) The rout
 full session), never `premarket_volume`; computed ad-hoc this run from `/v2/stocks/ZIM/bars?timeframe=1Min`.
 Note the bars endpoint returns **HTTP 403** if `end` is inside the last ~15 minutes (delayed-SIP
 entitlement), so pass `end = now − 20min`.
+
+### Gappers (auto-scan 09:16 ET, cloud)
+
+Universe: 69 watchlist symbols via `scripts/gappers-alpaca.sh watchlist`, GAP_THRESHOLD=5.0,
+feed `delayed_sip`. Raw hits 2, qualified 1, **tradable 0**. Deep-dive cap is 5; only 1 name
+qualified, so the cap was not binding and there are no quick-scan-only ranks 6-10 this run.
+This is the 09:00 ET firing (platform jitter → 09:16); the 07:10 and 08:10 ET runs reached the
+same conclusion on ZIM, and this entry is logged separately per the four-runs-a-day cadence rule.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ZIM | 29.07 | -5.06 | 24,349 pm | **FALSE POSITIVE** — ex-dividend today, $2.01/sh Q3 dividend (record today, payable Dec 8). Entire gap is the dividend adjustment. |
+| — | AGMH | 0.3798 | +5.59 | 22,874 prior-sess | Excluded by filter: price $0.38 < $3.00 minimum. |
+
+#### Deep dive: ZIM $29.07 -5.06% (dividend-adjusted: **+1.62%**)
+- Catalyst: Today is ZIM's ex-dividend **and record** date for a **$2.01/share** regular Q3
+  cash dividend, payable **2026-12-08**. Confirmed authoritatively two ways: **Alpaca's
+  corporate-actions API** (`ex_date 2026-11-30`, `record_date 2026-11-30`,
+  `payable_date 2026-12-08`, `rate 2.01`, `special false`, cusip `M9T951109`) and **ZIM's own
+  PR Newswire release issued today at 12:00Z**, which states the dividend is payable "to
+  holders of ordinary shares as of November 30, 2026." The dividend was declared 2026-11-18
+  alongside Q3 results ($2.01bn revenue, $296m net income, 42.4% EBIT margin) and a second
+  FY26 guidance raise (adj. EBITDA $2.7–3.0bn). Only live deal news is procedural:
+  Hapag-Lloyd's **$35.00/share** all-cash acquisition (signed 2026-02-16, ~$4.2bn) has cleared
+  Turkey but remains under **Brazilian** review and must be **re-filed with the Israeli
+  government**, closing slated **Q1 2027**. Nothing bearish broke over the weekend.
+- Why: **Mechanical, not informational.** $2.01 against Friday's $30.62 close is a **6.56%**
+  adjustment; the stock reopens roughly a dividend lower because that cash leaves the company.
+  The scanner compares an **unadjusted** prior close to today's premarket print and so
+  manufactures a phantom −5.06% gap. Against the theoretical ex-div price of **$28.61**
+  ($30.62 − $2.01), today's $29.07 is actually **+1.62% — the opposite sign** from the scan.
+- Impact: Not sustainable as a directional signal because **it is not directional**.
+  Participation is negligible: **24,349 premarket shares across 23 one-minute bars** through
+  08:55 ET vs **1,543,323** on Friday's half session — and that 24,349 **fails the routine's
+  own 50,000-share premarket liquidity gate by more than 2x**. Price is set by 100–300 share
+  prints on a 29.06/29.17 book. No shipping-sector read-through: peers quiet (MATX, GSL, DAC
+  all still carry Friday-close last trades, no premarket prints), and the group's live
+  structural story is projected **2027 overcapacity** plus a possible Red Sea reopening, not a
+  Nov 30 event.
+- Horizon: **SHORT_TERM** — no catalyst to hold, so no durable thesis; a data artifact to
+  discard. As a pending all-cash acquiree, ZIM has no momentum thesis available at any horizon.
+- Opportunity cost: **Effectively zero — nothing to displace.** Account is flat (0 positions,
+  $100,000 equity, $100,000 cash, 0 open orders), so no holding is given up and the weekly
+  budget stays **0/3** for the week of Nov 30. ZIM also **cannot clear 2:1 R:R at any sane
+  stop**: ATR(14) $0.74 (2.55%), so the mandatory 10% trailing stop sits ~3.9 ATR away, and a
+  2:1 target needs a ~20% move to **~$34.88** — above the 60-day high of $31.10 and capped in
+  practice by the **$35.00 all-cash deal price**. Same category SYNA was excluded for in
+  today's pre-market run: a capped merger arb whose R:R is arithmetically impossible. ZIM was
+  independently disqualified on RSI/200-SMA in that run as well.
+
+**DECISION: no action.** Zero tradable gappers. The one qualifying hit is a scanner artifact
+that also fails real premarket liquidity. No orders placed (research-only routine).
+
+**NEW this run — correction to the fix proposed at 07:10/08:10.** The recommended patch was to
+query `/v1/corporate-actions?symbols=<syms>&start=<today>&end=<today>`. **That exact query
+returns `{}` for ZIM today** (verified twice this run), and so does `start=2026-11-25&
+end=2026-12-05`. The dividend only appears with `start=2026-11-01&end=2026-12-31`. Cause: the
+endpoint filters on **`process_date`** (here `2026-12-08`, same as payable), **not `ex_date`**.
+A fix written as proposed would have silently kept the phantom gap. Correct form: query a
+window running from today **through ~45 days forward** (to cover the payable/process date),
+then match rows on `ex_date == today` client-side and subtract `rate` from `prev_close`.
+
+**Defects still open** (unchanged, re-confirmed this run, none applied — operator call):
+(a) `scripts/gappers-alpaca.sh` has no dividend adjustment, so any watchlist name going ex-div
+prints a phantom gap equal to its yield — fix per the corrected query form above.
+(b) The routine's `premarket_volume >= 50000` gate is a silent no-op — the script emits only
+`volume` (prior full session), never `premarket_volume`; computed ad-hoc again this run from
+`/v2/stocks/ZIM/bars?timeframe=1Min` (bars endpoint 403s if `end` is inside the last ~15
+minutes under delayed-SIP entitlement, so pass `end = now − 20min`).
+(c) `scripts/alpaca.sh quote ZIM` returned a stale Friday 18:00Z quote with a 29%-wide spread
+(ap 34.87 / bp 26.62) while the raw snapshot endpoint returned a clean live 29.06/29.17 book —
+the quote-sanity bug flagged earlier today on BWLP reproduces here. Prefer `/stocks/snapshots`.
+
+**Yahoo block:** enforced on all 5 Apify queries this run; 2 finance.yahoo.com results still
+surfaced unprompted (ZIM dividend query, positions 2 and 4) and were **discarded** — every fact
+above is sourced from PR Newswire, investors.zim.com, Hapag-Lloyd, or Alpaca's own API.

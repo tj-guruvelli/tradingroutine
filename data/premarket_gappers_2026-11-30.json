@@ -1,43 +1,43 @@
 {
-  "scanned_at": "2026-11-30T13:10:00Z",
-  "scan_time_et": "08:10",
-  "run": "gappers-cloud 08:00 ET firing (3rd logged gappers pass today)",
+  "scanned_at": "2026-11-30T14:16:27Z",
+  "run_label": "09:00 ET firing (platform jitter -> 09:16 ET)",
   "universe": "69 watchlist symbols via scripts/gappers-alpaca.sh watchlist, GAP_THRESHOLD=5.0, feed delayed_sip",
   "raw_hits": 2,
   "qualified": 1,
   "tradable": 0,
   "deep_dive_cap": 5,
-  "deep_dive_note": "Only 1 name qualified, so the cap was not binding and there are no quick-scan-only ranks 6-10 this run.",
-  "excluded": [
-    {"symbol": "AGMH", "price": 0.3798, "gap_pct": 5.59, "reason": "price $0.38 below the $3.00 minimum"}
-  ],
+  "deep_dive_cap_binding": false,
+  "quick_scan_only_ranks": [],
   "gappers": [
     {
       "rank": 1,
       "symbol": "ZIM",
-      "price": 28.86,
-      "prev_close": 30.62,
-      "gap_pct": -5.75,
-      "premarket_volume": 20795,
-      "prior_session_volume": 1543323,
-      "dividend_adjusted_gap_pct": 0.87,
-      "false_positive": true,
-      "catalyst": "FALSE POSITIVE - ZIM trades ex-dividend today for a $2.01/share Q3 cash dividend (payable Dec 8); the entire gap is the dividend adjustment, not selling pressure.",
+      "price": 29.0719,
+      "gap_pct": -5.06,
+      "premarket_volume": 24349,
+      "dividend_adjusted_gap_pct": 1.62,
+      "catalyst": "FALSE POSITIVE - ex-dividend today (2026-11-30) for a $2.01/share regular Q3 cash dividend, payable 2026-12-08. The entire gap is the dividend adjustment; adjusted, ZIM is +1.62%, the opposite sign.",
       "headlines": [
-        "Hapag-Lloyd's acquisition of ZIM cleared in Turkey; deal still under scrutiny in Brazil and must be re-filed with the Israeli government (MLex, 2026-11-27)",
-        "ZIM's profitability beats most of shipping industry - Q3 EBIT margin 42.4%, second-highest in the sector (Globes, 2026-11-30)"
+        "ZIM Updates on Withholding Tax Procedures on December 2026 Cash Dividend (PR Newswire, 2026-11-30 12:00Z) - confirms $2.01/sh to holders of record as of November 30, 2026, payable December 8, 2026",
+        "ZIM Reports Industry Leading Third Quarter 2026 Profitability (ZIM IR, 2026-11-18) - declared dividend of $2.01/sh ($243m), 30% of 9-month aggregate net income",
+        "ZIM to be Acquired by Hapag-Lloyd for $35.00 per Share in Cash, ~$4.2bn (ZIM IR, 2026-02-16) - all-cash merger agreement still pending"
       ],
-      "catalyst_detail": "ZIM's ex-dividend date is today, 2026-11-30, for a $2.01/share regular Q3 cash dividend (record 2026-11-30, payable 2026-12-08). Confirmed authoritatively by Alpaca's own corporate-actions API (ex_date 2026-11-30, rate 2.01, special false), not a third-party aggregator. The dividend was declared alongside strong Q3 results and a second guidance raise; Globes reported today (12:57 Israel time) that ZIM's Q3 EBIT margin of 42.4% was the second-highest in container shipping and that Fearnley Securities carries a Buy with a $36 target. The only live deal news is procedural: MLex reported 11/27 that Hapag-Lloyd's $4.2bn / $35-per-share acquisition cleared Turkey but remains under review in Brazil and must be re-filed with the Israeli government, with closing slated for Q1 2027. Nothing bearish broke over the weekend.",
-      "why": "Mechanical, not informational. $2.01 against Friday's $30.62 close is a 6.56% adjustment, so the stock reopens roughly a dividend lower because that cash leaves the company. The scanner compares an unadjusted prior close to today's premarket print and therefore manufactures a phantom -5.75% gap. Against the theoretical ex-dividend price of $28.61 ($30.62 - $2.01), today's $28.86 is actually +0.87% - the opposite sign from what the scan reported.",
-      "impact": "Not sustainable as a directional signal because it is not directional. Participation is negligible: 20,795 premarket shares across 14 one-minute bars through 07:54 ET, versus 1,543,323 on Friday's half session - and that 20,795 fails the routine's own 50,000-share premarket liquidity gate by more than 2x. Price is being set by 100-200 share prints on a 28.95/29.17 book. No shipping-sector read-through: no peer is moving, and the live structural story in the sector is projected 2027 overcapacity, not a Nov 30 event.",
+      "catalyst_detail": "Today is ZIM's ex-dividend AND record date for a $2.01/share regular Q3 cash dividend, payable 2026-12-08. Confirmed authoritatively two ways: Alpaca's corporate-actions API (ex_date 2026-11-30, record_date 2026-11-30, payable_date 2026-12-08, rate 2.01, special false, cusip M9T951109) and ZIM's own PR Newswire release issued today at 12:00Z, which states the dividend is payable 'to holders of ordinary shares as of November 30, 2026'. The dividend was declared on 2026-11-18 alongside Q3 results ($2.01bn revenue, $296m net income, 42.4% EBIT margin) and a second FY26 guidance raise (adj. EBITDA $2.7-3.0bn). The only live deal news is procedural: Hapag-Lloyd's $35.00/share all-cash acquisition, signed 2026-02-16, has cleared Turkey but remains under Brazilian review and must be re-filed with the Israeli government, with closing now slated for Q1 2027. Nothing bearish broke over the weekend.",
+      "why": "Mechanical, not informational. $2.01 against Friday's $30.62 close is a 6.56% adjustment, so the stock reopens roughly a dividend lower because that cash leaves the company. The scanner compares an UNADJUSTED prior close against today's premarket print and manufactures a phantom -5.06% gap. Against the theoretical ex-div price of $28.61 ($30.62 - $2.01), today's $29.07 is actually +1.62% - the opposite sign from what the scan reports.",
+      "impact": "Not sustainable as a directional signal because it is not directional. Participation is negligible: 24,349 premarket shares across 23 one-minute bars through 08:55 ET versus 1,543,323 on Friday's half session - and that 24,349 FAILS the routine's own 50,000-share premarket liquidity gate by more than 2x. Price is set by 100-300 share prints on a 29.06/29.17 book. No shipping-sector read-through: peers are quiet (MATX, GSL, DAC all show stale Friday-close last trades with no premarket prints), and the live structural story for the group is projected 2027 overcapacity plus a potential Red Sea reopening, not a Nov 30 event.",
       "horizon": "SHORT_TERM",
-      "horizon_reasoning": "There is no catalyst to hold - this is a data artifact to discard rather than a swing candidate, and the sector's one structural story (2027 overcapacity) argues against a long shipping thesis anyway.",
-      "opportunity_cost": "Effectively zero - nothing to displace. The account is flat (0 positions, $100,000 equity, 0 open orders), so no existing holding is given up and the weekly budget stays 0/3 for the week of Nov 30. ZIM also cannot clear the 2:1 reward:risk minimum at any sane stop: ATR(14) is $0.69 (2.4% of price), so the mandatory 10% trailing stop sits roughly 4 ATR away, and a 2:1 target would require a ~20% move to about $34.86 - well above the 60-day adjusted high near $29.06 and capped in practice by the $35 all-cash deal price. Same structural 10%-stop / 2:1-R:R conflict flagged Jul 27. ZIM was independently disqualified on RSI/200-SMA in today's earlier pre-market run."
+      "horizon_reasoning": "No catalyst to hold - a data artifact to discard, not a swing candidate; and as a pending all-cash acquiree ZIM has no momentum thesis available at any horizon.",
+      "opportunity_cost": "Effectively zero - nothing to displace. The account is flat (0 positions, $100,000 equity, $100,000 cash, 0 open orders), so no holding is given up and the weekly budget stays 0/3 for the week of Nov 30. ZIM also cannot clear the 2:1 R:R minimum at any sane stop: ATR(14) is $0.74 (2.55%), so the mandatory 10% trailing stop sits ~3.9 ATR away, and a 2:1 target needs a ~20% move to ~$34.88 - which is above the 60-day high of $31.10 and capped in practice by the $35.00 all-cash deal price. This is the same category SYNA was excluded for in today's pre-market run: a capped merger arb whose R:R is arithmetically impossible. ZIM was independently disqualified on RSI/200-SMA in that run too."
+    },
+    {
+      "rank": null,
+      "symbol": "AGMH",
+      "price": 0.3798,
+      "gap_pct": 5.59,
+      "premarket_volume": null,
+      "catalyst": null,
+      "headlines": [],
+      "excluded_by_filter": "price $0.3798 < $3.00 minimum"
     }
-  ],
-  "decision": "NO ACTION - zero tradable gappers. The single qualifying hit is a scanner artifact (ex-dividend) that also fails real premarket liquidity.",
-  "open_defects": [
-    "scripts/gappers-alpaca.sh applies no dividend adjustment, so any watchlist name going ex-dividend prints a phantom gap equal to its yield (sign error, not just magnitude). Fix proposed but NOT applied - operator call.",
-    "The routine's premarket_volume >= 50000 gate is a silent no-op: the script emits only `volume` (prior full session), never `premarket_volume`. Computed ad-hoc this run from 1Min bars; ZIM fails the gate on the real number."
   ]
 }
