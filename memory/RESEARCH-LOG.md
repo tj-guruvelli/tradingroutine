@@ -27048,3 +27048,266 @@ grade this run (unchanged since the 15:32 ET run).
 
 No candidates — no table. No grade-A hits → no Telegram alert (rule: notify only on
 >=1 grade-A hit). Saved to `data/setup-scan_cloud_2026-11-30_1732ET.json`.
+
+## 2026-12-01 — Pre-Market Research (Day 103, Tuesday, cloud run)
+
+Run time **06:07–06:3x ET**. **Market OPEN today 09:30–16:00 ET (full session)** —
+confirmed from `/v2/clock` (`is_open:false`, `next_open: 2026-12-01T09:30:00-05:00`,
+`next_close: 2026-12-01T16:00:00-05:00`). Day counter advances to **Day 103**.
+
+Research tools: **Apify `apify--web-search` WORKING this run** — 11 of 12 calls
+returned (1 Bad Gateway on the S&P-futures query, re-run successfully; 1
+`apify--web-fetch` timed out at the 60s MCP ceiling on schwab.com). `blockedDomains`
+set on every query. **`mcp__Apify__apify--rag-web-browser` still does not exist (10th
+consecutive run)** — `routines/pre-market.md` STEP 3 names a tool that has never been
+available in this session type; the live tool is `apify--web-search`.
+`mcp__tradingview-data__*` **not registered** — all technicals (Wilder ATR14/RSI14,
+SMA20/50/200) computed locally from Alpaca daily bars.
+**No Yahoo data in this entry** — zero finance.yahoo.com URLs surfaced across all 12
+queries. `blockedDomains` held for the second consecutive run; the query suffix alone
+remains unreliable (see 11/30 note).
+
+### Account snapshot
+| Field | Value |
+|---|---|
+| Equity | **$100,000.00** |
+| Cash | **$100,000.00** (100%) |
+| Buying power | $400,000 (regt $200,000; non-marginable $100,000) |
+| Positions | **0** |
+| Open orders | **0** |
+| Day-trade count | **0** (field absent from `/v2/account`; zero trades ever placed) |
+| `balance_asof` | 2026-11-30 (advanced from 11-27) |
+| Deployed | **0%** vs the 75–85% rule — 103rd straight session out of compliance |
+
+### Market context
+
+| Input | Reading | Note |
+|---|---|---|
+| SPY | **$732.13** Mon close (+0.45%) | +6.0% off the 11/20 low ($690.68) |
+| QQQ | **$658.03** (+1.11%) | +7.9% off 11/20 — leading the bounce |
+| IWM | **$273.55** (−0.11%) | small caps *not* confirming |
+| S&P 500 | **7,297.49** Mon (+1.60%, +114.71) | ES Z26 futures +0.5%, NQ +1.1% premarket |
+| VIX | **21.96** Mon close (**−7.77%**) | down from a **1-yr high** set wk of 11/23; Cboe: equity vol **−12 pts wk/wk**, but "the options market isn't buying the rebound" |
+| WTI | **~$83–84** | oil-price.net $84.04; Bloomberg $83.04; onevalor $82.45 |
+| Brent | **~$89–91** | oil-price.net $89.30; onevalor $90.67. **oilprice.com's $95–96 is 4-day-delayed — discarded** |
+| US 10-yr | **4.94%** (2-yr 4.69%, 11/27) | pressing 5%; closed ≥5% on 27 days in 2026 |
+| Fed | **Dec 9 hike 95–99% priced** | bond traders now favor **three hikes through March** → 4.50–4.75%. Range now 3.75–4.00% |
+
+**Releases — today:** **ISM Manufacturing PMI (Nov) 10:00 ET**, consensus **55.0–55.2**
+vs 55.5 prior; **JOLTS job openings (Oct) 10:00 ET**, expected to fall. **November jobs
+report Fri 12/04 08:30 ET** is the week's main event — last print before the 12/09 FOMC.
+**NVDA reports this week** — sources conflict on Tue vs Wed after the close (Schwab says
+Tue 12/01, Bloomberg TV says Wed after the NY close). **Treat NVDA as an unresolved
+date risk, not a tradable known.**
+
+**Earnings BMO today:** NIO, CPRT, VSTS, **HD (Home Depot Q3, 8:45 ET)**.
+
+### Sector momentum — computed locally (Alpaca daily closes, price-only, from 2025-12-26)
+
+| Sector ETF | YTD | 1-mo |
+|---|---|---|
+| XLE Energy | **+40.7%** | **−9.5%** |
+| XLV Health Care | +17.5% | −0.4% |
+| XLP Staples | +16.6% | +3.4% |
+| XLB Materials | +12.4% | −1.3% |
+| XLK Technology | +10.4% | **−14.3%** |
+| XLRE Real Estate | +7.8% | +1.5% |
+| XLI Industrials | +6.2% | −1.9% |
+| **SPY** | **+6.1%** | **−4.9%** |
+| XLF Financials | +2.2% | −0.2% |
+| XLU Utilities | +1.8% | +0.9% |
+| XLY Discretionary | −1.5% | +3.5% |
+| XLC Comm Svcs | −7.4% | **+8.0%** |
+
+**Regime call: late-cycle tightening, unchanged.** A Fed priced for three hikes through
+March against a 4.94% 10-year is not an early-cycle tape. The strategy's rotation table
+favors **Energy / Materials / Financials** for this phase, and Energy is the YTD leader
+by 23 points — *but it is −9.5% on the month*, i.e. the YTD winner is rolling over. The
+clean read: **no sector is simultaneously leading YTD and leading on the month.** XLC
+(+8.0% 1-mo) leads the bounce from −7.4% YTD; XLK is the mirror image (+10.4% YTD,
+−14.3% 1-mo). Rule 9 ("follow sector momentum") has no clear object today.
+
+### Scans run
+- `setup-scan-cloud.mjs` 06:17 ET — 60/60 symbols, 0 errors, **0 hits**.
+  `grade_a_possible: false` (06:17 ET is outside the 10:00–15:30 ET window, so Setup A
+  was not evaluated — a 0-grade-A result reflects the window miss, not an absence of
+  breakouts).
+- `gappers-alpaca.sh watchlist` — **BE +7.32% ($206.50)**, BMNR +7.21% ($14.43),
+  BLSH +5.97% ($19.87), NBIS +4.16% ($99.30), RCAT +3.88% ($2.41), AMKR +3.06%
+  ($36.69), ASTS +3.01% ($29.45). Thin premarket prints — indicative only.
+- **200-SMA compliance sweep (new this run)** — Wilder ATR14/RSI14 + SMA20/50/200
+  computed locally for all 56 watchlist names with ≥200 bars. See the structural
+  section below; this is the material finding of the run.
+
+### Gapper technicals — all 7 fail the 200-SMA long-bias filter
+
+| Sym | Close | vs 200-SMA | vs 50-SMA | ATR14 | RSI14 | 10% stop in ATR |
+|---|---|---|---|---|---|---|
+| BE | 193.47 | **−13.8%** | −13.6% | 11.0% | 51.1 | **0.91** |
+| BMNR | 13.43 | −33.2% | −37.2% | 10.6% | 31.9 | 0.94 |
+| BLSH | 18.75 | −39.8% | −32.8% | 9.7% | 35.4 | 1.03 |
+| AMKR | 35.59 | −36.1% | −16.0% | 8.0% | 47.9 | 1.25 |
+| ASTS | 28.58 | −59.1% | −33.1% | 12.6% | 41.7 | 0.79 |
+| NBIS | 95.24 | −47.0% | −43.6% | 16.4% | 37.9 | 0.61 |
+| RCAT | 2.32 | −75.3% | −49.7% | 16.4% | 34.9 | 0.61 |
+
+**7 gappers, 0 above the 200-SMA.** Rule: "only long when price > 200-SMA on daily."
+
+### Trade ideas (with catalyst + levels)
+
+**1. BE — Bloom Energy. The only dated catalyst on the board. REJECT today → Tier-2 watch.**
+- **Catalyst (real, dated):** Bloomberg, Mon 11/30 — **SpaceX plans ~4.3 GW of Bloom
+  fuel cells** to power a large AI data center at its **Starbase, TX** site (reported
+  larger than Bloom's entire Oracle agreement). Confirmed via Reuters wire pickups
+  (KFGO, WIN Country) and Nacionale.
+- **The catalyst is weaker than the tape implies.** It is an **air-quality permit
+  filing by SpaceX — not a Bloom contract, order, or booking.** Nothing has been signed
+  with Bloom and no revenue has been recognized or guided. The market has paid 18% +8%
+  for a regulatory filing by a third party.
+- **Price action:** closed **+18.03% at $192.42** on 26.85M shares (vs ~17.6M 30-day
+  avg — genuinely elevated, ~1.5x), then **+7.99% after-hours to $207.80** on 6.35M AH
+  shares. Premarket $206.50, **+7.32%** on the gap scan.
+- **Blocked on three independent rules:**
+  1. **200-SMA long-bias — FAIL.** $193.47 vs SMA200 $224.34 (**−13.8%**), SMA50
+     $224.02. Price is below both, and 50/200 are converged overhead as supply.
+  2. **No-chase — FAIL.** Rule bars entry within 3% of a print >5% up on the day.
+     BE is +7.3% premarket on top of +18.0% yesterday (**+26.9% in two sessions**).
+  3. **ATR/stop geometry — FAIL.** ATR14 $21.29 = **11.0% of price**, so the mandatory
+     10% trailing stop sits at **0.91 ATR** — inside a single day's normal range. A
+     2:1 R:R needs a ~$232 target from ~$193, which is *above* both the 50- and
+     200-SMA; the stop gets taken on noise before that is reachable.
+- **Plan if it pulls back (do NOT buy this print):** carry as the **single Tier-2 watch
+  item**. Re-qualify only when (a) price reclaims SMA200 $224 and holds, or (b) it
+  bases for ≥5 sessions with ATR% compressing below ~8%, **and** SpaceX/Bloom convert
+  the permit filing into an announced order. Indicative levels *if* both conditions
+  clear: entry on a reclaim-and-hold of $224, stop $202 (−10%), target $268 (+20%,
+  2:1). **Not actionable today.**
+
+**2. V — Visa. Best technical compliance on the entire watchlist. No catalyst → no trade.**
+- **Technicals (all pass):** $428.90, **+22.0% vs SMA200**, **+7.3% vs SMA50**,
+  RSI14 61.2 (strong, not overbought), ATR14 **2.0%** — the 10% stop sits at
+  **4.92 ATR**, i.e. ~5 normal days of range outside the noise. Full MA stack, no
+  overhead supply.
+- **Catalyst: NONE.** 7-day news sweep returned a single Zacks blog mention (FY27 EPS
+  consensus +13.2% y/y) — an estimate recap, not a dated event. **Rule: "No entry
+  without a documented catalyst."** Blocked.
+- Sector check also soft: XLF +2.2% YTD, −0.2% 1-mo — Financials are not in momentum.
+- **Tier-2, pending a catalyst.** MA ($664.65, +21.5%/+8.0%, RSI 61.6, stop 4.95 ATR)
+  is the identical setup with the identical catalyst gap.
+
+**3. LMT — Lockheed Martin. MA-stacked, catalyst immaterial → no trade.**
+- **Technicals:** $610.48, **+7.7% vs SMA200**, **+8.1% vs SMA50**, RSI14 59.0,
+  ATR14 2.5% → 10% stop at **3.94 ATR**. Clean.
+- **Catalyst: FAIL on materiality.** Only dated item in 7 days is *Lockheed Martin
+  Canada's **$10M** contract with Contextere* (iMAPLE defence AI platform). On a
+  ~$145B market cap that is noise, not a catalyst. Same conclusion as 11/30.
+- RTX ($198.97, +2.0%/+3.3%, RSI 54.9) and NOC ($558.52, −3.3% vs 200 but +6.2% vs 50,
+  RSI 59.5) are the same story. **Defense is technically the cleanest cohort on the
+  board and has had no dated catalyst for three consecutive sessions.**
+
+### STRUCTURAL FINDING — the 166-session blocker has been mis-diagnosed
+
+Every entry since ~Jul 27 has attributed the zero-trade streak to a **"10%-stop vs
+2:1-R:R structural conflict"** and escalated it as unresolvable. **The 200-SMA sweep run
+today shows that framing is wrong.** Of 56 watchlist names with ≥200 bars:
+
+- **18 names sit ABOVE their 200-SMA**, and on every one of them the mandatory 10% stop
+  sits at **2.5–8.9 ATR** — far outside one day's range. The arithmetic the log has
+  called impossible is comfortably satisfiable:
+
+| Sym | Close | vs 200-SMA | ATR14 | RSI14 | 10% stop in ATR |
+|---|---|---|---|---|---|
+| SYNA | 116.49 | +10.1% | 1.1% | 50.4 | 8.89 (excl. — merger arb) |
+| D | 68.11 | +4.1% | 1.6% | 59.8 | 6.15 |
+| MA | 664.65 | +21.5% | 2.0% | 61.6 | 4.95 |
+| V | 428.90 | +22.0% | 2.0% | 61.2 | 4.92 |
+| APT | 5.91 | +11.5% | 2.2% | 53.2 | 4.45 |
+| RTX | 198.97 | +2.0% | 2.3% | 54.9 | 4.38 |
+| LMT | 610.48 | +7.7% | 2.5% | 59.0 | 3.94 |
+| ZIM | 29.52 | +8.5% | 2.7% | 50.2 | 3.69 |
+| IRDM | 44.98 | +6.6% | 2.8% | 52.0 | 3.59 |
+| BWLP | 23.39 | +11.2% | 3.1% | 53.6 | 3.25 |
+| MSFT | 486.14 | +9.1% | 3.2% | 37.8 | 3.08 |
+| CMBT | 18.17 | +14.2% | 3.4% | 56.7 | 2.96 |
+| LPG | 46.34 | +5.9% | 3.5% | 41.1 | 2.89 |
+| HAFN | 9.12 | +9.0% | 3.8% | 43.7 | 2.66 |
+| TRMD | 35.08 | +10.4% | 3.9% | 48.5 | 2.54 |
+
+- **The real binding constraint is the catalyst requirement, and it is structurally
+  anti-correlated with the technical gates.** The names that pass 200-SMA + ATR
+  geometry are low-beta megacaps, defense and tankers — which **generate dated catalysts
+  rarely**. The names that *do* produce daily catalysts are the high-beta AI/space/
+  quantum cohort, every one of which is **33–75% below its 200-SMA** with ATR 8–16%,
+  failing both the long-bias filter and the stop geometry. The bot has been scanning
+  only the second group (gappers + setup-scan are both momentum-shaped), then blaming
+  the stop rule.
+- **The ATR conflict is real but local** — it binds *only* on names with ATR >10%, i.e.
+  the gapper cohort. It is not a portfolio-level blocker.
+- **Operator decision needed — and it is a different decision than the log has been
+  asking for.** Not "which of the three rules do we relax?" but:
+  **(A)** broaden the catalyst definition for 200-SMA-compliant names (e.g. accept
+  earnings-date proximity, analyst-estimate revisions, or sector-level catalysts, not
+  only company-specific dated events); **or**
+  **(B)** add a non-momentum scanner that screens the 18 compliant names *for*
+  catalysts, rather than screening gappers and hoping they pass the trend filter; **or**
+  **(C)** accept that the ruleset is, by construction, a ~0-trades-per-quarter strategy
+  and stop treating the streak as a defect.
+  **Recommendation: (B).** It changes no hard rule, needs no risk relaxation, and
+  points the existing catalyst search at the only cohort that can actually clear the
+  gates. `/alpha-scan` and `/gappers` both scan the wrong universe for this ruleset.
+
+### Risk factors — today
+- **ISM Manufacturing + JOLTS at 10:00 ET** — a hot ISM into a Fed already priced for
+  three hikes is the asymmetric risk. Two prints inside one minute.
+- **NVDA earnings date unresolved (Tue vs Wed)** — the single largest index-level event
+  risk of the week, and this run could not pin the date. Any AI-complex entry taken
+  today carries unquantified event risk.
+- **Friday jobs report** is the last data before the 12/09 FOMC; positioning risk
+  builds all week.
+- **The bounce is narrow and unconfirmed.** QQQ +7.9% off the 11/20 low vs IWM −0.1%
+  on the day — large-cap tech only. Cboe's own read: options market isn't buying it.
+- **VIX 21.96 is falling fast from a 1-year high, not sitting at a calm low.** A −12 pt
+  weekly collapse in equity vol is itself unstable.
+- **Energy, the YTD leader, is −9.5% on the month** — the one sector the rotation table
+  favors for this regime is breaking down.
+- **BE specifically:** the move rests on a **third party's permit filing**. A Bloom
+  statement that no order exists, or a SpaceX walk-back, retraces 26% fast.
+
+### DECISION: **HOLD — no orders.**
+
+7 gappers scanned, 0 above the 200-SMA. 18 names pass the trend + stop-geometry gates,
+0 of them have a dated catalyst. **1 name (BE) has a real catalyst and fails three
+independent rules** — long-bias, no-chase, and ATR/stop geometry — on a catalyst that
+is a permit filing rather than a contract. Nothing clears the full gate.
+
+Account stays flat: 0 positions, $100,000 cash, 0 open orders. Weekly trade count
+**0/3 (week of Nov 30)**. Day 103, **167th straight no-trade session**.
+Carry-forward: **BE = sole Tier-2 watch** (re-qualify on an SMA200 reclaim + a real
+order announcement); **V / MA / LMT / RTX = Tier-2 pending catalyst** (technically
+clean, catalyst-starved). Confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27)
+still unresolved.
+
+### Defects
+- **(NEW, g) `scripts/afterhours.sh` is broken — Python `SyntaxError`.** Line 6 of the
+  embedded heredoc builds a Python dict with an unescaped single-quoted `'sources'`
+  inside an already single-quoted string: `'...appended to the JSON.'},` → `SyntaxError:
+  invalid syntax. Perhaps you forgot a comma?`. The script **cannot run at all** for
+  any ticker. BE after-hours news had to be sourced via Apify instead. Fix: escape the
+  inner quotes or switch the outer string to double quotes.
+- **(h) `routines/pre-market.md` STEP 3 names a non-existent tool** —
+  `mcp__Apify__apify--rag-web-browser` has never been registered in the cloud session
+  type (10 consecutive runs). The live tool is `mcp__Apify__apify--web-search`
+  (+ `apify--web-fetch`). Update the routine so the "fallback" clause stops firing on
+  every single run.
+- **(i) `apify--web-fetch` is unusable for slow pages** — timed out at the hard 60s MCP
+  ceiling on schwab.com. Prefer `apify--web-search` snippets, which carry enough for
+  most facts.
+- (d, re-confirmed) `scripts/alpaca.sh bars` still hardcodes `feed=iex` — all technicals
+  in this entry are IEX-based closes. Spot-checked against the `gappers-alpaca.sh`
+  `delayed_sip` snapshot: BE IEX close $193.47 vs SIP prev_close $192.42 (0.5% apart),
+  acceptable for SMA/ATR but **not** for volume ratios. Unfixed.
+- (c, re-confirmed) `alpaca.sh` has **no `clock`/`calendar` subcommand**; `/v2/clock`
+  hit via `curl` against `$ALPACA_ENDPOINT` (which already includes `/v2`).
+- (j) `/v2/account` returns **no `daytrade_count` and no `pattern_day_trader` field** —
+  the routine's required "daytrade count" snapshot field cannot be read from the API.
+  Logged as 0 by inference (zero trades ever placed), not by measurement.
