@@ -27568,3 +27568,119 @@ needed discarding. One stale third-party quote (tickeruniverse, $163.02) was dis
 in favour of Alpaca. Sources used: Bloomberg, Reuters (via MLQ.ai/INDmoney), Seeking
 Alpha, MarketWatch, CNBC, PR Newswire, bitminetech.io, OTC Markets, M1, Robinhood,
 Kraken, understandstock, StoneX (via Perplexity Finance), Alpaca.
+
+### Gappers (auto-scan 10:09 ET, cloud)
+
+**Run 3 of 4 today. Market is OPEN (09:30 ET) — these are intraday moves vs prior
+close, not premarket gaps.** Universe: `memory/WATCHLIST.md` via
+`scripts/gappers-alpaca.sh watchlist`, GAP_THRESHOLD=5.0, price >= $3.00.
+Hits jumped to **14 names** (vs 4 / 3 / 3 in the 07:10 / 08:09 / 09:17 runs).
+Deep dive **capped at the top 5** by |gap%| — ranks 6-10 got quick-scan only and
+are NOT silently dropped, they are listed in the table below.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 226.75 | +17.84 | 14,365,506 | SpaceX Nov 13 TCEQ air permit for its $24B Starbase TX AI compute site lists ~4.3 GW of Bloom fuel cells; closed +18.03% at $192.42 Mon, extending again — **still unconfirmed by either company 48h on** |
+| 2 | NBIS | 104.43 | +9.55 | 5,459,542 | **Dec 1 PR:** enterprise AI-cloud buying opened through channel partners (CDW, World Wide Technology, AIXIA, TD SYNNEX, Ethos); a global investment firm took multiyear NVIDIA HGX B300 capacity via CDW/TD SYNNEX |
+| 3 | BW | 4.72 | +8.76 | 791,664 | No news since Nov 9 Q3 (rev +109% to $290.8M, bookings +112% to $228M); sympathy to the BE data-center-power bid |
+| 4 | BMNR | 14.42 | +7.13 | 6,080,640 | No company news. ETH-treasury proxy, but ETH only +1.34% ($1,663.43 -> $1,685.69) — move is ~5x the underlying's beta |
+| 5 | UMAC | 10.69 | +7.11 | 409,477 | No operational news. Calendar: Investor Day Dec 3 (Orlando HQ, 5:30pm ET) + Dec 1 RedChip "Mission Critical" conference listing for Dec 9-10 |
+| 6 | QBTS | 8.67 | +6.71 | 3,794,233 | No ticker-specific catalyst; broad quantum-complex bounce after a weak November |
+| 7 | OKLO | 22.99 | +6.22 | 1,030,928 | No ticker-specific catalyst; SMR/nuclear sympathy to the AI-power bid |
+| 8 | RGTI | 9.46 | +6.12 | 3,447,162 | No ticker-specific catalyst; trades ~93% in lockstep with QBTS |
+| 9 | ASTS | 30.27 | +5.87 | 2,663,494 | No ticker-specific catalyst; space-complex bounce after -22% in the Nov 16-20 week |
+| 10 | RDW | 7.11 | +5.65 | 1,654,769 | No ticker-specific catalyst; space-infra sympathy with ASTS/RKLB after a -16% mid-Nov week |
+
+Above threshold but outside the top 10: BLSH $19.80 +5.60, CRWV $50.59 +5.48,
+RKLB $57.24 +5.46, AMPX $7.40 +5.34.
+Excluded by the $3.00 price floor: OPEN $1.25 +7.3, DPRO $2.95 +6.5,
+RCAT $2.47 +6.25, RR $0.76 +6.07, NIO $2.72 **-5.88** (only decliner in the set).
+
+#### Tape read — this is beta, not alpha
+
+| Index | Last | SMA20 | SMA50 | Position |
+| ----- | ---- | ----- | ----- | -------- |
+| SPY | 733.83 | 737.22 | 756.67 | **below both** |
+| QQQ | 660.54 | 662.01 | 704.49 | **below both** |
+
+ETH $1,685.69 (+1.34%), BTC $60,385.92 (+1.43%) — Alpaca crypto bars.
+Fourteen watchlist names up >=5% on one day while the indices sit under their own
+20- and 50-SMAs, and only **2 of the top 5** (BE, NBIS) have a dated company-specific
+catalyst. The AI-power, quantum, space, nuclear and crypto-treasury complexes are all
+bouncing together — that is a single risk-on beta trade wearing ten tickers, not ten
+independent setups. The Confluence rule should treat it as one position, not many.
+
+#### STRUCTURAL FINDING — the 10% trailing stop is inside one day's range
+
+ATR(14) as % of price for all ten: BE 10.7, NBIS **17.3**, BW 12.5, BMNR 10.3,
+UMAC 10.0, QBTS 10.7, OKLO 8.6, RGTI 10.5, ASTS 11.5, RDW 9.2.
+
+For **9 of 10**, the strategy's mandated 10% trailing stop sits at or *inside* one
+average session's range, so a stop-out is more likely to be caused by noise than by
+a thesis break. This is a rulebook/universe mismatch, not a per-ticker quirk: the
+watchlist has drifted into names far more volatile than a fixed 10% trail assumes.
+**Operator decision needed** — either widen the trail to a multiple of ATR for
+high-ATR names, or exclude ATR% > 10 names from new entries.
+
+Also: **9 of 10 trade below both their 20- and 50-day SMA.** BE is the sole exception
+on the 20-day ($221 vs $180) and is *still* below its 50-day ($224). Consistent with
+the 200-SMA long-bias failure logged by the three earlier runs today.
+
+#### Deep dive: BE $226.75 +17.84%
+- Catalyst: Bloomberg reported Nov 30 that SpaceX intends to use Bloom Energy fuel cells for roughly 4.3 GW of onsite power at its proposed $24B AI data-centre complex at Starbase, Texas. The source is a Nov 13 air-quality permit application SpaceX filed with the TCEQ, not a company announcement. BE closed +18.03% at $192.42 on Monday on that report and is up a further ~17% today, a two-session gain near +39%. As of this scan neither SpaceX nor Bloom has confirmed the arrangement, and 4.3 GW is a proposed permit ceiling rather than a booked order.
+- Why: A permit filing naming a specific supplier for a hyperscale AI power build is read as a de-facto order win by momentum buyers, and it slots straight into the AI-onsite-power narrative BE already trades on (900 MW NTT DATA deal Nov 5, $2.65B AEP framework in January). With no order of magnitude disclosed, the market is pricing an option on 4.3 GW rather than a contract.
+- Impact: Volume is the tell in both directions: 16.0M shares by 10:17 ET against a 20-day average of 583k is extraordinary participation, which supports a real repricing rather than a thin squeeze. But the move is day two of a chase on an unconfirmed report, and BE at ~$225 is 25% above its 20-day SMA ($180) while still below its 50-day ($224) and well under the 60-day high ($302) — a stock recovering inside a broken downtrend, not making new highs. Clear sector read-through: BW +8.7% with no news of its own, and OKLO +5-6%, i.e. the whole onsite/AI-power complex is being marked up off this one filing.
+- Horizon: SHORT_TERM, the structural version of this thesis needs confirmation from SpaceX or Bloom; until then the driver is a third-party permit document, and an official denial or silence that drags reprices it instantly.
+- Opportunity cost: Account is flat ($100k cash, 0 of 6 position slots used), so nothing gets displaced — the cost is one of 3 weekly trade slots spent at the worst possible entry. The hard arithmetic kills it: a 10% trailing stop from ~$225 sits at $202, but Monday's pre-news close was $192.42, so an ordinary gap-fill is a -14.4% move that takes out the stop before the thesis is even tested. ATR(14) is $20.78 (10.7%), so one normal session's range exceeds the mandated stop distance. ATR sizing would allow 48 shares (~$10.8k, 10.8% of equity, inside the 20% cap), but 2:1 R:R off a $202 stop demands ~$270, above every level the stock has held since the downtrend began. **Does not clear 2:1 at a sane stop.** Watch for a pullback toward the $192-200 gap zone instead.
+
+#### Deep dive: NBIS $104.43 +9.55%
+- Catalyst: Nebius announced Dec 1 that enterprises can now buy its AI Cloud through channel partners including CDW, World Wide Technology, AIXIA, TD SYNNEX and Ethos. The release cites a global investment firm securing NVIDIA HGX B300 capacity under a multiyear agreement via CDW and TD SYNNEX, and a robotics model developer contracting compute and storage through World Wide Technology. Management also appears at the BofA 2026 Credit Conference today at 8:50am ET and UBS Global Technology and AI tomorrow. This lands against a damaged tape: NBIS fell 16.84% on the Nov 12 Q3 print despite revenue +571% y/y to $980.8M, and trimmed 2026 revenue guidance to $3.0-3.2B as third-party data-centre capacity slipped into 2027.
+- Why: Channel distribution attacks the specific bear case from the Q3 selloff — that Nebius can raise capital and build capacity but cannot sell it fast enough. Named reseller agreements plus a multiyear B300 commitment are evidence of a demand path that does not depend on its own direct sales force, and a credit-conference appearance the same morning gives the funding side of the story an airing too.
+- Impact: Mixed. 7.2M shares by 10:17 against an 864k 20-day average is genuine 8x participation, and the catalyst is a company release rather than a rumour, which argues the move has legs. Against that, NBIS at ~$105 is below its 20-day SMA ($115.60) and far below its 50-day ($168.99), having round-tripped from a $255 60-day high to a $75.66 low — a bounce off a washed-out base, not a trend resumption. Read-through to the AI-infrastructure complex is live: CRWV +5.7% on 11.9M shares.
+- Horizon: LONG_TERM, reseller agreements and a multiyear GPU capacity commitment are structural revenue-channel changes rather than a headline, and they address the exact guidance problem that broke the stock — but the Technology-sector tilt only fits the rotation table's early-cycle row, and the tape is not early-cycle.
+- Opportunity cost: Nothing to displace with the book flat; the cost is a trade slot plus accepting the worst risk geometry on the list. ATR(14) is $16.48, i.e. 17.3% of price, so the strategy's 10% trailing stop ($94.60) sits well inside one average day's range and would be hit by noise rather than by a thesis break. ATR sizing permits 60 shares (~$6.3k, 6.3% of equity). Of today's names this has the best claim to a durable catalyst, so if any gapper earns a later /trade look it is this one — but it needs a volatility contraction or a wider stop regime before 2:1 is honestly achievable, and it would be competing against BE for the same "AI power/infra" sector exposure.
+
+#### Deep dive: BW $4.72 +8.76%
+- Catalyst: No Babcock & Wilcox news has crossed since the Nov 9 Q3 report, which showed revenue +109% y/y to $290.8M and bookings +112% to $228M. The stock's standing data-centre connection is the Aug 11 agreement with Siemens Energy for 20 steam turbines for data-centre power generation, plus a $130M air-quality-control award (Sep 10) and support for TerraSpark's 1.6 GW West Virginia coal plant (Jun 8). Today's +8.7% therefore has no dated trigger of its own and coincides exactly with BE's second-day surge.
+- Why: Pure sympathy mechanics. BE's SpaceX permit story marks up the whole "power equipment for AI data centres" basket, and BW is the cheapest, smallest, highest-beta way to express it at $4.72 with a ~$300k/day average share volume. Nothing changed at the company today.
+- Impact: Reads as a one-day headline spike with elevated but unremarkable participation: 890k shares by 10:17 versus a 304k 20-day average is ~3x, far short of BE's 27x. A sympathy move on a borrowed catalyst in a name that is above its 20-day SMA ($4.09) but below its 50-day ($4.82) and roughly 41% off its $8.03 60-day high typically mean-reverts once the leader stops going up. The sector read-through runs the wrong way here: BW is the derivative, not the driver.
+- Horizon: SHORT_TERM, a move with no company-specific cause has nothing to sustain it beyond the leader's momentum, and the underlying order book last updated three weeks ago.
+- Opportunity cost: The honest cost is the trade slot and the sector concentration — BE, BW and OKLO are three expressions of one bet, so taking BW after BE would double down on a single unconfirmed permit filing rather than diversify, and TRADING-STRATEGY's exit-a-sector-after-2-failed-trades rule would retire all three at once. ATR(14) is $0.542 (12.5% of price), so the 10% trail at $4.25 again sits inside one day's range. ATR sizing allows ~1,845 shares (~$8.7k, 8.7% of equity). Ranks below both BE and NBIS on catalyst quality while carrying the same broken-trend geometry, so it fails the Confluence rule on its own merits.
+
+#### Deep dive: BMNR $14.42 +7.13%
+- Catalyst: No company news today. BitMine Immersion is an ETH-treasury vehicle, and its Nov 30 release put holdings at 6.09M ETH with total crypto plus cash of $10.9B, down from $14.3B on Nov 9 — a mark-to-market decline, not a sale. A $0.01/share dividend was declared Nov 26 (payable Dec 29). Today ETH is $1,685.69 against a $1,663.43 Nov 30 close, up 1.34%, with BTC +1.43% to $60,386.
+- Why: BMNR trades as a levered ETH proxy, so a modest crypto bid gets amplified by the market's willingness to pay a premium to NAV. At +7.1% on a +1.3% move in the underlying asset the multiplier is roughly 5x, which is premium expansion on risk-on sentiment rather than any change in asset value.
+- Impact: This is the clearest mean-reversion candidate in the top five. The move is five times what the underlying justifies, 7.2M shares by 10:17 against a 1.45M 20-day average is real but crypto proxies routinely churn that, and the stock sits below both its 20-day ($16.77) and 50-day ($21.37) SMAs, barely off a $11.73 60-day low versus a $28.85 high. The $3.4B treasury markdown in three weeks is the fundamental direction of travel, and premium-to-NAV is the first thing to compress if ETH stalls. Read-through: BLSH +5.8% on the same crypto-beta bid.
+- Horizon: SHORT_TERM, the driver is a 1.3% move in ETH geared into a 7% equity move; there is no company development, and the treasury mark is falling, so the premium is the whole trade.
+- Opportunity cost: Taking this spends a weekly trade slot to buy ETH exposure at roughly 5x beta and a NAV premium, when the account could hold spot crypto risk far more cheaply — the displaced alternative is simply not paying the premium. ATR(14) is $1.382 (10.3%), so the 10% trail at $12.91 is about one average day's range and offers no protection. ATR sizing gives ~723 shares (~$10.4k, 10.4% of equity). A 2:1 target off a $12.91 stop needs ~$17.20, which is above the 20-day SMA and would require ETH to break out, not drift — so **no, it does not clear 2:1** on today's setup.
+
+#### Deep dive: UMAC $10.69 +7.11%
+- Catalyst: No operational news. The move is calendar-driven: Unusual Machines holds its 2026 Investor Day on Dec 3 at its Orlando headquarters (webcast 5:30pm ET), and a Dec 1 RedChip release lists it among presenters at a "Mission Critical" virtual investor conference on Dec 9-10. Fundamentals are thin — the Nov 5 Q3 shareholder letter reported about $13.9M revenue against a roughly $25.0M net loss ($0.50/share) — though the Oct 22 $16.9M Powerus purchase order and the Oct 19 Upgrade Energy (DroneNX) acquisition are real order-book items.
+- Why: A small float plus an imminent, promoted investor event draws anticipatory retail buying — the classic run-up-into-the-catalyst pattern. RedChip is an investor-relations promoter, so the Dec 1 listing is itself a marketing event, which is why it coincides with the move.
+- Impact: Least sustainable of the five and the thinnest. 478k shares by 10:17 against a 126k 20-day average looks like 3.8x, but the absolute base is roughly $1.3M of daily dollar volume, so a handful of orders moves the price and the print flatters the demand. UMAC is below both its 20-day ($11.12) and 50-day ($16.52) SMAs and 59% off a $26.12 60-day high. Run-ups into promoted investor days characteristically peak before or on the event and sell the news — here Dec 3, two sessions out. No sector read-through; peers are not moving.
+- Horizon: SHORT_TERM, the catalyst is a dated promotional event, and the expected path is a fade on or just after Dec 3 rather than any durable re-rating of a company losing $25M a quarter on $13.9M of revenue.
+- Opportunity cost: This would spend one of three weekly trade slots on the weakest fundamentals and thinnest liquidity on the list, immediately ahead of a binary event — strictly dominated by NBIS, which has an actual signed-channel catalyst, and even by BE's better participation. ATR(14) is $1.00 (10.0% of price), making the 10% trail at $9.62 exactly one average day's range, which is a coin-flip stop. ATR sizing gives ~1,000 shares (~$10.7k), and while that clears the 20% cap it is roughly 8 days of average volume, so exiting into a post-event fade would move the market against the position. Fails 2:1 at any stop that is not immediately triggered.
+
+#### Gap decay observed intra-run
+Re-scanned at 10:17 ET: RGTI, ASTS, RDW and AMPX had **already fallen below the 5%
+threshold**, and BE eased $226.75 -> $224.71. The gaps were decaying inside the
+eight minutes of the scan window — direct evidence for the mean-reversion read above.
+
+**DECISION: no orders.** This routine is research-only (STEP 8); execution belongs to
+market-open or /trade behind the full safety gate. Account flat: $100,000 equity,
+$100,000 cash, 0 positions, 0/6 slots used.
+
+**Data sources:** Alpaca (quotes, bars, crypto bars — all price/volume/ATR/SMA figures),
+Apify web-search with the `-site:finance.yahoo.com` triple-suffix on every query,
+StockTitan (BE/BW/UMAC/NBIS press-release feeds). Sources cited: Bloomberg via
+EnergyConnects/247WallSt/FinanceFeeds/NeoTeo/Vantage, TradingView-Stocktwits, Barchart,
+StockTitan, RedChip, Nebius IR, TipRanks, Tickeron, IBD. **Zero finance.yahoo.com URLs
+appeared in any result set**, so nothing needed discarding.
+**Defects this run:** (1) Benzinga `/quote/<T>` returned **HTTP 403** for all three
+attempts (BE, BW, UMAC) — the routine's documented WebFetch fallback is dead; StockTitan
+`/news/<T>/` was substituted and worked. (2) `mcp__Apify__apify--rag-web-browser` does
+not exist in the cloud toolset; `mcp__Apify__apify--web-search` was used as the
+equivalent, and it timed out at 60s on 5 of 12 calls. (3) Apify's `dateFrom` parameter
+returned 0 results for most tickers and had to be dropped. (4) `gappers-alpaca.sh`
+emits a single `volume` field, not `premarket_volume`, so the 50k premarket gate could
+not be applied as specified (all 10 clear it on total volume anyway).

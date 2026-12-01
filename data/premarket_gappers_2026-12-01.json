@@ -1,67 +1,221 @@
 {
-  "scanned_at": "2026-12-01T14:17:50Z",
+  "scanned_at": "2026-12-01T15:09:00Z",
+  "scanned_at_et": "2026-12-01 10:09 ET",
   "deep_dive_cap": 5,
+  "run": "gappers-cloud 10:09 ET (3rd of 4 daily; market OPEN \u2014 these are intraday moves vs prev close, not premarket)",
+  "universe": "memory/WATCHLIST.md via scripts/gappers-alpaca.sh watchlist",
+  "filters": {
+    "min_abs_gap_pct": 5.0,
+    "min_price": 3.0,
+    "note": "gappers-alpaca.sh returns a single 'volume' field, not premarket_volume; the 50k premarket-volume gate could not be applied as specified \u2014 all 10 clear it on total volume regardless"
+  },
+  "excluded_sub_3_dollar": [
+    {
+      "symbol": "OPEN",
+      "price": 1.25,
+      "gap_pct": 7.3
+    },
+    {
+      "symbol": "DPRO",
+      "price": 2.95,
+      "gap_pct": 6.5
+    },
+    {
+      "symbol": "RCAT",
+      "price": 2.465,
+      "gap_pct": 6.25
+    },
+    {
+      "symbol": "RR",
+      "price": 0.7579,
+      "gap_pct": 6.07
+    },
+    {
+      "symbol": "NIO",
+      "price": 2.7201,
+      "gap_pct": -5.88
+    }
+  ],
+  "also_above_threshold_outside_top10": [
+    {
+      "symbol": "BLSH",
+      "price": 19.8,
+      "gap_pct": 5.6
+    },
+    {
+      "symbol": "CRWV",
+      "price": 50.59,
+      "gap_pct": 5.48
+    },
+    {
+      "symbol": "RKLB",
+      "price": 57.235,
+      "gap_pct": 5.46
+    },
+    {
+      "symbol": "AMPX",
+      "price": 7.395,
+      "gap_pct": 5.34
+    }
+  ],
+  "tape": {
+    "SPY": {
+      "last": 733.83,
+      "sma20": 737.22,
+      "sma50": 756.67,
+      "note": "below both"
+    },
+    "QQQ": {
+      "last": 660.54,
+      "sma20": 662.01,
+      "sma50": 704.49,
+      "note": "below both"
+    },
+    "ETH_USD": 1685.69,
+    "ETH_chg_pct": 1.34,
+    "BTC_USD": 60385.92,
+    "BTC_chg_pct": 1.43,
+    "read": "Broad speculative-complex bounce (AI-power, quantum, space, nuclear, crypto-treasury) inside a downtrending tape. 14 watchlist names >=5% on one day with individual catalysts for only 2 of the top 5 = beta, not alpha."
+  },
+  "structural_finding": "Every one of the top 10 has ATR(14) >= 8.5% of price (BE 10.7%, NBIS 17.3%, BW 12.5%, BMNR 10.3%, UMAC 10.0%, QBTS 10.7%, OKLO 8.6%, RGTI 10.5%, ASTS 11.5%, RDW 9.2%). TRADING-STRATEGY's fixed 10% trailing stop therefore sits at or inside ONE average day's range for 9 of 10, so a stop-out is more likely to come from noise than from a thesis break. This is a rule/universe mismatch, not a per-ticker issue.",
+  "sma_filter": "9 of 10 trade below both their 20- and 50-day SMA. BE is the sole exception on the 20-day ($221 vs $180) and is still below its 50-day ($224). Consistent with the 07:10/08:09/09:17 runs' 200-SMA long-bias failure.",
+  "fade_note": "Re-scanned at 10:17 ET: RGTI, ASTS, RDW and AMPX had already dropped below the 5% threshold and BE eased 226.75 -> 224.71. Gaps were decaying during the scan window.",
+  "decision": "RESEARCH ONLY \u2014 no orders. Routine is non-executing by design (STEP 8).",
   "gappers": [
     {
       "rank": 1,
       "symbol": "BE",
-      "price": 204.85,
-      "gap_pct": 6.46,
-      "premarket_volume": null,
-      "prior_session_volume": 26852320,
-      "catalyst": "Bloomberg (Nov 30) reports SpaceX will use Bloom fuel cells for ~4.3 GW of onsite power at a $24B super-compute facility at Starbase, TX; sourced from a Nov 13 TCEQ air-quality permit filing and STILL unconfirmed by either company 24h on.",
-      "headlines": [
-        "SpaceX to Use Bloom Energy Systems at Huge Texas Data Center (Bloomberg, 2026-11-30)",
-        "Bloom Energy jumps 18% as a SpaceX permit filing lists 4.3 GW of fuel cells (MLQ.ai, 2026-11-30)",
-        "Bloom Energy spikes late as SpaceX said to use company's systems at large Texas data center (Seeking Alpha, 2026-11-30)",
-        "Bloom Energy Stock Surges on SpaceX Report (INDmoney, 2026-12-01)"
-      ],
-      "catalyst_detail": "Bloomberg reported Nov 30 that SpaceX plans to use Bloom Energy solid-oxide fuel cells to supply roughly 4.3 GW of onsite generation for a $24 billion super-compute facility at Starbase, Texas. The sole primary document remains an air-quality permit application filed with the Texas Commission on Environmental Quality on Nov 13 -- not a company announcement, purchase order or 8-K. As of this 09:15 ET scan, a full trading session and an overnight have passed and NEITHER Bloom nor SpaceX has confirmed: every outlet carrying the story (Reuters, MarketWatch, CNBC, Seeking Alpha, MLQ.ai, INDmoney) chains back to the same single Bloomberg piece, and Reuters reported both companies declined comment. No contract value, delivery schedule or payment terms exist in public. BE closed +18.03% Monday at $192.42 (from $163.02 on Nov 27).",
-      "why": "A 4.3 GW award would be several multiples of Bloom's entire installed base, so the tape is re-rating the revenue base rather than trading a one-day headline. The mechanism is a scarcity bid on behind-the-meter power for AI compute: grid interconnect queues run multi-year while fuel cells ship in months, so a hyperscaler that needs power now has to pay for onsite generation. Watchlist read-through confirms the theme is being bought broadly, not just BE: OKLO +3.05%, AMPX +2.56%, BW +2.53%, NBIS +3.29% this morning.",
-      "impact": "Genuine institutional repositioning, but the gap is DECAYING into the open. BE printed $210.31 (+9.3%) at the 08:09 ET scan and $204.85 (+6.46%) now -- it has given back $5.46, or 2.8pp of gap, in roughly one hour of premarket. Monday's 26.9M shares was well above normal turnover and the daily bar feed shows 1.29x relative volume, the only one of today's three gappers above its own average. Sustainability hinges entirely on confirmation, and a permit application is not a purchase order; the asymmetry is poor because standing analyst targets ($230 BMO, $335 MS, $350 UBS) all predate the report, so the good news is already in the price while a denial is not.",
-      "horizon": "LONG_TERM",
-      "horizon_reasoning": "If real, a 4.3 GW onsite-power award is a structural reset of the revenue base and aligns with the behind-the-meter AI-power theme, not a headline fade -- but the LONG_TERM label is conditional on confirmation that does not yet exist.",
-      "opportunity_cost": "With 0 open positions and 0/3 weekly trades used, nothing is displaced on capacity -- the binding constraints are R:R and entry quality. ATR(14) is $21.31 = 11.0% of price, so the mandated 10% trailing stop sits at $184.37, only 0.96 ATR away: one normal session's range stops the trade out. At that stop, 2:1 R:R needs $245.81, reachable against the MS/UBS $335-350 targets but NOT against BMO's $230. The sharper objection is timing: the gap is fading, so a 09:30 entry buys a decaying premarket print, and ISM Manufacturing PMI plus JOLTS land at 10:00 ET -- 30 minutes after the open -- in a tape priced for three Fed hikes through March. That is adverse selection against a sub-1-ATR stop. BE has by far the best claim on a weekly trade slot of today's three, but the entry is worth waiting for confirmation or a pullback, not chasing. Research only."
+      "price": 226.748,
+      "gap_pct": 17.84,
+      "premarket_volume": 14365506,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "SpaceX's Nov 13 TCEQ air permit for its $24B Starbase TX AI compute site lists ~4.3 GW of Bloom fuel cells; BE closed +18.03% at $192.42 Mon and is extending again \u2014 still unconfirmed by either company 48h on.",
+      "headlines": [],
+      "catalyst_detail": "Bloomberg reported Nov 30 that SpaceX intends to use Bloom Energy fuel cells for roughly 4.3 GW of onsite power at its proposed $24B AI data-centre complex at Starbase, Texas. The source is a Nov 13 air-quality permit application SpaceX filed with the TCEQ, not a company announcement. BE closed +18.03% at $192.42 on Monday on that report and is up a further ~17% today, a two-session gain near +39%. As of this scan neither SpaceX nor Bloom has confirmed the arrangement, and 4.3 GW is a proposed permit ceiling rather than a booked order.",
+      "why": "A permit filing naming a specific supplier for a hyperscale AI power build is read as a de-facto order win by momentum buyers, and it slots straight into the AI-onsite-power narrative BE already trades on (900 MW NTT DATA deal Nov 5, $2.65B AEP framework in January). With no order of magnitude disclosed, the market is pricing an option on 4.3 GW rather than a contract.",
+      "impact": "Volume is the tell in both directions: 16.0M shares by 10:17 ET against a 20-day average of 583k is extraordinary participation, which supports a real repricing rather than a thin squeeze. But the move is day two of a chase on an unconfirmed report, and BE at ~$225 is 25% above its 20-day SMA ($180) while still below its 50-day ($224) and well under the 60-day high ($302) \u2014 a stock recovering inside a broken downtrend, not making new highs. Clear sector read-through: BW +8.7% with no news of its own, and OKLO +5-6%, i.e. the whole onsite/AI-power complex is being marked up off this one filing.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The structural version of this thesis needs confirmation from SpaceX or Bloom; until then the driver is a third-party permit document, and an official denial or silence that drags reprices it instantly.",
+      "opportunity_cost": "Account is flat ($100k cash, 0 of 6 position slots used), so nothing gets displaced \u2014 the cost is one of 3 weekly trade slots spent at the worst possible entry. The hard arithmetic kills it: a 10% trailing stop from ~$225 sits at $202, but Monday's pre-news close was $192.42, so an ordinary gap-fill is a -14.4% move that takes out the stop before the thesis is even tested. ATR(14) is $20.78 (10.7%), so one normal session's range exceeds the mandated stop distance. ATR sizing would allow 48 shares (~$10.8k, 10.8% of equity, inside the 20% cap), but 2:1 R:R off a $202 stop demands ~$270, above every level the stock has held since the downtrend began. Does not clear 2:1 at a sane stop. Watch for a pullback toward the $192-200 gap zone instead."
     },
     {
       "rank": 2,
-      "symbol": "BMNR",
-      "price": 14.28,
-      "gap_pct": 6.09,
-      "premarket_volume": null,
-      "prior_session_volume": 36484889,
-      "catalyst": "Nov 30 PR Newswire release: ETH holdings reached 6.09M tokens, with total crypto + cash & marketable securities of $10.9B as of Nov 29 -- DOWN from $14.3B on Nov 9 on mark-to-market, despite the token count rising. Gap is mostly ETH beta.",
-      "headlines": [
-        "Bitmine Immersion Technologies (BMNR) Announces ETH Holdings Reach 6.09 Million Tokens, and Total Crypto and Total Cash & Marketable Securities Holdings of $10.9 Billion (PR Newswire, 2026-11-30)",
-        "BMNR holds 6.08 million ETH, nearly 5% of supply, with staking revenue potential of up to $400 million on a crypto rebound (M1)",
-        "BitMine discloses $180 million stake in Beast Industries (company X feed)"
-      ],
-      "catalyst_detail": "Contrary to the 08:09 ET scan's read of 'no company-specific news', BitMine did issue a Nov 30 PR Newswire release -- but it is a routine recurring treasury update, and the headline number moved the wrong way. ETH holdings rose marginally to 6.09M tokens (from 6.07M on Nov 9, roughly 5% of total ETH supply), while total crypto plus cash and marketable securities FELL to $10.9B as of Nov 29 from $14.3B on Nov 9. That is a 24% decline driven by mark-to-market on the crypto drawdown, not by selling. The release also references a $180M stake in Beast Industries. Live crypto this morning: ETH $1,695.51 and BTC $60,430 -- both LOWER than the $1,713/$61,015 recorded at the 08:09 scan.",
-      "why": "Leveraged crypto beta plus a disclosure that quantifies it. BMNR is marked to its ETH stack, so ETH moves transmit amplified into the equity and the preferred stack adds structural leverage on top. The Nov 30 release is not a new thesis -- it restates the same ETH exposure and confirms the mark fell with the token price, which is mechanically what a treasury proxy does. The trade is therefore a view on ETH, not on BitMine.",
-      "impact": "Reads as a one-day risk-on spike already mean-reverting. The gap is compressing in step with crypto: BMNR printed +7.72% at 08:09 and +6.09% now, while ETH slipped from $1,713 to $1,695.51 and BTC from $61,015 to $60,430 over the same hour. ETH at $1,695 and BTC at $60.4K are bouncing inside a drawdown, not breaking out, and BMNR at $14.28 remains below its Nov 20 open of $14.99 -- the gap does not even reclaim recent range. Relative volume on the daily feed is 0.73x, i.e. BELOW average, so there is no accumulation signature. Sector read-through is to the crypto-proxy sleeve generally, and the $14.3B-to-$10.9B mark is a reminder the NAV shrinks faster than the share price on the way down.",
-      "horizon": "SHORT_TERM",
-      "horizon_reasoning": "The only catalyst is a routine treasury restatement whose headline figure fell 24%; the move is ETH beta that fades with ETH, and late-cycle tightening is not the rotation phase for leveraged crypto proxies.",
-      "opportunity_cost": "Nothing displaced on capacity -- 6 slots free, 0/3 weekly trades used -- but it should not consume one of three weekly trades while BE holds an actual event. The Nov 30 PR is a recurring disclosure rather than a directional catalyst, so Confluence is weak at best. ATR(14) is $1.43 = 10.6% of price; the mandated 10% trailing stop at $12.85 is a full 1.00 ATR away and sits below Monday's $13.46 close, and 2:1 R:R needs $17.14, a 20% advance predicated entirely on an unbroken ETH bounce that is already rolling over this hour. It also correlates hard with BLSH and the wider crypto sleeve, so the corr-gate compounds the objection against holding both. Research only."
+      "symbol": "NBIS",
+      "price": 104.43,
+      "gap_pct": 9.55,
+      "premarket_volume": 5459542,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "Dec 1 PR: Nebius opened enterprise AI-cloud buying through channel partners (CDW, World Wide Technology, AIXIA, TD SYNNEX, Ethos); a global investment firm took multiyear NVIDIA HGX B300 capacity via CDW/TD SYNNEX.",
+      "headlines": [],
+      "catalyst_detail": "Nebius announced Dec 1 that enterprises can now buy its AI Cloud through channel partners including CDW, World Wide Technology, AIXIA, TD SYNNEX and Ethos. The release cites a global investment firm securing NVIDIA HGX B300 capacity under a multiyear agreement via CDW and TD SYNNEX, and a robotics model developer contracting compute and storage through World Wide Technology. Management also appears at the BofA 2026 Credit Conference today at 8:50am ET and UBS Global Technology and AI tomorrow. This lands against a damaged tape: NBIS fell 16.84% on the Nov 12 Q3 print despite revenue +571% y/y to $980.8M, and trimmed 2026 revenue guidance to $3.0-3.2B as third-party data-centre capacity slipped into 2027.",
+      "why": "Channel distribution attacks the specific bear case from the Q3 selloff \u2014 that Nebius can raise capital and build capacity but cannot sell it fast enough. Named reseller agreements plus a multiyear B300 commitment are evidence of a demand path that does not depend on its own direct sales force, and a credit-conference appearance the same morning gives the funding side of the story an airing too.",
+      "impact": "Mixed. 7.2M shares by 10:17 against an 864k 20-day average is genuine 8x participation, and the catalyst is a company release rather than a rumour, which argues the move has legs. Against that, NBIS at ~$105 is below its 20-day SMA ($115.60) and far below its 50-day ($168.99), having round-tripped from a $255 60-day high to a $75.66 low \u2014 a bounce off a washed-out base, not a trend resumption. Read-through to the AI-infrastructure complex is live: CRWV +5.7% on 11.9M shares.",
+      "horizon": "LONG_TERM",
+      "horizon_reasoning": "Reseller agreements and a multiyear GPU capacity commitment are structural revenue-channel changes rather than a headline, and they address the exact guidance problem that broke the stock \u2014 but the Technology-sector tilt only fits the rotation table's early-cycle row, and the tape is not early-cycle.",
+      "opportunity_cost": "Nothing to displace with the book flat; the cost is a trade slot plus accepting the worst risk geometry on the list. ATR(14) is $16.48, i.e. 17.3% of price, so the strategy's 10% trailing stop ($94.60) sits well inside one average day's range and would be hit by noise rather than by a thesis break. ATR sizing permits 60 shares (~$6.3k, 6.3% of equity). Of today's names this has the best claim to a durable catalyst, so if any gapper earns a later /trade look it is this one \u2014 but it needs a volatility contraction or a wider stop regime before 2:1 is honestly achievable, and it would be competing against BE for the same 'AI power/infra' sector exposure."
     },
     {
       "rank": 3,
-      "symbol": "BLSH",
-      "price": 19.79,
-      "gap_pct": 5.55,
-      "premarket_volume": null,
-      "prior_session_volume": 1494553,
-      "catalyst": "No same-day news. Crypto-exchange beta; the last real catalyst is two weeks stale -- Nov 18-21 Q3 print (net income $576.3M on digital-asset gains) plus a board-approved $300M buyback, and a StoneX Buy initiation at a $42 target.",
-      "headlines": [
-        "Bullish Posts $576.3 Million Q3 Profit on Crypto Gains, Authorizes $300 Million Buyback (Understand Stock, 2026-11-25)",
-        "Bullish and CoinShares book Q3 gains on crypto prices; board approved buybacks of up to $300 million (Zoomex, 2026-11-25)",
-        "Bullish shares closed sharply higher as investors weighed StoneX's Buy initiation with a $42 price target (Perplexity Finance, 2026-11-27)"
-      ],
-      "catalyst_detail": "No fresh company news today. The standing catalysts are now two weeks old: Bullish reported Q3 net income of $576.3M driven by digital-asset marks, and its board authorized a buyback of up to $300M, framed as a confidence signal while it keeps investing in growth and its tokenization strategy. StoneX separately initiated coverage at Buy with a $42 price target in late November. Today's gap is crypto-exchange beta with no new increment of information, and it is the only one of today's three gappers that did not move at all between scans -- +5.33% at 08:09 versus +5.55% now, essentially flat while BE and BMNR both faded.",
-      "why": "Exchange economics are volume-linked, so the market prices BLSH off crypto risk appetite: a risk-on crypto session lifts expected trading volume and therefore fee revenue, mechanically. It sits in the same sleeve as BMNR and the wider crypto complex, and with ETH and BTC both slipping this hour the premise under the gap is weakening rather than strengthening.",
-      "impact": "Most likely a headline-free spike resting on very little liquidity. Monday's volume was only 1.49M shares, roughly 1/24th of BMNR's and 1/18th of BE's, and relative volume on the daily feed is 0.42x -- the thinnest tape of the three by a wide margin and the easiest to fade. The stock is bouncing off 52-week lows rather than breaking out, and the pending Equiniti acquisition is a known, unchanged item. The flat gap between scans is not strength so much as absence of a two-way market: thin names do not reprice premarket because nobody is trading them.",
+      "symbol": "BW",
+      "price": 4.72,
+      "gap_pct": 8.76,
+      "premarket_volume": 791664,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No company news since the Nov 9 Q3 print (rev +109% to $290.8M, bookings +112% to $228M); today's move reads as sympathy to the BE data-center-power bid.",
+      "headlines": [],
+      "catalyst_detail": "No Babcock & Wilcox news has crossed since the Nov 9 Q3 report, which showed revenue +109% y/y to $290.8M and bookings +112% to $228M. The stock's standing data-centre connection is the Aug 11 agreement with Siemens Energy for 20 steam turbines for data-centre power generation, plus a $130M air-quality-control award (Sep 10) and support for TerraSpark's 1.6 GW West Virginia coal plant (Jun 8). Today's +8.7% therefore has no dated trigger of its own and coincides exactly with BE's second-day surge.",
+      "why": "Pure sympathy mechanics. BE's SpaceX permit story marks up the whole 'power equipment for AI data centres' basket, and BW is the cheapest, smallest, highest-beta way to express it at $4.72 with a ~$300k/day average share volume. Nothing changed at the company today.",
+      "impact": "Reads as a one-day headline spike with elevated but unremarkable participation: 890k shares by 10:17 versus a 304k 20-day average is ~3x, far short of BE's 27x. A sympathy move on a borrowed catalyst in a name that is above its 20-day SMA ($4.09) but below its 50-day ($4.82) and roughly 41% off its $8.03 60-day high typically mean-reverts once the leader stops going up. The sector read-through runs the wrong way here: BW is the derivative, not the driver.",
       "horizon": "SHORT_TERM",
-      "horizon_reasoning": "No fresh trigger -- a stale earnings print and a stale buyback authorization plus crypto beta, with the stock near 52-week lows instead of in an uptrend.",
-      "opportunity_cost": "Nothing displaced on capacity, but it is the weakest of today's three and would waste a weekly trade slot BE has a better claim on. It fails Confluence outright (no same-day catalyst), and the 1.49M-share tape makes a 10% GTC trailing stop genuinely unreliable to fill -- the stop becomes a market order into no bid. ATR(14) is $1.82 = 9.7% of price; a 10% stop at $17.81 is 1.09 ATR away and 2:1 R:R needs $23.75, which is ABOVE the stock's entire November range, so the 2:1 minimum is not credibly reachable at any sane stop distance. It also correlates with BMNR and the crypto sleeve, compounding the corr-gate objection. Research only."
+      "horizon_reasoning": "A move with no company-specific cause has nothing to sustain it beyond the leader's momentum, and the underlying order book last updated three weeks ago.",
+      "opportunity_cost": "The honest cost is the trade slot and the sector concentration \u2014 BE, BW and OKLO are three expressions of one bet, so taking BW after BE would double down on a single unconfirmed permit filing rather than diversify, and TRADING-STRATEGY's exit-a-sector-after-2-failed-trades rule would retire all three at once. ATR(14) is $0.542 (12.5% of price), so the 10% trail at $4.25 again sits inside one day's range. ATR sizing allows ~1,845 shares (~$8.7k, 8.7% of equity). Ranks below both BE and NBIS on catalyst quality while carrying the same broken-trend geometry, so it fails the Confluence rule on its own merits."
+    },
+    {
+      "rank": 4,
+      "symbol": "BMNR",
+      "price": 14.42,
+      "gap_pct": 7.13,
+      "premarket_volume": 6080640,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No fresh company news; ETH-treasury proxy. ETH is only +1.34% today ($1,663.43 -> $1,685.69), so the +7% move is ~5x the underlying's beta.",
+      "headlines": [],
+      "catalyst_detail": "No company news today. BitMine Immersion is an ETH-treasury vehicle, and its Nov 30 release put holdings at 6.09M ETH with total crypto plus cash of $10.9B, down from $14.3B on Nov 9 \u2014 a mark-to-market decline, not a sale. A $0.01/share dividend was declared Nov 26 (payable Dec 29). Today ETH is $1,685.69 against a $1,663.43 Nov 30 close, up 1.34%, with BTC +1.43% to $60,386.",
+      "why": "BMNR trades as a levered ETH proxy, so a modest crypto bid gets amplified by the market's willingness to pay a premium to NAV. At +7.1% on a +1.3% move in the underlying asset the multiplier is roughly 5x, which is premium expansion on risk-on sentiment rather than any change in asset value.",
+      "impact": "This is the clearest mean-reversion candidate in the top five. The move is five times what the underlying justifies, 7.2M shares by 10:17 against a 1.45M 20-day average is real but crypto proxies routinely churn that, and the stock sits below both its 20-day ($16.77) and 50-day ($21.37) SMAs, barely off a $11.73 60-day low versus a $28.85 high. The $3.4B treasury markdown in three weeks is the fundamental direction of travel, and premium-to-NAV is the first thing to compress if ETH stalls. Read-through: BLSH +5.8% on the same crypto-beta bid.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The driver is a 1.3% move in ETH geared into a 7% equity move; there is no company development, and the treasury mark is falling, so the premium is the whole trade.",
+      "opportunity_cost": "Taking this spends a weekly trade slot to buy ETH exposure at roughly 5x beta and a NAV premium, when the account could hold spot crypto risk far more cheaply \u2014 the displaced alternative is simply not paying the premium. ATR(14) is $1.382 (10.3%), so the 10% trail at $12.91 is about one average day's range and offers no protection. ATR sizing gives ~723 shares (~$10.4k, 10.4% of equity). A 2:1 target off a $12.91 stop needs ~$17.20, which is above the 20-day SMA and would require ETH to break out, not drift \u2014 so no, it does not clear 2:1 on today's setup."
+    },
+    {
+      "rank": 5,
+      "symbol": "UMAC",
+      "price": 10.69,
+      "gap_pct": 7.11,
+      "premarket_volume": 409477,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No operational news. Calendar-driven: Investor Day Dec 3 at the Orlando HQ (webcast 5:30pm ET) plus a Dec 1 RedChip 'Mission Critical' conference listing for Dec 9-10.",
+      "headlines": [],
+      "catalyst_detail": "No operational news. The move is calendar-driven: Unusual Machines holds its 2026 Investor Day on Dec 3 at its Orlando headquarters (webcast 5:30pm ET), and a Dec 1 RedChip release lists it among presenters at a 'Mission Critical' virtual investor conference on Dec 9-10. Fundamentals are thin \u2014 the Nov 5 Q3 shareholder letter reported about $13.9M revenue against a roughly $25.0M net loss ($0.50/share) \u2014 though the Oct 22 $16.9M Powerus purchase order and the Oct 19 Upgrade Energy (DroneNX) acquisition are real order-book items.",
+      "why": "A small float plus an imminent, promoted investor event draws anticipatory retail buying \u2014 the classic run-up-into-the-catalyst pattern. RedChip is an investor-relations promoter, so the Dec 1 listing is itself a marketing event, which is why it coincides with the move.",
+      "impact": "Least sustainable of the five and the thinnest. 478k shares by 10:17 against a 126k 20-day average looks like 3.8x, but the absolute base is roughly $1.3M of daily dollar volume, so a handful of orders moves the price and the print flatters the demand. UMAC is below both its 20-day ($11.12) and 50-day ($16.52) SMAs and 59% off a $26.12 60-day high. Run-ups into promoted investor days characteristically peak before or on the event and sell the news \u2014 here Dec 3, two sessions out. No sector read-through; peers are not moving.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The catalyst is a dated promotional event, and the expected path is a fade on or just after Dec 3 rather than any durable re-rating of a company losing $25M a quarter on $13.9M of revenue.",
+      "opportunity_cost": "This would spend one of three weekly trade slots on the weakest fundamentals and thinnest liquidity on the list, immediately ahead of a binary event \u2014 strictly dominated by NBIS, which has an actual signed-channel catalyst, and even by BE's better participation. ATR(14) is $1.00 (10.0% of price), making the 10% trail at $9.62 exactly one average day's range, which is a coin-flip stop. ATR sizing gives ~1,000 shares (~$10.7k), and while that clears the 20% cap it is roughly 8 days of average volume, so exiting into a post-event fade would move the market against the position. Fails 2:1 at any stop that is not immediately triggered."
+    },
+    {
+      "rank": 6,
+      "symbol": "QBTS",
+      "price": 8.665,
+      "gap_pct": 6.71,
+      "premarket_volume": 3794233,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No ticker-specific catalyst found; broad quantum-complex bounce after a weak November (sector was under pressure on tariff/tech-risk headlines).",
+      "headlines": [],
+      "deep_dive": "quick-scan only (outside top-5 deep-dive cap)"
+    },
+    {
+      "rank": 7,
+      "symbol": "OKLO",
+      "price": 22.9852,
+      "gap_pct": 6.22,
+      "premarket_volume": 1030928,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No ticker-specific catalyst found; SMR/nuclear-power sympathy to the AI-power bid. Closed -4.75% at $19.85 Nov 27 before Monday's +3.79% to $21.64.",
+      "headlines": [],
+      "deep_dive": "quick-scan only (outside top-5 deep-dive cap)"
+    },
+    {
+      "rank": 8,
+      "symbol": "RGTI",
+      "price": 9.455,
+      "gap_pct": 6.12,
+      "premarket_volume": 3447162,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No ticker-specific catalyst found; moves in lockstep with QBTS (~93% correlation per Tickeron) on the same quantum bounce.",
+      "headlines": [],
+      "deep_dive": "quick-scan only (outside top-5 deep-dive cap)"
+    },
+    {
+      "rank": 9,
+      "symbol": "ASTS",
+      "price": 30.2686,
+      "gap_pct": 5.87,
+      "premarket_volume": 2663494,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No ticker-specific catalyst found; space-complex bounce after a brutal stretch (-22% in the Nov 16-20 week). Securities-fraud suit lead-plaintiff deadline was Nov 12.",
+      "headlines": [],
+      "deep_dive": "quick-scan only (outside top-5 deep-dive cap)"
+    },
+    {
+      "rank": 10,
+      "symbol": "RDW",
+      "price": 7.11,
+      "gap_pct": 5.65,
+      "premarket_volume": 1654769,
+      "volume_note": "total session volume at 10:09 ET (market open; not premarket)",
+      "catalyst": "No ticker-specific catalyst found; space-infrastructure sympathy with ASTS/RKLB after a -16% week in mid-November.",
+      "headlines": [],
+      "deep_dive": "quick-scan only (outside top-5 deep-dive cap)"
     }
   ]
 }
