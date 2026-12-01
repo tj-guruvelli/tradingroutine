@@ -27395,3 +27395,97 @@ first, since this scan's prices are 15-min delayed.**
 was discarded. Sources used: Barchart, Seeking Alpha, Simply Wall St, Data Center
 Dynamics, GuruFocus, Kalkine Media, Aped, TickerUniverse. `benzinga.com/quote/BE`
 fallback returned **HTTP 403** (unusable this run).
+
+### Gappers (auto-scan 08:09 ET, cloud)
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 210.31 | +9.30% | 26.9M | **Catalyst now IDENTIFIED** (07:10 run logged it as a gap): Bloomberg Nov 30 via Reuters — ~4.3 GW onsite fuel-cell power for a SpaceX computing facility at Starbase TX, sourced from a Nov 13 TCEQ air-permit filing. Unconfirmed by either company. |
+| 2 | BMNR | 14.50 | +7.72% | 36.5M | No company news. ETH-treasury proxy on ETH +3.01% ($1,663.42 → $1,713.43). Last filing Nov 9: 6.07M ETH, $14.3B crypto+cash. |
+| 3 | BLSH | 19.75 | +5.33% | 1.5M | No same-day news. Crypto-exchange beta; last real catalyst 9 sessions stale (Nov 18 Q3: adj rev $84.4M, adj EBITDA $35.6M, pending Equiniti deal). |
+
+**Scan mechanics.** `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`, feed
+`delayed_sip` (**15-min delayed — market-open//trade MUST re-quote before acting**).
+4 raw hits ≥5%; **RCAT ($2.48, +6.90%) dropped by the price ≥ $3.00 filter.** 3 survivors.
+**Deep-dive cap is 5 — only 3 tickers qualified, so all 3 got the full deep dive and no
+ticker is quick-scan-only; the cap never bound.** Alpaca's snapshot has **no
+premarket-volume field**, so that filter was skipped and the JSON carries
+`premarket_volume: null` (not fabricated); the Vol column is the prior completed
+session's consolidated volume.
+
+**Delta vs the 07:10 ET run.** Two changes, one of them material:
+1. **BE's catalyst is no longer unknown.** The 07:10 entry logged "no confirmed
+   Nov-30-specific release found (logged as gap)". It exists: Bloomberg reported it
+   Nov 30, relayed by Reuters, sourced from a **Texas Commission on Environmental
+   Quality air-quality permit application filed Nov 13** for ~4.3 GW at SpaceX's
+   Starbase site, reportedly to train an AI model for the "Starmind" orbital
+   data-center network. **A permit application is not a purchase order** — no price,
+   no schedule, no terms, and Reuters got no comment from either company.
+2. **NBIS fell out of the ≥5% set** (now **$99.37, +4.24%**) — quick-scan only last
+   run, below threshold this run. No new news; it simply cooled.
+
+**Sector read-through — two separate risk-on sleeves, not three stock stories.**
+
+| Sleeve | Members (premarket gap) |
+|---|---|
+| AI power / fuel cell | **BE +9.30%**, FCEL +8.13%, PLUG +3.67%, GEV +3.00%, VST +2.47%, CEG +2.11%, TLN +2.04%, BWXT +1.49% |
+| Crypto proxies | MSTR +8.95%, COIN +7.79%, **BMNR +7.72%**, CIFR +6.17%, IREN +5.17%, **BLSH +5.33%** |
+| AI compute | NVDA +4.20%, NBIS +4.24%, OKLO +3.94%, SMCI +3.86%, CRWV +2.59%, PLTR +1.74% |
+| Underlying | BTC $59,536 → **$61,015** (+2.48%), ETH $1,663.42 → **$1,713.43** (+3.01%) |
+| Index / sector | QQQ +0.94%, SPY +0.59%, XLE +1.17% |
+
+Index-level gap is modest (SPY +0.59%) while the high-beta sleeves run 5-9%, so this is
+concentrated sleeve strength, not broad tape strength. **BE is the only one of the three
+with a company-specific event**; BMNR and BLSH are both expressions of a 2.5-3% crypto
+bounce *inside a drawdown* — BMNR at $14.50 is still below its Nov 20 open of $14.99.
+
+**Account state:** $100,000 equity / $100,000 cash, **0 open positions**, 6 slots free,
+0/3 weekly trades used, $20,000 cap per position. **No holding is displaced by any of
+these** — the binding constraint is the R:R gate, not capacity. All three carry ATR(14)
+≈ 9-10% of price, which means **the mandated 10% trailing stop sits at roughly 1 ATR —
+one normal session's range stops the trade out.** That, not conviction, is the reason
+none of the three is actionable this morning.
+
+#### Deep dive: BE $210.31 +9.30%
+- Catalyst: Bloomberg reported Nov 30 (relayed by Reuters) that Bloom is slated to supply ~4.3 GW (4,300 MW) of onsite generating capacity to a SpaceX computing facility at Starbase, Texas, reportedly to train an AI model for SpaceX's planned "Starmind" orbital data-center network. Sourced from a TCEQ air-quality permit application filed Nov 13, not a company announcement. No contract price, delivery schedule or payment terms disclosed; Reuters said neither company responded to comment requests. BE closed +18.03% Mon at $192.42 (from $163.02 Nov 27) with most of the gain in the final hour, then printed $207.80 after hours.
+- Why: 4.3 GW would be several times Bloom's entire installed base, so the tape is re-rating the revenue base rather than trading a headline. Mechanism is a scarcity bid on behind-the-meter power for AI data centers — grid interconnect queues run multi-year, fuel cells ship in months, so a hyperscale-sized onsite order validates the whole thesis. Peers confirm: FCEL +8.1%, PLUG +3.7%, GEV +3.0%, VST +2.5%, CEG +2.1%.
+- Impact: Two-session cumulative +28% ($163.02 → $210.31) on 26.9M shares Monday, well above normal turnover — real institutional repositioning, not a thin premarket print. Sustainability hinges entirely on confirmation: the only primary document is a permit application. Standing targets ($230 BMO, $335 MS, $350 UBS) all predate the report. Read-through is broad and same-direction, but BE is now the high-beta expression of a crowded AI-power trade that was −14.3% on the month into last week.
+- Horizon: LONG_TERM, a 4.3 GW order is a multi-year revenue reset rather than a headline — but it is a *reported* order, so the long-term case is contingent on Bloom or SpaceX confirming terms. Note BE sits in Industrials (XLI +6.2% YTD, −1.9% 1-mo), not the late-cycle-favored Energy/Materials/Financials, so sector-rotation alignment is partial.
+- Opportunity cost: Nothing displaced — 6 slots free, 0/3 weekly trades used; the binding constraints are R:R and entry quality. ATR(14) $20.52 = **9.8% of price**, so the 10% trailing stop sits at ~1 ATR and one normal session's range stops it out. A 1-ATR stop near $190 needs ~$251 for 2:1 — reachable against UBS $350 / MS $335, **not** against BMO $230. Real cost is paying up after a +28% two-day run on an unconfirmed contract: the same $20,000 slot bought on a confirmed-order pullback toward $190 carries half the stop risk. Research only; the gate is confirmation of terms.
+
+#### Deep dive: BMNR $14.50 +7.72%
+- Catalyst: No dated Dec 1 release and nothing on the company's own news page beyond routine treasury updates. BitMine is a Tom Lee-chaired ETH treasury vehicle holding ~6.07M ETH (~5% of supply) against $14.3B total crypto + cash and marketable securities, last disclosed Nov 9. Capital structure carries a 9.50% Series A perpetual preferred (BMNP, NYSE-listed) — an expensive standing claim on the treasury. Prior sessions also reported a $0.01/sh dividend payable Dec 29 and a pause in ETH buying. Today's move tracks ETH $1,663.42 → $1,713.43 (+3.01%).
+- Why: Pure leveraged crypto beta, not a company event. BMNR is marked to its ETH stack, so a 3% ETH move transmits amplified into the equity; the preferred stack adds structural leverage. Peers: MSTR +8.95%, COIN +7.79%, CIFR +6.17%, IREN +5.17% — the sleeve is running 2-3× the underlying.
+- Impact: Reads as a one-day risk-on spike likely to mean-revert with crypto. BTC $61,015 and ETH $1,713 are bouncing *inside* a drawdown, not breaking out, and BMNR at $14.50 is **still below its Nov 20 open of $14.99** — the gap does not even reclaim recent range. Monday volume 36.5M is normal for the name, so no volume signature of new accumulation. With no company catalyst there is no independent support if ETH gives the move back.
+- Horizon: SHORT_TERM, no company-specific trigger — the position is an ETH proxy whose only thesis is an overnight 3% crypto bounce inside a downtrend.
+- Opportunity cost: Nothing displaced — 6 slots free, 0/3 weekly trades used. Fails the Confluence rule outright (no documented catalyst), so it should not consume one of three weekly trades while BE has an actual event. ATR(14) $1.37 = 9.5% of price; a 1-ATR stop at ~$13.13 is *below* Monday's $13.46 close, and 2:1 needs $17.24 — a 19% advance resting on an unbroken ETH bounce. It also correlates hard with the whole crypto sleeve, so the corr-gate would block it the moment any crypto proxy were held. Research only.
+
+#### Deep dive: BLSH $19.75 +5.33%
+- Catalyst: Nothing dated Dec 1. Last company event is the Nov 18 Q3 print — adjusted revenue $84.4M, adjusted EBITDA $35.6M, net income $576.3M, digital asset sales $32.1B, plus commentary on the pending Equiniti acquisition (announced May 2026) that would put Bullish in front of thousands of issuers for equity tokenization. That was 9 sessions ago and the stock has since traded down toward 52-week lows near $20.36 mid-November, so the earnings catalyst was absorbed and rejected. Today's gap is tape-driven: BTC +2.48%, ETH +3.01%.
+- Why: Exchange economics are volume-linked, so the market prices BLSH off crypto risk appetite — a risk-on crypto session mechanically lifts expected trading volume and fee revenue. Same sleeve as COIN (+7.79%) and MSTR (+8.95%), and BLSH is the **laggard** of that group today, itself a tell about relative demand.
+- Impact: Most likely a one-day headline-free spike. Monday volume was only 1.5M shares — by far the thinnest of today's three gappers, roughly 1/20th of BMNR's — so the gap rests on little liquidity and is the easiest of the three to fade. The stock is bouncing off 52-week lows, not breaking out, and Equiniti is a pending close with no new increment of news. Sector read-through is real but BLSH is a follower in it, not a leader.
+- Horizon: SHORT_TERM, no fresh trigger — a stale earnings print plus crypto beta, with the stock near 52-week lows rather than in an uptrend.
+- Opportunity cost: Nothing displaced on capacity, but it is the weakest of today's three and would waste a weekly trade slot BE has a better claim on. Fails Confluence (no same-day catalyst), and the thin 1.5M-share tape makes a 10% GTC trailing stop unreliable to fill. ATR(14) $1.80 = 9.1%; a 1-ATR stop near $17.95 needs $23.35 for 2:1, which is **above the stock's entire November range** — the 2:1 minimum is not credibly reachable at a sane stop. Correlated with BMNR and the crypto sleeve, so the corr-gate compounds the objection. Research only.
+
+**No orders placed** — this routine is research-only (STEP 8). Execution is gated to
+market-open//trade, which must re-quote off the 15-min-delayed feed first.
+
+**Tooling notes.** `mcp__Apify__apify--rag-web-browser` **still does not exist** (11th
+consecutive run) — the live tool is `apify--web-search`; `routines/gappers-cloud.md`
+STEP 2/3 names a tool this session type has never had. 8 Apify calls: 5 returned, **3
+timed out at the 60s MCP ceiling** (retried; `dateFrom` filtering returned 0 results on
+every query, so it was dropped). The BE detail came from a native `WebFetch` of
+indmoney.com after Apify timed out twice on that query. `mcp__tradingview-data__*` not
+registered; ATR(14) from `scripts/size.mjs` (local Alpaca daily bars).
+**Yahoo block: clean.** All queries carried the three `-site:` exclusions plus
+`blockedDomains`; zero finance.yahoo.com URLs appeared in any result set, so nothing was
+discarded. Sources used: Bloomberg/Reuters (via INDmoney), MarketWatch, CNBC, Robinhood,
+StreetInsider, SEC EDGAR, investors.bullish.com, GlobeNewswire, Investing.com, Tickeron.
+**Notification.** Telegram **delivered in 3 parts** (message_id 485/486/487). The
+single full-detail message was **~4.8 KB and Telegram rejected it with HTTP 400 — the
+Bot API `sendMessage` hard limit is 4096 characters.** `scripts/telegram.sh` does not
+chunk, so it fell through to ClickUp, which **also returned HTTP 400** (same outage
+logged in today's pre-market entry). Fix applied this run: split the message at
+deep-dive boundaries and send sequentially with `[1/3]`-style headers. **Any routine
+sending a full deep-dive breakdown needs this split** — `scripts/telegram.sh` should
+grow a 4000-char chunker so the fallback chain isn't triggered by length alone.
