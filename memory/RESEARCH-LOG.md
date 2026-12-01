@@ -27311,3 +27311,8 @@ still unresolved.
 - (j) `/v2/account` returns **no `daytrade_count` and no `pattern_day_trader` field** —
   the routine's required "daytrade count" snapshot field cannot be read from the API.
   Logged as 0 by inference (zero trades ever placed), not by measurement.
+- (f, re-confirmed) **`scripts/clickup.sh` still returns HTTP 400** (`curl: (22)`) — the
+  channel `routines/pre-market.md` STEP 5 designates as *the* notification channel is
+  down for a 2nd consecutive run. This run's alert went out via `scripts/telegram.sh`
+  (message_id 482, 1 part, 523 chars — under the 4096 cap). The routine should name
+  Telegram as primary and ClickUp as fallback, matching CLAUDE.md.
