@@ -27695,3 +27695,14 @@ APT     B      Momentum confluence   daily swing   px $5.75, ADX 33.7, EMA9 $5.9
 ```
 
 No grade-A hits — stayed quiet per rule (0 grade-A hits = no Telegram alert).
+
+### Setup Scan (17:32 ET, cloud)
+Setup A unreachable this run (17:32 ET, outside 10:00-15:30 ET window) — grade A
+could not evaluate. 60 symbols scanned, 1 hit, 0 errors.
+
+```
+TICKER  GRADE  SETUP(S)              TIMEFRAME     TRIGGER
+APT     B      Momentum confluence   daily swing   px $6.15, ADX 33.7, EMA9 $5.94 > EMA21 $5.89, RSI 53.2
+```
+
+No grade-A hits — stayed quiet per rule (0 grade-A hits = no Telegram alert).
