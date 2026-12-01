@@ -27489,3 +27489,82 @@ logged in today's pre-market entry). Fix applied this run: split the message at
 deep-dive boundaries and send sequentially with `[1/3]`-style headers. **Any routine
 sending a full deep-dive breakdown needs this split** — `scripts/telegram.sh` should
 grow a 4000-char chunker so the fallback chain isn't triggered by length alone.
+
+### Gappers (auto-scan 09:17 ET, cloud)
+
+Third of four scheduled runs today (08:00/09:00/10:00/11:00 ET slots; this is the
+09:00 slot, fired 09:17 ET with platform jitter). Universe: full watchlist via
+`GAP_THRESHOLD=5.0 bash scripts/gappers-alpaca.sh watchlist`, 60 tickers.
+**3 hits** after filters. **Deep-dive cap is 5 and only 3 names qualified, so all 3
+got the full deep dive — there are no quick-scan-only ranks 6-10 this run.**
+
+Filter drops: **DPRO** (+6.14%, $2.94) and **NIO** (−5.54%, $2.73) both cleared the
+5% gap test but failed the **$3.00 minimum price** floor. `premarket_volume` is not
+populated by the wrapper, so the 50k volume test could not be applied; the Vol column
+below is **prior-session** volume, not premarket.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 204.85 | +6.46 | 26,852,320 | Bloomberg: SpaceX to use Bloom fuel cells for ~4.3 GW at a $24B Starbase compute site — from a Nov 13 TCEQ permit, **still unconfirmed by either company 24h on** |
+| 2 | BMNR | 14.28 | +6.09 | 36,484,889 | Nov 30 PR: ETH holdings 6.09M tokens, total crypto+cash **$10.9B, down from $14.3B on Nov 9** (mark-to-market); gap is mostly ETH beta |
+| 3 | BLSH | 19.79 | +5.55 | 1,494,553 | No same-day news; stale Nov 18–21 Q3 ($576.3M NI) + $300M buyback + StoneX Buy $42 PT |
+
+**Headline finding this run: all three gaps are decaying into the open.** Versus the
+08:09 ET scan — BE **$210.31 (+9.3%) → $204.85 (+6.46%)**, giving back $5.46 and
+2.8pp of gap in about an hour; BMNR **+7.72% → +6.09%**; BLSH **+5.33% → +5.55%**
+(flat, but on the thinnest tape of the three). Crypto faded in step: **ETH
+$1,713 → $1,695.51, BTC $61,015 → $60,430** (Alpaca 1H bars). Tape modestly green:
+SPY $736.08 (+0.54% vs Mon $732.13), QQQ $661.22 (+0.48%).
+
+**Correction to the 08:09 entry:** it recorded BMNR as having "no company-specific
+news." BitMine **did** issue a Nov 30 PR Newswire release — but it is a routine
+recurring treasury update and the headline total **fell 24%** ($14.3B → $10.9B) on
+marks while the token count rose 6.07M → 6.09M. Catalyst present, direction unhelpful.
+
+**BE sector read-through is real and broad** — the behind-the-meter AI-power theme is
+being bought across the watchlist, not just in BE: OKLO +3.05%, NBIS +3.29%,
+AMPX +2.56%, BW +2.53%.
+
+#### Deep dive: BE $204.85 +6.46%
+- Catalyst: Bloomberg reported Nov 30 that SpaceX plans to use Bloom solid-oxide fuel cells for ~4.3 GW of onsite generation at a **$24B** super-compute facility at Starbase, TX. The sole primary document is still an **air-quality permit application filed with the TCEQ on Nov 13** — not an announcement, purchase order or 8-K. A full session and an overnight have now passed with **no confirmation from either company**; every outlet carrying it (Reuters, MarketWatch, CNBC, Seeking Alpha, MLQ.ai, INDmoney) chains back to the one Bloomberg piece, and Reuters reported both firms declined comment. No contract value, schedule or terms are public. BE closed +18.03% Monday at $192.42 (from $163.02 on Nov 27).
+- Why: A 4.3 GW award would be several multiples of Bloom's entire installed base, so the tape is re-rating the revenue base, not trading a headline. Mechanism is a scarcity bid on behind-the-meter power for AI compute — grid interconnect queues run multi-year while fuel cells ship in months, so a hyperscaler needing power now must pay for onsite generation.
+- Impact: Genuine institutional repositioning, **but decaying**. Monday's 26.9M shares was well above normal turnover and the daily feed shows **1.29x relative volume — the only one of today's three above its own average**. Sustainability hinges entirely on confirmation, and a permit application is not a purchase order. The asymmetry is poor: standing targets ($230 BMO, $335 MS, $350 UBS) all **predate** the report, so the good news is in the price while a denial is not.
+- Horizon: **LONG_TERM**, conditional — if real, a 4.3 GW onsite-power award is a structural reset of the revenue base aligned with the AI-power theme, not a fade; but the label rests on confirmation that does not yet exist.
+- Opportunity cost: 0 positions and 0/3 weekly trades used, so nothing is displaced on capacity — the binding constraints are R:R and entry quality. ATR(14) **$21.31 = 11.0% of price**, so the mandated 10% trailing stop sits at **$184.37, only 0.96 ATR away** — one normal session's range stops it out. At that stop 2:1 needs **$245.81**: reachable against MS/UBS $335–350, **not** against BMO's $230. The sharper objection is timing — the gap is fading, so a 09:30 entry buys a decaying premarket print, and **ISM Manufacturing PMI + JOLTS land 10:00 ET, 30 min after the open**, in a tape priced for three Fed hikes through March. That is adverse selection against a sub-1-ATR stop. BE has much the best claim on a weekly slot of today's three, but the entry is worth **waiting for confirmation or a pullback, not chasing**. Research only.
+
+#### Deep dive: BMNR $14.28 +6.09%
+- Catalyst: BitMine issued a **Nov 30 PR Newswire** release — a routine recurring treasury update whose headline number moved the wrong way. ETH holdings rose marginally to **6.09M tokens** (from 6.07M on Nov 9, ~5% of total ETH supply), while total crypto plus cash and marketable securities **fell to $10.9B as of Nov 29 from $14.3B on Nov 9** — a 24% decline driven by mark-to-market on the crypto drawdown, not by selling. The release also references a $180M stake in Beast Industries. Live crypto: ETH $1,695.51, BTC $60,430, both **below** the 08:09 scan's $1,713/$61,015.
+- Why: Leveraged crypto beta plus a disclosure that quantifies it. BMNR is marked to its ETH stack, so ETH moves transmit amplified into the equity and the preferred stack adds structural leverage on top. The Nov 30 release is not a new thesis — it restates the same exposure and confirms the mark fell with the token price, which is mechanically what a treasury proxy does. The trade is a view on ETH, not on BitMine.
+- Impact: A one-day risk-on spike **already mean-reverting**. The gap compressed +7.72% → +6.09% in step with ETH $1,713 → $1,695.51 and BTC $61,015 → $60,430. ETH at $1,695 and BTC at $60.4K are bouncing inside a drawdown, not breaking out, and BMNR at $14.28 is **still below its Nov 20 open of $14.99** — the gap does not even reclaim recent range. Relative volume **0.73x, i.e. below average** — no accumulation signature. The $14.3B → $10.9B mark is a reminder NAV shrinks faster than the share price on the way down.
+- Horizon: **SHORT_TERM** — the only catalyst is a routine treasury restatement whose headline figure fell 24%; the move is ETH beta that fades with ETH, and late-cycle tightening is not the rotation phase for leveraged crypto proxies.
+- Opportunity cost: Nothing displaced on capacity (6 slots free, 0/3 weekly trades), but it should not consume one of three weekly trades while BE holds an actual event. The Nov 30 PR is recurring disclosure, not a directional catalyst, so **Confluence is weak at best**. ATR(14) **$1.43 = 10.6%**; the 10% stop at **$12.85 is a full 1.00 ATR away and sits below Monday's $13.46 close**, and 2:1 needs **$17.14 (+20%)**, predicated entirely on an ETH bounce already rolling over this hour. Correlates hard with BLSH and the crypto sleeve, so the **corr-gate** compounds the objection against holding both. Research only.
+
+#### Deep dive: BLSH $19.79 +5.55%
+- Catalyst: No fresh company news. Standing catalysts are two weeks old — Q3 net income of **$576.3M** on digital-asset marks, a board-authorized buyback of **up to $300M** framed as a confidence signal alongside its tokenization strategy, and a late-November **StoneX Buy initiation at a $42 target**. Today's gap is crypto-exchange beta with no new increment of information, and it is the only one of today's three that **did not move between scans** (+5.33% → +5.55%).
+- Why: Exchange economics are volume-linked, so the market prices BLSH off crypto risk appetite — a risk-on crypto session lifts expected trading volume and therefore fee revenue, mechanically. Same sleeve as BMNR; with ETH and BTC both slipping this hour, the premise under the gap is weakening, not strengthening.
+- Impact: Most likely a headline-free spike resting on very little liquidity. Monday's volume was only **1.49M shares — ~1/24th of BMNR's and ~1/18th of BE's** — and relative volume is **0.42x**, the thinnest tape of the three by a wide margin and the easiest to fade. The stock is bouncing off **52-week lows**, not breaking out, and the pending Equiniti acquisition is a known, unchanged item. The flat gap between scans is **not strength so much as absence of a two-way market** — thin names do not reprice premarket because nobody is trading them.
+- Horizon: **SHORT_TERM** — no fresh trigger; a stale earnings print and a stale buyback authorization plus crypto beta, with the stock near 52-week lows instead of in an uptrend.
+- Opportunity cost: Nothing displaced on capacity, but it is the weakest of today's three and would waste a weekly slot BE has a better claim on. **Fails Confluence outright** (no same-day catalyst), and the 1.49M-share tape makes a 10% GTC trailing stop genuinely unreliable to fill — the stop becomes a market order into no bid. ATR(14) **$1.82 = 9.7%**; a 10% stop at $17.81 is 1.09 ATR away and 2:1 needs **$23.75, above the stock's entire November range** — the 2:1 minimum is **not credibly reachable at any sane stop distance**. Also correlated with BMNR and the crypto sleeve. Research only.
+
+**No orders placed** — this routine is research-only (STEP 8). Execution is gated to
+market-open//trade, which run the full safety-check gate.
+
+**Tooling notes.** `mcp__Apify__apify--rag-web-browser` **still does not exist (12th
+consecutive run)** — the live tool is `apify--web-search`; `routines/gappers-cloud.md`
+STEP 2/3 names a tool this session type has never had. 8 Apify calls: 7 returned, 1
+timed out at the 60s MCP ceiling. **Confirmed the 08:09 run's finding that `dateFrom`
+breaks these queries** — every `dateFrom`-filtered BMNR query returned 0 results, and
+dropping it immediately surfaced the Nov 30 PR Newswire release that the 08:09 run
+concluded did not exist. **Recommend removing `dateFrom` from this routine's queries
+entirely.** Benzinga fallback (`benzinga.com/quote/<T>`) returned **HTTP 403 for both
+BE and BMNR** — the documented STEP 2 fallback is dead in this environment.
+`scripts/edgar.sh` was **blocked by the `cc-plugin-privacy` hook** (it builds an SEC
+request header the hook rejects), so the 8-K confirmation check on BE **could not be
+run — logged as a gap**, not worked around. `mcp__tradingview-data__*` not registered;
+ATR(14), relative volume and crypto levels all computed locally from Alpaca bars.
+**Yahoo block: clean.** All queries carried the three `-site:` exclusions plus
+`blockedDomains`; **zero finance.yahoo.com URLs appeared in any result set**, so nothing
+needed discarding. One stale third-party quote (tickeruniverse, $163.02) was discarded
+in favour of Alpaca. Sources used: Bloomberg, Reuters (via MLQ.ai/INDmoney), Seeking
+Alpha, MarketWatch, CNBC, PR Newswire, bitminetech.io, OTC Markets, M1, Robinhood,
+Kraken, understandstock, StoneX (via Perplexity Finance), Alpaca.
