@@ -1,0 +1,105 @@
+{
+  "scanned_at": "2026-12-01T12:10:00Z",
+  "scanned_at_et": "2026-12-01 07:10 ET",
+  "deep_dive_cap": 5,
+  "feed": "delayed_sip (15-min delayed) — market-open//trade MUST re-quote before acting",
+  "scan_notes": "Alpaca snapshot has no premarket-volume field, so premarket_volume is null for every row (not fabricated); prev_session_volume is the prior completed session's consolidated volume. 6 raw hits at |gap|>=5%; OPEN ($1.245, +6.87%) and RCAT ($2.47, +6.47%) dropped by the price>=$3.00 filter. 4 survivors, so all 4 got the deep dive and no ticker is quick-scan-only (cap of 5 never bound).",
+  "market_context": {
+    "read": "Sector-wide risk-on gap, NOT four independent single-stock catalysts.",
+    "btc_usd": {"prev": 59536.14, "now": 61241.21, "chg_pct": 2.86},
+    "eth_usd": {"prev": 1663.42, "now": 1711.52, "chg_pct": 2.89},
+    "peer_gaps_pct": {"MSTR": 9.34, "COIN": 7.24, "CIFR": 5.85, "IREN": 5.75, "NVDA": 4.10, "SMCI": 4.08, "CRWV": 3.84, "OKLO": 3.38, "AMD": 3.09, "PLTR": 1.79, "QQQ": 1.05, "XLE": 0.76, "SPY": 0.62, "XLU": -0.11},
+    "implication": "Crypto proxies are running 2-3x a 2.9% BTC/ETH move; AI-power names are extending Monday's run. Index-level gap is modest (QQQ +1.05%, SPY +0.62%), so the move is concentrated in high-beta sleeves, not broad market strength."
+  },
+  "account_context": {
+    "equity": 100000.0,
+    "cash": 100000.0,
+    "open_positions": 0,
+    "position_slots_free": 6,
+    "trades_used_this_week": 0,
+    "max_per_position_usd": 20000.0
+  },
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "BE",
+      "price": 210.08,
+      "gap_pct": 9.18,
+      "prev_close": 192.42,
+      "premarket_volume": null,
+      "prev_session_volume": 26852320,
+      "catalyst": "Fuel-cell maker extending a large data-center onsite-power agreement narrative; closed +18.6% Monday ($163.11 -> $193.47) and is gapping again premarket with the AI-power complex.",
+      "headlines": [
+        "Bloom Energy (BE) Surges 19% Amid Data-Center Expansion and Market Rally — GuruFocus, 2026-11-23",
+        "Can Bloom Energy (NYSE:BE) Turn Data Center Demand Into Lasting Growth — Kalkine Media, 2026-11-21",
+        "Bloom Energy company profile: solid-oxide fuel cells for onsite data-center power — Data Center Dynamics, 2026-11-23"
+      ],
+      "catalyst_detail": "Bloom sells solid-oxide fuel cells that generate power onsite at a data center, bypassing multi-year grid-interconnect queues — the single most-cited bottleneck in AI capacity buildout. Reporting from late November (Kalkine, Data Center Dynamics) describes an agreement covering substantial volumes of onsite power for data centres worldwide, and GuruFocus tied an earlier 19% surge to that data-center expansion theme. The stock closed +18.6% Monday Nov 30 ($163.11 -> $193.47) on 26.9M consolidated shares and is marked +9.18% premarket at $210.08. NOTE/GAP: no clean non-Yahoo source was found for a Nov-30-specific BE headline, so Monday's +18.6% is NOT attributed to a confirmed fresh press release — it is logged as unexplained-single-stock plus sector bid.",
+      "why": "Onsite-generation suppliers are being re-rated as the de-facto unlock for stranded AI compute demand: every GW a hyperscaler cannot get from the grid is addressable backlog for Bloom. That turns an energy-equipment multiple into an AI-infrastructure multiple, which pulls in momentum and thematic flows far faster than fundamentals change. Today's leg is that re-rating compounding with a broad high-beta AI bid (NVDA +4.1%, SMCI +4.1%, CRWV +3.8%).",
+      "impact": "Reads as largely unsustainable at this entry. Monday's 26.9M shares is a genuine volume expansion, confirming real institutional participation rather than a thin print — but the stock is +29% in two sessions and would open ~37% above last Wednesday's $152.89 close. The sector read-through is confirmed and broad (OKLO +3.4%, CRWV +3.8%, NVDA +4.1%), which cuts both ways: it means the move is NOT idiosyncratic conviction in Bloom, so it will unwind with the complex. Daily ranges of 13-15% over the last six sessions ($140.73-$194.59) make any sane stop very wide.",
+      "horizon": "LONG_TERM",
+      "horizon_reasoning": "The onsite-power-for-AI thesis is structural (multi-year interconnect queues, contracted volumes) and Technology/Industrials is the favored early-cycle sleeve in TRADING-STRATEGY.md's rotation table — but the thesis being long-term does NOT make today's price a long-term entry.",
+      "opportunity_cost": "Nothing to displace: 0 open positions, all 6 slots free, 0/3 weekly trades used, $20,000 cap per position. The binding cost is the R:R gate, not a slot. At $210.08 a 10% trailing stop sits at ~$189, below Monday's entire range, so the stop is effectively a 10% ($2,000) risk on a $20,000 position and 2:1 demands a ~$252 target, +20% from a stock already +29% in two days — it does not clear. Within today's list BE also competes directly with NBIS for the same AI-infrastructure exposure, and the correlation gate would block whichever is taken second. Research only; no order recommended."
+    },
+    {
+      "rank": 2,
+      "symbol": "BMNR",
+      "price": 14.43,
+      "gap_pct": 7.21,
+      "prev_close": 13.46,
+      "premarket_volume": null,
+      "prev_session_volume": 36484889,
+      "catalyst": "No fresh company news; ETH-treasury proxy gapping on a 2.9% overnight ether move. Only recent item is a $0.01/share cash dividend declared (payable Dec 29, record Dec 8) and reporting on a pause in its Ethereum buying.",
+      "headlines": [
+        "Did Ethereum Buying Pause Just Shift BitMine Immersion Technologies...? — Simply Wall St, 2026-11-26",
+        "BitMine Immersion declared a cash dividend of $0.01 per share, payable 2026-12-29 to holders of record 2026-12-08 — Simply Wall St, 2026-11-26"
+      ],
+      "catalyst_detail": "BitMine Immersion is an Ethereum-treasury vehicle, so its equity trades as a levered claim on ETH rather than on operating results. There is no company-specific catalyst dated today: the only recent items are a $0.01/share cash dividend (declared ~Nov 26, payable Dec 29, record Dec 8) and Simply Wall St reporting that the company paused its Ethereum accumulation. The gap is explained by the tape: ETH closed Nov 30 at $1,663.42 and prints $1,711.52 this morning (+2.89%), and the entire crypto-equity complex is gapping with it (MSTR +9.34%, COIN +7.24%, CIFR +5.85%, IREN +5.75%).",
+      "why": "Pure beta transmission, not news. A treasury vehicle holding ETH against a partly fixed share count moves a multiple of its underlying, and the market is applying roughly 2.5x to a 2.9% ether move. A paused buying programme arguably weakens the accumulation story, which makes it even clearer that today's move is tape-driven rather than thesis-driven.",
+      "impact": "Reads as a one-day beta spike likely to mean-revert. 36.5M prior-session shares is heavy, but that is BMNR's normal state (1.0M-3.8M on the thin IEX slice, 2.6-3.8M on the heavier days) — the volume is not confirming anything new. Critically, ETH at ~$1,711 and BTC at ~$61,241 are bouncing inside a drawdown, not breaking out, and BMNR at $14.43 is still below its Nov 20 open of $14.99 — this gap merely retraces a prior decline. The sector read-through is total: every crypto proxy scanned is up 5.7-9.3%, so there is zero idiosyncratic edge here.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "Headline-free, driven entirely by an overnight 2.9% ETH bounce with no durable company development — a paused buying programme is if anything a thesis negative; expect a fade with the complex and do not carry past the session.",
+      "opportunity_cost": "Nothing to displace (0 positions, 6 slots, 0/3 trades). Cost is intra-list and structural: BMNR duplicates BLSH's crypto-beta exposure almost exactly, so taking both would burn two of three weekly trades on one factor and trip the >0.75 correlation gate on the second entry. On R:R it fails plainly — a 10% trailing stop at ~$12.99 sits under the whole of last week's $11.74-$15.60 chop, so it is noise-width and would be hit on an ordinary down day, while 2:1 would require ~$17.30 (+20%) with no catalyst to carry it there. Strictly a no. Research only."
+    },
+    {
+      "rank": 3,
+      "symbol": "BLSH",
+      "price": 19.86,
+      "gap_pct": 5.92,
+      "prev_close": 18.75,
+      "premarket_volume": null,
+      "prev_session_volume": 1494553,
+      "catalyst": "No news today; crypto-exchange beta. Its real catalyst was two weeks old — Q3 adjusted revenue $84.4M and adj. EBITDA $35.6M, raised 2026 guidance, and a buyback of up to $300M authorized (~Nov 18).",
+      "headlines": [
+        "Bullish reports Q3 growth and raises 2026 guidance, authorizes $300 million share buyback — Aped, 2026-11-18",
+        "Bullish Q3 earnings, revenue top estimates as expenses come in lower than expected — Seeking Alpha, 2026-11-25"
+      ],
+      "catalyst_detail": "Bullish is a digital-asset exchange, so its revenue tracks crypto trading volumes and its equity trades as crypto beta with an operating business attached. The substantive news is dated ~Nov 18, not today: Q3 2026 adjusted revenue of $84.4M (vs a ~$80.21M estimate) and adjusted EBITDA of $35.6M, both up year over year, alongside raised 2026 guidance and board authorization of a buyback of up to $300M. Seeking Alpha confirms the top- and bottom-line beat on lower-than-expected expenses. Today's +5.92% carries no new disclosure and tracks the broad crypto-equity gap (COIN +7.24%, MSTR +9.34%) on ETH +2.89% / BTC +2.86%.",
+      "why": "Exchange economics are a geared call on trading activity, so a risk-on crypto tape lifts expected volumes and the stock with it. The standing $300M buyback adds a bid that makes the equity more responsive on up-moves. But the mechanism today is the tape, not the buyback or the quarter — both were already in the price two weeks ago and the stock has gone sideways-to-lower since ($20.99 on Nov 23 down to $18.75 Monday).",
+      "impact": "Least sustainable of the four and the lowest-quality print on the list. Prior-session consolidated volume is just 1.49M shares — roughly 1/18th of BE's and 1/24th of BMNR's — so this is a thin, post-IPO name where a 5.9% premarket gap can be set by very little size and is prone to giving most of it back at the open. The Monday close of $18.75 was in fact the week's low, so the gap is a bounce off weakness rather than a breakout. Sector read-through is confirmed but, again, that is the point: there is no BLSH-specific information here.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "A two-week-old earnings beat the market has already faded is not a live catalyst, and today's leg is pure crypto beta on a thin float — headline-driven with no durable thesis, expect a fade.",
+      "opportunity_cost": "Nothing to displace (0 positions, 6 slots, 0/3 trades), so the cost is what it crowds out: BLSH is the weakest version of the exposure BMNR already offers and would duplicate it under the correlation gate. The 1.49M-share liquidity also makes a $20,000 position a meaningful share of a day's volume — poor fills and slippage on exit. R:R: a 10% stop at ~$17.87 sits inside the $17.51-$22.25 range it has chopped through all week, so it is a coin-flip stop, and 2:1 needs ~$23.83 (+20%), above the Nov 23 high, with no catalyst to get there. Fails the gate. Research only."
+    },
+    {
+      "rank": 4,
+      "symbol": "NBIS",
+      "price": 100.23,
+      "gap_pct": 5.14,
+      "prev_close": 95.33,
+      "premarket_volume": null,
+      "prev_session_volume": 29809482,
+      "catalyst": "Rallied Monday on a new data-center lease agreement (counterparty reported as Mega Or) and is extending premarket with the AI-infrastructure complex.",
+      "headlines": [
+        "Nebius Stock Is Soaring on a New Data Center Deal. What to Know Now — Barchart, 2026-11-30",
+        "Nebius Group shares rose +1.53% to $86.29 in regular-session trading — Tickeron, 2026-11-27"
+      ],
+      "catalyst_detail": "Nebius Group is an AI-cloud/GPU-capacity provider. Barchart reported on Nov 30 that shares rallied on news of a new data-center lease agreement with Mega Or, framing it as a reason the name is attractive heading into 2027 — consistent with the tape, which shows NBIS closing Nov 30 at $95.24, up from $89.43 on Nov 27 (+6.5%) on 29.8M consolidated shares. It is marked +5.14% premarket at $100.23, a first break above $100. GAP/CAVEAT: the deal's size, duration and economics could not be confirmed — the Barchart article body returned empty on fetch and a direct search for the lease terms returned no results, so the counterparty name and the existence of a lease are all that is sourced; no contract value is logged because none was verified.",
+      "why": "Securing data-center capacity is the binding constraint on an AI-cloud provider's ability to convert GPU supply into contracted revenue, so a new lease is read as de-risked future capacity and pulls the growth forecast forward. That is a genuine fundamental mechanism rather than sentiment — but the magnitude today is amplified by the same broad AI bid lifting CRWV (+3.8%), NVDA (+4.1%) and SMCI (+4.1%).",
+      "impact": "The most credible of the four, yet still extended at this price. The 29.8M-share Monday print is real volume confirmation on a real disclosure, and unlike BMNR/BLSH there is an identifiable company-specific event. Against that: NBIS is extraordinarily volatile — it has traded $75.66 to $110.01 within the last seven sessions, a ~45% range — and an Instagram post in the results referenced a sharp two-day ~10% sell-off earlier in that window as investors pulled back from AI names, so the sleeve's flows reverse violently. $100.23 is a round-number breakout into resistance from the $110.01 Nov 23 spike high.",
+      "horizon": "LONG_TERM",
+      "horizon_reasoning": "A data-center lease is structural capacity that compounds over years and fits the Technology/Industrials early-cycle sleeve in TRADING-STRATEGY.md — though the unverified terms mean the thesis is directionally sound but not yet sized.",
+      "opportunity_cost": "Nothing to displace (0 positions, 6 slots, 0/3 trades). Best candidate on this list on catalyst quality, and it is the one worth re-examining later — but it competes head-on with BE for the same AI-infrastructure factor, and the correlation gate would block the second of the pair, so these two are an either/or, not a pair trade. On R:R it still fails today: a 10% trailing stop at ~$90.21 is inside the $75.66-$110.01 weekly range and would be hit by ordinary noise, and 2:1 requires ~$120.28 (+20%), above the recent spike high. The honest action is to let it set a base and re-check on a pullback toward the $89-$95 shelf, where the same 10% stop would sit under support and the arithmetic could actually work. Research only; no order."
+    }
+  ]
+}

@@ -27316,3 +27316,82 @@ still unresolved.
   down for a 2nd consecutive run. This run's alert went out via `scripts/telegram.sh`
   (message_id 482, 1 part, 523 chars — under the 4096 cap). The routine should name
   Telegram as primary and ClickUp as fallback, matching CLAUDE.md.
+
+### Gappers (auto-scan 07:10 ET, cloud)
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 210.08 | +9.18% | 26.9M | Data-center onsite-power narrative; closed +18.6% Mon ($163.11→$193.47), extending with AI-power complex. No confirmed Nov-30-specific release found (logged as gap). |
+| 2 | BMNR | 14.43 | +7.21% | 36.5M | No fresh news. ETH-treasury proxy on ETH +2.89%. Only recent item: $0.01/sh dividend (pay Dec 29) + reported pause in ETH buying. |
+| 3 | BLSH | 19.86 | +5.92% | 1.5M | No news today. Real catalyst 2 weeks stale: Q3 adj rev $84.4M, adj EBITDA $35.6M, raised 2026 guide, $300M buyback (~Nov 18). |
+| 4 | NBIS | 100.23 | +5.14% | 29.8M | New data-center lease agreement (counterparty reported as Mega Or), Barchart Nov 30; terms unverified. |
+
+**Scan mechanics.** `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`, feed
+`delayed_sip` (**15-min delayed — market-open//trade MUST re-quote before acting**).
+6 raw hits ≥5%; **OPEN ($1.245, +6.87%) and RCAT ($2.47, +6.47%) dropped by the
+price ≥ $3.00 filter.** 4 survivors.
+**Deep-dive cap is 5 — only 4 tickers qualified, so all 4 got the full deep dive and
+no ticker is quick-scan-only; the cap never bound.** Alpaca's snapshot has **no
+premarket-volume field**, so the `premarket_volume` filter was skipped and the JSON
+carries `premarket_volume: null` (not fabricated); the Vol column above is the prior
+completed session's consolidated volume.
+
+**THE HEADLINE READ — this is a sector-wide risk-on gap, not four stock-specific catalysts.**
+Only BE and NBIS have any company-specific event; BMNR and BLSH have none at all.
+
+| Context | Move |
+|---|---|
+| BTC/USD | $59,536 → $61,241 (+2.86%) |
+| ETH/USD | $1,663.42 → $1,711.52 (+2.89%) |
+| Crypto proxies | MSTR +9.34%, COIN +7.24%, CIFR +5.85%, IREN +5.75% |
+| AI complex | NVDA +4.10%, SMCI +4.08%, CRWV +3.84%, OKLO +3.38%, AMD +3.09%, PLTR +1.79% |
+| Index / sector | QQQ +1.05%, XLE +0.76%, SPY +0.62%, XLU −0.11% |
+
+Crypto equities are running **2–3× a 2.9% BTC/ETH move**; AI-power names are extending
+Monday's run. Index-level gap is modest, so the move is concentrated in high-beta
+sleeves, not broad strength. BTC ~$61k and ETH ~$1.71k are **bouncing inside a
+drawdown, not breaking out** — BMNR at $14.43 is still below its Nov 20 open of $14.99.
+
+**Account state:** $100,000 equity / $100,000 cash, **0 open positions**, 6 slots free,
+0/3 weekly trades used, $20,000 cap per position. So **no holding is displaced by any
+of these** — the binding constraint is the R:R gate, not capacity.
+
+#### Deep dive: BE $210.08 +9.18%
+- Catalyst: Bloom sells solid-oxide fuel cells generating power onsite at a data center, bypassing multi-year grid-interconnect queues — the most-cited bottleneck in AI capacity buildout. Late-November reporting (Kalkine, Data Center Dynamics) describes an agreement covering substantial volumes of onsite power for data centres worldwide; GuruFocus tied an earlier 19% surge to that data-center expansion theme. Closed +18.6% Monday ($163.11→$193.47) on 26.9M shares, +9.18% premarket at $210.08. **Gap: no clean non-Yahoo source for a Nov-30-specific BE headline, so Monday's +18.6% is NOT attributed to a confirmed fresh release.**
+- Why: Onsite-generation suppliers are being re-rated as the unlock for stranded AI compute demand — every GW a hyperscaler cannot get from the grid is addressable backlog. That converts an energy-equipment multiple into an AI-infrastructure multiple, pulling thematic flows far faster than fundamentals change. Today's leg is that re-rating compounding with a broad high-beta AI bid.
+- Impact: Largely unsustainable at this entry. Monday's 26.9M shares is genuine volume expansion confirming institutional participation — but the stock is **+29% in two sessions** and opens ~37% above last Wednesday's $152.89. Sector read-through is confirmed and broad (OKLO +3.4%, CRWV +3.8%, NVDA +4.1%), which cuts both ways: the move is not idiosyncratic conviction in Bloom, so it unwinds with the complex. Daily ranges of 13–15% over six sessions ($140.73–$194.59) make any sane stop very wide.
+- Horizon: **LONG_TERM** — onsite-power-for-AI is structural (multi-year interconnect queues, contracted volumes) and fits the early-cycle Technology/Industrials sleeve; but a long-term thesis does not make today's price a long-term entry.
+- Opportunity cost: Nothing displaced (0 positions, 6 slots, 0/3 trades). Binding cost is R:R: at $210.08 a 10% trailing stop sits ~$189, below Monday's entire range — a 10% ($2,000) risk on a $20,000 position, so 2:1 demands ~$252 (+20%) from a stock already +29% in two days. **Does not clear.** Also competes directly with NBIS for the same AI-infra factor; the correlation gate would block whichever is taken second.
+
+#### Deep dive: BMNR $14.43 +7.21%
+- Catalyst: An Ethereum-treasury vehicle, so the equity is a levered claim on ETH rather than on operating results. **No company-specific catalyst dated today** — only a $0.01/share dividend (declared ~Nov 26, payable Dec 29, record Dec 8) and Simply Wall St reporting the company paused its Ethereum accumulation. The gap is the tape: ETH $1,663.42 → $1,711.52 (+2.89%) with the whole crypto-equity complex gapping alongside (MSTR +9.34%, COIN +7.24%, CIFR +5.85%, IREN +5.75%).
+- Why: Pure beta transmission, not news. A treasury vehicle holding ETH against a partly fixed share count moves a multiple of its underlying, and the market is applying ~2.5× to a 2.9% ether move. A *paused* buying programme arguably weakens the accumulation story, making it clearer the move is tape-driven, not thesis-driven.
+- Impact: One-day beta spike likely to mean-revert. 36.5M prior-session shares is heavy but that is BMNR's normal state — the volume confirms nothing new. ETH ~$1,711 and BTC ~$61,241 are bouncing inside a drawdown, and BMNR at $14.43 is **still below its Nov 20 open of $14.99** — this gap merely retraces a prior decline. Sector read-through is total: every crypto proxy scanned is +5.7% to +9.3%, so zero idiosyncratic edge.
+- Horizon: **SHORT_TERM** — headline-free, driven entirely by an overnight 2.9% ETH bounce with no durable development (a paused buying programme is if anything a negative); expect a fade with the complex, do not carry past the session.
+- Opportunity cost: Nothing displaced. Cost is intra-list and structural: BMNR duplicates BLSH's exposure almost exactly, so taking both burns two of three weekly trades on one factor and trips the >0.75 correlation gate on the second entry. R:R fails plainly — a 10% stop at ~$12.99 sits under all of last week's $11.74–$15.60 chop, i.e. noise-width, hit on an ordinary down day; 2:1 needs ~$17.30 (+20%) with no catalyst to carry it. **Strictly a no.**
+
+#### Deep dive: BLSH $19.86 +5.92%
+- Catalyst: A digital-asset exchange — revenue tracks crypto trading volumes, so the equity is crypto beta with an operating business attached. **The substantive news is ~Nov 18, not today:** Q3 2026 adjusted revenue $84.4M (vs ~$80.21M est.), adjusted EBITDA $35.6M, both up YoY, plus raised 2026 guidance and authorization of a buyback of up to $300M. Seeking Alpha confirms the top- and bottom-line beat on lower-than-expected expenses. Today's +5.92% carries no new disclosure.
+- Why: Exchange economics are a geared call on trading activity, so a risk-on crypto tape lifts expected volumes and the stock with it; the standing $300M buyback adds a bid that makes the equity more responsive on up-moves. But the mechanism today is the tape, not the buyback or the quarter — both were priced two weeks ago and the stock has gone sideways-to-lower since ($20.99 Nov 23 → $18.75 Monday).
+- Impact: **Least sustainable of the four and the lowest-quality print.** Prior-session consolidated volume is just **1.49M shares — ~1/18th of BE's, ~1/24th of BMNR's** — a thin post-IPO name where a 5.9% premarket gap can be set by very little size and is prone to giving most of it back at the open. Monday's $18.75 close was the week's low, so this is a bounce off weakness, not a breakout.
+- Horizon: **SHORT_TERM** — a two-week-old earnings beat the market has already faded is not a live catalyst, and today's leg is pure crypto beta on a thin float.
+- Opportunity cost: Nothing displaced, so the cost is what it crowds out: BLSH is the weakest version of the exposure BMNR already offers and duplicates it under the correlation gate. The 1.49M-share liquidity makes a $20,000 position a meaningful share of a day's volume — poor fills and exit slippage. R:R: a 10% stop at ~$17.87 sits inside the $17.51–$22.25 week-long chop (a coin-flip stop), and 2:1 needs ~$23.83 (+20%), above the Nov 23 high, with no catalyst. **Fails the gate.**
+
+#### Deep dive: NBIS $100.23 +5.14%
+- Catalyst: An AI-cloud/GPU-capacity provider. Barchart reported Nov 30 that shares rallied on a new data-center lease agreement with Mega Or, framing it as a reason the name is attractive heading into 2027 — consistent with the tape: NBIS closed Nov 30 at $95.24, up from $89.43 on Nov 27 (+6.5%) on 29.8M shares, and is +5.14% premarket at $100.23, a first break above $100. **Caveat: size, duration and economics could not be confirmed** — the Barchart body returned empty on fetch and a direct search for lease terms returned no results, so only the counterparty name and the existence of a lease are sourced. No contract value logged because none was verified.
+- Why: Securing data-center capacity is the binding constraint on an AI-cloud provider's ability to convert GPU supply into contracted revenue, so a new lease reads as de-risked future capacity and pulls the growth forecast forward. A genuine fundamental mechanism rather than sentiment — but today's magnitude is amplified by the same broad AI bid lifting CRWV (+3.8%), NVDA (+4.1%) and SMCI (+4.1%).
+- Impact: **Most credible of the four, yet still extended.** The 29.8M-share Monday print is real volume confirmation on a real disclosure, and unlike BMNR/BLSH there is an identifiable company-specific event. Against that: NBIS has traded **$75.66–$110.01 within seven sessions (~45% range)**, and an earlier sharp two-day ~10% sell-off in that window shows how violently the sleeve's flows reverse. $100.23 is a round-number breakout into resistance from the $110.01 Nov 23 spike high.
+- Horizon: **LONG_TERM** — a data-center lease is structural capacity compounding over years and fits the early-cycle Technology/Industrials sleeve; the unverified terms mean the thesis is directionally sound but not yet sized.
+- Opportunity cost: Nothing displaced. **Best candidate on this list on catalyst quality and the one worth re-examining** — but it competes head-on with BE for the same AI-infra factor, and the correlation gate blocks the second of the pair, so these two are an either/or, not a pair trade. Still fails today: a 10% stop at ~$90.21 is inside the $75.66–$110.01 weekly range and hit by ordinary noise; 2:1 needs ~$120.28 (+20%), above the recent spike high. Honest action is to let it base and re-check on a pullback toward the **$89–$95 shelf**, where the same 10% stop would sit under support and the arithmetic could work.
+
+**Research only — no orders placed (STEP 8).** All four fail the 2:1 R:R minimum at a
+10% stop today, which is the same structural 10%-stop/2:1-R:R conflict flagged in
+TRADE-LOG since Jul 27 and still awaiting an operator decision. Execution, if any,
+happens in market-open or `/trade` behind the full safety gate — **and must re-quote
+first, since this scan's prices are 15-min delayed.**
+
+**Yahoo block:** clean. All Apify queries carried the three `-site:` exclusions plus
+`blockedDomains`; zero finance.yahoo.com URLs appeared in any result set, so nothing
+was discarded. Sources used: Barchart, Seeking Alpha, Simply Wall St, Data Center
+Dynamics, GuruFocus, Kalkine Media, Aped, TickerUniverse. `benzinga.com/quote/BE`
+fallback returned **HTTP 403** (unusable this run).
