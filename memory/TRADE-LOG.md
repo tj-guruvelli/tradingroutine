@@ -3255,3 +3255,44 @@ rules to relax.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-11-27`, buying power $400,000, 0 positions, 0 open orders). Matches the market-open snapshot exactly; 6 candidates (BWLP, LMT, RTX, ZIM, NOC, APT, SYNA) all failed the full gate this morning (no catalyst, RSI/200-SMA disqualified, thin volume, or capped merger arb). Trades today: none. Weekly trade count: 0/3 (week of Nov 30). Day counter holds at 102 — 166th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Tue Dec 1): pre-market run rescans the live setup-scan + gappers pool for a candidate clearing the full gate.
+
+### Dec 1, Market-Open (Day 103, Tuesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY unchanged. Today's RESEARCH-LOG
+pre-market entry (line ~27052): **DECISION: HOLD — no orders.** 7 gappers
+scanned, 0 above 200-SMA. 18 names pass trend+stop-geometry, 0 have a dated
+catalyst. BE has a real catalyst (SpaceX fuel-cell permit filing, Starbase
+TX) but fails 3 independent rules: 200-SMA (-13.8%), no-chase (+26.9% in two
+sessions), and ATR/stop geometry (0.91 ATR). V/MA/LMT/RTX technically clean,
+no catalyst. TRADE-LOG tail: weekly trade count 0/3 (week of Nov 30).
+
+STEP 2: Latest setup-scan-cloud file is `data/setup-scan_cloud_2026-11-30_1732ET.json`
+(today's first same-day run hasn't fired yet) — `hits: []`, `grade_a_possible: false`.
+No scanner candidates to merge; proceeding with STEP 1's candidate list only.
+
+STEP 3: Live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-11-30`). Matches pre-market research exactly.
+`alpaca.sh quote BE`: bp $165.90, ap $0 (stale/closing-cross quote, condition
+"R", timestamped 2026-11-30 21:00Z) — even taken at face value this is
+further below the 200-SMA ($224.34), not closer to qualifying.
+
+STEP 4 — pass/fail:
+- BE: FAIL — 200-SMA long-bias, no-chase, and ATR/stop-geometry all fail
+  independently (catalyst is a third-party permit filing, not a Bloom
+  order).
+- V / MA / LMT / RTX: FAIL — no dated catalyst (technicals clean on all
+  four).
+- Setup-scan: 0 hits, nothing to evaluate.
+
+5 candidates evaluated, 0 pass — STEPs 5-6 (orders/stops) skipped. No trade
+fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Committing/pushing this log entry per routine (STEP 7 wrote
+candidate pass/fail reasoning even though zero trades fired).
+
+Weekly trade count: 0/3 (week of Nov 30). 103rd trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 167th straight session,
+operator review pending.
