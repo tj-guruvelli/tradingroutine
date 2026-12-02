@@ -27932,3 +27932,35 @@ Buffett, NVDA), Cboe + Macrotrends (VIX), CME Group + Markets Insider (futures),
    `dateFrom` narrows results so aggressively it returned 1 result on one query.
 5. `alpaca.sh quote` premarket: stale prior-close quotes with ~30% spreads (known bug,
    re-confirmed) — no sanity check in the wrapper.
+
+### Gappers (auto-scan 07:14 ET, cloud)
+
+Universe: memory/WATCHLIST.md (~60 tickers). Filters: |gap| >= 5.0%, price >= $3.00,
+volume >= 50k. Raw hits 3 -> 2 qualified. **AGMH dropped: -6.74% gap but $0.3863,
+below the $3.00 price floor.** Deep-dive cap is 5; only 2 tickers qualified, so
+**both got the full deep dive and nothing was demoted to quick-scan-only** — there
+are no ranks 3-10 this run.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 214.27 | -5.70 | 41.7M | Give-back after a ~30% two-day run on filings showing SpaceX plans 4.3 GW of Bloom fuel cells at its Texas AI data center |
+| 2 | UMAC | 11.58 | +5.46 | 2.6M | CEO Allan Evans Form 4: bought 100,000 shares at $9.9159 avg (~$992K) on Nov 30, days before investor day |
+
+#### Deep dive: BE $214.27 -5.70%
+- Catalyst: BE closed +18.03% at $192.42 on Nov 30 and extended to ~$207.80 after hours once regulatory filings tied it to SpaceX's ~$24B Texas AI data-center build, which contemplates 4.3 GW of Bloom fuel cells — more than existing supply agreements cover. It kept running Dec 1 to a $227.22 close. Fundamental backdrop is already strong: record Q3 2026 revenue of $1,235.8M (+138.1% YoY), FY26 guidance raised to $4.4-4.6B. No new negative headline is attached to this gap.
+- Why: Mechanical give-back, not news. Momentum buyers who chased the SpaceX headline into a ~+30% two-day move are ringing the register; the stock is up >1,400% in a year, so the float is crowded and any pause releases heavy supply.
+- Impact: Mean reversion inside a parabolic uptrend rather than a thesis break — the 4.3 GW order potential is structural and intact. Prior-session volume 41.7M is far above normal turnover, confirming a crowded headline-driven tape that cuts both ways. Sector read-through is the AI-power / fuel-cell datacenter complex as a whole, not a BE-specific problem.
+- Horizon: SHORT_TERM — the gap is headline digestion with no durable new information and should resolve within days; the underlying SpaceX/AI-power thesis is longer-dated but is not what this gap prices, and chasing a -5.7% dip in a +30%-in-two-days name is not a swing setup.
+- Opportunity cost: Nothing to displace — 100% cash, 0 open positions (cap 6), 0/3 new trades used for the week of Nov 30, so the only budget consumed is one weekly slot. Fails the gate regardless: at $214.27 the mandatory 10% trailing stop sits ~$192.8 (~$21.4 risk/share), so 2:1 demands ~$257 (+20%) from a stock already +1,400% YoY and +30% in two sessions. The 20%-of-equity cap allows ~93 shares, so size is not the constraint — the stop distance is, and it sits inside the name's normal daily range. **Fails 2:1 R:R at any sane stop.** Research only, no order.
+
+#### Deep dive: UMAC $11.58 +5.46%
+- Catalyst: Form 4 shows CEO Allan Thomas Evans bought 100,000 common shares on Nov 30 at $9.9159 weighted avg (prints $9.45-$10.21), ~$991,590, lifting his direct holding to 265,491 shares and his stake by 6.3%. He bought after the stock fell 14.9% on Nov 20 and ~25% above the 52-week low, immediately ahead of an investor day. Cutting the other way, a small-cap dilution tracker flags a UMAC **public offering priced Dec 1 at 16:05 ET** — size/price not confirmed against a primary filing, **logged as a gap**. Context: Q3 revenue beat but EPS guidance of $0.25 missed ~$0.43 consensus, and Red Cat and Ondas both missed the Pentagon Gauntlet II finalist cut.
+- Why: Insider-signal sentiment. A CEO committing ~$1M of personal capital near the lows days before an investor day reads as a confidence tell, pulling dip buyers into UMAC and the wider drone / counter-UAS group. Mechanism is positioning and narrative, not an earnings or contract reset.
+- Impact: Mixed and unlikely to hold as a clean gap. The insider buy is genuine and matches the strategy's openinsider workflow, but an offering priced the same evening is direct dilution pulling the other way — the two largely cancel. Prior-session volume 2.6M is active but modest, and the name is high-beta enough to read -29% over a month and +99% over 30 days depending on window, i.e. gaps here routinely fully reverse. Sector read-through: the whole drone complex (ONDS, RCAT) trades off counter-UAS demand as one narrative.
+- Horizon: SHORT_TERM — insider buy plus investor day is sentiment with no durable guidance or contract change behind it, and the Dec 1 offering caps upside on dilution; expect a fade, do not carry past the session or week.
+- Opportunity cost: Nothing displaced — 0 open positions, 0/3 weekly trades used. Its only competitor is BE, ranked above it and equally unexecutable, so the real choice is UMAC or no trade, not UMAC versus a holding. Fails on its own terms: the 20% cap allows ~1,727 shares at $11.58, but the mandatory 10% trailing stop lands ~$10.42, inside a range the stock covers in a single session (-14.9% on Nov 20), so noise takes it out. Clearing 2:1 needs ~$13.90 (+20%) with a freshly priced offering overhanging. **Fails 2:1 R:R at a sane stop.** Research only, no order.
+
+**Scan notes / defects:**
+- `alpaca.sh quote` again returned stale, unusable premarket quotes for both names (BE ap $240.75 / bp $215.36 = ~11% spread; UMAC ap $0.00), both timestamped 2026-12-01T21:00Z — the known quote-sanity bug, re-confirmed. Snapshot gap-scan prices used instead.
+- Apify `apify--web-search`: 1 of 6 calls timed out at the 60s MCP ceiling; `dateFrom` again over-narrowed, returning 0 results on 2 queries that succeeded without it. Yahoo suffix applied to every query; **zero Yahoo-sourced figures in this entry**, no Yahoo-family result needed discarding this run.
+- No trade fired or proposed — this routine is research-only.

@@ -1,0 +1,54 @@
+{
+  "scanned_at": "2026-12-02T12:09:00Z",
+  "scan_time_et": "07:09",
+  "deep_dive_cap": 5,
+  "universe": "memory/WATCHLIST.md (~60 tickers, rules.json watchlist_tiers.immediate)",
+  "filters": {"min_abs_gap_pct": 5.0, "min_price": 3.0, "min_premarket_volume": 50000},
+  "filtered_out": [
+    {"symbol": "AGMH", "gap_pct": -6.74, "price": 0.3863, "reason": "price < $3.00 floor"}
+  ],
+  "notes": "Only 2 of 3 raw hits cleared the filters, so all qualifying rows (2) received the full deep dive; the cap of 5 was not binding and no ticker was dropped to quick-scan-only. Alpaca quote endpoint returned stale/garbage two-sided quotes for both names (BE ap 240.75 / bp 215.36; UMAC ap 0.00) timestamped 2026-12-01T21:00Z - known quote-sanity bug; snapshot gap-scan prices used instead.",
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "BE",
+      "price": 214.27,
+      "prev_close": 227.22,
+      "gap_pct": -5.7,
+      "premarket_volume": 41713769,
+      "catalyst": "Profit-taking give-back after a ~30% two-day run on regulatory filings showing SpaceX plans to deploy 4.3 GW of Bloom fuel cells at its Texas AI data center.",
+      "headlines": [
+        "Bloom Energy Stock (BE) Jumped 18% on 4.3-GW SpaceX AI Data Center Plan - TipRanks, 2026-12-01",
+        "Bloom Energy stock surges on SpaceX's $24bn AI data center project - Beinsure, 2026-12-01",
+        "Bloom Energy Reports Record Third Quarter 2026 Financial Results and Raises Full Year 2026 Guidance - investor.bloomenergy.com"
+      ],
+      "catalyst_detail": "BE closed +18.03% at $192.42 on Nov 30 and extended to roughly $207.80 after hours once regulatory filings tied it to SpaceX's ~$24B Texas AI data-center build, which contemplates 4.3 GW of Bloom fuel cells - more than existing supply agreements cover. It kept running Dec 1 to a $227.22 close. The fundamental backdrop is already strong: record Q3 2026 revenue of $1,235.8M, +138.1% YoY, with FY26 guidance raised to $4.4-4.6B. Premarket Dec 2 marks it at $214.27, -5.70%, with no new negative headline attached to the gap.",
+      "why": "Mechanical give-back, not news. Momentum buyers who chased the SpaceX headline into a roughly +30% two-day move are ringing the register; the stock is up over 1,400% in a year, so the float is crowded and any pause releases heavy supply.",
+      "impact": "Reads as mean reversion inside a parabolic uptrend rather than a thesis break - the 4.3 GW order potential is structural and intact. Prior-session volume of 41.7M is far above this name's normal turnover, confirming a crowded, headline-driven tape that cuts both directions. Sector read-through is the AI-power / fuel-cell datacenter complex as a whole, not a BE-specific problem.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The gap itself is headline digestion with no durable new information, so it should resolve within days; the underlying SpaceX/AI-power thesis is longer-dated but is not what this gap is pricing, and chasing a -5.7% dip in a +30%-in-two-days name is not a swing setup.",
+      "opportunity_cost": "Nothing to displace - the account is 100% cash with 0 open positions and 0/3 new trades used for the week of Nov 30, so the only budget consumed would be one of three weekly slots. It does not clear the gate anyway: at $214.27 the mandatory 10% trailing stop sits at ~$192.8, i.e. ~$21.4 of risk per share, so 2:1 reward:risk demands ~$257 (+20%) from a stock already +1,400% YoY and +30% in two sessions. A 20%-of-equity cap allows ~93 shares, so size is not the constraint - the stop distance is, and it sits inside the name's normal daily range. Fails the 2:1 R:R minimum at any sane stop. Research only; no order."
+    },
+    {
+      "rank": 2,
+      "symbol": "UMAC",
+      "price": 11.58,
+      "prev_close": 10.98,
+      "gap_pct": 5.46,
+      "premarket_volume": 2604458,
+      "catalyst": "CEO Allan Evans disclosed a Form 4 purchase of 100,000 shares at a $9.9159 weighted average (~$992K) on Nov 30, just ahead of the company's investor day.",
+      "headlines": [
+        "UMAC Stock Rises Overnight: Unusual Machines CEO Buys 100,000 Shares Ahead Of Investor Day - Stocktwits via TradingView, 2026-12-02",
+        "Unusual Machines CEO buys nearly $1 million in company shares - Investing.com, 2026-12-02",
+        "Unusual Machines CEO Allan Evans buys stock after drop - Unusual Whales, 2026-12-01",
+        "UMAC Unusual Machines public offering priced 12/01/26 16:05 ET - small-cap dilution tracker (unconfirmed against a primary filing)"
+      ],
+      "catalyst_detail": "A Form 4 shows CEO Allan Thomas Evans bought 100,000 common shares on Nov 30 at a weighted average $9.9159 (individual prints $9.45-$10.21), about $991,590, lifting his direct holding to 265,491 shares and his stake by 6.3%. He bought after the stock fell 14.9% on Nov 20 and roughly 25% above the 52-week low, and the purchase lands immediately before an investor day. Cutting the other way, a small-cap dilution tracker flags a UMAC public offering priced Dec 1 at 16:05 ET - size and price not confirmed against a primary filing, logged as a gap. Context: Q3 revenue beat estimates but EPS guidance of $0.25 missed the ~$0.43 consensus, and the drone group has been choppy, with Red Cat and Ondas both missing the Pentagon Gauntlet II finalist cut.",
+      "why": "Insider-signal sentiment. A CEO committing ~$1M of personal capital near the lows and days before an investor day is read as a confidence tell, which pulls dip buyers into UMAC and the wider drone / counter-UAS group. The mechanism is positioning and narrative, not an earnings or contract reset.",
+      "impact": "Mixed, and unlikely to hold as a clean gap. The insider buy is genuine and matches the strategy's openinsider workflow, but an offering priced the same evening is direct dilution pulling the other way - the two largely cancel. Prior-session volume of 2.6M is active but modest, and the name is high-beta enough to show both -29% over a month and +99% over 30 days depending on the window, i.e. gaps here routinely fully reverse. Sector read-through: the whole drone complex (ONDS, RCAT) is trading off counter-UAS demand as one narrative.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "Insider buy plus investor day is a sentiment catalyst with no durable guidance or contract change behind it, and the Dec 1 offering caps upside on dilution - expect a fade, do not carry past the session or week.",
+      "opportunity_cost": "Nothing displaced: 0 open positions against a cap of 6, and 0/3 new trades used this week. Its only real competitor is BE, ranked above it and equally unexecutable, so the choice is UMAC or no trade rather than UMAC versus a holding. It fails the gate on its own terms: a 20%-of-equity cap allows ~1,727 shares at $11.58, but the mandatory 10% trailing stop lands at ~$10.42, inside a range the stock covers in a single session (-14.9% on Nov 20), so noise takes the stop out. Clearing 2:1 would require ~$13.90 (+20%) with a freshly priced offering overhanging the tape. Fails the 2:1 R:R minimum at a sane stop. Research only; no order."
+    }
+  ]
+}
