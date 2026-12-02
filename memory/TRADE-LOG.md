@@ -3262,3 +3262,62 @@ rules to relax.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-11-30`, buying power $400,000, 0 positions, 0 open orders). Today's RESEARCH-LOG pre-market run (Day 103) and the 07:10/08:09/09:22/10:09 ET gappers scans found no setup clearing the full gate (NBIS/UMAC/BitMine/Bullish catalyst candidates all reviewed and passed on). Trades today: none. Weekly trade count: 0/3 (week of Nov 30). Day counter advances to 103 — 167th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Wed Dec 2): pre-market run rescans the live setup-scan + gappers pool for a candidate clearing the full gate.
+
+### Dec 02, Market-Open (Day 104, Wednesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-02, line ~27710): **DECISION: HOLD — no orders
+this run**, but **ZIM escalated to market-open as a live-validate
+candidate** — first name in 104 sessions to clear catalyst (Hormuz/Red Sea
+shipping-attack driven crude spike) + sector momentum (Energy YTD leader)
++ 10%-stop (3.8 ATR, structural) + 2:1 R:R + confluence + correlation gate
++ weekly count simultaneously, on 12/01-close data. Entry plan: $30.50-31.05,
+preferring a break above the 14-month high $31.04 on confirming volume.
+Stop: 10% trailing GTC -> $27.44. Target: $36.59. Size: 655 sh (~$19,971,
+20% cap). TRADE-LOG tail: weekly trade count 0/3 (week of Nov 30).
+
+STEP 2: setup-scan — no 2026-12-02 file exists yet (market-open runs before
+setup-scan-cloud's first same-day fire); read the prior trading day's most
+recent file, `data/setup-scan_cloud_2026-12-01_1732ET.json` (17:32 ET run,
+60 candidates checked). One hit: **APT, grade B** (curr_px $6.15, rsi14
+53.22, above sma200; `daily_volume` 2520 / `avg_daily_volume_30` 992 —
+thin). Merged with STEP 1's ZIM into one candidate list: **ZIM, APT**.
+
+STEP 3: Live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00, buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-01`). Matches pre-market research. Current time
+~08:40 ET — **50 min before the 09:30 ET open.** `alpaca.sh quote ZIM`:
+ap $34.55 / bp $25.99, timestamped `2026-12-01T21:00:00Z` — prior session's
+stale closing quote, ~28% spread, reproduces the known quote-sanity-check
+bug flagged in today's RESEARCH-LOG. `alpaca.sh bars ZIM 1Min <today>`
+returned **zero bars** — no live premarket print exists on the free IEX
+feed at this hour. `alpaca.sh quote APT`: ap $6.99 / bp $5.30, same stale
+`2026-12-01T21:00:00Z` timestamp. **No usable live price for either name.**
+
+STEP 4 — pass/fail:
+- ZIM: FAIL — cannot live-validate. The escalated thesis requires
+  confirming price inside $30.50-31.05 (or a break above $31.04) **on
+  volume**; with no live quote or premarket bar available pre-open, that
+  confirmation is impossible. Catalyst/sector/stop/R:R/confluence/
+  correlation/weekly-count all passed in pre-market research, but STEP 3's
+  live re-validation requirement is not met — never execute on
+  unconfirmed/stale data, especially pre-open.
+- APT: FAIL — same stale-quote problem, independently also fails on
+  liquidity: `avg_daily_volume_30` 992 sh/day is consistent with the Nov 30
+  entry's "unexecutable on ~$430k/day volume" finding; a 20%-equity
+  ($20k) position is not fillable without excessive market impact on this
+  float regardless of quote freshness.
+
+2 candidates evaluated, 0 pass — STEPS 5-6 (orders/stops) skipped. No trade
+fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Per routine, commit/push is mandatory because STEP 7 (STEP 4 above)
+logged pass/fail reasoning for both candidates even with zero trades.
+
+Weekly trade count: 0/3 (week of Nov 30). 104th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 168th+ straight session,
+operator review pending. ZIM remains the strongest setup logged to date;
+recommend the midday or a same-day re-check re-validate it against live
+data once the 09:30 ET open actually prints.
