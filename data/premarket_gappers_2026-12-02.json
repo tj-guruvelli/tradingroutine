@@ -1,33 +1,73 @@
 {
-  "scanned_at": "2026-12-02T13:09:00Z",
-  "scan_time_et": "08:09",
-  "run": "gappers-cloud 08:00 ET slot",
+  "scanned_at": "2026-12-02T14:09:00-05:00",
+  "run_label": "run 3 of 4 (09:00 ET slot, fired 09:09 ET)",
+  "scan_params": {
+    "universe": "memory/WATCHLIST.md full watchlist",
+    "gap_threshold_pct": 5.0,
+    "price_floor": 3.0,
+    "feed": "delayed_sip (15-min delayed)"
+  },
   "deep_dive_cap": 5,
-  "universe": "memory/WATCHLIST.md (~60 tickers, rules.json watchlist_tiers.immediate)",
-  "filters": {"min_abs_gap_pct": 5.0, "min_price": 3.0, "min_premarket_volume": 50000},
-  "filtered_out": [
-    {"symbol": "AGMH", "gap_pct": -6.74, "price": 0.3863, "reason": "price < $3.00 floor"}
-  ],
   "gappers": [
     {
       "rank": 1,
       "symbol": "UMAC",
-      "price": 11.55,
-      "prev_close": 10.98,
-      "gap_pct": 5.19,
-      "premarket_volume": 2604458,
-      "catalyst": "Dec 1 after-close double filing: an 8-K furnishing the 2026 Investor Day deck (citing $108M FY2027 analyst consensus vs $43M TTM revenue, $342M working capital, $0 debt) and a Form 4 showing CEO Allan Evans bought 100,000 shares at $9.9159 avg with no 10b5-1 plan, two days before the Dec 3 investor day.",
+      "price": 11.8,
+      "gap_pct": 7.47,
+      "premarket_volume": 161188,
+      "volume_field_note": "The scan script's `volume` field (2,604,458) is Dec 1's FULL-DAY session volume, not premarket volume -- Alpaca's snapshot has no premarket-volume field. premarket_volume above (161,188 sh) was computed by summing today's 09:00Z-14:00Z 1-min bars. Overnight session (00:00-01:00Z) added a further 57,148 sh.",
+      "catalyst": "No new news today -- still trading off Dec 1 after-close filings: 8-K (16:05 ET) furnishing the 2026 Investor Day deck ($108M FY27 analyst consensus vs $43M TTM revenue, $342M working capital, zero debt) plus a Form 4 (16:10 ET) showing CEO Allan Evans bought 100,000 sh at $9.9159 wtd avg with no 10b5-1 plan, two days ahead of the Dec 3 investor day",
       "headlines": [
-        "Unusual Machines, Inc. uploaded an investor day presentation to its website on December 1, 2026 (Form 8-K, 12/01 16:05 ET)",
-        "At $9.45 to $10.21 a share, the CEO of Unusual Machines bought stock in multiple trades (Form 4, 12/01 16:10 ET)",
+        "UMAC Stock Rises Overnight: Unusual Machines CEO Buys Shares Ahead of Investor Day (Stocktwits, 12/01)",
+        "Unusual Machines Releases Investor Day Strategy and Financial Update (TipRanks, 12/01)",
         "Unusual Machines to Host Investor Day on December 3, 2026 (Access Newswire, 11/24)"
       ],
-      "catalyst_detail": "Two filings hit within five minutes after Monday's close. The 8-K (12/01 16:05 ET) furnished UMAC's 2026 Investor Day presentation, which cites $108M of FY2027 revenue as analyst consensus against $43M of trailing-12-month revenue through Q3 2026, targets positive adjusted EBITDA in 2027, and shows a Sept 30 balance sheet of $342M working capital — $162M cash, $65.9M inventory, $98.4M investments, zero debt — with unaudited Q3 adjusted EBITDA of -$0.7M. It sizes the U.S. drone-component market at $2.9B in 2025 growing to $14.5B by 2030 and sets next-year targets of 500+ staff, 200,000+ sq ft of factory space and $100M+ inventory. The Form 4 (12/01 16:10 ET) shows CEO Allan Thomas Evans bought 100,000 common shares on Nov 30 at a $9.9159 weighted average ($9.45-$10.21 range) for ~$992K, with NO Rule 10b5-1 plan reported, taking his direct stake to 265,491 shares alongside 1,423,650 held via 8 Consulting LLC. The live investor day is Dec 3 at 5:30pm ET in Orlando.",
-      "why": "Insider conviction plus a quantified growth frame, landing together. A discretionary (non-10b5-1) ~$1M CEO purchase near the lows is the strongest version of the insider signal in TRADING-STRATEGY.md's openinsider workflow, and the deck gives dip buyers a number to underwrite — a ~2.5x FY2027 revenue ramp funded by $162M of cash and no debt. Mechanism is positioning and re-rating into a scheduled event 32 hours out, not an earnings or contract print.",
-      "impact": "Better-supported than a headline spike but structurally compromised. Premarket volume of 2.60M is essentially one full average day (avg 2.82M) already traded pre-open, so the move has real participation rather than a thin print. Cutting against it: Q3 revenue of ~$13.9M was +551% YoY but -17% sequentially, gross margin slipped to 35.4% from 39.4%, and the net loss was ~$25.0M (-$0.50/sh, including an $18.4M unrealized investment loss). The stock trades far below its major moving averages (TipRanks technical signal: Strong Sell) at a $497M cap, so this is a bounce inside a downtrend. Secondary supply overhangs from the Nov 13 S-3 / Nov 23 424B3 resale registration of 1,929,272 shares (no proceeds to the company) on 51.9M shares outstanding. Sector read-through is the whole NDAA-compliant drone complex (ONDS, RCAT, DPRO, and XTIA, which Evans chairs).",
+      "catalyst_detail": "Nothing new has printed since the 08:09 ET run -- StockTitan's UMAC feed shows no 12/02 release, and the most recent item is a 12/01 09:00 ET RedChip conference notice. The move is still the Dec 1 after-close pair: the 8-K furnishing the Investor Day deck ($108M FY2027 revenue cited as ANALYST CONSENSUS, not company guidance, against $43M TTM through Q3 2026; positive adjusted EBITDA targeted for 2027; Sept 30 balance sheet of $342M working capital -- $162M cash, $65.9M inventory, $98.4M investments, zero debt) and the Form 4 showing CEO Allan Evans's ~$992K discretionary purchase of 100,000 shares at $9.9159 on Nov 30 with NO Rule 10b5-1 plan. What IS new this run is the price action and the sell-side frame: the gap has WIDENED from +5.19% at 08:09 ET to +7.47% at 09:09 ET, and published analyst targets sit far above spot -- TipRanks shows the most recent rating as Buy with a $30 PT, MarketBeat a $33.29 consensus, Zacks a $22-$42 range. UMAC also has a conference run ahead: investor day Dec 3 (5:30pm ET, Orlando), RedChip Mission Critical Dec 9-10, Northland Dec 16, Needham Jan 12.",
+      "why": "Pre-positioning into a scheduled binary event now ~32 hours out, with a discretionary CEO buy as the trigger and a wide analyst-target gap as the pull. The mechanism is reflexive rather than fundamental: no new information arrived today, so the widening gap is buyers front-running the Dec 3 webcast and chasing the $11 round number, not the market repricing a fresh disclosure.",
+      "impact": "Reads as a thin, extended one-day spike, and this run can finally quantify that -- correcting the 08:09 entry. Today's actual premarket volume is 161,188 shares, roughly 4.9% of UMAC's 20-day average daily volume of 3,295,266. The 2.60M figure the earlier entry read as premarket participation is Dec 1's completed full-day volume. So the +7.47% gap is being set on very light tape. Price is also stretched short term: $11.80 sits +23.6% above the 5-day VWAP of $9.55. Intraday path was choppy, not a clean ramp -- overnight high $11.93, faded to $11.25 by 04:30 ET, ground back to $11.83 by 08:30 ET. Technical structure stays broken: price is 37% below the 200-SMA ($18.81) and 27% below the 50-SMA ($16.26), having only just reclaimed the 20-SMA ($10.96). RSI14 is 43.2 -- neutral, so no overbought brake, but no momentum confirmation either. Sector read-through is the NDAA-compliant drone complex (ONDS, RCAT, DPRO, XTIA, which Evans chairs); none of them gapped onto today's 5% list, so this is a single-name move, not a sector bid.",
       "horizon": "SHORT_TERM",
-      "horizon_reasoning": "The gap is pre-positioning into a binary event 32 hours away (Dec 3 investor day), and the deck's $108M FY2027 figure is cited analyst consensus, not company guidance — so no durable guidance reset has actually occurred yet; with price far below every major moving average, the structural case only becomes tradeable after the event confirms it.",
-      "opportunity_cost": "Nothing displaced — 0 open positions (cap 6), 100% cash, 0/3 new trades used for the week of Nov 30, and no ranks 2-10 exist this run, so the real choice is UMAC or no trade. Sizing is not the binding constraint: ATR(14) is $1.3759 and scripts/size.mjs returns 726 shares (~$8,385, 8.4% of $100K equity), far inside the 20% cap of ~1,732 shares. The stop geometry is what fails. The mandatory 10% trailing stop sits at $10.40, a risk of $1.155/share — NARROWER than one full ATR of $1.3759, so a single average day's range takes it out as noise. Clearing 2:1 then demands $13.86 (+20%) from a stock below all major MAs ahead of an unresolved event. It also misses the Confluence rule: insider signal and documented catalyst are both YES, but the 200-SMA is a clear FAIL and VWAP/RSI are unavailable in cloud runs (no tradingview-data MCP), leaving 1 of the 4 required indicators. FAILS the gate on confluence and on 2:1 R:R at any sane stop. Research only, no order."
+      "horizon_reasoning": "No new catalyst today and the headline facts are 2 days stale; the deck's $108M FY27 number is cited analyst consensus, not guidance, so no durable reset has occurred. The gap is widening on ~5% of normal volume into an unresolved event, which is the signature of a fade. Any structural case only becomes tradeable after Dec 3 confirms it.",
+      "opportunity_cost": "Nothing is displaced -- 0 open positions (cap 6), $100,000 equity all in cash, 0 of 3 weekly trades used (week of Nov 30), and the scan produced no ranks 2-10, so the real choice is UMAC or no trade, not UMAC versus a holding. Sizing is NOT the binding constraint: ATR14 = $1.2756 (computed from 271 Alpaca daily bars; scripts/size.mjs reports $1.3759 and 726 shares off a stale internal price of $8.65), giving ~784 shares (~$9,250, 9.3% of equity) at the 1.0% risk budget -- far inside the 20% cap of ~1,694 shares at $11.80. The STOP GEOMETRY is what fails: the mandatory 10% trailing stop sits at $10.62, risk $1.18/share, which is NARROWER than one full ATR of $1.2756, so a single average day's range stops it out as noise. Clearing the 2:1 minimum from there demands $14.16 (+20%) from a stock 37% below its 200-SMA ahead of an unresolved event. It also misses the Confluence rule (>=2 of VWAP, RSI, 200-SMA, insider): insider signal PASS, but price ABOVE the 5d VWAP of $9.55 is a FAIL not a buy signal, RSI 43.2 is neutral FAIL, and 200-SMA is a clear FAIL -- 1 of 4. FAILS the gate on confluence AND on 2:1 R:R at any sane stop. Research only, no order.",
+      "confluence_check": {
+        "vwap_5d": 9.55,
+        "vwap_signal": "FAIL (price +23.6% ABOVE VWAP; strategy's buy signal is price BELOW VWAP)",
+        "rsi14": 43.2,
+        "rsi_signal": "FAIL (neutral; buy signal requires <30)",
+        "sma200": 18.81,
+        "sma200_signal": "FAIL (price 37% below)",
+        "sma50": 16.26,
+        "sma20": 10.96,
+        "insider_signal": "PASS (CEO discretionary ~$992K buy, no 10b5-1)",
+        "score": "1 of 4 -- FAILS (needs >=2)"
+      },
+      "risk_math": {
+        "atr14_computed": 1.2756,
+        "atr14_size_mjs": 1.3759,
+        "atr_shares_computed": 784,
+        "atr_shares_size_mjs": 726,
+        "cap_20pct_shares_at_11_80": 1694,
+        "mandatory_trailing_stop_10pct": 10.62,
+        "risk_per_share": 1.18,
+        "stop_vs_1atr": "stop risk $1.18 is INSIDE 1 ATR ($1.2756) -- stopped out by noise",
+        "price_for_2to1": 14.16,
+        "pct_move_for_2to1": 20.0,
+        "verdict": "FAILS 2:1 R:R at a sane stop"
+      },
+      "context": {
+        "avg_volume_20d": 3295266,
+        "week_52_high": 34.9264,
+        "week_52_low": 7.245,
+        "analyst_targets": "TipRanks most recent Buy / $30 PT; MarketBeat consensus $33.29; Zacks range $22-$42",
+        "upcoming_events": "Investor Day Dec 3 5:30pm ET (Orlando); RedChip Mission Critical Dec 9-10; Northland Growth Dec 16; Needham Growth Jan 12 2027"
+      }
     }
-  ]
+  ],
+  "excluded": [
+    {"symbol": "BE", "price": 218.85, "gap_pct": -3.68, "reason": "below 5.0% gap threshold (was rank 1 at 07:14 ET at -5.70%, has since recovered inside the band)"},
+    {"symbol": "CRWV", "price": 49.36, "gap_pct": -3.27, "reason": "below 5.0% gap threshold"},
+    {"symbol": "NBIS", "price": 100.3, "gap_pct": -3.22, "reason": "below 5.0% gap threshold"},
+    {"symbol": "RGTI", "price": 9.61, "gap_pct": -3.13, "reason": "below 5.0% gap threshold"}
+  ],
+  "orders_placed": 0,
+  "note": "Research only. This routine never trades."
 }
