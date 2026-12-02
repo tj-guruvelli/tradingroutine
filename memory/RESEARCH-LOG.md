@@ -27706,3 +27706,229 @@ APT     B      Momentum confluence   daily swing   px $6.15, ADX 33.7, EMA9 $5.9
 ```
 
 No grade-A hits — stayed quiet per rule (0 grade-A hits = no Telegram alert).
+
+## 2026-12-02 — Pre-Market Research (Day 104, Wednesday, cloud run)
+
+Run time **06:07–06:3x ET**. **Market OPEN today 09:30–16:00 ET (full session)** —
+confirmed from `/v2/clock` (`is_open:false`, `next_open: 2026-12-02T09:30:00-05:00`,
+`next_close: 2026-12-02T16:00:00-05:00`). Day counter advances to **Day 104**.
+
+Research tools: **Apify `apify--web-search` partially degraded** — 3 of 8 calls hit the
+60s MCP ceiling (VIX, earnings-BMO, sector-momentum queries); re-runs with narrower
+queries returned. `apify--web-fetch` worked on every attempt (CNBC live blogs, Samso).
+**`mcp__Apify__apify--rag-web-browser` still does not exist (11th consecutive run)** —
+`routines/pre-market.md` STEP 3 names a tool that has never existed in this session
+type; the live tool is `apify--web-search`. `mcp__tradingview-data__*` **not registered**
+— all technicals (Wilder ATR14/RSI14, SMA20/50/200) computed locally from Alpaca daily
+bars.
+**Yahoo discipline:** the `-site:` triple suffix was applied to every query and **again
+leaked** — the catalysts query returned 3 Yahoo-family results (`www.yahoo.com`,
+`sg.finance.yahoo.com`, and a `soz6.com` repost of a finance.yahoo.com headline), all
+**discarded**. The Samso overnight wrap sources its prices from Yahoo, so **no number in
+this entry is taken from it**; oil/index/yield figures below are CNBC-sourced, VIX is
+Cboe/Macrotrends, and all sector/ticker data is Alpaca. **Lesson re-confirmed for the
+3rd straight run: set `blockedDomains` on every Apify call — the suffix alone does not hold.**
+
+### Account snapshot
+| Field | Value |
+|---|---|
+| Equity | **$100,000.00** |
+| Cash | **$100,000.00** (100%) |
+| Buying power | $400,000 (regt $200,000; non-marginable $100,000) |
+| Positions | **0** |
+| Open orders | **0** |
+| Day-trade count | **0** (field absent from `/v2/account`; zero trades ever placed) |
+| `balance_asof` | 2026-12-01 (advanced from 11-30) |
+| Deployed | **0%** vs the 75–85% rule — 104th straight session out of compliance |
+| Circuit breaker | **not tripped** — equity at peak, 0% drawdown |
+
+### Market context
+
+| Input | Reading | Note |
+|---|---|---|
+| S&P 500 | **7,404.20** Tue close (+0.81%) | but **−12% from the October peak** — still a drawdown tape |
+| Nasdaq Comp | **24,800.05** (+1.31%) | AI trade bounced 3rd straight session |
+| Dow | **50,935.33** (+0.22%) | 6-day win streak |
+| SPY / QQQ / IWM | **$739.16** (+0.96%) / **$670.16** (+1.84%) / **$275.54** (+0.73%) | all above SMA20, all **below SMA50**; QQQ also below SMA200 ($684) |
+| Futures (pre-open) | **S&P −0.29%, Nasdaq-100 −1.08%, Dow +0.25%** | sharp dispersion — **rotation out of tech into cyclicals/value** |
+| VIX | **19.26** Tue close | below 20; was at a 1-yr high the week of 11/23 (Cboe, Macrotrends) |
+| WTI | **$86.41** (**+4.87%**) | Mideast shipping attacks; ≥3 vessels hit over the weekend |
+| Brent | **$94.79** (**+4.81%**) | Saudi–Houthi escalation, Strait of Hormuz threat |
+| US 10-yr | **5.06%** (+13 bp) | back above 5%; Piper Sandler floats 6.25–6.5% over 24 months |
+| Fed | **25 bp HIKE priced for next week** | ~5% odds of 50 bp (CME FedWatch); USD index at a **21-month high** |
+| Nov retro | S&P **−3.1%** — worst November since 2008 | Nasdaq −4%; NVDA −25% on the month |
+
+**Releases — today:** **ADP private payrolls (Nov) 08:15 ET, consensus +75k** (Dow Jones
+poll) — the only top-tier US print. ISM Services timing is **unconfirmed** (one calendar
+puts it today, `financecalendar.com` puts it 12/03) — treat as a date risk, not a known.
+**November jobs report Fri 12/04** is the week's main event, last before the Fed.
+Tue's prints for reference: ISM Mfg **55.4** (11th month of expansion), JOLTS **7.739M**
+(highest since May 2024), construction spending **+1.7%**.
+
+**Earnings BMO today:** **M** (Macy's), **SIG** (Signet). **AMC today:** **CRM**
+(Salesforce), **SNOW** (Snowflake), **FIVE**, **AEO** — index-level risk after the close.
+
+**Overnight / event tape:**
+- **Warren Buffett died Tuesday evening, age 96** (Berkshire chairman emeritus).
+  Berkshire-held Japanese trading houses traded lower against a +1.66% Nikkei.
+- **NVDA −2.4% premarket** after Jensen Huang's closed-door congressional appearance;
+  **public Senate Banking hearing Thursday** — the week's biggest single-name headline risk.
+- Cerebras **+19%** Tue on an NVDA inference partnership; Bloom Energy **+17.8%** on the
+  SpaceX fuel-cell report; Robinhood **+7%** on weekend-trading plans.
+- Europe: Stoxx 600 +0.36%, **oil & gas the leading sector (+0.89%)**. Eurozone CPI
+  3.7% (from 4.0%), ECB 25 bp hike still priced. Yen **~161/USD**, Japan MoF warning of
+  "decisive action" — carry-unwind risk.
+- Crypto: BTC reclaimed **$60,000** (+4%) after its worst month since 2022.
+
+### Sector momentum — computed locally (Alpaca daily closes, price-only, from 2025-12-26)
+
+| Sector ETF | YTD | 1-mo |
+|---|---|---|
+| XLE Energy | **+41.1%** | **−6.2%** |
+| XLV Health Care | +16.8% | −2.1% |
+| XLP Staples | +16.5% | −0.4% |
+| XLK Technology | +15.0% | −5.0% |
+| XLB Materials | +14.0% | −3.7% |
+| XLI Industrials | +9.6% | +0.2% |
+| XLRE Real Estate | +8.0% | −0.1% |
+| XLF Financials | +3.8% | −1.2% |
+| XLU Utilities | +2.8% | +0.5% |
+| XLY Discretionary | +1.7% | +2.8% |
+| XLC Comm Services | **−5.8%** | **+10.6%** |
+| **SPY benchmark** | **+8.4%** | −1.7% |
+
+Read: **Energy is the YTD leader by 24 points yet −6.2% over the past month, while crude
+just jumped ~4.9%.** The equity complex has not priced the oil move (XLE +1.46% Tue vs
+WTI +4.87%). Regime per the strategy's rotation table is **late cycle** — rising rates,
+above-target inflation, a hiking Fed — which favors **Energy / Materials / Financials**,
+not the Technology tilt the watchlist is built around.
+
+### Pre-market gap scan (Alpaca, watchlist universe)
+
+Broad high-beta **risk-off**, consistent with NQ −1.08%:
+
+| Ticker | Gap | Px |
+|---|---|---|
+| UMAC | **+4.1%** | $11.43 (investor day 12/03 — run-up, fades on the event) |
+| BE | **−6.6%** | $212.20 (giving back the SpaceX pop) |
+| NBIS | −5.7% | $97.69 |
+| CRWV | −5.2% | $48.39 |
+| QBTS / RGTI | −4.3% / −4.1% | $8.42 / $9.51 |
+| RKLB / RDW / LUNR | −4.3% / −4.0% / −3.9% | — |
+| AMKR / AMPX / ASTS / OKLO | −3.9% / −3.8% / −3.7% / −3.5% | — |
+
+1 of 14 watchlist gappers is green. **No long setup in the AI/space/quantum complex today.**
+
+### Trade ideas — shipping/tanker, on the Hormuz catalyst
+
+Catalyst is the same for all three and it is **dated and company-external**: ≥3 vessels
+attacked over the weekend, Saudi-led coalition intercepting Houthi missiles/drones toward
+Riyadh, persistent Strait of Hormuz threat → crude +4.8% and ton-mile expansion as routes
+lengthen. Sector momentum (Energy, YTD leader) and the futures-tape rotation into
+cyclicals both align. Technicals are Alpaca-derived, as of the **12/01 close**.
+
+**1. ZIM — Container shipping. $30.49. BEST GEOMETRY ON THE BOARD.**
+- Structure: **1.8% off its 14-month high ($31.04, 11/27)**, +3.3% Tue, above SMA20
+  ($29.35), SMA50 ($29.42) and SMA200 ($27.25). RSI14 **68.1** — hot but under the 70 gate.
+- ATR14 **$0.811 = 2.7% of price** — the key number. A **10% trail lands at $27.44 =
+  3.8 ATR**, i.e. genuinely outside daily noise, *and* it sits at the floor of the 60-day
+  range ($27.46) just above SMA200. This is the first name in months where the mandatory
+  10% stop is a structural stop rather than a coin flip.
+- 2:1 target **$36.59 (+20%)** is blue sky above the 14-month high — no overhead supply
+  within the data window. Precedent: ZIM ran from $12.33 to $31 this cycle on freight-rate
+  expansion.
+- Size: **655 sh ≈ $19,971 (20.0% cap applied)**; the 1%-per-ATR rule would permit 1,233 sh,
+  so the cap governs and the ATR rule is satisfied with room.
+- Gate check: catalyst ✅ / sector momentum ✅ / stop 10% ✅ (3.8 ATR, not within 3% of px)
+  / 2:1 ✅ / confluence ✅ (px > SMA200 + px > SMA50 + RSI rising, 3 of 4) /
+  correlation gate ✅ (`corr-gate.mjs ZIM` → pass, fewer than 2 open positions) /
+  weekly count 0/3 ✅. **This is the first candidate since the 10%-stop/2:1 conflict was
+  logged on Jul 27 that clears the full gate on daily data.**
+- Entry plan for the market-open run: **$30.50–31.05, preferring a break above $31.04**
+  on confirming volume. Stop: 10% trailing GTC → **$27.44**. Target: **$36.59**.
+
+**2. CMBT — CMB.TECH (tankers/bulkers). $18.49.**
+- Above SMA20 ($17.14), SMA50 ($18.24) and SMA200 ($15.94); +1.76% Tue; RSI14 66.4;
+  ATR14 $0.608 (3.3%). 10% trail → **$16.64 (3.0 ATR)**.
+- 2:1 target **$22.19** is **5% above the 10/12 swing high ($21.19)** — overhead supply
+  sits inside the target zone, so the 2:1 is not clean. Ranks below ZIM for that reason.
+- Size: 1,081 sh ≈ $19,988 (20% cap). IEX 20-day dollar volume only ~$0.98M — thinnest of
+  the three; a $20k position is fine but exit slippage is a real cost.
+
+**3. XLE — Energy sector ETF. $63.11.** The lowest-conviction, slowest idea.
+- Above SMA20 ($62.42) and SMA200 ($59.96), below SMA50 ($64.35); RSI14 54.0;
+  ATR14 $1.462 (2.3%). 10% trail → **$56.80 (4.3 ATR)** — but that is *below* the 60-day
+  low ($59.84), so the stop is wide rather than structural.
+- 2:1 target **$75.73** is well inside the prior range (12/2025 high $92.36), so unlike
+  the single names the target needs no breakout — but at 2.3% ATR a +20% move is a
+  multi-month hold, not a swing. 316 sh ≈ $19,943.
+- Keep as the sector-beta expression if the single-name setups fail validation.
+
+**Passed over:** BWLP (RSI **71.0** — overbought gate), FRO (RSI **76.0**), HAFN (below
+SMA20 and SMA50, RSI 48 — no momentum), TRMD (below SMA50, 22% below its 10/30 high),
+INSW ($106.07; above SMA20/SMA200 but below SMA50, and its 2:1 target $127.28 needs a new
+14-month high — second-best of the tanker names), UMAC (promoted investor-day run-up,
+fades on the event — passed on 12/01 for the same reason), BE/NBIS/CRWV (gapping down
+4–7%, no long side).
+
+### Risk factors for the day
+1. **Tech-led downside into the open** — NQ futures −1.08%, NVDA −2.4%; Piper Sandler:
+   "we've entered a bear market for these semiconductor stocks." The S&P is 12% below its
+   October high. Any long is being added into a drawdown tape.
+2. **The oil catalyst is geopolitical and reverses on a headline.** Direct precedent in
+   this log: US–Iran de-escalation talk crushed crude from ~$103 to ~$68 in May–July 2026.
+   A ceasefire or Hormuz-reopening headline voids the entire shipping thesis overnight.
+3. **ADP at 08:15 ET (cons. +75k).** A hot print hardens the Fed-hike case, lifts the
+   10-yr further and compresses multiples — bad for every long.
+4. **Fed hike next week + 10-yr at 5.06% + USD at a 21-month high.** Rising-rate regime
+   is a structural headwind; it is also the reason the late-cycle Energy tilt is the right
+   place to be if anything is.
+5. **NVDA public hearing Thursday** — single-name headline risk with index-level
+   transmission, two sessions out.
+6. **CRM / SNOW after the close** — software guidance can reset the whole AI complex.
+7. **Buffett's death** — sentiment/headline risk, and possible BRK-related flows.
+8. **Yen ~161 with Japan MoF threatening intervention** — carry-unwind tail risk.
+9. **Data quality:** no live premarket quotes at 06:13 ET on the free IEX feed —
+   `alpaca.sh quote` returned **12/01 21:00Z closing quotes with ~30% wide spreads**
+   (CMBT ap 21.05 / bp 15.33). **Every price above is a prior-session close.** Entries
+   must be re-validated live at the open.
+
+### DECISION: **HOLD — no orders this run.**
+This routine is research-only; execution belongs to market-open or `/trade` behind the
+full safety gate. **ZIM is escalated to the market-open run as a live-validate
+candidate** — first name in 104 sessions to clear catalyst + sector + 10%-stop + 2:1 +
+confluence + correlation + weekly-count simultaneously. If the open confirms $30.50–31.05
+with volume, it is a legitimate first entry; if NQ weakness drags it below SMA50 ($29.42),
+stand down. Weekly trade count **0/3** (week of Nov 30).
+
+**Standing operator decisions still pending** (unchanged, 168th+ session):
+(a) equity is **$100,000**, not the ~$10,000 baseline in the mandate — flagged Jul 27,
+never reconciled; (b) the **10%-stop / 2:1-R:R / 3%-proximity** conflict — ZIM is the
+first name to satisfy all three at once, which suggests the rule set is workable and the
+real blocker has been the **Technology-heavy watchlist in a late-cycle regime**, not the
+rules. Recommend adding shipping/tanker and Energy names (ZIM, CMBT, INSW, TRMD, FRO,
+STNG, DHT, XLE, OIH) to the Tier-1 scan universe.
+
+**Data sources:** Alpaca (account, all bars/ATR/RSI/SMA, gap scan, sector ETFs), CNBC
+live blogs 12/01 + 12/02 (oil, indices, yields, futures, earnings calendar, ADP consensus,
+Buffett, NVDA), Cboe + Macrotrends (VIX), CME Group + Markets Insider (futures), Samso
+(overnight wrap — **read for narrative only, no figures taken, Yahoo-sourced**).
+**Zero Yahoo-sourced numbers in this entry**; 3 Yahoo-family search results discarded.
+
+**Defects this run:**
+1. **`scripts/size.mjs` is returning stale prices and stale ATR — real bug.** It requests
+   `limit=20` with `start = now − 40 calendar days`, and Alpaca returns the **oldest** 20
+   bars in that window, so both `price` and `atr14` describe a window ending ~20 sessions
+   ago. Observed: CMBT $16.11 vs the actual 12/01 close $18.49 (**−13%**), XLE $60.58 vs
+   $63.11, ZIM $29.31 vs $30.49, INSW $97.11 vs $106.07. **All sizing in this entry was
+   recomputed locally** (Wilder ATR14 on the trailing 60 bars). Fix: drop `limit`, or set
+   `limit=400` and slice the tail.
+2. `gappers-alpaca.sh most-active` → `curl (22) 404` then a Python `JSONDecodeError`
+   traceback; only the `watchlist` mode works. The screener endpoint is unavailable on
+   this tier — the mode should fail cleanly or be removed.
+3. `scripts/clickup.sh` **still down — HTTP 400** (3rd+ consecutive run, `SHARD_034`).
+   `scripts/telegram.sh` tested **working** (message_id 495) and is the live channel.
+4. Apify `apify--web-search` timed out at the 60s MCP ceiling on 3 of 8 calls; Apify's
+   `dateFrom` narrows results so aggressively it returned 1 result on one query.
+5. `alpaca.sh quote` premarket: stale prior-close quotes with ~30% spreads (known bug,
+   re-confirmed) — no sanity check in the wrapper.
