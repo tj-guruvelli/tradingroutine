@@ -28067,3 +28067,21 @@ was dropped from the deep dive. Account unchanged: **$100,000 equity, 100% cash,
 - **Yahoo discipline:** `-site:` triple suffix applied to every query **plus** `blockedDomains` on every Apify call (the standing recommendation from the last 3 runs) — **zero Yahoo-family results surfaced this run, first clean run in 4.** The `blockedDomains` parameter appears to be what the bare suffix could not do alone. One result (`reboot-hub.com`) self-identified as sourcing from Yahoo Finance and was **discarded**; its $13.9M/551% figures were re-sourced independently from fool.com, marketbeat.com and the StockTitan summary of the shareholder letter. **No Yahoo-sourced number appears in this entry.**
 - The **10%-stop vs 2:1-R:R structural conflict** holds on fresher numbers for the 3rd straight run: UMAC's mandatory stop risk ($1.2245) sits inside 1 ATR ($1.2845). **Operator-review-pending.**
 - No trade fired or proposed — this routine is research-only.
+
+### Setup Scan (15:32 ET, cloud)
+
+`node scripts/setup-scan-cloud.mjs` — full watchlist (60 tickers, `config/rules.json` →
+`watchlist_tiers.immediate`), Alpaca bars/quotes data path (local `combined_analysis` MCP
+unavailable in cloud). `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run
+(`setup_a_skipped_reason: "outside 10:00-15:30 ET"`); 0 grade-A is expected, not a null
+result. 2 grade-B hits, 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| SYNA | B | Momentum confluence | daily swing | ADX14 20.8, EMA9 116.94 > EMA21 116.84, RSI14 53, px $116.75 vs SMA200 $105.94 |
+| APT | B | Momentum confluence | daily swing | ADX14 34.3, EMA9 5.99 > EMA21 5.92, RSI14 64, px $6.05 vs SMA200 $5.30 |
+
+No Telegram/ClickUp notification sent — 0 grade-A hits (rule: stay quiet below 1 grade-A).
+JSON saved to `data/setup-scan_cloud_2026-12-02_1532ET.json`. No trade fired or proposed —
+this routine is research-only.
