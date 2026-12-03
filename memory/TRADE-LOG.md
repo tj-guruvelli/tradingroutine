@@ -3358,3 +3358,76 @@ a future execution-scoped run.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-01`, buying power $400,000, 0 positions, 0 open orders). Matches market-open and midday snapshots exactly. ZIM (Hormuz/Red Sea crude-spike catalyst) and APT both failed market-open's live re-validation on stale/unusable pre-open quotes, not on thesis — first name in 104 sessions to clear catalyst+sector+stop+R:R+confluence+correlation+weekly-count, remains the strongest setup logged to date and still open for a same-day live re-check on a future execution-scoped run. Trades today: none. Weekly trade count: 0/3 (week of Nov 30). Day counter holds at 104 — 169th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Thu Dec 3): pre-market run rescans the live setup-scan + gappers pool, including a live re-check on ZIM.
+
+### Dec 03, Market-Open (Day 105, Thursday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (Day 105, 06:07 ET): **DECISION: HOLD — no new positions**,
+9 candidates evaluated, 0 pass. **MATERIAL FINDING this run: ZIM reframed as
+a merger-arbitrage position, not a momentum setup** — ZIM has been under a
+signed $35.00/sh cash merger with Hapag-Lloyd since Feb 16 2026 (Israeli GCA
+review pending, close slipped to Q1 2027). Capped upside makes R:R 1.30:1 at
+the mandatory 10% trail, below the 2:1 minimum; the prior "ZIM clears R:R"
+claim from Dec 01/02 entries is **withdrawn**. Two 07:09/08:17 ET gappers
+scans (same CISA/NSA post-quantum-cryptography-advisory driver) added BMNR,
+BLSH, QBTS, RGTI, SATS — all evaluated and failed (BMNR/BLSH wrong-direction
+down-gaps; QBTS/RGTI 30-41% below 200-SMA with 0/4 confluence; SATS a
+capped-upside preferred on an unprinted quote). TRADE-LOG tail: weekly trade
+count 0/3 (week of Nov 30).
+
+STEP 2: setup-scan — no 2026-12-03 file exists yet (market-open runs before
+setup-scan-cloud's first same-day fire); read the prior trading day's most
+recent file, `data/setup-scan_cloud_2026-12-02_1733ET.json` (17:33 ET run, 60
+candidates checked). Two hits, both grade B: **SYNA, APT**. Merged with
+STEP 1's candidate list into one set: **ZIM, BMNR, BLSH, QBTS, RGTI, SATS,
+SYNA, APT** (8 total).
+
+STEP 3: Live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-02`). Matches pre-market/gappers research exactly.
+Time ~08:40 ET, 50 min pre-open. Live quotes: QBTS ap $10.68 / bp $10.55
+(fresh, t=13:09 UTC) and RGTI ap $11.10 / bp $11.04 (fresh, t=13:40 UTC)
+confirm the 08:17 ET gappers read ($10.43 / $11.23) with no material move.
+BMNR ap $12.66 (fresh) also confirms. ZIM (ap $34.74/bp $26.10), BLSH
+(bp $18.93/no ask), SATS (bp $76.54/no ask), SYNA (ap $133.16/bp $100.28)
+and APT (ap $6.90/bp $5.20) all carry stale `2026-12-02T21:00:00Z` quote
+timestamps — no premarket print, consistent with prior-day findings for
+these illiquid/thin names.
+
+STEP 4 — hard-check pass/fail, all 8 candidates:
+- **ZIM** — FAIL: merger-arb, upside capped at the $35.00 cash offer; 10%
+  trailing stop gives 1.30:1 R:R vs the 2:1 minimum. No stop placement
+  satisfies both the mandatory trail and 2:1 simultaneously. Confluence
+  also fails (1/4: RSI 73.4 overbought, above VWAP).
+- **QBTS** (setup-scan: not a hit; gappers 07:09→08:17 ET, grade B) — FAIL:
+  41% below 200-SMA ($10.68 vs $17.77), confluence 0/4. Long-bias filter
+  requires price > 200-SMA.
+- **RGTI** — FAIL: 30% below 200-SMA ($11.10 vs $16.07), confluence 0/4,
+  not volume-confirmed (18.2m vs 19.9m 20-day avg). Also same-headline
+  theme duplicate of QBTS — only one slot justified even if either passed.
+- **BMNR** — FAIL: wrong direction (down-gap −12.19%, long-only book), 39%
+  below 200-SMA.
+- **BLSH** — FAIL: wrong direction (down-gap), 42% below 200-SMA, stale
+  quote (no premarket print), 42%-of-normal volume.
+- **SATS** — FAIL: not a common stock (15% Series A perpetual preferred),
+  capped near $100 par, unreachable 2:1 against a 10% trail; stale quote,
+  ~89k sh/day avg liquidity.
+- **SYNA** (setup-scan grade B hit) — FAIL: merger arb, upside capped at
+  $123 deal price per prior Nov 27 finding; excluded from momentum universe.
+- **APT** (setup-scan grade B hit) — FAIL: `avg_daily_volume_30` 992 sh/day,
+  unfillable at required position size regardless of quote freshness;
+  catalyst thin/unconfirmed.
+
+8 candidates evaluated, 0 pass — STEPs 5-6 (orders/stops) skipped. No trade
+fired.
+
+STEP 7 notification: N/A — no trade placed this run.
+
+STEP 9: Per routine, commit/push is mandatory because STEP 7 (STEP 4 above)
+logged pass/fail reasoning for all 8 candidates even with zero trades.
+
+Weekly trade count: 0/3 (week of Nov 30). 105th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 170th+ straight session,
+operator review pending. ZIM's "strongest setup logged to date" status is
+**revoked** this run — it is structurally disqualified as merger-arb, not a
+live-data timing issue. No candidate currently open for re-check.
