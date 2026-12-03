@@ -3431,3 +3431,29 @@ baseline mismatch (flagged Jul 27) unresolved, 170th+ straight session,
 operator review pending. ZIM's "strongest setup logged to date" status is
 **revoked** this run — it is structurally disqualified as merger-arb, not a
 live-data timing issue. No candidate currently open for re-check.
+
+### Dec 03, Midday Scan (Day 105, Thursday, cloud run)
+**No action — zero open positions, nothing to cut/tighten/re-check.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's Market-Open
+entry (this file, above) logged **DECISION: HOLD**, 8 candidates evaluated,
+0 pass; ZIM's merger-arb disqualification (capped $35.00 cash offer, 1.30:1
+R:R vs 2:1 minimum) now permanent, not a data-timing issue. Weekly trade
+count 0/3 (week of Nov 30) going in.
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+`alpaca.sh account`: equity $100,000.00, cash $100,000.00 (100%), buying
+power $400,000, 0 positions, 0 open orders (`balance_asof: 2026-12-02`).
+Matches this morning's Market-Open snapshot exactly.
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, nothing held is moving.
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Nov 30). 105th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 171st+ straight session,
+operator review pending. No candidate currently open for re-check; next scan
+is pre-market Dec 4.
