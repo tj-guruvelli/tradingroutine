@@ -3457,3 +3457,10 @@ Weekly trade count: 0/3 (week of Nov 30). 105th trading day since launch
 baseline mismatch (flagged Jul 27) unresolved, 171st+ straight session,
 operator review pending. No candidate currently open for re-check; next scan
 is pre-market Dec 4.
+
+### Dec 03, EOD Snapshot (Day 105, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-02`, buying power $400,000, 0 positions, 0 open orders). Matches market-open and midday snapshots exactly. Market-open evaluated 8 candidates (ZIM, BMNR, BLSH, QBTS, RGTI, SATS, SYNA, APT), 0 passed — ZIM's merger-arb cap ($35.00 cash offer, 1.30:1 R:R) now permanently disqualifies it, reversing its prior "strongest setup" status; SYNA also merger-arb-capped; APT unfillable on liquidity; the rest failed direction/200-SMA/confluence gates. Trades today: none. Weekly trade count: 0/3 (week of Nov 30). Day counter holds at 105 — 172nd+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Fri Dec 4): pre-market run rescans the live setup-scan + gappers pool.
