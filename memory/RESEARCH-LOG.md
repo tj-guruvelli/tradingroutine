@@ -29011,3 +29011,20 @@ is a sentiment bounce inside a 90%-wide range that cannot clear 2:1 against a 10
 favored early-cycle sector, least-broken chart, and the only one that could plausibly clear 2:1
 at a sane stop *if* it reclaims its 200-SMA ($16.04). Account flat: $100,000 equity, 0 positions,
 0/6 slots, **0/3 trades for week of Nov 30**. Research-only run — no orders placed (STEP 8).
+
+### Setup Scan (15:32 ET, cloud)
+
+`node scripts/setup-scan-cloud.mjs` — full watchlist (60 tickers, `config/rules.json` →
+`watchlist_tiers.immediate`), Alpaca bars/quotes data path (local `combined_analysis` MCP
+unavailable in cloud). `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run
+(`setup_a_skipped_reason: "outside 10:00-15:30 ET"`); 0 grade-A is expected, not a null
+result. 1 grade-B hit, 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| LAKE | B | Momentum confluence | daily swing | ADX14 21.9, EMA9 9.11 > EMA21 9.02, RSI14 62, px $10.40 vs SMA200 $10.08 |
+
+No Telegram/ClickUp notification sent — 0 grade-A hits (rule: stay quiet below 1 grade-A).
+JSON saved to `data/setup-scan_cloud_2026-12-03_1532ET.json`. No trade fired or proposed —
+this routine is research-only.
