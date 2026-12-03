@@ -28543,3 +28543,284 @@ trades used** (week of Nov 30).
 3. **Today's pre-market "no verifiable catalyst" call on QBTS/RGTI was wrong** — the
    CISA/NSA advisory is the catalyst. The no-trade decision still stands on price/chase
    grounds; the reasoning needs updating.
+
+## 2026-12-03 — Gappers (auto-scan 08:17 ET, cloud)
+
+Universe: `memory/WATCHLIST.md` (~60 tickers, synced with `rules.json`
+`watchlist_tiers.immediate`). Scan: `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`.
+Filters: |gap| ≥ 5.0%, price ≥ $3.00, volume ≥ 50,000. **5 hits, all qualified.**
+
+**Deep-dive cap = 5, not binding this run** — only 5 tickers cleared the filters, so
+ranks 6-10 do not exist and every qualified name got the full deep dive. Nothing was
+quick-scan-only.
+
+**Second run of four today (08:00 ET slot).** Same single driver as the 07:09 run, but
+**every gap has widened**: BMNR −9.47 → **−12.19**, BLSH −9.45 → **−10.30**,
+QBTS +8.64 → **+11.17**, RGTI +8.01 → **+8.40**, SATS −6.02 → −5.86.
+
+**Driver, re-verified against fresh primary coverage this run** (Reuters, CNBC, CoinDesk,
+Business Insider, CryptoSlate — **zero Yahoo-family results**): the **2026-12-02 CISA/NSA
+joint statement** urging accelerated post-quantum cryptography migration, co-signed by
+Anthropic, Apple, Amazon, Cloudflare, Google, Microsoft, OpenAI and Oracle, following
+**Anthropic's 11-30 disclosure** that unreleased Claude models broke aspects of two
+post-quantum standards. Quantum + cybersecurity bid, crypto complex crushed.
+
+**New detail vs the 07:09 run:** ~**$2bn of leveraged crypto bets liquidated**, and **six
+Satoshi-era 50-BTC block rewards** (mined Dec 2009–Jan 2010) moved within hours of the
+advisory — an additive scare on top of the cryptography headline. Binance co-CEO He Yi
+publicly countered that BTC/ETH face no immediate quantum threat.
+
+Crypto tape (**Alpaca**, primary): **BTC/USD** 12-03 open 58,861.72 → low **50,738.92**,
+last 51,981.35 (**−11.7%** vs the 12-02 close of 58,857.65), lowest in over two years.
+**ETH/USD** open 1,645.86 → low 1,477.97, last 1,524.01 (**−7.3%**).
+
+### Gappers (auto-scan 08:17 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BMNR | 12.33 | −12.19 | 28,416,715 | ETH-treasury proxy (~6.03m ETH) down with the complex as ETH −7.3%/BTC −11.7% on the CISA/NSA advisory; FY2026 10-K showed a $6.31bn net loss |
+| 2 | QBTS | 10.43 | +11.17 | 21,348,016 | Quantum cohort extends as the advisory turns post-quantum migration into a procurement mandate; 9M-2026 bookings +611%, up to $100m CHIPS Act award |
+| 3 | BLSH | 17.85 | −10.30 | 770,253 | Institutional crypto exchange + CoinDesk owner on the same advisory, now ~52% below its $37 IPO — ⚠️ **quote-mid, no trades today** |
+| 4 | RGTI | 11.23 | +8.40 | 18,191,088 | Same advisory, plus $15m into Riverlane's $140m Series D for quantum error correction (11-30) and a matching $100m CHIPS Act agreement |
+| 5 | SATS | 84.00 | −5.86 | 88,776 | **Strive 15% Series A Perpetual Preferred** (NOT EchoStar) marked below its $90 IPO as BTC −11.7% thins coverage on 43,404 BTC — ⚠️ **quote-mid, no trades today** |
+
+### ⚠️ Data-quality findings this run
+
+1. **BLSH and SATS gaps are NOT trade-confirmed.** Alpaca's delayed-SIP snapshot shows
+   their last trades at **2026-12-02T20:59:44Z / 20:58:17Z** — zero premarket prints
+   today. Both prices are today-dated **quote midpoints** that passed the script's own
+   ≤2%-spread trust test at scan time; minutes later both books were one-sided
+   (BLSH bid $18.93 / ask $0; SATS bid $76.54 / ask $0). Direction is real, magnitude
+   is not. `gappers-alpaca.sh` behaved correctly — the limitation is the tape, not the code.
+2. **`scripts/size.mjs` reports badly stale prices — NEW, unflagged before.** It hardcodes
+   `feed=iex&adjustment=raw` (line 82), so it priced **QBTS at $6.52 and RGTI at $7.15**
+   against real consolidated closes of **$9.38 / $10.36** — understated **30%**. Share
+   count is ATR-derived so it survives, but `cap_shares` (20%-of-equity cap) is inflated
+   ~44% (QBTS 3,067 vs a correct ~1,923). Non-binding today because the ATR size was
+   smaller, but it **will mis-cap a position** on any name where the cap binds.
+   **Recommend the same `feed`-omission fix already applied elsewhere.** Operator queue.
+3. **`scripts/corr-gate.mjs` is structurally blind to same-day correlated entries.** It
+   returned `pass:true — "fewer than 2 open positions"` for **both** QBTS and RGTI, which
+   are the same headline trade twice. The gate only tests a candidate against **open**
+   positions, never against other candidates in the same session. Operator queue.
+4. **`Vol` column still mislabelled** (5th straight run) — it is prior-session consolidated
+   volume, not premarket volume, so the ≥50,000 filter tests the wrong number. Unfixed.
+5. **`scripts/alpaca.sh` has no `clock` subcommand** (usage string lists account/positions/
+   position/quote/bars/crypto-bars/orders/order/cancel/cancel-all/close/close-all). Market
+   status was taken from this morning's pre-market entry instead. Minor.
+6. **Yahoo block held.** Triple `-site:` suffix **plus** `blockedDomains` extended to cover
+   `de./ca./fr.finance.yahoo.com` (the 07:09 run hit a `de.` leak). **Zero Yahoo-family
+   results across all 5 queries.** Apify `apify--web-search` on `provider: duckduckgo`
+   returned in 0.9–5.0s; the two `provider: google` attempts both **timed out at 60s**
+   — prefer duckduckgo in this routine. `mcp__Apify__apify--rag-web-browser` **still does
+   not exist** as a tool name (13th consecutive run); the live tool is `apify--web-search`.
+
+### ⚠️ CORRECTS THIS MORNING'S 07:09 ENTRY — QBTS volume WAS confirmed
+
+The 07:09 entry called the QBTS run-up "**not volume-confirmed**" on prior-session volume
+of 731k vs a 794k 20-day average. Those were **IEX** figures, which understate volume
+~26x. On **consolidated** bars QBTS traded **21,348,016 vs a 20-day average of 18,663,124
+— ABOVE average.** The run-up *was* volume-confirmed. The no-trade conclusion still holds,
+but on trend location, not volume. RGTI is the one that genuinely lacks confirmation
+(18.2m vs 19.9m average).
+
+### THE DECIDING GATE — all four equities are far BELOW their 200-SMA
+
+The rulebook's long-bias filter is explicit: *"200-SMA: only long when price > 200-SMA on
+daily."* Computed locally from **consolidated** Alpaca daily bars (289 bars, 2025-10-09 →
+2026-12-02; `feed` omitted):
+
+| Sym | Price | SMA20 | SMA50 | SMA100 | SMA200 | vs SMA200 | RSI14 | ATR14 | VWAP5 | 45d range |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BMNR | 12.33 | 16.19 | 20.80 | 20.81 | 20.05 | **−39%** | 35.8 | 9.7% | 13.65 | 11.73–28.20 |
+| QBTS | 10.43 | 8.77 | 11.72 | 14.99 | 17.77 | **−41%** | 49.5 | 9.7% | 8.02 | 6.08–17.20 |
+| BLSH | 17.85 | 20.80 | 27.08 | 27.91 | 31.04 | **−42%** | 40.3 | 9.3% | 19.39 | 17.45–37.61 |
+| RGTI | 11.23 | 9.57 | 11.87 | 13.93 | 16.07 | **−30%** | 52.0 | 9.4% | 8.93 | 6.87–16.53 |
+| SATS | 84.00 | 91.30 | n/a | n/a | n/a | n/a | 45.7 | 2.8% | 88.37 | 82.59–96.12 |
+
+**Every one of the four equities trades 30–42% below its 200-SMA**, and all four printed
+their 45-day low on **2026-11-25** and their 45-day high on **2026-09-30/10-02**. This is a
+broken-trend cohort bouncing, not a cohort breaking out. SATS has only 31 bars (listed
+2026-10-20), so no SMA50/200 is computable.
+
+**Confluence scores 0 of 4 for both gap-ups** — above 5-day VWAP (a sell-side read per the
+indicator canon, which defines the BUY as price *below* VWAP), RSI14 neutral (49.5 / 52.0,
+neither <30 nor >70), 200-SMA **fails**, no insider signal. The Confluence rule needs ≥2
+agreeing. **Both fail before R:R is even reached.**
+
+R:R for completeness, against the mandatory 10% trailing stop:
+- **QBTS** $10.43 → stop $9.39, risk $1.04/sh, 2:1 target **$12.52** — must punch through
+  SMA50 resistance at $11.72.
+- **RGTI** $11.23 → stop $10.11, risk $1.12/sh, 2:1 target **$13.47** — must clear SMA50
+  $11.87 and approach SMA100 $13.93.
+
+Both are arithmetically reachable, unlike the 07:09 read that put the QBTS 2:1 target
+"exactly at the 45-day high" (that used a $12.22 high from IEX data; the consolidated
+45-day high is **$17.20**). They are gated out by the 200-SMA filter and confluence, not
+by arithmetic.
+
+**VERDICT: no trade on any of the five.** Two are long-only-disqualified down-gaps
+(BMNR, BLSH), one is a capped-upside preferred that can never clear 2:1 against a 10%
+trail (SATS — the same arithmetic that disqualified ZIM this morning), and the two
+gap-ups (QBTS, RGTI) fail the 200-SMA long-bias filter by 41% and 30% with 0-of-4
+confluence. Research-only routine; no orders placed. Weekly trade count **0/3** (week of
+Nov 30), 0 open positions, equity $100,000.
+
+#### Deep dive: BMNR $12.33 −12.19%
+- Catalyst: BitMine Immersion is a leveraged Ethereum treasury vehicle holding ~6.03m ETH
+  plus ~$612m cash/marketable securities ($16.2bn combined as disclosed 2026-10-12). The
+  12-02 CISA/NSA advisory sent ETH from a 12-02 close of 1,645.03 to a 12-03 low of
+  1,477.97 (Alpaca; last 1,524.01, −7.3%) and BTC to 50,738.92 (−11.7%), a two-year low,
+  with ~$2bn of leveraged bets liquidated and six Satoshi-era block rewards moving within
+  hours. Separately, BitMine's **Form 10-K filed ~11-13 disclosed a $6.31bn net loss for
+  FY2026** (year ended 2026-08-31).
+- Why: Pure NAV mechanics with share-issuance leverage on top — the equity is a claim on an
+  ETH pile, so an ETH move passes through at least 1:1. A cryptography-credibility shock is
+  the one headline class that attacks the long-run store-of-value thesis rather than just
+  spot, and the $6.31bn FY2026 loss removes any earnings floor. No company-specific news
+  was required.
+- Impact: Continuation of a sustained de-rating, not a one-day spike. Driver is a sovereign
+  advisory and read-through is sector-wide and confirmed (MSTR −15%, COIN −12.9%,
+  CRCL −11.5%, plus BLSH and SATS on this list). Price is through the 2026-11-25 45-day low
+  of $11.73 intraday and 56% off the $28.20 high (10-02), far under SMA20 $16.19, SMA50
+  $20.80 and SMA200 $20.05. Prior-session volume 28.4m was **below** the 35.1m 20-day
+  average, so the decline is not yet volume-climactic. ATR14 9.7%.
+- Horizon: **LONG_TERM** — a sovereign cryptography advisory undermining the underlying
+  asset's long-run thesis is structural, but the direction is DOWN, the opposite of a
+  tradeable long for this rulebook.
+- Opportunity cost: Displaces nothing (0 positions, 6 slots, 0/3 weekly trades, $100k
+  equity), but there is no trade to cost anything. Long-only book with no short setup, and
+  price is 39% below the 200-SMA, failing the long-bias filter outright. A counter-trend
+  long into a 9.7%-ATR name in a confirmed sector-wide de-rating cannot clear 2:1, because
+  the mandatory 10% stop would need a +20% rally against the dominant trend. Watch, do not
+  trade.
+
+#### Deep dive: QBTS $10.43 +11.17%
+- Catalyst: The 12-02 CISA/NSA joint statement said AI companies had found weaknesses in
+  cryptography currently in use and urged migration to stronger systems, co-signed by eight
+  mega-caps, after Anthropic's 11-30 disclosure on two post-quantum standards. QBTS gapped
+  +11.17% to $10.43 in a cohort move (IONQ +8.7%, RGTI +8.4%, QUBT +4.9%) with
+  cybersecurity alongside (PANW +9%, CRWD +7.1%, IBM +6%). Fundamentals are improving
+  independently: Q3 revenue $4.5m (+21% y/y), **9M-2026 bookings +611% to $37.4m**,
+  $38.3m remaining performance obligations, and a Commerce Department CHIPS Act agreement
+  worth **up to $100m**.
+- Why: A US-government advisory converts post-quantum cryptography from a research topic
+  into a funded procurement line — the clearest demand signal listed quantum hardware has
+  had — and eight mega-cap co-signers supply institutional validation, so momentum buyers
+  crowd the handful of pure plays. The same headline funding this side of the list is what
+  is destroying the crypto side.
+- Impact: Sector-wide and narrative-durable, but late and structurally broken. **Correcting
+  the 07:09 entry, the run-up IS volume-confirmed** on consolidated data: 21.3m vs an 18.7m
+  20-day average. The decisive problem is trend location — at $10.43 QBTS is **41% below
+  its $17.77 200-SMA** and below SMA50 $11.72, having bottomed at $6.08 on 11-25. The
+  advisory changes no near-quarter revenue; it changes the multiple paid for the option.
+- Horizon: **LONG_TERM** — a sovereign advisory with eight mega-cap co-signers is a regime
+  change pointing at Technology, and +611% bookings growth is structural, so a multi-week
+  swing thesis is legitimate on fundamentals even though price location disqualifies the
+  entry today.
+- Opportunity cost: Nothing displaced on slots (0 positions, 6 free, 0/3 weekly trades), so
+  the real costs are the weekly trade budget and **theme concentration — QBTS and RGTI are
+  the same trade twice** on one headline, so the theme deserves one slot, not two. **Gate
+  gap:** `corr-gate.mjs` returned `pass:true` for both on "fewer than 2 open positions" —
+  it only tests against **open** positions and is blind to two correlated **new** entries
+  the same day. R:R is reachable but gated out: stop $9.39, risk $1.04/sh, 2:1 at $12.52
+  through SMA50 $11.72. It fails earlier and more cleanly on the long-bias filter
+  ($10.43 vs $17.77) with **confluence 0 of 4** (above VWAP5 $8.02 is a sell-side read,
+  RSI14 49.5 neutral, 200-SMA fails, no insider signal). No trade.
+
+#### Deep dive: BLSH $17.85 −10.30%
+- Catalyst: Bullish runs an institutionally focused digital-asset exchange, owns CoinDesk
+  and Consensus, and has a pending Equiniti acquisition; it IPO'd on the NYSE in Aug 2025
+  at $37 (~$13.2bn). Fundamentals are not the problem — Q3 2026 adjusted revenue $84.4m
+  with ~$18.7m adjusted net income, and the board approved a **$300m buyback**. The
+  −10.3% mark to $17.85 is the same CISA/NSA shock hitting the exchange layer, with BTC
+  −11.7% to ~$50,739 and ETH −7.3%. **DATA CAVEAT:** last trade 2026-12-02T20:59:44Z —
+  **no premarket trades today**; $17.85 is a today-dated quote midpoint that passed the
+  scan's ≤2%-spread test, and minutes later the book was one-sided (bid $18.93, ask $0).
+  Direction real, magnitude not trade-confirmed.
+- Why: Exchange economics are a geared call on crypto activity and asset prices — a
+  cryptography-integrity warning threatens both the volume base and the collateral values
+  the venue clears against, so the equity sells harder than the coins. Sympathy plus
+  genuine fundamental transmission. Direct comparable COIN −12.9%.
+- Impact: Sustained pressure, with a real caveat — Q3 profitability is strong, the $300m
+  buyback is a bid underneath, and a volatility spike mechanically lifts exchange volumes,
+  so the revenue hit is far less direct than BMNR's NAV hit. The binding problem is
+  liquidity and structure: prior-session volume 770k vs a 1.85m 20-day average (**42% of
+  normal**) on a 9.3% ATR, with price below SMA20 $20.80, SMA50 $27.08 and SMA200 $31.04,
+  sitting on the 11-25 45-day low of $17.45. A thin, violent tape with no print today.
+- Horizon: **LONG_TERM** — a government cryptography advisory is a regime-level input for
+  every crypto-linked business model, so the de-rating is structural; direction DOWN and
+  therefore not actionable for a long-only book.
+- Opportunity cost: Zero displacement (0 positions, 6 slots, 0/3 weekly trades), and no
+  trade regardless. No short rules exist, and a long would be a counter-trend catch in a
+  name 52% below its IPO, 42% below its 200-SMA, on its 45-day low, 9.3% ATR, 42%-of-normal
+  volume. A stop outside that noise would sit well beyond 10%, breaking the trailing-stop
+  rule before the 2:1 test is reached, and quote-only pricing means an entry could not be
+  sized honestly this morning. If the crypto theme is ever bought again BLSH is the
+  better-quality vehicle than BMNR on earnings and the buyback — but not today and not
+  falling.
+
+#### Deep dive: RGTI $11.23 +8.40%
+- Catalyst: Rigetti gapped +8.4% to $11.23 on the same 12-02 CISA/NSA statement, and
+  carries an additional company-specific item: a **$15m investment into Riverlane's $140m
+  Series D for quantum error correction (11-30)**. It also signed a definitive Commerce
+  Department agreement for **up to $100m** under the CHIPS Act on terms matching D-Wave's.
+  Rigetti is a gate-model superconducting-qubit developer — a longer-dated bet than
+  D-Wave's annealing-plus-bookings profile.
+- Why: Identical mechanism to QBTS — a sovereign advisory reprices the option value of
+  listed quantum pure plays, and with only a handful of tradeable names the cohort moves
+  together. The Riverlane stake gives RGTI a marginally better claim to being the specific
+  beneficiary, since error correction is the gating technical problem between today's
+  hardware and cryptographically relevant quantum computing.
+- Impact: Sector-wide and durable in narrative, weakest of the two gap-ups on
+  confirmation. Prior-session volume 18.2m was **below** the 19.9m 20-day average, so
+  unlike QBTS the run into today is **not volume-confirmed even on consolidated data**.
+  Structure is broken the same way: $11.23 is **30% below SMA200 $16.07** and just under
+  SMA50 $11.87, after bottoming at $6.87 on 11-25; 45-day high $16.53 (09-30). ATR14
+  9.4%. Peer read-through confirmed (IONQ +8.7%, QUBT +4.9%, QBTS +11.2%).
+- Horizon: **LONG_TERM** — sovereign post-quantum procurement plus a funded CHIPS Act
+  agreement and the Riverlane error-correction stake are structural, multi-quarter drivers
+  aimed at Technology, not a one-day headline, even though price location rules out an
+  entry now.
+- Opportunity cost: Nothing displaced on slots, so the cost is the weekly trade budget and
+  above all that **RGTI is the SECOND instance of one theme already represented by the
+  higher-ranked QBTS**. Taking both would double a single headline's risk while
+  `corr-gate.mjs` waves them through. Between the two, QBTS has better confirmation
+  (above-average volume, +611% bookings) and RGTI the better company-specific catalyst, but
+  only one slot is justified. R:R is reachable and still gated out: stop $10.11, risk
+  $1.12/sh, 2:1 at $13.47 through SMA50 $11.87 toward SMA100 $13.93. The hard failure is
+  the long-bias filter ($11.23 vs $16.07) with **confluence 0 of 4** (above VWAP5 $8.93,
+  RSI14 52.0 neutral, 200-SMA fails, no insider signal). No trade.
+
+#### Deep dive: SATS $84.00 −5.86%
+- Catalyst: Nasdaq **SATS is Strive, Inc.'s (Nasdaq: ASST) 15.00% Series A Perpetual SATS
+  Preferred Stock** — 7,000,000 shares IPO'd at **$90** against a **$100 stated value**,
+  closing 2026-10-20 and raising **$630m**, with cumulative dividends paid **every business
+  day** from 2026-11-09, junior to SATA, backed by an **18-month dividend reserve**.
+  Proceeds fund bitcoin purchases against Strive's ~43,404 BTC. Marked −5.86% to $84.00 as
+  BTC hit a two-year low near $50,739, thinning coverage. **SAME DATA CAVEAT AS BLSH:**
+  last trade 2026-12-02T20:58:17Z, **no premarket trades today**; quote book later showed
+  bid $76.54 against a $0 ask. The $84.00 is a quote midpoint, not a print.
+- Why: A perpetual preferred backed by a bitcoin treasury is a **credit** instrument whose
+  price tracks coverage, not momentum — the market is repricing the probability that 15%
+  cumulative dividends stay comfortably covered as the collateral falls. Same headline as
+  the equities, but transmitted through a coverage channel rather than an earnings or NAV
+  channel, which is why it moved 5.9% while BMNR moved 12.2%.
+- Impact: Most likely a sympathy repricing that mean-reverts, and the weakest-confirmed row
+  on this list. The **18-month dividend reserve pre-funds near-term payments**, so no
+  coverage event has actually occurred. The instrument is barely six weeks listed (31 daily
+  bars, no SMA50/200 computable), ATR14 is only **2.8%** vs 9–10% for the equities, and it
+  is extraordinarily thin: prior-session volume 88,776 vs a 222,387 20-day average, with
+  yesterday's full session just **798 shares** on the delayed feed. In a book that thin a
+  5.9% quote-derived move carries little information.
+- Horizon: **SHORT_TERM** — no coverage impairment has occurred, the dividend reserve
+  pre-funds the near-term 15% payments, and the move is an unprinted quote mark on an
+  ultra-thin six-week-old preferred, so expect it to fade rather than persist.
+- Opportunity cost: Displaces nothing and should never reach a sizing decision. It is a
+  **preferred security, not an equity momentum setup**: upside is structurally capped near
+  the $100 stated value, so the 2:1 minimum is unreachable against a mandatory 10% trail —
+  **exactly the capped-upside arithmetic that disqualified ZIM in this morning's pre-market
+  entry.** Add ~89k shares/day average liquidity, 798 shares printed yesterday, and no
+  trade at all today, and any position would be unexitable at the stop. **ACTION ITEM,
+  UNCHANGED FROM 07:09:** `memory/WATCHLIST.md` still lists SATS as "EchoStar" in the
+  space/satellite tier; **EchoStar common now trades as `ECHO`**. Fix the row or drop the
+  ticker before a future run misclassifies it as a satellite equity.
