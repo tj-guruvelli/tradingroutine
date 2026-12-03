@@ -29028,3 +29028,20 @@ result. 1 grade-B hit, 0 errors.
 No Telegram/ClickUp notification sent — 0 grade-A hits (rule: stay quiet below 1 grade-A).
 JSON saved to `data/setup-scan_cloud_2026-12-03_1532ET.json`. No trade fired or proposed —
 this routine is research-only.
+
+### Setup Scan (17:32 ET, cloud)
+
+`node scripts/setup-scan-cloud.mjs` — full watchlist (60 tickers, `config/rules.json` →
+`watchlist_tiers.immediate`), Alpaca bars/quotes data path (local `combined_analysis` MCP
+unavailable in cloud). `grade_a_possible: false` — 17:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run
+(`setup_a_skipped_reason: "outside 10:00-15:30 ET"`); 0 grade-A is expected, not a null
+result. 1 grade-B hit (same LAKE setup as the 15:32 ET run), 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| LAKE | B | Momentum confluence | daily swing | ADX14 21.9, EMA9 9.11 > EMA21 9.02, RSI14 62, px $10.40 vs SMA200 $10.08 |
+
+No Telegram/ClickUp notification sent — 0 grade-A hits (rule: stay quiet below 1 grade-A).
+JSON saved to `data/setup-scan_cloud_2026-12-03_1732ET.json`. No trade fired or proposed —
+this routine is research-only.
