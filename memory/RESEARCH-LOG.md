@@ -28104,3 +28104,237 @@ tickers as the 15:32 ET run this session), 0 errors.
 No Telegram/ClickUp notification sent — 0 grade-A hits (rule: stay quiet below 1 grade-A).
 JSON saved to `data/setup-scan_cloud_2026-12-02_1733ET.json`. No trade fired or proposed —
 this routine is research-only.
+
+## 2026-12-03 — Pre-Market Research (Day 105, Thursday, cloud run)
+
+Run time **06:07–06:1x ET**. **Market OPEN today 09:30–16:00 ET (full session)** —
+confirmed from `/v2/clock` (`is_open:false`, `next_open: 2026-12-03T09:30:00-05:00`,
+`next_close: 2026-12-03T16:00:00-05:00`). Day counter advances to **Day 105**.
+
+Research tools: **Apify `apify--web-search` fully healthy this run** — 8 of 8 calls
+returned in 1.1–5.7s on `provider: duckduckgo`, **zero timeouts** (vs 3 of 8 timing out
+on 12-02). `apify--web-fetch` worked on 7 of 8 attempts. **`mcp__Apify__apify--rag-web-browser`
+still does not exist as an MCP tool name (12th consecutive run)** — `routines/pre-market.md`
+STEP 3 names it; the live tool is `apify--web-search`. `mcp__tradingview-data__*` **not
+registered** — all technicals (Wilder ATR14/RSI14, SMA20/50/200, 5-day VWAP) computed
+locally from **consolidated** Alpaca daily bars (`feed` omitted, per the 12-02 finding
+that `scripts/alpaca.sh bars` hardcodes `feed=iex` and understates volume ~26x).
+**Yahoo discipline:** `-site:` triple suffix **plus** `blockedDomains` on every call —
+**zero Yahoo-family results surfaced, 2nd clean run in a row.** One page
+(`petroeyes.com/markets`) self-identified its *futures* quotes as "downloaded from Yahoo
+Finance (CL=F, BZ=F…)"; **those figures were discarded** and oil was re-sourced from
+TradingEconomics. Its **EIA weekly spot** figures are EIA-sourced and are used below
+with that attribution.
+
+### Account snapshot
+| Field | Value |
+|---|---|
+| Equity | **$100,000.00** |
+| Cash | **$100,000.00** (100%) |
+| Buying power | $400,000 (regt $200,000; non-marginable $100,000) |
+| Positions | **0** |
+| Open orders | **0** |
+| Day-trade count | **0** (field absent from `/v2/account`; zero trades ever placed) |
+| `balance_asof` | 2026-12-02 (advanced from 12-01) |
+| Deployed | **0%** vs the 75–85% rule — 105th straight session out of compliance |
+| Circuit breaker | **not tripped** — equity at peak, 0% drawdown |
+
+### Market context
+
+| Input | Reading | Source |
+|---|---|---|
+| Futures (pre-open) | **S&P −0.1%, Dow −0.4%, Nasdaq-100 +0.2%** — mixed, dispersion narrower than 12-02 | TradingEconomics |
+| SPY / QQQ | **$738.86** (−0.03%) / **$666.26** (−0.56%) Wed close | Alpaca consolidated |
+| SPY structure | above SMA20 ($735.71) and SMA200 ($731.88), **below SMA50** ($755.25); RSI14 **49.5** | computed |
+| QQQ structure | above SMA20 ($660.39), **below SMA50 ($701.41) and SMA200 ($683.73)**; RSI14 **48.6** | computed |
+| US Top 500 (CFD) | 7,349 — **−4.4% on the month**, +7.2% YoY | TradingEconomics |
+| VIX | **20.44** (+2.06%) — back above 20 | TradingEconomics |
+| WTI | **$85.62** (**−1.58%**) | TradingEconomics |
+| Brent | **$93.78** (−1.63%) | TradingEconomics |
+| EIA weekly spot (wk end 11-27) | WTI **$82.78**, Brent **$95.43**, Brent-WTI **+$12.65** vs $9.05 1-yr avg | EIA via PetroEyes |
+| US crude stocks | **422.2M bbl, +3.288M** — largest build in ~2 months, vs −0.4M expected; US production a record for the **6th straight week** | EIA |
+| 10-yr yield | **above 5.0%** | TradingEconomics |
+| Dollar index | **21-month high** | TradingEconomics |
+| S&P 500 YTD | **+9.2%** total return — the benchmark to beat | ChartRow |
+
+**Sector momentum (YTD total return, Dec 2 close):** XLE **+45.2%** · XLP +20.3% ·
+XLV +20.2% · XLB +15.2% · XLK +14.4% · XLRE +11.1% · XLI +11.0% · XLU +6.4% ·
+XLF +5.7% · XLY +2.3% · XLC **−5.2%**. 10 of 11 positive, median +11.1%.
+**Energy remains the decisive leader and the tape is late-cycle** (10-yr >5%, dollar at
+21-month highs, CPI 3.7% Sep, fed funds 4.00%) — which per the strategy's own rotation
+table favors **Energy / Materials / Financials**, not tech.
+
+### Today's releases / events
+- **07:30 ET** Challenger job cuts (Nov) — already out, "**US job cuts rise sharply**"
+- **08:30 ET** Initial jobless claims (wk end 11-28) — consensus **~195k** vs 189k prior
+- **09:45 ET** S&P Global services PMI final (Nov)
+- **10:00 ET** **ISM services PMI (Nov) — high impact**
+- **10:00 ET** Factory orders (Oct) · **10:30 ET** EIA nat-gas storage · **16:30 ET** Fed H.4.1
+- **Nvidia CEO Jensen Huang testifies before Senate Banking Committee** (AI-chip diversion to China)
+- **Earnings BMO (26 names):** DG, KR, CSIQ, TD, HRL, VSXY, RY, SAIC, CM, PVH, BF.B, CAL, DOO, GCO, LE, CRMT, HOV, REX
+- **After hours 12-02:** **CRM −10%+** on weak current-quarter guidance despite a revenue/EPS beat
+- **Ahead:** **NFP Fri Dec 4 08:30 ET** · **FOMC Wed Dec 9 14:00 ET** · CPI Thu Dec 10
+
+### Premarket gap scan
+`scripts/gappers-alpaca.sh watchlist` (60 tickers, `GAP_THRESHOLD=5.0`) — **4 hits ≥5%**:
+
+| Sym | Prev close | Premkt | Gap% | Note |
+|---|---|---|---|---|
+| BMNR | 14.04 | 12.705 | **−9.51** | down-gap, not a long candidate |
+| QBTS | 9.38 | 10.21 | **+8.85** | **no catalyst verifiable for 12-03** — search returned only May/Oct 2026 events at non-matching prices |
+| BLSH | 19.90 | 18.20 | **−8.53** | down-gap |
+| RGTI | 10.36 | 11.24 | **+8.49** | same — **no dated 12-03 catalyst found** |
+
+(`volume` column defect unchanged, 4th straight run — the scan emits last session's
+full-day volume under a field the routine prompt calls `premarket_volume`, so the
+`>= 50000` filter tests the wrong number. **Still unfixed; operator decision pending.**)
+
+### MATERIAL FINDING — ZIM is a merger-arbitrage position, not a momentum setup
+
+**Every prior log entry has analyzed ZIM under the wrong thesis.** ZIM has been under a
+**signed, binding cash merger agreement since February 16, 2026**: Hapag-Lloyd acquires
+100% of ZIM at **$35.00/share in cash**, ~$4.2B equity value, a 58% premium to the
+Feb 13 2026 price. Verified against **four independent primary/near-primary sources**
+(hapag-lloyd.com press release, investors.zim.com press release + merger FAQ,
+Cravath deal page, prnewswire). Timeline:
+
+- **Feb 16, 2026** — merger agreement signed, $35.00/sh cash
+- **Apr 30, 2026** — **ZIM shareholders approved** at a special general meeting
+- **Sep 29, 2026** — ZIM discloses a letter from the Israeli **Government Companies
+  Authority (GCA)**; the Israeli review (the State's "golden share") was **halted**,
+  Hapag-Lloyd must **resubmit revised terms** with stronger maritime-security
+  safeguards, reportedly restructured to involve PE firm **FIMI**
+- **Nov 12, 2026** — Hapag-Lloyd investor presentation slips expected closing from
+  **late 2026 to Q1 2027**
+
+**What this means for the trade.** At the Dec 2 close of **$30.97** the gross spread to
+the $35.00 offer is **+13.0%**, with a ~Q1 2027 close — a wide spread that is the
+market pricing **Israeli golden-share / deal-break risk**, not momentum. Consequences:
+
+1. **The R:R gate fails on arithmetic, decisively.** A cash offer **caps upside at
+   $35.00**. Reward = $4.03/sh. The mandatory 10% trailing stop sits at **$27.87**,
+   risk **$3.10/sh** → **1.30:1**, against a **2:1 minimum**. Clearing 2:1 would
+   require risk ≤ $2.02/sh (a 6.5% stop), which **contradicts the mandatory 10% trail**.
+   There is no stop placement that satisfies both rules on a capped-upside instrument.
+2. **The prior "cleared catalyst+sector+stop+R:R+confluence" claim was not possible.**
+   The 12-01/12-02 entries recorded ZIM as the first name in 104 sessions to clear the
+   full gate including R:R. With upside capped at the offer price, R:R could never have
+   cleared. **That claim is withdrawn.**
+3. **A trailing stop is the wrong instrument here anyway.** Deal-break risk is a **gap**
+   toward the unaffected pre-deal price (~$15.50, the 126%-premium reference), not a
+   drift a 10% trail can walk down in front of.
+4. The Hormuz/Red Sea container-rate story is real (Lloyd's List: SCFI composite has
+   doubled since the Iran conflict began) but it is **second-order** to deal mechanics
+   for a name being taken out at a fixed cash price.
+
+**Confluence on fresh numbers also fails:** price $30.97 **above** 5-day VWAP $29.48 →
+**FAIL** (the canon's VWAP buy signal is price *below* VWAP); RSI14 **73.4 → >70
+overbought = explicit "sell / no new long" → FAIL**; 200-SMA $25.44, price above →
+**PASS**; insider **no signal** (see below) → **FAIL**. **1 of 4, needs ≥2.**
+ATR14 is $0.7518, so the 10% stop ($3.10) is **4.1 ATR** — the stop-vs-noise conflict
+that afflicts UMAC does *not* apply to ZIM; ZIM fails purely on capped R:R and confluence.
+
+### STRUCTURAL FINDING — why 105 sessions have produced zero trades
+
+The zero-trade streak is **a rulebook defect, not bad luck or bad markets.** The
+confluence gate requires **≥2 of 4** from {VWAP, RSI, 200-SMA, insider}, but as written:
+
+- **VWAP leg** passes only when price is **BELOW** VWAP (mean-reversion)
+- **RSI leg** passes only when RSI **< 30** (oversold, mean-reversion)
+- **200-SMA leg** passes only when price is **ABOVE** the 200-SMA (trend-following)
+
+A stock in an uptrend — exactly what "**follow sector momentum**" (Core Rule 9)
+instructs the bot to buy — passes the 200-SMA leg and **fails VWAP and RSI by
+construction**. The two mean-reversion legs and the one trend leg are **mutually
+exclusive for any momentum name**, so the ceiling is **1 of 4** unless an insider
+cluster buy supplies the second. **Verified empirically this run:** all 9 candidates
+scored **exactly 1/4 or 0/4**, and `openinsider.com/latest-cluster-buys` (100 results,
+filings through 12-02 16:15 ET) contains **zero of the 60 watchlist tickers** — so the
+insider leg was unavailable across the board.
+
+**Net:** the gate is passable only by a stock that is simultaneously above its 200-SMA
+and oversold/below-VWAP (a pullback inside an uptrend), **or** by any name with a fresh
+insider cluster buy. Neither has coincided with a watchlist ticker in 105 sessions.
+**This is an operator-review item**, alongside the already-flagged 10%-stop-vs-2:1
+conflict and the $100k-live-vs-$10k-baseline mismatch.
+
+### Candidate screen — 9 evaluated, 0 pass
+
+| Ticker | Px (12-02) | RSI14 | vs 200-SMA | vs 5d VWAP | Insider | Confluence | Verdict |
+|---|---|---|---|---|---|---|---|
+| ZIM | 30.97 | 73.4 **OB** | +21.7% PASS | above FAIL | none | **1/4** | **FAIL** — R:R capped 1.30:1 by $35 cash offer |
+| TRMD | 35.50 | 53.9 | +21.9% PASS | above FAIL | none | **1/4** | FAIL |
+| CMBT | 18.52 | 60.5 | +20.7% PASS | above FAIL | none | **1/4** | FAIL |
+| BWLP | 23.56 | 55.2 | +16.0% PASS | above FAIL | none | **1/4** | FAIL |
+| HAFN | 9.08 | 43.6 | +13.8% PASS | above FAIL | none | **1/4** | FAIL — also below SMA20/SMA50 |
+| QBTS | 9.38 → 10.21 pm | 49.5 | **−47.2% FAIL** | above FAIL | none | **0/4** | FAIL — below 200-SMA + chase rule (+8.85%) |
+| RGTI | 10.36 → 11.24 pm | 52.0 | **−35.5% FAIL** | above FAIL | none | **0/4** | FAIL — below 200-SMA + chase rule (+8.49%) |
+| UMAC | 12.75 | 51.7 | **−32.2% FAIL** | above FAIL | CEO buy (11-30) | **1/4** | FAIL — below 200-SMA; chase rule (+16.1% on 12-02); investor day **tonight 17:30 ET** is an unresolved binary |
+| APT | 6.05 | 64 | +14.2% PASS | — | none | **1/4** | FAIL — and `avg_daily_volume_30` **992 sh/day**, unfillable |
+
+### Trade ideas (documented, none actionable today)
+
+**1. TRMD (TORM plc) — product tankers, Energy sector momentum. WATCH, no entry.**
+- Catalyst: live and dated — Lloyd's List (Frontline, 4Q26-to-date) reports **68% of spot
+  VLCC days booked at $562,600/day**, US Gulf–China VLCC index **+11% off its recent low**,
+  West Africa–China **+9%**, Oman–China **+8%**, as Hormuz flow falters; war-risk premiums
+  elevated; EIA confirms escalating Iranian tanker attacks in the Strait.
+- Sector: **Energy, XLE +45.2% YTD — the #1 sector**, and late-cycle rotation favors it.
+- Structure: px $35.50, SMA200 $29.12, SMA50 $36.09, SMA20 $33.84, ATR14 **$1.319**.
+- Plan **if** it pulls back into confluence: entry **$33.80–34.10** (SMA20 retest, which
+  would put price *below* the 5-day VWAP and satisfy the VWAP leg → 2/4 with the
+  200-SMA leg), stop **$30.60** (10% trail from $34.00; risk $3.40 = **2.6 ATR**, outside
+  noise), target **$40.80** (+20%, 2:1). Size at 1.0% risk ≈ **$10,000 / ($1.319)** →
+  ~758 sh ≈ $25.8k, so **the 20% cap binds at ~564 sh (~$19.2k)**.
+- **Why not today:** price is *above* the 5-day VWAP and RSI is neutral → 1/4. No entry
+  without the pullback. Do not chase.
+
+**2. CMBT (CMB.TECH) — crude tankers, same catalyst. WATCH, no entry.**
+- Same Hormuz tanker-rate catalyst; px $18.52, SMA200 $15.34, ATR14 **$0.6067**.
+- Plan if it pulls back: entry **$17.20–17.40** (SMA20), stop **$15.60**, target **$20.90**
+  (2:1 on $1.74 risk). Risk $1.74 = **2.9 ATR**, clean.
+- **Why not today:** 1/4 confluence (above VWAP, RSI 60.5 neutral). Also correlated with
+  TRMD/HAFN/BWLP — if two tanker names ever qualify together, run
+  `scripts/corr-gate.mjs` before taking the second.
+
+**3. ZIM — merger arb at a +13.0% spread. DO NOT TRADE under current rules.**
+- Documented above. The setup is real but **structurally incompatible** with the rulebook:
+  capped upside makes 2:1 unreachable at the mandatory 10% stop. If the operator wants to
+  trade deal-arb, it needs **its own rule set** (position cap, no trailing stop, explicit
+  deal-break loss budget), not the momentum gate. **Flagged for operator decision.**
+
+### Risk factors for today
+- **ISM services 10:00 ET is the high-impact print**, and it lands with **NFP tomorrow
+  08:30 ET** and **FOMC Dec 9** behind it. Entering ahead of a two-day macro gauntlet is
+  poor timing for a fresh swing position.
+- **10-yr above 5.0% + dollar at a 21-month high** is a tightening-into-weakness mix;
+  the US Top 500 is **−4.4% on the month** and QQQ sits **below both its SMA50 and SMA200**.
+- **VIX back above 20** (20.44, +2.06%).
+- **AI complex still unstable** — CRM **−10%+** after hours on guidance, NVDA −3.2% on
+  12-02, and the Huang Senate testimony today is an unquantifiable headline risk for
+  anything tech-adjacent.
+- **Oil is falling on a bearish inventory print** (−1.6%, crude stocks +3.3M, record US
+  production for a 6th week) **even with Hormuz escalating** — so the energy bid is being
+  carried by the *shipping/war-risk* leg, not the crude price. A de-escalation headline
+  would hit tanker names harder than it would hit crude.
+- Thin-catalyst gap-ups (QBTS, RGTI) with **no verifiable 12-03 news** are exactly the
+  fades the chase rule exists to avoid.
+
+### DECISION: **HOLD** — no new positions today
+**9 candidates evaluated, 0 pass.** Energy/tanker names (TRMD, CMBT, BWLP, HAFN) have the
+strongest *catalyst + sector* alignment logged to date and are the right place to look,
+but all four sit above their 5-day VWAP with neutral RSI → 1/4 confluence; entering now
+would be chasing. ZIM fails on arithmetic that cannot be fixed by waiting. The quantum
+gap-ups fail the 200-SMA filter and the chase rule. Patience > activity, and today's
+macro calendar (ISM → NFP → FOMC) argues for it independently.
+Weekly trade count: **0/3** (week of Nov 30). Day 105, 170th+ straight no-trade session.
+Research-only run — no orders placed or proposed.
+
+**Operator-review queue (3 open items):**
+1. **NEW — confluence gate is self-contradictory for momentum names** (ceiling 1/4
+   without an insider cluster buy). Root cause of the 105-session zero-trade streak.
+2. **NEW — ZIM reframed as merger arb**; prior "cleared R:R" claim withdrawn. Deal-arb
+   needs its own rule set or ZIM should be dropped from the momentum universe.
+3. Standing: 10%-stop vs 2:1-R:R conflict on sub-$15 names; `$100,000` live equity vs the
+   `$10,000` documented baseline; `gappers-alpaca.sh` mislabeled `volume` field;
+   `scripts/alpaca.sh bars` hardcoded `feed=iex`; `scripts/size.mjs` stale-price bug.
