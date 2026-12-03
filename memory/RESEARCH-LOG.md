@@ -28338,3 +28338,208 @@ Research-only run — no orders placed or proposed.
 3. Standing: 10%-stop vs 2:1-R:R conflict on sub-$15 names; `$100,000` live equity vs the
    `$10,000` documented baseline; `gappers-alpaca.sh` mislabeled `volume` field;
    `scripts/alpaca.sh bars` hardcoded `feed=iex`; `scripts/size.mjs` stale-price bug.
+
+## 2026-12-03 — Gappers (auto-scan 07:09 ET, cloud)
+
+Universe: `memory/WATCHLIST.md` (~60 tickers, synced with `rules.json`
+`watchlist_tiers.immediate`). Scan: `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`.
+Filters: |gap| ≥ 5.0%, price ≥ $3.00, volume ≥ 50,000. **6 raw hits → 5 qualified.**
+Rejected: **DPRO** (−6.57%, $2.56 — below the $3.00 price floor).
+
+**Deep-dive cap = 5, and it was not binding this run** — only 5 tickers cleared the
+filters, so ranks 6-10 do not exist and every qualified name got the full deep dive.
+Nothing was quick-scan-only.
+
+**ONE driver behind all five gaps.** On **2026-12-02 CISA and the NSA issued a joint
+statement** saying AI companies had "disclosed discoveries that impact the security of
+some cryptography currently in use," urging migration to stronger systems — co-signed by
+Anthropic, Apple, Amazon, Cloudflare, Google, Microsoft, OpenAI and Oracle. It followed
+**Anthropic's 11-30 disclosure that unreleased Claude models found weaknesses in two
+post-quantum cryptography standards.** Result: quantum + cybersecurity bid, crypto
+complex crushed. Peer confirmation: IONQ +8.7%, QUBT +4.9%, INFQ +6%, XNDU +6%, PANW +9%,
+CRWD +7.1%, IBM +6% / MSTR −15%, COIN −12.9%, CRCL −11.5%.
+
+Crypto tape (**Alpaca**, primary source): **BTC/USD** 12-03 bar open 58,861.72 → low
+**51,246.14**, last 51,692.25 (**−12.2%**), lowest in over two years. **ETH/USD** open
+1,645.86 → low 1,482.42, last 1,495.16 (**−9.2%**).
+
+> **Corrects today's own pre-market run.** The Day 105 entry logged QBTS and RGTI as
+> "thin-catalyst gap-ups with **no verifiable 12-03 news**." The catalyst exists, is
+> sovereign-sourced, and is the single largest tape driver today. The chase-rule
+> conclusion still holds on price, but not on the "no catalyst" reasoning.
+
+### Gappers (auto-scan 07:09 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BMNR | 12.71 | −9.47 | 28,416,715 | ETH-treasury proxy (~6.05m ETH) gapping down with the crypto complex; ETH −9% on the CISA/NSA cryptography advisory |
+| 2 | BLSH | 18.02 | −9.45 | 770,253 | Thiel-backed institutional crypto exchange + CoinDesk owner selling off on the same advisory; already ~51% below its $37 IPO |
+| 3 | QBTS | 10.19 | +8.64 | 21,348,016 | Quantum cohort extends rally as CISA/NSA warn current cryptography is at risk — validates post-quantum migration spend |
+| 4 | RGTI | 11.19 | +8.01 | 18,191,088 | Same advisory, plus a company-specific item: $15m into Riverlane's $140m Series D for quantum error correction (11-30) |
+| 5 | SATS | 83.86 | −6.02 | 88,776 | **Strive 15% Series A Perpetual Preferred** (NOT EchoStar) repricing below $90 par as BTC −12% thins coverage on 43,404 BTC |
+
+⚠️ `Vol` is **prior-session consolidated volume, not premarket volume** — known
+`gappers-alpaca.sh` mislabel, already item 3 in the operator-review queue. The ≥50,000
+filter was applied to it as-is.
+
+⚠️ **Yahoo block enforced.** A SATS query returned a **`de.finance.yahoo.com`** result —
+a Yahoo domain *not* in the standard 3-site block list. **Discarded**; facts re-sourced
+from Alpaca, Nasdaq, investing.com and company IR. Recommend extending the block suffix
+to cover `de.`/`ca.`/`fr.` Yahoo Finance subdomains.
+
+⚠️ **WATCHLIST.md DATA ERROR.** `SATS` is listed as "EchoStar" in the space/satellite
+tier. **EchoStar common now trades as `ECHO`.** Nasdaq `SATS` is Strive, Inc.'s 15.00%
+Series A Perpetual Preferred — a $90-par, bitcoin-backed preferred security, not a
+satellite equity. Fix the row or drop the ticker before a future run misclassifies it.
+
+#### Deep dive: BMNR $12.71 −9.47%
+- Catalyst: Leveraged Ethereum treasury vehicle, Thiel-linked, holding ~6.05m ETH as of its
+  2026-10-26 disclosure (crypto + cash + marketable securities ~$16.2bn then). The 12-02
+  CISA/NSA advisory — following Anthropic's 11-30 disclosure that unreleased Claude models
+  broke aspects of two post-quantum cryptography standards — sent ETH down ~9% overnight
+  (Alpaca: 1,645.86 → 1,482.42 low). BMNR gapped −9.47% to $12.71 as the NAV behind the
+  share count repriced. At $1,495/ETH that 6.05m stack is worth ~$9.0bn vs the $16.2bn
+  headline struck in October.
+- Why: Pure NAV mechanics plus leverage. The equity is a claim on an ETH pile funded partly
+  by share issuance, so a 9% ETH move passes through at least 1:1. A cryptography-
+  credibility shock is the one headline class that attacks the long-run store-of-value
+  thesis rather than just the spot price. No company-specific bad news required.
+- Impact: Start of a sustained de-rating, not a one-day spike. Driver is a government
+  advisory, not a rumour, and read-through is sector-wide and confirmed (MSTR −15%,
+  COIN −12.9%, CRCL −11.5%, plus BLSH and SATS on this same list). Volume context is
+  unreliable given the mislabelled field, but BMNR is already 48% off its 45-day high of
+  $24.54 and near the $11.73 low — the trend was broken before today. ATR14 9.4%.
+- Horizon: **LONG_TERM** — a sovereign cryptography advisory undermining the asset's
+  long-run thesis is structural, not a days-long fade. Direction is DOWN, i.e. the
+  opposite of a tradeable long for this rulebook.
+- Opportunity cost: Zero displacement — 0 open positions, $100,000 equity, all 6 slots and
+  the full 3-trades/week budget free. But there is no trade: the rulebook is long-only with
+  10% trailing stops and has no short setup, and a long into a 9.4%-ATR name in a confirmed
+  sector-wide de-rating cannot clear 2:1 R:R, because the mandatory 10% stop would need a
+  20% rally against the dominant trend. Watch, do not trade.
+
+#### Deep dive: BLSH $18.02 −9.45%
+- Catalyst: Bullish runs an institutionally focused digital-asset exchange and owns CoinDesk;
+  it IPO'd on the NYSE in Aug 2025 at $37 (~$13.2bn). Fundamentals are not the problem — Q3
+  2026 net income $576.3m ($3.57/sh, from $18.5m a year earlier), adjusted revenue $84.4m,
+  adjusted EBITDA $35.6m, and the stock jumped on that print on 11-18. The −9.45% gap to
+  $18.02 is the same CISA/NSA shock hitting the exchange layer, with BTC −12% to $51,692 and
+  ETH −9%. Now ~51% below its IPO price.
+- Why: Exchange economics are a geared call on crypto activity and asset prices. A
+  cryptography-integrity warning threatens both the volume base and the collateral values the
+  venue clears against, so the equity sells harder than the coins. Sympathy plus fundamental
+  transmission, not a company-specific event.
+- Impact: Sustained pressure, with a caveat — Q3 profitability is genuinely strong and a
+  volatility spike mechanically lifts exchange volumes, so the revenue hit is less direct than
+  BMNR's NAV hit. Direct comparable COIN −12.9%. The real problem is liquidity: IEX 20-day
+  average volume ~72,000 shares against an 8.6% ATR — a thin, violent tape.
+- Horizon: **LONG_TERM** — a government cryptography advisory is a regime-level input for
+  every crypto-linked business model. Direction DOWN, not actionable long.
+- Opportunity cost: Zero displacement (0 positions, 6 slots, 0/3 weekly trades). No trade
+  regardless: no short rules exist in TRADING-STRATEGY.md, and a long would be a counter-trend
+  catch in a name 51% below its IPO with an 8.6% ATR and ~72k shares/day. A stop outside the
+  daily noise would sit >10% away, breaking the trailing-stop rule before the 2:1 test is even
+  reached. If the crypto theme is ever bought again BLSH is the better-quality vehicle than
+  BMNR on earnings — but not today and not falling.
+
+#### Deep dive: QBTS $10.19 +8.64%
+- Catalyst: The 12-02 CISA/NSA joint statement said AI companies had found weaknesses in
+  cryptography in current use and urged migration to stronger systems, co-signed by Anthropic,
+  Apple, Amazon, Cloudflare, Google, Microsoft, OpenAI and Oracle, following Anthropic's 11-30
+  disclosure on two post-quantum standards. QBTS gapped +8.64% to $10.19 as part of a cohort
+  move (IONQ +8.7%, RGTI +8.2%, QUBT +4.9%) on top of five-day sector gains already running
+  37-54%; cybersecurity moved with it (PANW +9%, CRWD +7.1%, IBM +6%).
+- Why: A US-government advisory converts post-quantum cryptography from a research topic into
+  a procurement mandate — the clearest demand signal listed quantum hardware has ever had.
+  Eight mega-caps co-signing supplies institutional validation, so momentum buyers crowd the
+  handful of pure plays. The same headline funding this side of the list is what is destroying
+  the crypto side.
+- Impact: Sector-wide and narrative-durable, but the entry is late. Day 3-4 of a 37-54%
+  five-day run, and $10.19 is already above the midpoint of the 45-day $6.08-$12.22 range. The
+  advisory changes no near-quarter revenue — it changes the multiple paid for the option. On
+  Alpaca IEX data the prior session's volume (731k) was *below* the 20-day average (794k), so
+  the run-up into today was **not volume-confirmed**; confirmation has to appear in today's
+  cash session.
+- Horizon: **LONG_TERM** — a sovereign advisory with eight mega-cap co-signers is a regime
+  change, and it points at Technology, the early-cycle favoured sector in TRADING-STRATEGY.md's
+  rotation table, so a multi-week swing thesis is legitimate even though price is extended.
+- Opportunity cost: Nothing displaced (0 positions, 6 slots, 0/3 weekly trades, $100k equity).
+  The binding cost is the weekly trade budget and **theme concentration — QBTS and RGTI are the
+  same trade twice.** They gapped +8.6%/+8.0% on one headline and should fail
+  `scripts/corr-gate.mjs` against each other at 0.75, so this theme deserves one slot, not two.
+  R:R is marginal, not clean: with a 9.2% ATR the mandatory 10% trailing stop sits ~1 ATR away
+  at ≈$9.17, so 2:1 needs ≈+20% to ≈$12.23 — **exactly the 45-day high.** Possible, but only on
+  an immediate breakout to new highs with no pullback, which is the definition of chasing. A
+  pullback toward $9.30-9.50 would make the same thesis pay 2:1 inside the existing range.
+  Research only; no size proposed, Confluence check still required at /trade.
+
+#### Deep dive: RGTI $11.19 +8.01%
+- Catalyst: Same 12-02 CISA/NSA advisory drove the whole quantum + cybersecurity complex. Unlike
+  QBTS, RGTI also has a company-specific item: on Monday 11-30 it invested **$15m in the $140m
+  Series D for Riverlane**, a British quantum error-correction specialist — a direct bet on the
+  bottleneck between today's noisy hardware and anything cryptographically relevant. Drawdown
+  context: 24/7 Wall St noted on 12-02 that RGTI was down 56.8% in 2026, quoting $9.57 — this is
+  a violent bounce inside a bear trend, not a new uptrend.
+- Why: Two mechanisms stack. The advisory re-rates the sector's option value on sovereign and
+  enterprise post-quantum spend, and the Riverlane stake gives momentum buyers a reason to prefer
+  RGTI within the cohort — error correction is the gating technology, so owning a slice reads as
+  credible positioning rather than a press release. Down 56.8% YTD also means a thin float of
+  willing sellers overhead, exaggerating the upside gap.
+- Impact: Cohort-confirmed and the stronger of the two quantum names on catalyst quality, but the
+  same lateness applies. $11.19 sits in the upper half of the 45-day $6.88-$13.22 range after a
+  37-54% five-day cohort move, and prior-session IEX volume (701k) was below the 20-day average
+  (932k) — **not volume-confirmed.** Read-through broad and real: IONQ +8.7%, QUBT +4.9%,
+  INFQ +6%, XNDU +6%, PANW +9%, CRWD +7.1%.
+- Horizon: **LONG_TERM** — structural on both legs (sovereign advisory + an equity stake in the
+  error-correction bottleneck), and it maps to Technology, the early-cycle favoured sector in the
+  rotation table, supporting a multi-week swing rather than a day trade.
+- Opportunity cost: No existing holding displaced (0 positions, 6 slots, 0/3 weekly trades). The
+  binding cost is **against QBTS, not against the book** — one theme, +8.0% and +8.6% on the
+  identical headline; corr-gate at 0.75 should hold it to a single slot. On catalyst quality RGTI
+  wins the pair, because Riverlane is specific rather than purely narrative. R:R marginal the same
+  way: 8.6% ATR puts the 10% trailing stop near $10.07, so 2:1 needs ≈+20% to ≈$13.42 — just above
+  the 45-day high of $13.22, achievable only on a clean breakout to new highs. Entering at $11.19
+  after an 8% gap is chasing by the strategy's own chase rule; a pullback toward $10.20-10.50 makes
+  the arithmetic work. Research only, no size proposed, Confluence check required at /trade.
+
+#### Deep dive: SATS $83.86 −6.02%
+- Catalyst: **This is not EchoStar.** Nasdaq `SATS` is Strive, Inc.'s **15.00% Series A Perpetual
+  Preferred, $90 par**, issued to fund bitcoin purchases; EchoStar's common moved to `ECHO` and the
+  watchlist entry is stale. Strive is a bitcoin treasury company holding **43,404 BTC as of
+  2026-11-20**, having paused purchases that week, and raised ~$630m gross across the SATS preferred
+  at $90/share. The 12-02 CISA/NSA advisory sent BTC down ~12% (Alpaca: 58,861.72 open → 51,246.14
+  low, last 51,692.25), its lowest in over two years. SATS gapped −6.02% to $83.86, below par, and
+  the quote is dislocated: **bid $76.54 with no offer showing.**
+- Why: Credit repricing, not equity momentum. A 15% perpetual preferred backed by a bitcoin pile is
+  effectively a leveraged credit claim on BTC: a 12% drop toward multi-year lows thins asset coverage
+  behind the fixed coupon, so the market demands a higher yield and the price falls below par. A
+  cryptography-integrity warning is the worst possible headline for that collateral, because it
+  questions the asset's long-run viability rather than just its price.
+- Impact: Structural rather than a one-day spike, but **almost entirely untradeable.** Driver is
+  durable, peer read-through confirmed (MSTR −15%, plus BMNR and BLSH here), and the 2.8% ATR is far
+  tighter than the quantum names because this is a fixed-income-like instrument. The disqualifier is
+  liquidity: IEX 20-day average ~**4,092 shares/day**, prior session **798 shares**, and a $76.54 bid
+  against **no ask.** A 6% gap on that volume is a repricing of an illiquid security, not a market.
+- Horizon: **LONG_TERM** — coverage deterioration behind a perpetual coupon tied to a sovereign
+  cryptography advisory will not mean-revert on a news cycle. Irrelevant to this strategy regardless,
+  which trades common-equity momentum.
+- Opportunity cost: Nothing displaced, and nothing to consider — this fails before any R:R test. It
+  is a **preferred security, not a stock**, so it sits outside the strategy's universe; a 10% trailing
+  GTC stop is meaningless on a $90-par instrument whose entire 45-day range is $83.50-$96.95; and at
+  ~4,000 shares/day with no displayed offer, any position sized off 1% equity risk would be a large
+  multiple of daily volume and could not be exited at the stop. The genuine value of this row is the
+  **data-integrity catch** on the watchlist mapping.
+
+**No orders placed or proposed.** Research-only run per STEP 8 — gappers are never
+auto-traded; execution is gated to market-open or /trade with the full safety check.
+Account at scan time: **0 open positions, $100,000 equity**, 6 slots free, **0/3 weekly
+trades used** (week of Nov 30).
+
+**Operator-review additions from this run:**
+1. **`memory/WATCHLIST.md` SATS row is wrong** — "EchoStar" → EchoStar is now `ECHO`;
+   `SATS` is a bitcoin-backed perpetual preferred. Fix or drop.
+2. **Yahoo block list is incomplete** — `de.finance.yahoo.com` slipped through the
+   3-domain suffix. Extend to country subdomains (`de.`, `ca.`, `fr.`, `au.`, …) or
+   switch to a `finance.yahoo.com`-substring post-filter.
+3. **Today's pre-market "no verifiable catalyst" call on QBTS/RGTI was wrong** — the
+   CISA/NSA advisory is the catalyst. The no-trade decision still stands on price/chase
+   grounds; the reasoning needs updating.
