@@ -28936,3 +28936,78 @@ thematically bid *against* the prevailing regime, which is a fade argument, not 
 one correlated quantum theme, both far below their 200-SMA with Confluence ≤1 of 4; SATS is a
 preferred outside the universe. Account flat: $100,000 equity, 0 positions, 0/6 slots,
 **0/3 trades for week of Nov 30**. Research-only run — no orders placed (STEP 8).
+
+## 2026-12-03 — Gappers (auto-scan 10:09 ET, cloud)
+
+4th of 4 scheduled gappers runs today (08:00/09:00/10:00/11:00 ET slots; this is the
+10:00 slot, fired 10:09 ET — market open, not premarket). Universe: memory/WATCHLIST.md
+(~60 tickers). Threshold |gap| >= 5.0%, price >= $3.00. 5 hits.
+
+**Deep-dive cap = 5.** Only 5 tickers cleared the threshold, so **all 5 received the full
+deep dive** — there were no ranks 6-10 this run and nothing was dropped to quick-scan-only.
+
+### Gappers (auto-scan 10:09 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BLSH | 18.26 | -8.24 | 524,966 | Post-Q3 de-rating continues — FY26 guide $225-235M vs ~$356.8M consensus (Nov 18) drove near-uniform target cuts; new 52-week lows |
+| 2 | QBTS | 10.12 | +7.89 | 13,629,339 | Sector-wide quantum rally on post-quantum encryption adoption (Barron's "Encryption Panic", Dec 3); no company-specific news |
+| 3 | RGTI | 11.08 | +6.95 | 14,505,288 | Same encryption rally + own catalyst: $15M investment in Riverlane error-correction (Nov 30), $140M round also backed by Nvidia/AMD |
+| 4 | NBIS | 108.72 | +6.25 | 4,635,019 | Neocloud relief bounce — Rosenblatt reiterates bullish on AI compute demand after Nvidia-CFO-driven Dec 2 dip |
+| 5 | BMNR | 13.215 | -5.88 | 16,190,690 | ETH-proxy down-gap — ~6.09M ETH (4.98% of supply) marking down; holdings $14.3B (early Nov) → ~$10.9B (Nov 30) |
+
+**Data-quality notes (this run):**
+- Apify RAG web browser returned **0 usable pages for BLSH and NBIS** and stale/generic
+  results for the rest. Documented Benzinga quote-page fallback returned **HTTP 403** for
+  both. Catalysts re-sourced from stockanalysis.com news pages.
+- **YAHOO BLOCK ENFORCED:** the Apify BLSH query surfaced `sg.`/`ca.`/`uk.finance.yahoo.com`
+  at result **positions 1-4** despite the `-site:` suffix. Note `ca.finance.yahoo.com` is
+  **not** in the suffix list in CLAUDE.md / routines/gappers-cloud.md — suggest adding it.
+  All four results discarded; no Yahoo-sourced number appears in this entry or the JSON.
+- 200-SMA and relative volume computed from `scripts/alpaca.sh bars` (feed=iex). Relative
+  volume is **partial-day** (~40 min into session) against a full-day IEX 20-day average,
+  so ~0.7x = running hot, not light.
+
+#### Deep dive: BLSH $18.26 -8.24%
+- Catalyst: No single fresh headline explains today's gap. Q3 revenue beat ($84.4M vs ~$80.2M consensus, Nov 18) but FY26 guidance of $225-235M landed far below the ~$356.8M consensus, and the sell side cut targets almost uniformly after (Keefe Bruyette $40→$30, Rosenblatt $30→$22, Clear Street $42→$38, JPMorgan $28→$26, Wells Fargo $35→$28). Only Dec 2 item is an acqui-hire of the Subvisual engineering team — not a numbers event. Entire post-earnings pop given back; intraday $17.57 is a new 52-week low (range $17.45-$48.93).
+- Why: Guidance reset, not a surprise. The guide-down removed the growth premium, target cuts ratified it, and as a high-beta crypto proxy the downside is amplified by weak crypto tape. Today looks like continuation selling into a 52-week-low break, not a reaction to new information.
+- Impact: Structural deterioration rather than a one-day spike, but expressed in a dangerously illiquid tape — IEX 20-day average only ~70k shares, today ~0.11x of that. Sector read-through is real but mild: BMNR (rank 5) also down on crypto-linked weakness, so this is a two-name crypto-complex down-day.
+- Horizon: SHORT_TERM — the guidance reset is structural but structurally *bearish*; in a long-only book there is no thesis to carry, only a falling knife 41% below its 200-SMA.
+- Opportunity cost: Displaces nothing (0/6 slots, 0/3 weekly trades). Not takeable at any size — down-gap fails direction in a long-only book before R:R is reached, and 41% below the 200-SMA fails the long-bias filter. 2:1 unreachable regardless: a mandatory 10% trail on a name at new 52-week lows with ~70k sh/day liquidity has no sane stop that clears 2:1 and no size that fills without moving the market.
+
+#### Deep dive: QBTS $10.12 +7.89%
+- Catalyst: A theme trade, not a company event. Reports that federal agencies and large AI firms are accelerating post-quantum cryptography adoption lifted the entire quantum complex Dec 3 (QBTS, RGTI, IonQ up together). No fresh QBTS release today; last own-news was Q3 (Nov 10) — revenue +21% YoY to $4.5M but system sales fell and losses widened, which Barron's called quantum's "commercial growing pains". Securities class-action notices circulating with Dec 14-15, 2026 lead-plaintiff deadlines.
+- Why: Narrative-driven multiple expansion in a pre-revenue-scale story. An encryption-policy headline raises the perceived timeline to commercial quantum and momentum buyers chase the highest-beta names in the theme. Nothing in the mechanism touches QBTS's own $4.5M quarterly revenue or its losses — sentiment repricing, not earnings repricing.
+- Impact: Volume genuinely confirms — 0.74x of the full-day IEX 20-day average ~40 min in is a strongly elevated pace. But the catalyst is a sector headline with no QBTS-specific anchor plus an active litigation overhang: the classic profile of a multi-day theme pop that mean-reverts when the news cycle moves on. Read-through to RGTI is total — these two are one position, not two.
+- Horizon: SHORT_TERM — an encryption-policy news cycle is not a structural QBTS catalyst, and this is theme-beta rather than the early-cycle Technology leadership the rotation table rewards.
+- Opportunity cost: Nothing on the book to displace, so the cost is internal to today's list — QBTS and RGTI are the same trade, so taking one forecloses the other under the correlation gate (>0.75 with 2+ open positions) and the sector-concentration cap. RGTI is better-anchored of the pair (own Riverlane catalyst vs QBTS's theme-plus-lawsuit-deadline). R:R: a 10% trail from $10.12 sets risk ~$9.11, so 2:1 needs ~$12.14 — above the 20-day high of $11.46, requiring a new leg on a headline that already printed. Clears 2:1 only on paper; fails the long-bias filter anyway at 42% below its 200-SMA.
+
+#### Deep dive: RGTI $11.08 +6.95%
+- Catalyst: Riding the same Dec 3 post-quantum-encryption bid as QBTS, layered on its own Nov 30 announcement of a $15M investment into Riverlane (quantum error correction) within a $140M round that Nvidia and AMD also backed. B. Riley's Craig Ellis reiterated Buy; a top analyst flagged 132% upside on it; RGTI had already jumped >10% on Dec 2. Q3 (Nov 10): quarterly revenue fell to ~$1.4M on delivery timing, nine-month revenue +~110%, $497.1M liquidity, no debt.
+- Why: Two mechanisms stacking — the encryption headline lifts the theme, and the Riverlane stake plus Nvidia/AMD co-investment gives analysts a concrete reason to mark RGTI up within it. Error correction is the acknowledged bottleneck to commercial quantum, so buying into it reads as credible rather than promotional, which is why RGTI is getting analyst follow-through that QBTS is not.
+- Impact: Volume confirms at ~0.72x of the full-day IEX 20-day average ~40 min in, and this is the third up-day in the theme (Dec 1/2/3), arguing for more persistence than a single-print spike. Balance sheet ($497.1M liquidity, no debt) means no financing cliff forcing a fade. Against that: ~$1.4M quarterly revenue makes the valuation entirely narrative-dependent, and the name is still >85% off prior highs with a fresh 52-week low less than a month ago. Complete overlap with QBTS.
+- Horizon: LONG_TERM — the Riverlane stake alongside Nvidia and AMD is a structural, strategically-sourced catalyst rather than a headline, and Technology is a favored early-cycle sector; the one name today with a thesis that could justify a multi-day swing **if** it later clears the Confluence rule.
+- Opportunity cost: Nothing on the book to displace. The binding cost is the QBTS overlap — one theme, one slot, and the correlation gate blocks the second. Within today's list RGTI is the one worth that slot: only name with both an own-company catalyst and favored-sector alignment, and at 29% below its 200-SMA the least broken of the five. R:R: 10% trail from $11.08 puts risk ~$9.97, so 2:1 needs ~$13.30 — above the 20-day high of $12.97 but within reach if the theme extends; the only name today that could plausibly clear 2:1 at a sane stop. Still fails the long-bias filter (price < 200-SMA), so this is a watchlist promotion, not an entry.
+
+#### Deep dive: NBIS $108.72 +6.25%
+- Catalyst: Bouncing inside a violent two-week range rather than breaking out. Sequence: fell hard Nov 25 as investors questioned AI infrastructure spending; +~9% Dec 1 on reassuring Jensen Huang comments and sector deal news; opened lower Dec 2 after Nvidia CFO Colette Kress's remarks hit the neocloud group; up again Dec 3 on Rosenblatt's reiterated bullish call and AI-spending optimism. At UBS (Dec 2) management laid out 1 GW of added 2027 capacity, roughly half from owned sites, funded via customer prepayments and asset-backed financing. Consensus Buy, ~$226.62 average target.
+- Why: Sentiment whipsaw on second-derivative AI-capex news. NBIS has no cash flows driving these moves; it re-rates on whatever Nvidia executives say about demand, because the market treats neoclouds as levered proxies on AI capex. An analyst reiteration is the thinnest possible catalyst — no new information, just a restated opinion.
+- Impact: Least convincing of the five. The 20-day range is $81.35-$154.90 — a 90% spread — so a 6% gap is noise inside normal volatility, and today's ~0.14x of the full-day IEX 20-day average ~40 min in is unremarkable rather than confirming. The move has flipped direction three times in three sessions on competing Nvidia soundbites: the signature of a mean-reverting tape. Genuine read-through to CoreWeave and the neocloud complex, but it cuts both ways. Overhangs: debt concerns, delayed capacity additions flagged by Freedom Broker, an HPE financing warning, possible Nasdaq-100 exit risk.
+- Horizon: SHORT_TERM — an analyst reiteration inside a 90%-wide two-week range is headline-driven; the 2027 capacity plan is structural but depends on prepayments and asset-backed financing the market is actively doubting.
+- Opportunity cost: Nothing on the book to displace, so the cost is relative — NBIS would consume a slot RGTI has a better claim to (own catalyst vs restated opinion). Sizing: at $108.72 with a $81.35-$154.90 20-day range, ATR sizing on 1.0% equity risk yields a very small position; the 20% cap is the binding limit on $100,000. R:R is the clearest failure — 10% trail from $108.72 sets risk ~$97.85, so 2:1 needs ~$130.45, and in a name whose realized vol routinely covers that in days the trail would almost certainly be swept before the target prints. Fails long-bias filter at 40% below its 200-SMA.
+
+#### Deep dive: BMNR $13.215 -5.88%
+- Catalyst: No BitMine-specific news today — the stock is a levered ETH proxy moving with crypto. Holds ~6.09M ETH (~4.98% of total supply); Tom Lee has said purchases stop at a 5% supply cap, so the accumulation story that drove the stock is effectively finished by its own terms. Reported total holdings have eroded: ~$14.3B (early Nov) → ~$11.8B (mid-Nov) → ~$11.1B (~Nov 22) → ~$10.9B (~Nov 30). $0.01/share dividend declared Nov 25, ex-date Dec 8; ~22.9M shares repurchased in 2026. B. Riley cut its target to $27 from $34 (~Nov 13), keeping Buy.
+- Why: Pure NAV transmission. BMNR is a wrapper on an ETH treasury — when ETH falls the balance-sheet mark falls and the equity follows, amplified by the market's willingness to pay a premium or discount to NAV. The 5% supply cap removes the forward bid that supported the premium; prospective Congressional crypto rules add a regulatory discount on top.
+- Impact: Sustainable in direction while ETH stays weak, because the mechanism is arithmetic rather than sentiment — the holdings series is already declining month-over-month. Volume ~0.31x of the full-day IEX 20-day average ~40 min in is moderately elevated, consistent with real distribution rather than a thin headline gap. Clear read-through to BLSH (rank 1), also down on crypto-linked weakness: a two-name crypto-complex down-day. Dec 8 ex-dividend is a minor near-term technical.
+- Horizon: SHORT_TERM — the ETH-NAV erosion is structural but bearish, and crypto proxies sit in no favored sector in the rotation table; in a long-only book there is nothing to hold.
+- Opportunity cost: Displaces nothing (0/6 slots, 0/3 weekly trades) and is not takeable — a down-gap fails direction in a long-only book before R:R is assessed, and 34% below the 200-SMA fails the long-bias filter. Even inverted, 2:1 is not reachable at a sane stop: daily swings against a $12.96-$21.74 20-day range would sweep a 10% trail routinely, and the value is an ETH derivative rather than anything the Entry Checklist can underwrite. If crypto exposure were ever wanted, BLSH and BMNR are the same macro bet competing for one slot.
+
+### DECISION: no new positions from this scan
+0 of 5 gappers are actionable. **All five trade below their 200-SMA** (BLSH -41%, QBTS -42%,
+NBIS -40%, BMNR -34%, RGTI -29%), so every one fails the long-only long-bias filter. BLSH and
+BMNR are down-gaps in a long-only book; QBTS and RGTI are one correlated quantum theme; NBIS
+is a sentiment bounce inside a 90%-wide range that cannot clear 2:1 against a 10% trail.
+**RGTI is the single name worth promoting to watchlist** — own catalyst (Riverlane/Nvidia/AMD),
+favored early-cycle sector, least-broken chart, and the only one that could plausibly clear 2:1
+at a sane stop *if* it reclaims its 200-SMA ($16.04). Account flat: $100,000 equity, 0 positions,
+0/6 slots, **0/3 trades for week of Nov 30**. Research-only run — no orders placed (STEP 8).
