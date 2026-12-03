@@ -28824,3 +28824,115 @@ Nov 30), 0 open positions, equity $100,000.
   UNCHANGED FROM 07:09:** `memory/WATCHLIST.md` still lists SATS as "EchoStar" in the
   space/satellite tier; **EchoStar common now trades as `ECHO`**. Fix the row or drop the
   ticker before a future run misclassifies it as a satellite equity.
+
+## 2026-12-03 — Gappers (auto-scan 09:20 ET, cloud)
+
+### Gappers (auto-scan 09:20 ET, cloud)
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BLSH | 18.14 | −8.84 | 770,253 | Crypto-wide risk-off cascade — BTC −12% to ~$51.7k; BLSH prints a **new 52-week low**, no company-specific news |
+| 2 | BMNR | 12.85 | −8.48 | 28,416,715 | ETH −6.9%; Bloomberg pins **~67% of $36bn crypto-treasury unrealized losses** on BMNR + MSTR, reviving model doubts |
+| 3 | RGTI | 11.14 | +7.53 | 18,191,088 | Quantum cohort relief rally (Anthropic AI-accelerates-quantum narrative, Dec 1) — no RGTI-specific news today |
+| 4 | QBTS | 10.04 | +7.04 | 21,348,016 | Same quantum cohort bid after +34%/5d; Cramer calls it speculative; class-action deadline Dec 14 |
+| 5 | SATS | 83.89 | −5.98 | 88,776 | **Strive 15% Series A Perpetual Preferred** (NOT EchoStar) marked below its $90 IPO as BTC −12% thins coverage on 43,452 BTC |
+
+**Scan scope:** 6 raw hits ≥5.0% on the ~60-name watchlist. **WLDS dropped** (+9.37%, $1.40) —
+fails the $3.00 minimum price filter. 5 survivors, so the **deep-dive cap of 5 covers the
+entire list** — no ranks 6-10 exist this run and nothing was silently demoted to quick-scan.
+
+### Tape at scan time (09:09 ET, deteriorating through the run)
+- **BTC −12.2% to ~$51,674** (was −9.28% at scan start, −12.2% by 09:35 — accelerating)
+- ETH −6.9% to $1,531 · MSTR −17.0% · COIN −12.4% · IBIT −13.0% · GBTC −12.8%
+- SPY −1.01% · QQQ −0.96% · **GLD +2.65% · TLT +0.76%** — textbook risk-off rotation
+- Quantum cohort bid *against* the tape: IONQ +8.5%, ARQQ +30.9%, LAES +29.3%, BTQ +10.6%, XNDU +3.6%
+
+### THE DECIDING GATE — all 5 names fail the 200-SMA long-bias filter
+TRADING-STRATEGY.md: *"200-SMA: long-bias filter — only long when price > 200-SMA on daily."*
+
+| Sym | Price | 200-SMA | Gap to 200-SMA | Confluence |
+| --- | ----- | ------- | -------------- | ---------- |
+| BLSH | 18.14 | 31.04 | **−42%** | fails (down-gap, long-only book) |
+| BMNR | 12.85 | 20.05 | **−36%** | fails (down-gap, long-only book) |
+| RGTI | 11.14 | 16.07 | **−31%** | ≤1 of 4 (RSI 56 neutral, <200-SMA, no insider) |
+| QBTS | 10.04 | 17.77 | **−43%** | 0–1 of 4 (RSI 54 neutral, <200-SMA, death cross intact) |
+| SATS | 83.89 | n/a | n/a — only 31 bars since 10-20 IPO | n/a (preferred, outside universe) |
+
+Two up-gappers (RGTI, QBTS) are the **same quantum trade twice** — correlated drivers, so at
+most one slot would ever be defensible even if either passed. Three down-gappers are the wrong
+direction for a long-only book. **Zero actionable longs.**
+
+### ⚠️ Checked and ruled out — SATS is NOT a dividend artifact
+Given the 2026-11-30 ZIM precedent (scanner has no corporate-action check, flagged a $2.01
+ex-dividend as a −5.75% "gap"), SATS was tested for the same false positive. **It is not one.**
+The preferred goes ex-dividend **every business day** at **$0.0569/share** (annual $15.02,
+16.84% yield; ex-div Dec 3 = today, pay Dec 4). That accounts for **~0.06% of the move, not 6%**.
+The −5.98% is genuine credit repricing — this *confirms* the 07:09 and 08:17 runs' read rather
+than correcting it.
+
+### Sector-rotation alignment
+Today's tape (gold bid, bonds bid, crypto collapsing) reads late-cycle/recession-ward, which
+TRADING-STRATEGY.md's table favours with Energy/Materials/Financials, then Utilities/REITs/Staples.
+Quantum sits in Information Technology — an **early-cycle** favourite. The up-gappers are
+thematically bid *against* the prevailing regime, which is a fade argument, not a confirmation.
+
+#### Deep dive: BLSH $18.14 −8.84%
+- Catalyst: No BLSH-specific news drove the gap. Bitcoin fell ~12% to ~$51,674 and ETH −6.9% to $1,531 in Thursday premarket, and the whole crypto-equity complex repriced with it: COIN −12.4%, MSTR −17.0%, IBIT −13.0%, GBTC −12.8%. BLSH is an institutional digital-asset exchange, so revenue is a direct function of crypto volumes and prices. At $18.14 it is making a new 52-week low (prior range 17.45–48.93) despite a Nov 18 Q3 EPS beat ($0.12 vs $0.08 est, +50%), a $300m buyback and a Dec 2 tokenization hire (Subvisual team in-house).
+- Why: Pure beta transmission, not a company event. BLSH earnings are levered to crypto trading activity, so a 12% drop in the underlying compresses expected fee revenue. Amplified because six brokers cut targets Nov 16–20 (KBW $40→$30, JPM $28→$26, Rosenblatt $30→$22, Canaccord $45→$40, Freedom $25→$23, Wells $35→$28) — no analyst support level remains above spot to anchor buyers.
+- Impact: Continuation of a structural de-rating, not a one-day spike. Prior-session volume 770k vs a 1.48m consolidated 20-day average — only **~52% of normal**, so this leg is **NOT volume-confirmed**; a thin gappy markdown rather than capitulation, which argues against buying it as a washout. Sector read-through total. Price 42% below 200-SMA ($31.04), below 20-SMA ($20.80) and 50-SMA ($27.08) — weakest structural chart of the three crypto names.
+- Horizon: **SHORT_TERM** — a macro/BTC-beta headline move with no durable company thesis; the real long-term angle (tokenized-equities infrastructure, Equiniti, buyback) did not cause today's move and is untradable until price reclaims the 200-SMA.
+- Opportunity cost: Displaces nothing — account flat ($100,000 cash, 0/6 slots, 0/3 weekly trades), so slot scarcity is not the binding constraint. Direction and the long-bias filter are: a DOWN-gap in a long-only book, 42% below its 200-SMA, fails the gate outright. R:R is unreachable because no long entry is permitted at any stop distance, and a 10% trail on a name making new 52-week lows into half-normal volume would be stopped out on noise. No action.
+
+#### Deep dive: BMNR $12.85 −8.48%
+- Catalyst: BitMine fell >12% at the lows as ETH dropped 6.9% to $1,531 and BTC ~12% to ~$51,674. Benzinga (Dec 3, 8:36am ET) cites a Bloomberg report that BitMine and Strategy together account for **~67% of the $36bn in combined unrealized losses** across the ten largest listed crypto-treasury companies. Risk Dimensions' Mark Connors argued easy ETF access to BTC/ETH has eroded the rationale for dedicated treasury vehicles; FRNT Financial's Stéphane Ouellette said BMNR and MSTR can survive on scale but smaller treasury firms lack operating businesses to support valuations. BitMine last reported 6.09m ETH and $10.9bn total crypto/cash/securities (Nov 30).
+- Why: NAV mechanics plus a model de-rating at once. BMNR is a levered claim on an ETH pile, so a 6.9% ETH drop mechanically cuts NAV; the extra damage is multiple compression as the market questions whether a treasury wrapper deserves any premium to NAV when spot ETFs give the same exposure without corporate overhead. MSCI index exclusion hitting Strategy the same morning (MSTR −17%) supplies a concrete de-rating catalyst for the cohort.
+- Impact: Sustainable rather than mean-reverting — the driver is a change in *how the cohort is valued*. Volume supports it: 28.4m prior-session vs 35.26m 20-day average (~81% of normal) is heavy in absolute terms, consistent with sustained distribution, not a thin spike. Read-through corroborating across MSTR/COIN/IBIT/GBTC/BLSH. RSI 33 approaching oversold but not a buy signal in a book requiring price > 200-SMA. ~36% below 200-SMA ($20.05), below 50-SMA ($20.79) and 20-SMA ($16.18), near the low of an 11.73–42.09 range.
+- Horizon: **LONG_TERM** — a cohort-wide revaluation of the crypto-treasury model (ETF substitution, index exclusion, $36bn unrealized losses) that persists past this session — but structurally **bearish**, and the universe is long-only, so a durable thesis here is not a tradable one.
+- Opportunity cost: Displaces nothing (book flat). The cost would be incurred by *taking* it: a long-only book buying a down-gap 36% below its 200-SMA fails the long-bias filter before R:R is computed. Even granting entry, a 10% trail (~$11.56) against upside into the 20-SMA at $16.18 needs a clean +$2.57 to clear 2:1 — indefensible while ETH is still falling intraday. Research-only; no order.
+
+#### Deep dive: RGTI $11.14 +7.53%
+- Catalyst: No Rigetti-specific catalyst dated today. The move is cohort-wide: Benzinga (Dec 3, 5:18am ET) reports quantum names extending a rally against weak index futures — RGTI ~+9.3%, QBTS ~+8%, IONQ +8.5%, ARQQ +30.9%, LAES +29.3%, BTQ +10.6%, XNDU +3.6%. Origin is a Dec 1 piece noting Anthropic research suggesting AI could accelerate quantum advances — a narrative **the article itself flags as contested**, with experts saying the claims remain theoretical. Rigetti's own substance predates the move: $15m into Riverlane for error correction (Nov 30), a $100m US government agreement (Sep 8), and an in-line Q3 (EPS −$0.06) on Nov 10 that triggered cuts from Jefferies ($18→$12), Needham ($31→$15), StoneX ($25→$20).
+- Why: Narrative-driven cohort momentum with a short-squeeze accelerant. Buying is thematic, not fundamental — the sector advanced while S&P/Nasdaq futures fell ~0.7%, indicating concentrated speculative flow rather than a market-wide bid. 20.2% short interest at 3.53 days to cover means a thematic bid forces covering and exaggerates the gap beyond what the news supports.
+- Impact: Headline-driven spike with real fade risk, not a durable re-rating. Prior-session volume 18.2m vs 16.67m 20-day average is only **~109% of normal** — barely above average, weak confirmation for a +7.5% gap in a cohort already up 34% in five sessions. Gapping straight into overhead supply: spot $11.14 sits just *below* the 50-SMA at $11.87, and 31% below the 200-SMA at $16.07. The smallest, lowest-quality names are moving most (ARQQ +31%, LAES +29%) — the signature of a late-stage speculative chase, not institutional accumulation.
+- Horizon: **SHORT_TERM** — a contested, theoretical research narrative with no revenue consequence and no company news today; expect a fade within days. Also misaligns with the risk-off tape and the rotation table, which does not favour speculative early-cycle Technology here.
+- Opportunity cost: Nothing displaced (0/6 slots, 0/3 trades, $100,000 cash). The genuine competitor is **QBTS, today's rank 4 — the same trade wearing a different ticker**; taking both would be one concentrated theme dressed as two positions, and only one slot could ever be justified. On R:R the setup is arguably reachable — a 10% trail puts the stop near $10.03 ($1.11 risk), needing $13.36 for 2:1 — but it still fails two hard gates: 31% below its 200-SMA, and Confluence ≤1 of 4 (RSI 56 neutral, price under 200-SMA, no insider signal, VWAP unconfirmed premarket) against a 2-of-4 minimum. Research-only; no order.
+
+#### Deep dive: QBTS $10.04 +7.04%
+- Catalyst: D-Wave rose ~8% premarket to ~$10.14 purely as part of the quantum cohort bid, with Nasdaq futures −0.61% and S&P futures −0.65% — Benzinga explicitly frames it as a sector-wide relief rally rather than company news, noting +34% over five sessions. Own fundamentals are mixed and predate the move: Q3 (Nov 10) revenue $4.51m, +20.7% YoY, beat the $4.33m estimate, but loss widened to $0.13 vs $0.10 est, opex +84%, adjusted EBITDA loss widened to $37.7m. CEO Alan Baratz cites +611% bookings over 9M26, $38.3m remaining performance obligations (59% as revenue within 12 months) and conditional access to up to $100m of CHIPS and Science Act funding. Offsetting: Cramer recently called it speculative, and at least five firms advertise a **Dec 14/15 securities class-action lead-plaintiff deadline**.
+- Why: Short-squeeze-amplified thematic momentum. QBTS carries the heaviest short interest of the cohort at **26.16% of float, 5.24 days to cover**, so a thematic bid mechanically forces covering — which is why it gaps hardest among the large quantum names. A $4.51m quarterly revenue base against a $3.82bn market cap is far too small to justify the move on fundamentals; the driver is positioning, not performance.
+- Impact: Most likely a one-day-to-one-week spike that mean-reverts. Prior-session volume 21.3m vs 16.12m 20-day average is **~132% of normal** — the best volume confirmation on today's list, but it confirms a *squeeze*, not accumulation. Structure firmly bearish: spot above the 20-SMA ($8.77) but 14% below the 50-SMA ($11.72), 33% below the 100-day ($14.99), 43% below the 200-SMA ($17.77), March death cross intact, −62.6% over twelve months. RSI 54 offers no edge. Cohort led by lowest-quality names, and the pending class-action deadline is an overhang this rally is ignoring.
+- Horizon: **SHORT_TERM** — cohort positioning on a contested AI-and-quantum narrative; the genuinely structural items (CHIPS funding, 611% bookings, Sarborg partnership) were all public before this week and did not move the stock then, so there is no durable new thesis to hold past the session.
+- Opportunity cost: Displaces no existing holding (flat book). True opportunity cost is **RGTI, rank 3 — the same quantum-narrative trade**; the correlation gate would likely block the second entry anyway, and at most one slot is defensible. On paper a 10% trail at ~$9.04 ($1.00 risk) needs $12.04 for 2:1, just above the 50-SMA, so not absurd — but it fails the 200-SMA filter by **43%, the widest miss on the list**, and Confluence scores 0–1 of 4 vs the 2-of-4 minimum. A 26% short float cuts both ways: the mechanics that produced the gap make the reversal violent enough to gap *through* a trailing stop. Research-only; no order.
+
+#### Deep dive: SATS $83.89 −5.98%
+- Catalyst: SATS is **not a common stock and not EchoStar**: it is Strive, Inc.'s **15% Series A Perpetual Preferred**, 7,000,000 shares IPO'd Oct 20, 2026 at **$90 against a $100 stated value**, with the common trading as **ASST**. Confirmed as "Preferred Stock" by stockanalysis.com. It gapped to $83.89, ~6.7% below its IPO price and 16% below stated value, as BTC fell ~12% to ~$51,674. Strive holds **43,452 BTC** as of Nov 27, accumulated at far higher prices — 48 BTC at ~$62,257 in late November, 251 at ~$69,853 mid-November, 6,182 at ~$82,732 in October — so the collateral behind the coupon is deeply underwater. A **$1.0bn at-the-market programme for this same security** (Oct 26) means fresh supply can be issued into any strength. A board resignation (Arshia Sarkhani, Nov 27) adds governance noise.
+- Why: Credit repricing, not equity momentum. A perpetual preferred backed by a bitcoin pile is effectively a credit instrument whose price reflects confidence in coverage of a fixed 15% coupon. As BTC falls, the asset cushion behind that coupon thins, so investors demand a higher yield and the price falls further below par — now a 16.84% yield at $83.89. **Checked and ruled out:** the security goes ex-dividend every business day at $0.0569, including today, so the corporate action explains ~0.06% of the move, not 6%.
+- Impact: Sustainable direction but close to untradable as an instrument. Volume is the disqualifier: 88,776 prior-session shares vs a ~302k 20-day average, on a 7m-share float — position-size slippage would swamp any edge. Structurally coherent: every bitcoin-coverage proxy is repricing together (MSTR −17.0%, BMNR −8.5%, COIN −12.4%), so there is no mean-reversion signal, just a slow markdown continuing while BTC falls. **No valid 200-SMA** — only 31 daily bars since the Oct 20 IPO, so the primary long-bias filter cannot be computed; whole post-IPO range ~$83.05–$97.00.
+- Horizon: **LONG_TERM** — coverage deterioration behind a perpetual fixed coupon is a structural multi-week credit process, not a one-day headline — but structurally negative, expressed as a slow grind, the opposite of what a momentum book can trade.
+- Opportunity cost: Displaces nothing and should never reach the queue. SATS fails on structural grounds, not timing: a 10% trailing stop is incoherent on a $100-stated-value perpetual preferred whose entire 45-day life spans ~$14, and 2:1 R:R is unreachable because upside is capped near par — ~$6 of headroom to $90 against $8.39 of stop risk, well under 1:1. It is also a **preferred security, outside the stocks-only universe**. The actionable item is a scanner fix, not a trade: remove SATS from the equity watchlist or filter by security type.
+
+### ⚠️ Data-quality findings this run
+1. **`premarket_volume` is mislabelled.** `gappers-alpaca.sh` emits the *most recent completed
+   session's full-day volume* (its own code comment says so: Alpaca's snapshot has no distinct
+   premarket-volume field). The routine's ">= 50,000 premarket volume" filter therefore never
+   tests premarket participation on any run. Figures above are prior-session volumes, compared
+   against consolidated 20-day averages sourced from Benzinga.
+2. **Alpaca bars use `feed=iex`**, so volume from `scripts/alpaca.sh bars` is IEX-only and
+   understates consolidated volume by roughly 5–20x (e.g. BMNR IEX 20-day avg 1.46m vs
+   consolidated 35.26m). Price levels/SMAs from that feed are fine; **volume from it is not**.
+   All volume judgements above use consolidated figures.
+3. **Apify RAG web-search is degraded** — 4 of 7 queries timed out at 60s and 1 returned zero
+   results. Catalysts were sourced via the Apify web-fetch fallback against Benzinga and
+   stockanalysis.com instead. All deep dives are sourced; none fabricated.
+4. **Yahoo block worked but was needed**: the RGTI search returned a finance.yahoo.com result at
+   position 9. **Discarded, not cited** — facts sourced from Benzinga/stockanalysis instead.
+5. **Benzinga metadata for SATS is wrong** — it lists "Strive Inc / Health Care sector / Health
+   Care Equipment & Supplies" and serves stale *EchoStar* headlines and analyst targets under the
+   ticker. stockanalysis.com correctly identifies it as Strive preferred stock, Financials/Asset
+   Management. Prefer stockanalysis for this ticker; do not trust Benzinga's SATS news feed.
+
+### DECISION: no new positions from this scan
+0 of 5 gappers are actionable. Three are down-gaps in a long-only book; the two up-gappers are
+one correlated quantum theme, both far below their 200-SMA with Confluence ≤1 of 4; SATS is a
+preferred outside the universe. Account flat: $100,000 equity, 0 positions, 0/6 slots,
+**0/3 trades for week of Nov 30**. Research-only run — no orders placed (STEP 8).
