@@ -29045,3 +29045,193 @@ result. 1 grade-B hit (same LAKE setup as the 15:32 ET run), 0 errors.
 No Telegram/ClickUp notification sent — 0 grade-A hits (rule: stay quiet below 1 grade-A).
 JSON saved to `data/setup-scan_cloud_2026-12-03_1732ET.json`. No trade fired or proposed —
 this routine is research-only.
+
+## 2026-12-04 — Pre-market Research (06:13 ET, cloud)
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100% cash, 0% deployed vs 75-85% target)
+- Buying power: $400,000 (non-marginable $100,000)
+- Daytrade count: `daytrade_count` not returned by the account endpoint this run; moot at
+  0 open positions. `balance_asof: 2026-12-03`. 0 positions, 0 open orders (both `[]`).
+
+### Market Context
+- **WTI / Brent:** WTI (Jan-2027) **$86.24**, −$0.75/−0.86% vs Wed settle $86.99; Brent
+  (Feb-2027) **$94.36**, −$1.07/−1.12% vs $95.43 — EnergyNow/Reuters, Dec 3 05:32 MDT.
+  Brent kept sliding into Friday: **~$92** in early trade Dec 4 (Equentis $92.10;
+  OilPrice $91.99 early Asian session), down from a mid-week peak of $96.55. Brent-WTI
+  spread $8.12. Driver is supply, not demand: EIA commercial crude **+3.3mb to 422.2mb**
+  for w/e Nov 27 vs +0.1mb expected — **4th straight weekly build** — with gasoline and
+  distillate also up, US output at record levels a 6th straight week, and SPR down to
+  ~270.5mb (lowest since Aug 1982). Offsetting bid: Hormuz flows still ~80% of pre-war
+  levels, tankers reportedly hitting mines, Houthi strikes on Saudi energy sites, and
+  escalating US-Iran clashes. Supply glut is winning. J.P. Morgan models Brent ~$84 in 2027.
+- **S&P 500 futures:** **−0.77% at 05:54 ET**, pointing to a lower open (−0.73% at 05:37 ET,
+  so still softening). Dec 3 regular session: S&P 500 +0.06% — a flat tape hiding an
+  AI-complex unwind. Bloomberg attributes the overnight slide to a report that **OpenAI is
+  falling short of revenue goals** plus the continuing crypto selloff.
+- **VIX:** **18.46** at the Dec 3 close (18.38 on Dec 2, −4.57%); VIX3M 20.31, IVTS 0.9089 —
+  **contango, day 5**, but the ratio ticked up from 0.9077, i.e. drifting toward
+  backwardation. Context: VIX was above 40 at the Nov 20 intraday peak and has collapsed
+  below 20 in roughly six weeks. Low absolute vol, deteriorating term structure.
+- **Today's catalysts:** One that matters — the **November jobs report at 08:30 ET**, the
+  last labour print before the Dec 8-9 FOMC. Consensus **+86K to +92K payrolls** (CNBC 86K,
+  FactSet/Morningstar/Kiplinger 90K, calendar consensus 80K) vs **+165K in October**,
+  unemployment steady at **4.1%**, AHE +0.3% m/m. Note the policy skew: Polymarket is
+  pricing a **quarter-point Fed HIKE** at the December meeting at **94%** (unusualwhales,
+  Dec 3) — i.e. tightening into a decelerating labour market, while other desks headline
+  "hike bets unwind". Treat the direction as contested but the event risk as large.
+- **Earnings before open:** Effectively nothing. 4 names on the calendar, all micro/foreign
+  (CMCM, JFIN, KNOP, T.LB); regardsofwallstreet's verified calendar reports **no covered
+  name** today. No earnings catalyst available to trade.
+- **Economic calendar:** Jobs report today 08:30 ET. Then **FOMC Dec 8-9** (decision Wed
+  Dec 9, 14:00 ET), **CPI Nov Thu Dec 10** 08:30 ET, PPI Dec 15, retail sales Dec 16.
+  Three macro gates inside six sessions.
+- **Sector momentum (YTD):** **Energy is the runaway leader at +42.3%** (topstocksytd
+  +41.36% avg across 21 constituents); worst is **Communication Services −8.7%**; S&P 500
+  total return **+9.3%**. Top subsector YTD is Oil & Gas Refining & Marketing **+118.4%**
+  (First Trust, thru 12/1). Defense is the live momentum cluster: 41 of 44 defense names
+  higher on the latest session, avg **+2.66%**, on the **$1.5T US budget request** fight in
+  Congress. The AI/semi complex is the mirror image — Oracle closed Dec 3 about **57% below
+  its 2026 high**, Nvidia −37%, Alphabet −30%, Broadcom −29%.
+
+### Scans run this session (live, not cached)
+- `gappers-alpaca.sh watchlist` — 27 names cleared the gap threshold and **every single one
+  is a DOWN-gap. Zero up-gappers.** Worst: AGMH −8.89%, CRWV −6.90%, NBIS −6.57%, BE −6.41%,
+  BKSY −6.22%, BWLP −5.89%, ORCL −5.78%, BW −5.25%, AMKR −5.24%, KLIC −5.06%, RGTI −4.70%.
+  The semi/AI cluster (AMKR, KLIC, STM −4.28%, GFS −4.09%, QCOM −3.27%) is down as a group.
+  QBTS −4.23% and RGTI −4.70% are handing back yesterday's quantum pop — confirms the
+  Dec 3 call that it was a theme spike, not a repricing. In a long-only book there is
+  nothing to buy in a 27-for-27 down-gap tape.
+  (`most-active` mode is broken: Alpaca `/stocks/most-actives` returned **HTTP 404** and the
+  script's python parser then died on empty stdin. Logged as a defect below.)
+- `setup-scan-cloud.mjs` — 60 tickers, **0 hits, 0 errors**. `grade_a_possible: false`
+  (06:08 ET is outside the 10:00-15:30 ET intraday window, so Setup A was not evaluated —
+  expected, not a null result). LAKE's grade-B from both Dec 3 runs has **dropped off**.
+- **200-SMA long-bias screen, all 60 watchlist names** (own script, Alpaca daily bars,
+  420d): **17 of 58 pass** (QMMM and PTNM lack 200 bars). This is the gate that has killed
+  every candidate for weeks, so here is the passing set:
+
+| TICKER | PX | 200-SMA | vs 200 | 50-SMA | RSI14 | ATR14 | 20d avg vol (IEX) | 20d high |
+|---|---|---|---|---|---|---|---|---|
+| PEPG | 4.20 | 2.84 | +47.6% | 3.09 | 59.0 | 0.39 | 266,527 | 6.38 |
+| V | 430.31 | 353.21 | +21.8% | 403.59 | 60.0 | 8.50 | 379,138 | 442.12 |
+| MA | 666.70 | 549.43 | +21.3% | 622.02 | 60.3 | 13.26 | 177,456 | 681.40 |
+| CMBT | 18.55 | 15.99 | +16.0% | 18.21 | 59.9 | 0.56 | 55,390 | 18.70 |
+| APT | 6.04 | 5.31 | +13.6% | 5.71 | 55.9 | 0.14 | 1,100 | 6.52 |
+| ZIM | 30.79 | 27.28 | +12.9% | 29.44 | 58.5 | 0.77 | 75,848 | 31.04 |
+| BWLP | 23.43 | 21.14 | +10.8% | 23.99 | 53.6 | 0.66 | 19,537 | 24.05 |
+| TRMD | 35.10 | 31.92 | +10.0% | 37.22 | 48.4 | 1.31 | 48,524 | 37.42 |
+| IRDM | 46.55 | 42.53 | +9.4% | 45.59 | 58.6 | 1.18 | 36,681 | 47.53 |
+| LMT | 618.30 | 566.38 | +9.2% | 569.54 | 60.3 | 15.71 | 49,766 | 625.12 |
+| SYNA | 116.04 | 106.25 | +9.2% | 115.75 | 47.6 | 1.20 | 94,630 | 118.60 |
+| HAFN | 8.90 | 8.40 | +6.0% | 9.81 | 40.3 | 0.32 | 126,849 | 9.89 |
+| RTX | 205.47 | 195.16 | +5.3% | 193.24 | 63.0 | 4.23 | 157,394 | 206.13 |
+| MSFT | 467.13 | 446.86 | +4.5% | 517.75 | 31.8 | 14.97 | 1,042,501 | 557.61 |
+| LAKE | 10.43 | 10.08 | +3.4% | 9.42 | 67.0 | 0.43 | 3,836 | 10.51 |
+| NOC | 585.57 | 575.22 | +1.8% | 528.89 | 69.4 | 13.03 | 47,421 | 587.84 |
+| BE | 227.25 | 225.53 | +0.8% | 221.14 | 58.8 | 21.12 | 621,129 | 233.97 |
+
+  Volumes are **IEX-feed** (free tier) and so understate consolidated volume materially —
+  read them as relative, not absolute. SYNA and ZIM remain excluded as merger-arb (capped
+  at $123 and $35.00 respectively); APT is unfillable at 1,100 sh/day.
+
+### Trade Ideas
+All three are **queued conditional setups, not orders for today** — see Decision. Levels are
+stated so market-open can act without re-deriving them.
+
+1. **RTX — $1.5T defence budget + Raytheon contract win.** Catalyst: the $1.5 trillion US
+   budget request now in front of Congress, plus a fresh Raytheon contract win; 27 analysts
+   at Moderate Buy, consensus mean target **$227.46**. Confluence **3/4**: price > 200-SMA
+   (+5.3%), price > 50-SMA ($193.24), RSI14 63.0 (strong, not overbought); sitting right on
+   its 20-day high $206.13. Sector is the one genuine momentum cluster not in the AI unwind.
+   Entry **> $206.20** (20-day-high break, *after* the 08:30 print), stop **$191.77** (−7%,
+   placed just under the 50-SMA so the MA has to fail first), target **$235.06**, **R:R
+   2.0:1 on paper**. **But** against the $227.46 consensus ceiling the realistic R:R is
+   **1.47:1** — short of the 2:1 minimum. Blocked on R:R, not on trend.
+2. **LMT — same budget catalyst, cheaper trend.** Catalyst: $1.5T budget request; LMT +29%
+   YTD at ~20x forward EPS. Confluence **3/4**: price > 200-SMA (+9.2%), price > 50-SMA
+   ($569.54), RSI14 60.3. Entry **> $625.12** (20-day high), stop **$581.72** (−7%, still
+   above both the 50- and 200-SMA at $566-570), target **$713.06**, R:R **2.0:1**. Caveat:
+   +14% from here requires multiple expansion to ~23x after a 29% YTD run, and I have no
+   analyst target in hand to underwrite it. Correlated with RTX — defence gets **one slot,
+   not two** (correlation gate).
+3. **NOC — the defence laggard, rotation candidate.** Catalyst: same budget bid, but NOC is
+   roughly **flat YTD while LMT ran +29%** at a comparable ~19x forward — the catch-up trade
+   within a leading sector. Confluence 2/4 and deteriorating: price > 200-SMA but only
+   **+1.8%**, price > 50-SMA but stretched **+10.7%** above it, and **RSI14 69.4 is at the
+   70 no-new-long line**. Entry would be a pullback toward $560-570 (not a breakout chase),
+   stop −7% from entry, target +14%. **Fails the chase rule today** — wait for the pullback.
+
+Not ideas, deliberately: V and MA are the cleanest charts on the board (+21% above their
+200-SMAs, above their 50-SMAs, RSI ~60, Financials being a late-cycle favoured sector) but
+I have **no documented company catalyst** for either, and the strategy forbids a long
+without one. MSFT is a trap — above its 200-SMA but **$50 below its 50-SMA** with RSI 31.8;
+that is a falling knife in the AI unwind, not an oversold bounce. Tankers (TRMD, HAFN, BWLP)
+have all lost their 50-SMAs as crude slides on a 4th straight inventory build.
+
+### Risk Factors
+- **The 08:30 ET jobs report is a binary gate, 3h17m before this entry's close.** Consensus
+  +86-92K after +165K. Entering size ahead of it with futures already −0.77% is precisely
+  what "patience > activity" exists to prevent.
+- **Policy risk is two-sided and unusually wide.** A 94%-priced quarter-point *hike* into a
+  decelerating labour market is an odd combination; whichever way that resolves across
+  Dec 9 FOMC and Dec 10 CPI, positions opened today carry it.
+- **Breadth is actively bad, not merely soft.** 27 of 27 watchlist gappers down; the AI/semi
+  complex down as a group; Oracle 57% off its high. A long entered into this tape fights the
+  tape.
+- **Low VIX is not comfort.** 18.46 with the IVTS ratio climbing toward backwardation on day
+  5 of contango means cheap optics over a deteriorating structure.
+- **Energy leads YTD +42.3% and the watchlist cannot express it.** There is no direct E&P or
+  refiner in the 60-name universe — only tankers, which are now rolling over with crude.
+  The best-performing sector of 2026 is structurally untradeable here. **Operator action
+  requested:** add 2-3 liquid energy names (refining and marketing was the top subsector at
+  +118.4% YTD) or accept the permanent blind spot.
+- **Structural, re-flagged with today's arithmetic — the 2:1 / trailing-stop conflict.**
+  A 7% stop needs **+14%** to clear 2:1; the mandatory 10% trail needs **+20%**. The
+  long-bias filter admits only names above their 200-SMA, which in practice means
+  established large-caps whose analyst ceilings sit ~10-11% away (RTX: +10.3% to consensus
+  vs the +14% required). So the two rules select for names that then fail the third. This
+  is why **106 sessions have produced zero entries** — a design conflict, not a run of bad
+  luck or a data problem. Operator review still pending; today RTX is the concrete worked
+  example.
+- **Equity/baseline mismatch, 173rd+ session.** Account is $100,000, the mandate says
+  ~$10,000. Every position-sizing number in this file is computed off the live $100,000.
+  Unresolved since Jul 27.
+
+### Data-quality notes (this run)
+- **Apify RAG web browser surfaced finance.yahoo.com at rank 2 of the very first query**
+  (oil prices) despite the full `-site:` suffix — the crawl of it also failed (HTTP 500).
+  **Discarded; no Yahoo-sourced figure appears in this entry.** Per-page crawls also run
+  ~29KB each in response headers alone. Mitigation applied for the remaining 8 queries:
+  switched to the Apify **web-search** tool (same connector) and added a hard
+  **`blockedDomains`** filter — `finance.yahoo.com`, `uk.`, `sg.`, **and `ca.`** — on top of
+  the `-site:` suffix. **Zero Yahoo results surfaced after that change.** Recommend making
+  `blockedDomains` the standard enforcement in every routine rather than relying on `-site:`
+  operators, and adding `ca.finance.yahoo.com` to the CLAUDE.md suffix list (the Dec 3
+  gappers run asked for this too — still not done).
+- **`gappers-alpaca.sh most-active` is broken.** `GET /stocks/most-actives?by=volume&top=25`
+  → **HTTP 404**; the inline python then raises `JSONDecodeError` on empty stdin instead of
+  failing cleanly. Needs either the correct v1beta1 screener path or a clean error path.
+  `watchlist` mode is unaffected and was used instead.
+- One `apify--web-fetch` call (CNBC VIX quote page) **timed out at 60s**; VIX was re-sourced
+  from thetrading.tools and beinsure (non-Yahoo). Oil re-sourced from EnergyNow/Reuters.
+- MCP `combined_analysis` is unavailable in cloud, as on prior cloud runs — all technicals
+  above are computed from Alpaca daily bars directly.
+
+### Decision
+**HOLD — no new positions. No orders placed (this is a research-only routine).**
+
+Four independent gates say wait, and they agree: (1) a binary payrolls print lands at 08:30
+ET with futures already −0.77%; (2) breadth is 27-for-27 negative on the watchlist and the
+setup scanner returned 0 of 60; (3) the one qualifying sector, defence, offers 1.47:1 to
+consensus on its best name — below the 2:1 floor; (4) FOMC and CPI follow inside four
+sessions. Nothing here is a missed opportunity; it is an absence of qualifying setups.
+
+**Queued for market-open:** defence is the single sector worth a slot if the tape stabilises
+post-print — **RTX > $206.20** (stop $191.77) or **LMT > $625.12** (stop $581.72), **one of
+the two, never both** (correlation gate). Both remain blocked on the 2:1 test until either
+price pulls back enough to widen the reward leg or the consensus target moves up. NOC wants
+a pullback to $560-570, not a breakout. Weekly trade count **0/3** (week of Nov 30);
+**0/6 position slots** used; **106th** trading day since the Jul 9 launch with zero entries.
+Today is Friday — weekly-review run is due this afternoon.
