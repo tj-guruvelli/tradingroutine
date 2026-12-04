@@ -29661,3 +29661,15 @@ the three `finance.yahoo.com` hosts, not `tw.stock.yahoo.com` — worth adding).
 **Net: no action.** 10 for 10 down-gaps, 8 of 10 in one correlated AI-capex cluster, and 4 of the
 top 5 have an ATR(14) wider than the mandatory 10% trailing stop — so the stop rule alone
 disqualifies them before any R:R test. Research-only run, no orders placed (STEP 8).
+
+### Setup Scan (15:32 ET, cloud)
+60 tickers checked. `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skipped_reason:
+"outside 10:00-15:30 ET"`). 1 hit, grade B only, 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| BWLP | B | Momentum confluence | daily swing | ADX14 20.1, EMA9 $23.01 > EMA21 $22.97, RSI 53.6, px $23.89 vs SMA200 $21.14 |
+
+No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
+order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
