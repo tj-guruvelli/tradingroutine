@@ -3464,3 +3464,31 @@ is pre-market Dec 4.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-02`, buying power $400,000, 0 positions, 0 open orders). Matches market-open and midday snapshots exactly. Market-open evaluated 8 candidates (ZIM, BMNR, BLSH, QBTS, RGTI, SATS, SYNA, APT), 0 passed — ZIM's merger-arb cap ($35.00 cash offer, 1.30:1 R:R) now permanently disqualifies it, reversing its prior "strongest setup" status; SYNA also merger-arb-capped; APT unfillable on liquidity; the rest failed direction/200-SMA/confluence gates. Trades today: none. Weekly trade count: 0/3 (week of Nov 30). Day counter holds at 105 — 172nd+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Fri Dec 4): pre-market run rescans the live setup-scan + gappers pool.
+
+### Dec 04, Midday Scan (Day 106, Friday, cloud run)
+**No action — zero open positions, nothing to cut/tighten/re-check.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (06:13 ET): HOLD, breadth 27/27 down-gappers, setup-scan
+0/60 hits, RTX/LMT defence ideas queued but blocked on 2:1 R:R. Four gappers
+scans since (07:08-10:08 ET) all 100% down-gaps, dominated by the OpenAI
+Q4-revenue-shortfall-driven AI-capex unwind (CRWV, NBIS, ORCL, AMKR, KLIC,
+BE, GFS) — net action each run: no orders placed. Weekly trade count 0/3
+(week of Nov 30) going in; no Market-Open entries found for today (no
+positions opened).
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+`alpaca.sh account`: equity $100,000.00, cash $100,000.00 (100%), buying
+power $400,000, 0 positions, 0 open orders (`balance_asof: 2026-12-03`).
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, nothing held is moving.
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Nov 30). 106th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 173rd+ straight session,
+operator review pending. No candidate currently open for re-check; tape
+remains a broad AI-capex selloff with no long-only setups qualifying.
