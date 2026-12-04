@@ -762,3 +762,46 @@ Template for each entry:
 - Re-verify the Market-Open TRADE-LOG entries next week — confirm whether Nov 19/20's gaps are isolated or a recurrence of the pre-Sep-25 pattern
 - Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; this week's extreme benchmark decline is the clearest data point yet that the discipline protects capital in a real drawdown, not just in calm weeks
 ### Overall Grade: B
+
+## Week ending 2026-12-04
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | -0.10% (SPY proxy: $728.86 → $728.16, Alpaca daily bars, Fri Nov 27 close → Fri Dec 4 close) |
+| Bot vs S&P | +0.10% |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no closed trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A (no trades) |
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| — | — | — | — | No trades closed this week |
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| — | — | — | — | 0 open positions |
+### What Worked
+- Discipline held all 5 sessions (Nov 30–Dec 4) through three distinct catalyst clusters — the Hormuz/Red Sea crude spike (ZIM, Dec 1-2), the CISA/NSA post-quantum-cryptography advisory gap cluster (BMNR/BLSH/QBTS/RGTI/SATS, Dec 3), and a broad OpenAI Q4-revenue-shortfall-driven AI-capex unwind (27/27 watchlist down-gappers, Dec 4) — zero forced trades into any of them
+- **Self-corrected a live thesis before it became an order**: Dec 1-2 research flagged ZIM as the first candidate in 104+ sessions to clear catalyst + sector + 10%-stop + 2:1 R:R + confluence + correlation + weekly-count simultaneously; Dec 3 research found it has been under a signed $35.00/sh cash merger with Hapag-Lloyd since Feb 16 (GCA review pending) — capped upside drops R:R to 1.30:1, below the 2:1 floor. The "strongest setup logged to date" claim was withdrawn one session later, before any capital was at risk
+- Correctly declined to execute ZIM/APT (Dec 2) on stale pre-open quotes (~28% spreads, no live premarket print) even though the rest of the gate had cleared — held the "never trade on unconfirmed data" line regardless of how close the setup looked
+- Proactively excluded SYNA from the momentum universe going forward (capped merger-arb at $123 deal price) rather than waiting to re-discover the same disqualification on a future scan
+- Account/position state re-confirmed live via `alpaca.sh` every session — no reliance on stale cached figures
+### What Didn't Work
+- **No weekly-review entry was ever logged for the week ending Nov 27** — the first missed weekly review of the challenge. The Nov 27 EOD TRADE-LOG entry itself correctly noted "weekly-review due this afternoon," but no corresponding section exists in this file between Nov 20 and this entry — that week (the 22nd consecutive zero-entry week, Nov 23-27, Thanksgiving) went unreviewed; a process gap, not a trading one
+- 23rd consecutive zero-entry week (106 trading days since launch, Jul 9) — sat in 100% cash through a roughly flat, modestly negative (-0.10%) S&P week
+- **New confirmed bug, recurring 3+ times this week alone**: `scripts/size.mjs` returns stale price/ATR data (a `limit`/window-slicing defect) — independently reconfirmed Dec 2 (CMBT, XLE, ZIM, INSW all 3-13% off live), Dec 3 (UMAC $8.65 vs real ~$11.80), and again in later Dec 3 runs; every sizing output this week had to be manually recomputed from raw Alpaca bars, and the bug remains unfixed despite the repeat recurrences
+- `tradingview-data` MCP still unavailable (reconfirmed via ToolSearch — no `mcp__tradingview-data__*` tools registered); the Alpaca-bars fallback remains unwired into the pre-market/gappers confluence check
+- `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID` directly re-confirmed still the literal placeholder strings this review (`your_clickup_workspace_id_here` / `your_clickup_channel_id_here`) — unresolved since first found Sep 18. The $100k live equity vs $10k baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict are both also still open — zero operator action on any of the three standing items to date
+### Key Lessons
+- The ZIM sequence (Dec 1-2 escalate, Dec 3 withdraw) is the clearest real-time demonstration yet that the research process self-corrects on better information before capital is at risk — the merger-arb cap was missed on first pass but caught and reversed one session later, not after an entry
+- A missed weekly review is worth tracking with the same discipline as a missed trade: the routine's own Nov 27 EOD note correctly flagged that a review was due, and it still didn't happen — next week's review should explicitly re-confirm this was a one-off rather than a recurring scheduling gap
+- `size.mjs`'s stale-price bug has now been independently reconfirmed on 3+ separate sessions this week alone (on top of prior-week findings) without a fix landing — the same "re-flagged repeatedly without shipping" pattern that took 5 recurrences to finally force a root-cause fix on the gappers stale-baseline bug back in September; it is overdue for the same treatment
+### Adjustments for Next Week
+- Investigate why the Nov 27 weekly-review didn't run/log, and confirm this review has correctly closed that gap rather than it recurring a 2nd time
+- Fix `scripts/size.mjs`'s stale price/ATR bug at the source (the `limit`/window-slicing defect flagged Dec 2) — 3+ same-week recurrences now, overdue for a root-cause fix rather than another manual workaround
+- Escalate the bundled operator item again: $10k/$100k baseline mismatch (~22+ weeks), ClickUp placeholder IDs (~11+ weeks), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
+- Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; this week's ZIM self-correction is further evidence the discipline catches its own mistakes before they become trades, not just that it avoids forcing bad ones
+### Overall Grade: C
