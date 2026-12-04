@@ -29325,3 +29325,117 @@ came from WebFetch against CNBC and stockanalysis.com. `benzinga.com/quote/<T>` 
 named in the routine are currently unusable; CNBC's markets page worked and should be the
 preferred fallback. One `apify--web-search` call failed with a proxy **502 Bad Gateway** and
 was not retried (the macro story was already sourced).
+
+### Gappers (auto-scan 08:08 ET, cloud)
+
+Run 2 of 4 for today (09:00 ET slot, fired 08:08 ET with platform jitter — the 08:00 slot
+ran at 07:08 and is logged above; this is not a duplicate). Universe:
+`scripts/gappers-alpaca.sh watchlist` over the ~69-symbol WATCHLIST. Filters applied:
+|gap%| >= 5.0 and price >= $3.00. **8 raw hits, AGMH dropped** (-8.56% but $0.41, fails the
+price floor), leaving **7 qualifying rows** — under the cap of 10, so nothing was truncated.
+The >=50,000 premarket-volume filter was **not** applied as written: the script emits a
+`volume` field carrying prior-session consolidated volume, not premarket volume, so the
+field is unpopulated in the sense the routine means. All 7 clear 50k on that proxy anyway.
+**Deep dive capped at the top 5 by |gap%| (CRWV, NBIS, BWLP, ORCL, BE); ranks 6-7 (KLIC,
+UMAC) got quick-scan catalyst only — they were not silently dropped.**
+
+**Every qualifying gap is a DOWN-gap for the second run in a row — 7 for 7, and 27 for 27
+in the 06:13 pre-market run.** In a long-only book there is nothing to buy in this tape.
+The hit list narrowed from 9 to 7 since 07:08 (BKSY, BW and AMKR recovered back inside the
+5% threshold), which is itself evidence the overnight move is being partially bid back.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | CRWV | 50.56 | -7.43% | 47,079,461 | Neocloud selloff on WSJ report OpenAI revenue stalled near $50B, ~20% below its own Q4 plan |
+| 2 | NBIS | 106.76 | -7.04% | 30,573,110 | Same OpenAI report; hands back Thursday's ~14% analyst-driven pop |
+| 3 | BWLP | 21.93 | -6.43% | 633,203 | **FALSE GAPPER** — ex-dividend date for the Q3 2026 cash dividend; mechanical adjustment, not news |
+| 4 | ORCL | 101.45 | -5.79% | 26,891,214 | Named in the OpenAI coverage; most capex-levered large cap in the AI build-out |
+| 5 | BE | 214.61 | -5.53% | 13,040,316 | Second day of give-back after a ~48% SpaceX-fuel-cell spike, now in the AI-power downdraft |
+| 6 | KLIC | 61.47 | -5.15% | 684,346 | No company news in 7d; semi-cap equipment sold with the AI complex (last event: Nov 18 Q4 FY26, FY rev +81% to ~$1.18B, limited 2H visibility) |
+| 7 | UMAC | 13.15 | -5.12% | 4,504,818 | Investor-Day give-back; CEO bought 100K shares (~$991.5K) Nov 30, but a 1.93M resale registration and 5M-share CEO warrant are dilution overhangs |
+
+**Single macro driver.** Six of the seven names are one trade. The Wall Street Journal
+reported that OpenAI ended November at roughly **$50B annualized revenue — flat versus
+end-September and nearly 20% below its internal Q4 outlook**. That one datapoint is
+repricing the entire AI chain: compute (CRWV, NBIS, IREN), infrastructure (ORCL, DELL),
+silicon (NVDA, KLIC, AMKR) and now power (BE). This confirms, with a named source and
+published articles, the story the 06:13 pre-market run could only attribute to Bloomberg.
+Treat every deep dive below as a variation on the same thesis, not seven independent setups
+— which is also why spreading risk across them would concentrate it.
+
+#### Deep dive: CRWV $50.56 -7.43%
+- Catalyst: No company-specific news. The WSJ reported OpenAI closed November at roughly $50B annualized revenue, essentially flat versus end-September and nearly 20% short of its internal Q4 outlook. CoreWeave is the most direct listed proxy for OpenAI-adjacent compute demand, so it is giving back all of Thursday's +4.82% close at $54.62 (plus a further +1.08% after hours to $55.21). The move erases a two-day bounce built on sell-side optimism: Rosenblatt's John McPeake reaffirmed Buy on Dec 3 and Schwab Network ran a bull case on CRWV/NBIS/IREN just 14 hours before this gap.
+- Why: Demand scare at the anchor customer, transmitted through a levered balance sheet. CoreWeave funds GPU purchases with debt against future contracted revenue, so the market re-rates it on the credibility of that revenue rather than on current results. A flat OpenAI top line calls the take-or-pay backlog into question, and with EPS at -7.59 there is no earnings floor to cushion it.
+- Impact: Reads as continuation of a months-long de-rating, not a one-day spike — the opposite of a mean-reversion setup. 36.6% below the 200-day SMA ($86.14) and 18.9% below the 50-day ($62.31), with a 52-week range of $37.40-$138.25, i.e. it round-tripped the entire AI trade. RSI14 52.4, nowhere near oversold, so no exhaustion signature; Thursday's rally simply reset the oscillator before this leg. Sector read-through is broad and confirming rather than idiosyncratic: NBIS -7.04%, ORCL -5.79%, plus IREN, DELL and NVDA in the same coverage. ATR14 $6.03, so a 7.4% gap is only ~0.6 ATR — large in percent, ordinary for this name.
+- Horizon: SHORT_TERM — the catalyst is a third-party press report about a private customer's run-rate, not a change in CoreWeave's own contracts or guidance; sentiment with no durable thesis, and the identical setup already faded twice in two weeks.
+- Opportunity cost: Nothing to displace — 0/6 slots, 100% cash, 0/3 weekly trades. The binding costs are the weekly trade budget and event risk, not a holding. It fails the 200-SMA long-bias filter outright (-36.6%), so under the Confluence rule at most one of four legs can align and the documented catalyst is bearish — entry blocked regardless of price. R:R is mechanically reachable but not credibly: a 10% stop sits at $45.50, just above the $39.46 twenty-day low, and 2:1 needs $60.67 — essentially the $60.80 twenty-day high, so the reward leg requires a full retrace of the breakdown. It would also spend a weekly trade 22 minutes before the 08:30 ET November payrolls print and three sessions before the Dec 8-9 FOMC.
+
+#### Deep dive: NBIS $106.76 -7.04%
+- Catalyst: Also no company-specific bad news — the same WSJ OpenAI story is hitting every neocloud. The sharpness here is a mechanical give-back: Nebius rose about 14% to roughly $116 on Thursday purely on Rosenblatt reaffirming Buy, with McPeake seeing large upside across CRWV/NBIS on strong compute demand and improved funding visibility. At the UBS Global Technology and AI Conference on Dec 3, management guided to ~1 GW of added 2027 capacity, roughly half from owned sites, funded by customer prepayments and asset-backed financing.
+- Why: A one-day, analyst-note-driven rally met a sector-wide demand scare the next morning. Nothing in Thursday's +14% was a company event, so there was no holder conviction to defend it. The deeper mechanism matches CRWV: capacity promised for 2027 is underwritten by customer prepayments and asset-backed debt, which only works if hyperscale AI demand compounds — exactly what the OpenAI print questions.
+- Impact: The least sustainable-looking move on the list in both directions — Thursday's spike had no fundamental input and today's gap has no company-specific one either. 36.1% below the 200-day SMA ($179.90) and 33.9% below the 50-day ($161.49); 52-week range $73.52-$299.86, a 64% drawdown from the high. RSI14 46.9, neutral. Valuation offers no support at a 272.65 trailing P/E. The standout risk is volatility: ATR14 is $14.78, **13.8% of spot**, so this entire 7% gap is half an average day's range and any rule-compliant stop sits inside the noise. Read-through sector-wide and confirming.
+- Horizon: SHORT_TERM — both legs (Thursday's pop, Friday's gap) are sentiment events driven by a sell-side note and a press report; the 1 GW 2027 capacity plan is structural but was already public and did not move the stock on its own.
+- Opportunity cost: Nothing to displace. Ranks below CRWV on every quality axis and fails the same 200-SMA gate (-36.1%). The disqualifier is volatility versus the stop rules: a 10% stop at $96.08 is only **0.7 ATR** from spot, so ordinary daily noise stops it out, while an ATR-respecting 1.5-ATR stop would be ~21% wide and violate the 10% trailing-stop rule — the two rules are mutually unsatisfiable on this name. ATR sizing allows only ~67 shares (~$7.2k, 7.2% of equity, far under the 20% cap), so the position could not be sized meaningfully even if it qualified, yet it would still consume one of three weekly trades. 2:1 from a 10% stop requires ~$128, above the 50-day. Not actionable.
+
+#### Deep dive: BWLP $21.93 -6.43%
+- Catalyst: **No event and no catalyst in the trading sense — this is a false gapper.** BW LPG (Singapore, owner/charterer of very large LPG gas carriers, 54 vessels) declared its Q3 2026 cash dividend on Nov 24 and the shares go **ex-dividend today, Dec 4**, on both the Oslo (BWLPG.OL) and NYSE (BWLP) listings. The only two news items in the past seven days are the ex-dividend notices themselves. The $1.51 drop from the $23.44 close is almost exactly the per-share dividend, against a stated $3.49 annual payout and a 14.89% yield. The scanner is measuring a corporate action.
+- Why: Pure mechanics — on the ex-dividend date the price adjusts down by the dividend because new buyers no longer receive it. No seller is expressing a view. The -6.43% print is a data artifact of comparing a cum-dividend close to an ex-dividend quote.
+- Impact: Neither sustainable nor a fade — nothing to mean-revert, because no economic value was lost; holders received it as cash. BWLP is also the only name on today's list unconnected to the AI selloff, so zero sector read-through. **Flagged as a scanner defect: `gappers-alpaca.sh` does not adjust for dividends, so every high-yield name produces a false hit on its ex-date — at a 14.89% yield BWLP will do this roughly quarterly.** Liquidity caveat: IEX 20-day average only ~19.5k shares (consolidated prior session 633k), the thinnest name on the list.
+- Horizon: SHORT_TERM — not a trade on either horizon; the signal is spurious. Labelled SHORT_TERM only because the schema forces a choice; the correct label is "no setup".
+- Opportunity cost: Zero, because there is no trade here. The genuinely useful note is that BWLP is one of only two names on today's list that **passes the 200-SMA long-bias filter** (+10.8% above the 200-day at $21.14, versus the 50-day at $23.99) and screens cheaply at 5.30 trailing / 6.18 forward P/E with a 14.89% yield — so it belongs on the watchlist as a shipping/energy-adjacent income name, which fits the Sector-rotation table's late-cycle Energy tilt and the +42.3% YTD energy leadership noted in this morning's pre-market run. Not a gap trade today. If ever entered, ATR14 $0.66 (3.0% of price) means ATR sizing suggests ~1,515 shares so the 20%-of-equity cap binds first at ~925 shares; a 10% stop is an unusually comfortable 3.3 ATR, but IEX liquidity would make a $20k slot slow to fill.
+
+#### Deep dive: ORCL $101.45 -5.79%
+- Catalyst: Oracle is named in the headline of the WSJ-derived coverage alongside Nvidia and Dell, because OpenAI is its anchor AI cloud customer (~$50B annualized at end-November, flat since end-September, ~20% below internal Q4 expectations). This extends an existing de-rating rather than starting one: Oracle closed Dec 3 at $107.69 against a 52-week range of $99.34-$250.25, roughly 57% below its 2026 high, market cap down 41.2% to $335.75B. Two weeks of credit context matters — Barron's reported Oracle investment-grade debt yielding ~9%, junk-like levels, and the cost of insuring Oracle, Alphabet, SpaceX and CoreWeave debt hit records. Earnings Dec 14.
+- Why: The market has stopped paying for Oracle's AI backlog and started pricing the financing cost of building it. Trailing fundamentals are still improving — net income $18.74B (+52.1%), EPS 6.38 (+47.7%), revenue $71.78B (+21.6%) — so the fall is entirely multiple compression driven by the credibility of future AI revenue and the debt raised against it. A demand scare at the anchor customer hits precisely that variable.
+- Impact: The most fundamentally supported name here and the least likely to be a one-day spike — the latest leg of a months-long trend, so a bounce is not the base case. RSI14 41.7 is the lowest of the large caps but still not oversold (note: the 07:08 run quoted ~33.4 on a different data basis; this run recomputes from Alpaca daily bars). 28.8% below the 200-day ($151.23), 19.6% below the 50-day ($126.13). The valuation argument is real: 16.88 trailing / 12.62 forward P/E against an S&P average near 29, a 1.86% dividend, and a $236.18 consensus target from 42 analysts implying 119% upside. But the repricing event is the Dec 14 print, not this gap, and spot sits only ~2% above the $99.34 fifty-two-week low. Sector read-through negative and broad.
+- Horizon: LONG_TERM — a multiple reset on a profitable, cash-generative franchise at 12.6x forward with a $236 consensus target is a structural repricing, not a headline fade, and would justify a multi-week swing if it ever confirms technically.
+- Opportunity cost: Nothing to displace, and that is why patience is right — the 07:08 run reached the same conclusion on ORCL and nothing since has changed it. R:R clears 2:1 with room: a 9% stop at $92.32 against a reclaim-the-$99.34-low thesis targeting the $128.31 twenty-day high is better than 3:1, so reward is not the blocker. Confluence and timing are: price is below VWAP and 28.8% below the 200-day, so at most one of four confluence legs aligns, the documented catalyst is bearish, and buying ten days before earnings in the exact name the selloff is about hands the thesis to a print rather than a setup. It would consume one of three weekly trades and up to 20% of equity into an 08:30 ET payrolls number today and FOMC Dec 8-9. Correct sequencing: let Dec 14 pass; if ORCL holds $99.34 through the print and reclaims VWAP it becomes the highest-quality long candidate in the watchlist. It competes with — and on quality beats — the queued defence idea (RTX/LMT), still blocked on its own 2:1 test.
+
+#### Deep dive: BE $214.61 -5.53%
+- Catalyst: Bloom Energy (solid-oxide fuel cells, increasingly sold into data centres) ran from $152.89 on Nov 25 to a $227.25 close on Dec 1 (+48%) on a Bloomberg report that SpaceX would use roughly 4.3 GW of Bloom fuel cells for a large AI data-centre campus in Texas, with Clear Street sizing the opportunity above $4B and other desks modelling up to ~$15B of sales. It then chopped at $225-227 for two sessions. This gap to ~$214.61 is the second leg of the give-back, landing as the whole AI-power complex is caught in the OpenAI downdraft. The sell-side is the awkward part: Jefferies cut its target to $227 and stayed Hold, Roth stayed Neutral at $230, and the $278.73 average target from 29 analysts is only ~30% above spot — the price already discounts the deal the headline announced.
+- Why: Two mechanisms colliding. The SpaceX deployment is a genuine structural order-book event that pulled momentum buyers in at any price; a demand scare at the far end of the AI chain now questions how many such campuses actually get built. Once a stock has moved 48% to meet the analyst targets, the marginal buyer disappears and it trades on whoever still needs to sell.
+- Impact: The one case where the catalyst is structural and the price is the problem. Volume supports the move's legitimacy, not its continuation — the Dec 1 blow-off came on heavy turnover, then faded on no price progress, which is distribution. RSI14 58.8 leaves no oversold cushion and the stock is still ~40% above its $142.41 twenty-day low; nothing here is technically cheap. Valuation stretched on any measure: 132.38 trailing / 46.59 forward P/E, $67.17B cap, 52-week range $75.70-$351.28, beta 3.62. Price was 0.8% above the 200-day ($225.53) at Thursday's close but **this gap takes spot below it, turning a marginal pass into a fail**; 50-day is $221.14. Sector read-through negative — AI-power names are moving with AI-compute names, not independently.
+- Horizon: LONG_TERM — a 4.3 GW multi-year fuel-cell deployment is a regime change in Bloom's order book rather than a headline, and it fits the record-US-electricity-demand theme, so the thesis survives this gap even though the entry does not.
+- Opportunity cost: Nothing to displace, and that is the point: with 0/3 weekly trades used there is no pressure to act, and acting here means paying near the top of a 48% spike. BE is the only name on the list with a genuinely bullish structural catalyst, which makes it the most tempting and the worst-priced. The 2:1 test fails cleanly at any sane stop — $214.61 sits above every meaningful support, the first real shelf is the Nov 30 area near $192 (~10% below, almost exactly a rule-compliant trail), and 2:1 from there needs ~$257, above both the Jefferies $227 and Roth $230 targets, while two of the three most recent analyst actions were cuts or holds at-or-below spot. Volatility compounds it: ATR14 $21.12 is 9.8% of spot, so a 10% stop is barely 1 ATR and would be hit by one ordinary session; ATR sizing allows only ~47 shares (~$10k, 10% of equity), under the 20% cap. With a 3.62 beta into an 08:30 ET payrolls print and FOMC next week, this is the clearest do-not-chase on the list. Correct action: watchlist BE for a pullback toward $190-195 and let a later /trade check re-run the gate.
+
+**Rule-gate summary (all 7).** The 200-SMA long-bias filter kills six of seven outright:
+CRWV -36.6%, NBIS -36.1%, ORCL -28.8%, KLIC -25.2%, UMAC -26.5% all far below; BE slips
+from +0.8% to just below on this gap. **Only BWLP passes (+10.8%) — and its gap is a
+dividend artifact, not a setup.** Combined with a bearish documented catalyst on six of
+seven, the Confluence rule (>=2 of VWAP/RSI/200-SMA/insider, plus >=1 documented catalyst)
+cannot be satisfied by any name on this list today. No candidate advances.
+
+**No orders placed. This routine is research-only** (STEP 8); execution is gated to
+market-open or /trade. Weekly trade count remains **0/3** (week of Nov 30); **0/6** position
+slots used; account flat at **$100,000** with $0 in positions and no open orders
+(`balance_asof: 2026-12-03`). Data file: `data/premarket_gappers_2026-12-04.json`
+(overwritten by design per the cloud-cadence note).
+
+**Run notes / defects.**
+- The `mcp__Apify__apify--rag-web-browser` tool named in the routine is **still not present**
+  in this session (same as 07:08). `mcp__Apify__apify--web-search` (DuckDuckGo-backed) plus
+  native WebFetch were used instead, with the Yahoo exclusion suffix on every query. No
+  finance.yahoo.com URL resolved in any result this run; nothing Yahoo-sourced is cited.
+- DuckDuckGo again returned mostly quote-page boilerplate rather than headlines. Substantive
+  catalyst sourcing came from **WebFetch against stockanalysis.com**, which worked cleanly
+  for all seven tickers and should be promoted to the primary catalyst source in this
+  routine — it returns dated headlines plus fundamentals in one fetch.
+- `benzinga.com/quote/<T>` — one `apify--web-fetch` attempt against CRWV **timed out at 60s**
+  (it returned HTTP 403 to WebFetch at 07:08). The routine's named fallback remains unusable;
+  prefer stockanalysis.com.
+- **NEW defect — `scripts/size.mjs` reports the wrong price.** For all five top names the
+  `price` field equals the **20-day low**, not spot: CRWV $39.46 (spot $50.56), NBIS $81.35
+  (spot $106.76), ORCL $101.15 (spot $101.45 coincidentally close), BE $142.41 (spot
+  $214.61). ATR14 values look sane and match an independent calculation, but every
+  `suggested_shares` is therefore computed off a stale/incorrect price basis. **Do not trust
+  `size.mjs` share counts until fixed** — the ATR sizing in this entry was recomputed from
+  Alpaca daily bars directly.
+- **NEW defect — `gappers-alpaca.sh` does not adjust for dividends** (see BWLP above), and
+  its `volume` field is prior-session consolidated volume rather than premarket volume, so
+  the routine's >=50,000 premarket-volume filter cannot be applied as written.
+- **NEW defect — Telegram 4096-char limit.** The full deep-dive message the routine specifies
+  is ~6,690 chars and Telegram rejected it with **HTTP 400**; the ClickUp fallback also
+  returned **400** on the same oversized payload. Sent successfully as **3 parts** (~3.0k,
+  ~3.3k, ~0.3k) with `[n/3]` prefixes, message_ids 517-519. `scripts/telegram.sh` should
+  chunk at <=4000 chars internally — as written, any run with 5 full deep dives will fail
+  both channels silently unless the operator notices the curl 400.
