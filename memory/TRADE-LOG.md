@@ -3530,3 +3530,10 @@ operator review pending. No candidate currently open for re-check; per the
 pre-market net read, BE (pending a confirmed Bloom/SpaceX order + 200-SMA
 reclaim) and AMKR (pending a 200-SMA reclaim; only name whose 10% stop
 exceeds 1 ATR) are the two watch items, neither actionable today.
+
+### Dec 07, EOD Snapshot (Day 107, Monday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-04`, buying power $400,000, 0 positions, 0 open orders). Matches today's midday snapshot exactly. Midday run found zero candidates open for re-check; broad AI-capex-unwind down-gap set (BE, BW, AMKR, NBIS, OKLO) all failed the 200-SMA filter, correlation gate, or 2:1 R:R-at-legal-stop test. Trades today: none. Weekly trade count: 0/3 (week of Dec 7). Day counter advances to 107 — 176th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Tue Dec 8): pre-market run rescans the setup-scan + gappers pool, with BE (pending confirmed Bloom/SpaceX order + 200-SMA reclaim) and AMKR (pending 200-SMA reclaim) as watch items. **Notification:** `scripts/clickup.sh` returned HTTP 400 again (re-confirmed — placeholder `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID`, ongoing since Sep 18, operator fix pending); delivered via `scripts/telegram.sh` instead (`ok:true`, message_id 546), per CLAUDE.md's Telegram-primary/ClickUp-fallback precedent.
