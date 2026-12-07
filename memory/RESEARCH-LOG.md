@@ -30118,3 +30118,156 @@ over the hour, so the 08:00/09:00 runs should expect continuation rather than fa
 documented ≥50,000 premarket filter); (c) `alpaca.sh quote` hardwired to IEX and useless
 premarket; (d) `size.mjs` stale reference prices. All four are pre-existing; none was
 introduced today.
+
+---
+
+## 2026-12-07 — Gappers (auto-scan 08:08 ET, cloud)
+
+Universe: `memory/WATCHLIST.md` (~60 tickers, synced with `rules.json`
+`watchlist_tiers.immediate`). Scan: `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`.
+Filters: |gap| ≥ 5.0%, price ≥ $3.00, volume ≥ 50,000. **5 raw hits → 5 qualified.**
+
+**Deep-dive cap = 5, and it was NOT binding this run** — exactly 5 tickers cleared the
+filters, so ranks 6-10 do not exist and every qualified name got the full deep dive.
+**Nothing was quick-scan-only.**
+
+### ⚠️ THE LIST FULLY ROTATED IN ONE HOUR — THIS IS THE HEADLINE
+
+Against today's own 07:08 ET run, the ≥5% screen has turned over almost completely:
+
+| 07:08 ET | 08:08 ET | Change |
+| --- | --- | --- |
+| QBTS +7.05% | QBTS **+5.04%** | **−2.01pp — fading** |
+| RGTI +6.42% | *(dropped out, <5%)* | **gone** |
+| SATS +5.95% | SATS **+5.13%** | −0.82pp |
+| PEPG +5.52% | *(dropped out, <5%)* | **gone** |
+| — | CRWV **−6.20%** | **NEW down-gap** |
+| — | NBIS **−5.81%** | **NEW down-gap** |
+| — | BE **−5.32%** | **NEW down-gap** |
+
+The 07:08 run concluded "the premarket bid is building, not fading" because all four gaps
+had widened between 06:15 and 07:08. **That has reversed.** One hour later the quantum and
+crypto legs are both decaying and three AI-infrastructure names have gapped down 5-6%
+*inside the 07:08→08:08 window*. The dominant premarket move into the open is no longer a
+quantum bounce — it is an **accelerating AI-capex selloff**. Three of today's five gappers
+are now down-gaps, and this is a **long-only** book.
+
+**The single driver behind ranks 1-3**: a WSJ report late Thu Dec 3 that **OpenAI ended
+November at ~$50bn annualized revenue, ~20% below its own internal Q4 target**. That hit
+the neoclouds on Dec 4 (CRWV −12.23%, NBIS −11.49%, IREN −10%) and is still extending.
+Compounding it, **J.P. Morgan expects CoreWeave to be REMOVED from the Nasdaq-100** at the
+annual reconstitution, **announcement dated Dec 11**, with Anthropic joining on an estimated
+**$12.7bn of passive buying** against ~$83bn of total rebalance flow. NBIS's index status is
+**contested in the sources** (one has it ranked ~134th vs a top-125 cutoff and facing
+deletion, another says it may retain its seat) — logged as unresolved, not as fact.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | CRWV | 44.97 | −6.20 | 53,799,123 | **AI-neocloud selloff extends** — WSJ: OpenAI ~$50bn annualized, ~20% under internal Q4 target (CRWV −12.23% Dec 4). Plus **J.P. Morgan expects Nasdaq-100 removal, Dec 11 announcement**. Up to **$22.4bn OpenAI contracts ≈ 1/6 of backlog**. Offsetting and smaller: $4.3bn loan sale closed early, Qureight GPU deal |
+| 2 | NBIS | 95.74 | −5.81 | 28,467,413 | Same WSJ story — **−11.49% Dec 4** from $114.85 on **$2.91bn turnover** (heaviest on the tape). Funds build-out via **customer prepayments + contract-backed loans** → direct client-health exposure. Index seat **disputed** (~134th vs top-125 cutoff) |
+| 3 | BE | 204.05 | −5.32 | 15,389,690 | **Unwind of an unconfirmed-order spike** — Bloomberg (11-30) on a SpaceX **TCEQ air-quality permit filed Nov 13** listing ~**4.3 GW** of Bloom SOFC for a **$24bn Starbase** AI data centre. BE +17.1% Dec 1, **+38% in 2 sessions** ($163.02 → ~$225). **Bloom has never announced the contract** |
+| 4 | SATS | 76.20 | +5.13 | 515,290 | **Strive 15.00% Series A Perpetual Preferred** (NOT EchoStar) bouncing off Friday's **record low $71.59** (−13.09%) as **BTC $43,021 → $46,798** (+8.8%; +14.6% off the $40,834 Dec 5 low). 20.69% yield, $15.00/sh/yr paid weekly, **43,404 BTC** behind it |
+| 5 | QBTS | 9.99 | +5.04 | 36,833,141 | **No company news** — sympathy to **Rigetti's weekend UK ProQure Phase 1 win** (up to £8.4m/2yr, 108-qubit, 05:00 ET Sat 12-05) + the 12-02 CISA/NSA post-quantum advisory, against a **26.16% short float**. Only dated QBTS news is adverse: class-action lead-plaintiff deadline **Dec 15**. **Gap decayed +7.05% → +5.04% in one hour** |
+
+### Data-quality flags (carried forward, all still unfixed)
+
+⚠️ `Vol` is **prior-session consolidated volume, not premarket volume** — known
+`gappers-alpaca.sh` mislabel (script comment lines 152-155), already in the operator-review
+queue. **The ≥50,000 premarket-volume filter could not be applied as specified**; it was
+applied to prior-session volume as-is. *(4th consecutive run.)*
+
+⚠️ **WATCHLIST.md DATA ERROR — FOURTH RUN UNFIXED (12-03, 12-04, 12-07 07:08, now 12-07
+08:08).** Line 61 still lists `SATS` as "EchoStar" in the space/satellite tier. **EchoStar
+common trades as `ECHO`.** Nasdaq `SATS` is **Strive, Inc.'s 15.00% Series A Perpetual
+Preferred** — a $100-stated-value, bitcoin-backed preferred with a **beta of 13.31**, not a
+satcom equity. Strive's **common is `ASST`**; Strive also has a **separate variable-rate
+Series A preferred, `SATA`**, which went **ex-dividend today**. A `/trade` run reading that
+row would size a 20%-of-equity position in a leveraged crypto preferred believing it to be a
+satellite stock. **Fix the row or drop the ticker.**
+
+⚠️ **`scripts/size.mjs` reference prices are stale on all five names** — CRWV $42.53,
+NBIS $84.85, BE $152.89, SATS $86.10, QBTS $7.00 against live $44.97 / $95.74 / $204.05 /
+$76.20 / $9.99. Its **ATR(14) values were used**; its price and share counts were **not**.
+
+⚠️ **Benzinga cross-check unavailable this run** — `benzinga.com/quote/<T>` returned
+**HTTP 403** via WebFetch for both CRWV and BE, and the Apify `web-fetch` fallback to
+stockanalysis.com **timed out at 60s**. Prev-closes were instead verified two independent
+ways and **matched**: Alpaca 1Day bars (CRWV $47.88, NBIS $101.76, BE $215.59, QBTS $9.50)
+and third-party reporting (TipRanks "CRWV ≈ $48, NBIS ≈ $102" Dec 4; nexqual "NBIS closed
+$101.65 Friday Dec 4"). **Premarket prints are single-sourced to Alpaca's `delayed_sip`
+snapshot this run** — a gap versus the 07:08 run, which had two confirmations.
+
+⚠️ **Equity is $100,000, not the ~$10,000 baseline in CLAUDE.md / TRADING-STRATEGY.md
+line 7.** Confirmed live: `alpaca.sh account` → equity $100,000.00, cash $100,000.00,
+buying power $400,000, `balance_asof: 2026-12-04`, **0 positions, 0 open orders**. This is
+the long-standing **confirmed-live-vs-$10k mismatch flagged Jul 27 and still open** — noted
+again because it sets `risk_dollars` at **$1,000/trade** and the 20% cap at **$20,000**,
+10× the documented figures.
+
+### 200-SMA long-bias screen (Alpaca 1Day bars, 274 sessions, through the 12-04 close)
+
+**All four screenable names FAIL the filter. The fifth cannot be screened at all.**
+
+| Sym | Px (live) | 50-SMA | v50 | 200-SMA | v200 | >200-SMA? | ATR14 | ATR% | 10% stop / ATR |
+|---|---|---|---|---|---|---|---|---|---|
+| CRWV | 44.97 | 61.46 | −22.1% | 85.89 | −44.3% | **NO** | 6.75 | 15.0% | **0.67** |
+| NBIS | 95.74 | 158.66 | −35.9% | 179.87 | −43.4% | **NO** | 17.51 | 18.3% | **0.55** |
+| BE | 204.05 | 220.12 | −2.1% | 225.81 | −4.5% | **NO** | 22.60 | 11.1% | **0.90** |
+| SATS | 76.20 | n/a | — | n/a | — | **INDETERMINATE** (33 bars, IPO 10-20) | 2.21 | 2.9% | 3.45 |
+| QBTS | 9.99 | 11.43 | −16.9% | 17.68 | −46.3% | **NO** | 1.00 | 10.0% | **1.00** |
+
+**Zero names pass.** The `10% stop / ATR` column is the whole problem in one number: on four
+of five, the mandatory 10% trailing stop is **1.0 ATR or narrower**, meaning it is taken out
+by a single ordinary day's range. This is the **10%-stop / 2:1-R:R structural conflict**
+already in the operator queue — it is not a scan artefact, it recurs on every high-ATR name.
+
+**Correlation gate**: not binding (book is empty, 0 open positions), but **CRWV and NBIS are
+functionally the same position** — entering either would block the other at the >0.75
+threshold. BE is a second-order expression of the identical AI-capex theme.
+
+#### Deep dive: CRWV $44.97 −6.20%
+- Catalyst: Two separate negative drivers compounding. **(1) Demand** — a WSJ report late Thu Dec 3 said **OpenAI's annualized revenue was roughly flat at ~$50bn at end-November, nearly 20% below its own internal Q4 target**. CoreWeave holds **up to $22.4bn of OpenAI contracts, ~1/6 of its backlog**, so the anchor tenant's shortfall directly questions the contracted revenue servicing CRWV's debt. CRWV fell **12.23% on Dec 4** to $47.94 and is **down ~46% from early June** while the S&P rose ~1%. **(2) Index** — J.P. Morgan expects CoreWeave **removed from the Nasdaq-100** in the annual reconstitution, **announcement Dec 11**, with **Anthropic joining** and drawing an estimated **$12.7bn of passive buying** against ~$83bn of total rebalance activity. Offsetting, and much smaller: CRWV **accelerated the closing of a $4.3bn loan sale** backed by Meta-contracted Nvidia chips, met with strong demand, and announced a GPU-cloud partnership with **Qureight** for a 3D chest-CT foundation model. Q3 revenue was **+168% to $3.7bn**.
+- Why: **A demand-visibility shock stacked on a forced-seller overhang.** The OpenAI print undercuts the credibility of the backlog CoreWeave borrowed against — which matters more here than at an unlevered peer precisely because the build-out is debt-funded. On top of that, **index deletion forces mechanical passive selling indifferent to valuation**, and Dec 11 is a hard dated event, so sellers have an incentive to front-run it rather than wait for it.
+- Impact: **Trend continuation, not a one-day spike.** Prior-session volume 53.8M on a stock already **−44.3% vs its 200-SMA** and −22.1% vs its 50-SMA is distribution inside a downtrend, not capitulation into a base. ATR(14) **$6.75 ≈ 15% of price** — exceptionally wide. Sector read-through is confirmed **inside today's own list**: NBIS −5.81% and BE −5.32% are the same trade, and IREN fell ~10% alongside on Dec 4. Critically, **the AI-infra leg was absent from the 07:08 ET scan** — these three gapped down within the last hour, so the selloff is **accelerating into the open**, not stabilising.
+- Horizon: **LONG_TERM** — the driver is structural (an index deletion plus a reset in AI-capex demand expectations), not a headline. But it is durably **BEARISH**, so for this long-only book LONG_TERM means **stand aside for weeks**, not hold for weeks. Flagging the schema mismatch rather than forcing a bullish read.
+- Opportunity cost: **Nothing is displaced** — the book is 100% cash, **0/6 position slots** and **0/3 weekly trades** used, so the only cost is the slot and the correlation budget. CRWV cannot be a long here on **three independent grounds**. It **fails the 200-SMA filter** ($44.97 vs $85.89, −44.3%). It **cannot clear 2:1 R:R at a legal stop**: ATR(14) is ~15% of price, so the mandatory 10% trail sits inside **0.67 ATR** and is taken out by ordinary noise, while a 2:1 target from a 10% stop demands a **~30% rally into a confirmed downtrend**. And **CRWV and NBIS are the same position** — taking either prices out the other via the >0.75 correlation gate. **Research only; no order.**
+
+#### Deep dive: NBIS $95.74 −5.81%
+- Catalyst: The same Dec 3 WSJ OpenAI story hit Nebius **harder in percentage terms** than CoreWeave: **−11.49% on Dec 4** from $114.85 to $101.65 on **$2.91bn of turnover, the heaviest on the tape that day**, immediately reversing an ~11-26% rally over the preceding seven sessions. Analysts framed it as having **"reopened a wound"** from November, in which NBIS fell **~42%**. Nebius funds its build-out largely through **customer prepayments and contract-backed loans** — the specific transmission channel, since capex capacity becomes a direct function of client financial health. Index status is **contested**: one report has Nebius ranked **~134th against a top-125 cutoff** and facing deletion, another argues it may retain its seat, so **unlike CRWV this leg is unresolved**. Sell-side still rates both NBIS and CRWV **Buy**.
+- Why: **Funding-model sensitivity.** Where a cash-funded operator absorbs a client revenue miss as a growth deferral, Nebius's prepayment-and-contract-backed financing converts it **directly into a financing constraint**, so the market marks the equity down faster than the peer. The Dec 4 move landing on top of a 42% November decline also means holders were **already impaired**, which lowers the bar for forced de-risking.
+- Impact: **Continuation — and the most violent name on the list.** ATR(14) **$17.51 ≈ 18.3% of the $95.74 price**. It sits **−43.4% vs its 200-SMA** and −35.9% vs its 50-SMA, so the 50/200 spread is **still widening**. Prior-session volume 28.5M. Sector read-through is the whole point: **this is a basket repricing, not a single-name event** — CRWV (−6.20%) and the power derivative BE (−5.32%) are both in today's list. Like CRWV, **NBIS was absent from the 07:08 ET scan**, so its down-gap opened inside the last hour.
+- Horizon: **LONG_TERM** — an AI-capex demand reset plus a funding-model question are structural, multi-quarter drivers, not a one-day headline. Again **durably bearish**, which for a long-only book is a reason to avoid rather than to hold. The index leg is **genuinely unresolved** and could cut either way on Dec 11.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. NBIS **fails the 200-SMA filter outright** (−43.4%). Its R:R arithmetic is **the worst of the five**: an 18.3%-of-price ATR makes the mandatory 10% trailing stop roughly **0.55 ATR** wide, so it is **statistically certain to be hit on noise alone**, and **no stop distance satisfies both the 7-10% rule and a 2:1 reward target**. It is also the **redundant half of the CRWV trade** — whichever were entered, the correlation gate blocks the other, so NBIS's real opportunity cost is CRWV's better liquidity and settled index story, and vice versa. **Research only; no order.**
+
+#### Deep dive: BE $204.05 −5.32%
+- Catalyst: **The move originates in a filing by the customer, not an announcement by the company.** SpaceX filed a **Texas Commission on Environmental Quality air-quality permit on Nov 13** listing roughly **4.3 GW of Bloom Energy solid-oxide fuel-cell generators** to power a planned data centre at **Starbase**, with the broader power-and-compute development estimated at **up to $24bn** in its initial phases. Bloomberg reported it **Nov 30**; Reuters picked it up and **BE jumped 17.1% on Dec 1**. From a **$163.02 close on Nov 27** the stock reached **~$225 by Dec 2 — about +38% in two trading days** — and Zacks published a constructive piece Dec 3 citing the same 4.3 GW plan. A contract at that scale would be **Bloom's largest-ever deployment** and its first publicly reported SpaceX project. But there is **no signed order, no revenue, no guidance change and no company press release**. Investors are paying up for an order **Bloom has not announced**.
+- Why: **A speculative re-rating decaying for want of confirmation, accelerated by the collapse of its own theme.** The permit is evidence of *SpaceX's intent*, not of *Bloom's bookings* — and the gap between the two is exactly what the +38% priced. With the AI-capex trade cracking in the same week (CRWV and NBIS are both in today's list), **the marginal buyer of a second-order AI-power derivative disappears first**, so the unconfirmed leg of the move gives back fastest.
+- Impact: **The one name on the list that reads as a headline spike mean-reverting rather than a trend — but it is reverting from a far higher base.** At $204.05 BE still holds **roughly +25% versus its Nov 27 close of $163.02**, so the −5.32% gap has retraced only a fraction of the spike. ATR(14) **$22.60 ≈ 11.1% of price**. Prior-session volume 15.4M. Sector read-through is broad and same-directional: **FuelCell Energy rose 28.6% last week** on the identical fuel-cell/AI-power theme, so the whole complex is positioned the same way and **would unwind together**. BE is also **the closest of the three screenable names to its 200-SMA, only −4.5% below**.
+- Horizon: **SHORT_TERM** — the catalyst is a customer's permit filing, not a booking. It converts to LONG_TERM **only if Bloom confirms an actual order**; until then there is no durable thesis and the move is exposed to a single denial or a quiet non-event.
+- Opportunity cost: **Nothing displaced** — empty book. BE is **the only name here whose underlying catalyst points up**, and **the only one where a 2:1 R:R is even arithmetically reachable**: from $204.05 a 10% stop at **$183.65** implies a **~$245 target**, which is **below the ~$225 the stock traded five sessions ago**. But it still **fails the 200-SMA filter** (−4.5%), a 10% stop is only **~0.90 ATR** wide, and the entry would be **a falling knife mid-unwind rather than a breakout** — the Entry Checklist wants confluence *with* trend, not a catch of a decaying spike. Taking it would consume **one of three weekly trades on an order that has not been announced**, and would displace the ability to act on a *confirmed* catalyst later this week. **If BE is to be traded at all, the disciplined version waits for Bloom's own confirmation and a reclaim of the 200-SMA.** Research only; no order.
+
+#### Deep dive: SATS $76.20 +5.13%
+- Catalyst: **SATS is not an equity and not a satellite company.** It is the **15.00% Series A Perpetual Preferred of Strive, Inc.**, a Nasdaq-listed bitcoin-treasury/structured-finance company whose **common trades as `ASST`**; Strive also has a **separate variable-rate Series A preferred, `SATA`**, which went **ex-dividend today**. SATS pays **$15.00 per share per year distributed weekly** for a **~20.69% yield** at a $100 stated value, backed by a treasury of **43,404 BTC** as of the Nov 13 disclosure (251 BTC bought that week at **~$69,853 average — far above current spot**). The security printed a **record low of $71.59 on Friday, −13.09%**, as bitcoin broke to **$40,834** — its lowest since January 2024 and a **>22% drawdown**. Today's gap is the mirror image: **Alpaca BTC/USD has rebounded to ~$46,798** from a **$43,021 Dec 5 close** (+8.8%, and **+14.6% off the $40,834 low**) on short liquidations and easing post-quantum-cryptography fear, and the preferred re-rates with it.
+- Why: **The transmission is dividend-coverage perception, not momentum.** The preferred's price is a function of how safely the bitcoin treasury covers a 15% fixed obligation. When BTC fell 22% the implied cushion thinned and the preferred made a record low; when BTC bounced ~15% off that low the cushion was restored and the preferred bounced with it. A reported **beta of 13.31** means it behaves as a **leveraged claim on the treasury**, not as a yield instrument.
+- Impact: **Mechanical and BTC-contingent — it will give the gap straight back if bitcoin does.** The bitcoin bounce itself is **low-quality**: it came from **short liquidations after a >22% drawdown** and **against $1.25bn of two-day bitcoin-ETF redemptions**, which is forced covering rather than new demand. Prior-session volume of **515,290 on a $76 security is thin by a wide margin** versus every other name on this list, so **both fills and the 10% GTC trailing stop would be unreliable**. Sector read-through is to the bitcoin-preferred complex (STRC/STRK/STRF/SATA), **not to anything in the equity watchlist**.
+- Horizon: **SHORT_TERM** — there is **no company-specific development at all**; the entire move is a one-day retracement of a bitcoin drawdown, and the instrument's direction is set by spot BTC from here.
+- Opportunity cost: **Nothing displaced** — empty book. But **SATS is outside the rulebook rather than merely failing it**: a perpetual preferred has no earnings, no sector-momentum profile and no place in the Sector rotation table, so **the Entry Checklist and Confluence rule cannot be meaningfully applied**. The 200-SMA filter is not just failed but **INDETERMINATE** — only **33 daily bars** exist since the Oct 20 IPO, so no 50- or 200-SMA can be computed. It is the **only name here where the 20%-of-equity cap binds** in `size.mjs` (232 cap shares vs 453 ATR shares) — and even that is unusable, because size.mjs references a **stale $86.10** against a live **$76.20**. A 10% trailing stop is **~3.45 ATR** on a 2.9%-ATR instrument, which **inverts the usual problem**: the stop is so far away in volatility terms that the 2:1 R:R test is meaningless. **Not a candidate at any size.** Research only; no order.
+
+#### Deep dive: QBTS $9.99 +5.04%
+- Catalyst: Carried forward from the 07:08 ET run and **now partially resolved by the tape**. The theme driver is the **Dec 2 joint CISA/NSA statement** that AI companies had disclosed discoveries affecting the security of cryptography currently in use — co-signed by Anthropic, Apple, Amazon, Cloudflare, Google, Microsoft, OpenAI and Oracle — following **Anthropic's Nov 30 disclosure** on two post-quantum standards. The dated, company-specific news **belongs to a competitor**: **Rigetti UK won Phase 1 of ProQure**, the Innovate UK quantum programme, **up to £8.4m over two years for a full-stack 108-qubit system**, announced **05:00 ET Saturday Dec 5**, making today the first session able to price it. The UK awarded **~£140m across 11 operators and rivals won larger slices**. For D-Wave itself **the only dated items are adverse** — Rosen, Kessler Topaz and Faruqi all ran lead-plaintiff reminders Dec 4-6 ahead of a **Dec 15 deadline** — and the sell-side had already cut targets on Nov 11 (Needham $40→$20, Evercore $37→$27, Stifel $35→$23, Rosenblatt $43→$30, Canaccord $35→$31, StoneX $30→$20).
+- Why: **Beta and short covering, not information.** QBTS is the most liquid high-short-interest proxy in the quantum basket at **26.16% of float short, 5.24 days to cover**, so a competitor's sovereign contract plus an encryption-threat narrative lifts it with **zero D-Wave-specific input**. The same advisory reads bullish for quantum and bearish for bitcoin, which is why **the quantum and crypto legs of today's list are both green on opposite interpretations of one event**.
+- Impact: **The fade predicted at 07:08 ET is now observable.** The gap has **lost 2.01 percentage points in one hour, +7.05% → +5.04%**, while the AI-infra names gapped *down* over the same window — **the premarket bid in quantum is draining, not building.** **RGTI, the name that actually owns the news, has dropped out of the ≥5% screen entirely** since 07:08, and PEPG with it. Prior-session volume of 36.8M against a ~17.2M average is a hot tape, but that is **churn in a downtrend**: QBTS sits **−46.3% below its 200-SMA** and −16.9% below its 50-SMA, roughly **69% off its $32.39 52-week high**. Sector read-through across QBTS/RGTI/IONQ is strong and symmetrical — **a liability, not an opportunity**: the basket offers no diversification and unwinds together.
+- Horizon: **SHORT_TERM** — the catalyst belongs to a competitor, the only dated QBTS-specific news is a securities class action, the complex **already round-tripped a 13.43% up-day inside 48 hours last week**, and the gap is **visibly decaying hour over hour today**.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. QBTS **fails the 200-SMA filter** ($9.99 vs a 50-SMA of $11.43 and a 200-SMA of $17.68). It **cannot clear 2:1 R:R at a legal stop**: ATR(14) **$1.00 ≈ 10.0% of price**, so the mandatory 10% trailing stop sits at **almost exactly one ATR** and is hit by a single ordinary day's range, while a stop wide enough to survive (~2 ATR, ~20%) **breaks the 7-10% rule outright**. Within today's list it is also **the weakest use of a slot** — BE at rank 3 is the only name with a bullish catalyst of its own, so a slot spent on **borrowed quantum beta** displaces the one setup that could plausibly be re-examined later in the week. **Research only; no order.**
+
+### Net read
+
+**0 of 5 qualify for a long.** Three are down-gaps in a long-only book; the two up-gaps are
+a competitor's contract (QBTS, already fading) and a leveraged bitcoin preferred that is
+outside the rulebook (SATS). **All four screenable names fail the 200-SMA long-bias filter**,
+and on four of five the mandatory 10% stop is ≤1.0 ATR wide, so **none clears 2:1 R:R at a
+legal stop**. BE is the only name worth re-examining, and only **after Bloom confirms an
+actual SpaceX order** and reclaims its 200-SMA. **No orders placed — this routine is
+research-only.** Weekly trade count stays **0/3** (week of Dec 7); position slots **0/6**.
+
