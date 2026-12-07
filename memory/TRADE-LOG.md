@@ -3499,3 +3499,34 @@ remains a broad AI-capex selloff with no long-only setups qualifying.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-03`, buying power $400,000, 0 positions, 0 open orders). Matches today's midday snapshot exactly. Midday run found zero candidates open for re-check; tape remained a broad AI-capex-driven selloff all session with no long-only setups qualifying (full-gate pass requires catalyst+sector+stop+2:1 R:R+confluence+correlation+weekly-count). Trades today: none. Weekly trade count: 0/3 (week of Nov 30). Day counter advances to 106 — 174th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Sat Dec 5, no market): next live scan is Monday Dec 7 pre-market, rescanning the setup-scan + gappers pool.
+
+### Dec 07, Midday Scan (Day 107, Monday, cloud run)
+**No action — zero open positions, nothing to cut/tighten/re-check.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market/gappers runs (07:08-10:08 ET, 4 scans) all flagged a broad
+AI-capex-unwind down-gap set (BE, BW, AMKR, NBIS, OKLO) driven by Bloomberg
+Intelligence's ~40% cut to 2027-2030 neocloud capex ($1.27trn -> $754.8bn)
+and Tesla's 8-K terminating SpaceX merger talks. Net read: 0/5 qualify for a
+long — all fail the 200-SMA filter, four of five share one correlated trade,
+and on four of five the mandatory 10% stop is <=1.0 ATR wide (fails 2:1 R:R
+at a legal stop). No orders placed by any run today. Weekly trade count 0/3
+(week of Dec 7) going in.
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+`alpaca.sh account`: equity $100,000.00, cash $100,000.00 (100%), buying
+power $400,000, 0 positions, 0 open orders (`balance_asof: 2026-12-04`).
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, nothing held is moving.
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Dec 7). 107th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 175th+ straight session,
+operator review pending. No candidate currently open for re-check; per the
+pre-market net read, BE (pending a confirmed Bloom/SpaceX order + 200-SMA
+reclaim) and AMKR (pending a 200-SMA reclaim; only name whose 10% stop
+exceeds 1 ATR) are the two watch items, neither actionable today.
