@@ -1,0 +1,34 @@
+{
+  "scanned_at": "2026-12-07T20:32:23.308Z",
+  "ny_time": "15:32",
+  "candidates_checked": 60,
+  "grade_a_possible": false,
+  "setup_a_evaluated_at_ny": null,
+  "setup_a_skipped_reason": "outside 10:00-15:30 ET",
+  "hits": [
+    {
+      "symbol": "LAKE",
+      "result": "hit",
+      "grade": "B",
+      "setups": [
+        "B"
+      ],
+      "curr_px": 9.89,
+      "prev_daily_high": 10.4,
+      "prev_daily_close": 10.3,
+      "sma200": 10.09,
+      "sma200_window_days": 200,
+      "pmh": null,
+      "today_hod": 10.16,
+      "rsi14": 64.75,
+      "adx14": 22.45,
+      "ema9": 9.56,
+      "ema21": 9.25,
+      "premarket_volume": 0,
+      "daily_volume": 6777,
+      "avg_daily_volume_30": 4182,
+      "setup_a_checkable": false
+    }
+  ],
+  "errors": []
+}

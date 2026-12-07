@@ -30648,3 +30648,15 @@ materially harmful**: this run fired **38 minutes after the cash open**, so it i
 scan mislabelled as pre-market, which is why the `Vol` field silently changed meaning (see
 flags) and why two of five names had already fallen out of the screen by 10:10 ET.
 **Operator action: shift cron to `0 13,14,15,16 * * 1-5` UTC for the winter.**
+
+### Setup Scan (15:32 ET, cloud)
+60 tickers checked. `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skipped_reason:
+"outside 10:00-15:30 ET"`). 1 hit, grade B only, 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| LAKE | B | Momentum confluence | daily swing | ADX14 22.45, EMA9 $9.56 > EMA21 $9.25, RSI 64.75, px $9.89 vs SMA200 $10.09 |
+
+No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
+order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
