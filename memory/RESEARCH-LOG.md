@@ -30660,3 +30660,17 @@ intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skippe
 
 No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
 order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
+
+### Setup Scan (17:32 ET, cloud)
+60 tickers checked. `grade_a_possible: false` — 17:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skipped_reason:
+"outside 10:00-15:30 ET"`). 1 hit, grade B only, 0 errors — same single name as the 15:32 ET
+run two hours earlier, now slightly stronger (RSI and ADX both ticked up, EMA9 gap vs EMA21
+widened).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| LAKE | B | Momentum confluence | daily swing | ADX14 22.45, EMA9 $9.56 > EMA21 $9.25, RSI 64.75, px $10.35 vs SMA200 $10.09 |
+
+No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
+order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
