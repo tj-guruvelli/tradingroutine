@@ -29988,3 +29988,133 @@ confirmed-live-vs-$10k-baseline mismatch (equity $100,000 vs the ~$10,000 mandat
 Jul 27) remains **unresolved and pending operator review**. The 10%-stop/2:1-R:R conflict is
 no longer merely "open" — this run **diagnoses it as an ATR-selection problem** and names a
 candidate family where it does not bind; that recommendation is the operator's to accept.
+
+---
+
+## 2026-12-07 — Gappers (auto-scan 07:08 ET, cloud)
+
+Universe: `memory/WATCHLIST.md` (~60 tickers, synced with `rules.json`
+`watchlist_tiers.immediate`). Scan: `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`.
+Filters: |gap| ≥ 5.0%, price ≥ $3.00, volume ≥ 50,000. **5 raw hits → 4 qualified.**
+Rejected: **AGMH** (−14.12%, $0.3788 — below the $3.00 price floor).
+
+**Deep-dive cap = 5, and it was not binding this run** — only 4 tickers cleared the
+filters, so ranks 5-10 do not exist and every qualified name got the full deep dive.
+Nothing was quick-scan-only.
+
+> **CORRECTS TODAY'S OWN 06:15 ET PRE-MARKET ENTRY, ON TWO POINTS.**
+> 1. That entry recorded "**No Dec 7 catalyst was found**" for RGTI/QBTS and told the desk to
+>    "treat this pop as an **unexplained theme bounce**." **The catalyst exists and is dated.**
+>    Rigetti UK won Phase 1 of **ProQure**, the UK government quantum programme run by
+>    Innovate UK — up to **£8.4m over two years** for a full-stack **108-qubit** system —
+>    announced by GLOBE NEWSWIRE at **05:00 ET Saturday 2026-12-05**. A weekend release makes
+>    today the **first session that can price it**. RGTI owns the news; QBTS is sympathy.
+> 2. That entry relabelled **SATS as "EchoStar"**, regressing from the correct identification
+>    in the 12-03 and 12-04 gappers runs. SATS is **Strive's 15% Series A Perpetual
+>    Preferred**; EchoStar common trades as **ECHO**. See the ⚠️ below.
+
+**All four gaps WIDENED between 06:15 and 07:08 ET** — the premarket bid is building, not
+fading: QBTS +4.94% → **+7.05%**, RGTI +5.37% → **+6.42%**, SATS +5.19% → **+5.95%**,
+PEPG +5.52% → **+5.52%** (flat).
+
+**Two drivers, reading the same story in opposite directions.** The 2026-12-02 joint
+**CISA/NSA** cryptography advisory (following Anthropic's 11-30 disclosure that unreleased
+Claude models found weaknesses in two post-quantum standards) is *bullish* quantum and
+*bearish* crypto. Today both legs are green, because the quantum leg got a fresh sovereign
+contract while the crypto leg got a short-squeeze bounce: **BTC rebounded 8-10% to ~$47-48k
+from a $40,832 low** (lowest since Jan 2024, a >22% drawdown) on short liquidations and
+easing quantum fear — despite **$1.25bn of two-day bitcoin-ETF redemptions**. Crypto media
+dated 12-05/12-07 restates the advisory as an "OpenAI/Anthropic joint statement"; treated
+here as an **echo of the same event, not a second one**.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | QBTS | 10.18 | +7.05 | 36,833,141 | No company news — sympathy bid on RGTI's weekend UK ProQure win plus the CISA/NSA post-quantum theme, against a **26.16% short float** (5.24 days to cover). Only dated QBTS news is adverse: class-action lead-plaintiff deadline Dec 15 |
+| 2 | RGTI | 11.36 | +6.42 | 45,393,380 | **Rigetti UK wins Phase 1 of ProQure** — up to **£8.4m / 2yr** for a full-stack 108-qubit system, out 05:00 ET Sat 12-05, first tradeable today. UK awarded ~£140m across 11 operators; **rivals won bigger slices** |
+| 3 | SATS | 76.80 | +5.95 | 514,812 | **Strive 15% Series A Perpetual Preferred** (NOT EchoStar) bouncing off Friday's **record low $71.59** (−13.09%) as BTC rebounds ~8-10%; 20.72% yield, 43,452 BTC behind it, **$1.0bn ATM overhead** |
+| 4 | PEPG | 4.68 | +5.52 | 1,506,536 | **No dated 12-05/12-07 catalyst found** — drift on the 11-10 Phase 2 FREEDOM2-DM1 readout (46.5% splicing correction) that took the stock +124% in November. Logged as a gap, not a signal |
+
+⚠️ `Vol` is **prior-session consolidated volume, not premarket volume** — known
+`gappers-alpaca.sh` mislabel (script comment at lines 152-155 confirms it), already in the
+operator-review queue. **The ≥50,000 premarket-volume filter could not be applied as
+specified**; it was applied to prior-session volume as-is.
+
+⚠️ **`scripts/alpaca.sh quote` is unusable premarket** — all four symbols came back
+timestamped `2026-12-04T21:00Z` with nonsense spreads (RGTI ask 0 / bid 6.56; SATS ask 0 /
+bid 61.49) because `quote` is hardwired to the IEX feed. The `delayed_sip` snapshot inside
+the gap scan is authoritative; cross-checked against Benzinga (QBTS $9.51 close → $10.22
+premarket) and stockanalysis.com (SATS 72.49 → 76.80) and **matched both**.
+
+⚠️ **`scripts/size.mjs` reference prices are stale** — QBTS $7.00, RGTI $7.85, SATS $86.10,
+PEPG $4.14 against live $10.18 / $11.36 / $76.80 / $4.68. Its **ATR(14) values were used**
+here; its price and share counts were **not**.
+
+⚠️ **WATCHLIST.md DATA ERROR — THIRD RUN UNFIXED (12-03, 12-04, now 12-07).** Line 61 still
+lists `SATS` as "EchoStar" in the space/satellite tier. **EchoStar common trades as `ECHO`.**
+Nasdaq `SATS` is Strive, Inc.'s **15.00% Series A Perpetual Preferred** — a $100-stated-value,
+bitcoin-backed preferred security with a **beta of 13.31**, not a satcom equity. Today's own
+06:15 run *regressed* to the wrong label, which is the concrete harm: a `/trade` run reading
+that row would size a 20%-of-equity position in a leveraged crypto preferred believing it to
+be a satellite stock. **Fix the row or drop the ticker.**
+
+**200-SMA long-bias screen (Alpaca 1Day bars, 274 sessions, through the 12-04 close).**
+Three of four fail the filter outright; one cannot be screened at all.
+
+| Sym | Px | 50-SMA | v50 | 200-SMA | v200 | >200-SMA? | ATR14 | ATR% | 10% stop / ATR |
+|---|---|---|---|---|---|---|---|---|---|
+| QBTS | 10.18 | 11.43 | −10.9% | 17.68 | −42.4% | **NO** | 1.00 | 9.8% | 1.02 |
+| RGTI | 11.36 | 11.68 | −2.7% | 16.02 | −29.1% | **NO** | 1.11 | 9.8% | 1.02 |
+| SATS | 76.80 | n/a | — | n/a | — | **INDETERMINATE** (33 bars, IPO 10-20) | 2.21 | 2.9% | 3.47 |
+| PEPG | 4.68 | 3.13 | +49.5% | 2.83 | +65.4% | **YES** | 0.56 | 12.0% | 0.83 |
+
+**PEPG is the only name of the four that passes the trend filter** — and it is the only one
+with no catalyst. That is the whole run in one line.
+
+#### Deep dive: QBTS $10.18 +7.05%
+- Catalyst: No QBTS-specific catalyst is dated this weekend. The theme driver is the **2026-12-02 joint CISA/NSA statement** that AI companies had "disclosed discoveries that impact the security of some cryptography currently in use," co-signed by Anthropic, Apple, Amazon, Cloudflare, Google, Microsoft, OpenAI and Oracle, following **Anthropic's 11-30 disclosure** on two post-quantum standards. Quantum names spiked 12-03 (IONQ +20.32%, RGTI +16.12%, QBTS +13.43%) and gave it **all** back 12-04 (QBTS **−10.62%** to $9.51). The only *dated* company news is adverse — Rosen, Kessler Topaz and Faruqi all ran **securities-class-action lead-plaintiff deadline reminders on Dec 4-6** ahead of a **December 15, 2026** deadline. Sell-side had already cut on Nov 11: Needham $40→$20, Evercore $37→$27, Stifel $35→$23, Rosenblatt $43→$30, Canaccord $35→$31, StoneX $30→$20.
+- Why: **This is beta, not news.** Rigetti released a UK government contract at 05:00 ET Saturday and today is the first session that can price it; QBTS is the highest-short-interest liquid proxy in the same basket (**26.16% of float short, 5.24 days to cover**), so theme buyers plus short covering lift it with zero D-Wave-specific information. The encryption-threat narrative cuts *for* QBTS (urgency to build quantum) at the same moment it cuts *against* bitcoin — which is why quantum and crypto are both green today on contradictory readings of one story.
+- Impact: **One-day headline spike, high fade risk.** Benzinga's premarket print was **$10.22, already −3.95% off its overnight high** — fading before the cash open arrived. Prior-session volume 36.8M vs a 17.22M average is a hot tape, but that is churn in a downtrend, not accumulation: QBTS is **69% below its 52-week high of $32.39**, RSI a neutral **47**, and price is **−42.4% vs the 200-SMA**. Sector read-through is strong and symmetrical — RGTI (+6.42%) is the twin in today's own list and IONQ the third leg — which is the problem: a basket that moves together offers no diversification and unwinds together.
+- Horizon: **SHORT_TERM** — the catalyst belongs to a competitor, the only dated QBTS news is a class action, and the complex round-tripped a 13% up-day inside 48 hours.
+- Opportunity cost: The book is **100% cash, 0 positions**, so nothing is displaced and all 6 slots plus all 3 weekly trades are open — the real cost is the slot and the correlation budget. QBTS **fails the 200-SMA long-bias filter** ($10.18 below both the 50-SMA $11.43 and the 200-SMA $17.68). It also **cannot clear 2:1 R:R at a legal stop**: ATR14 $1.00 = 9.8% of price, so the mandatory 7-10% stop sits **inside one ATR** of noise and gets hit at random, while a stop wide enough to survive (~2 ATR ≈ 20%) breaks the 7-10% rule. And RGTI is the same trade, so one entry here effectively prices out rank 2 via the correlation gate. **Research only; no order.**
+
+#### Deep dive: RGTI $11.36 +6.42%
+- Catalyst: **Rigetti UK Limited was selected for Phase 1 of ProQure**, the UK government programme delivered by **Innovate UK**, and will build a full-stack **108-qubit superconducting quantum computer** as a testbed. Award: **up to £8.4m over two years**. GLOBE NEWSWIRE, **05:00 ET Saturday 2026-12-05** — so today is the first tradeable session. The UK allocated ~**£140m (~$181.8m) across 11 UK-based operators** in round one; **Quantinuum** was also selected, as was IonQ's **Oxford Ionics** subsidiary. Setup context: RGTI closed Friday at **$10.68, −11.2%** from $12.03, which itself followed a **53% five-session rally** off a $7.85 close on Nov 25; the stock is still **~81% below** its Oct-2025 record high of $56.34.
+- Why: A **real, dated, revenue-bearing sovereign contract released over a weekend**, landing on a stock that had just given back 11% — the cleanest mechanism in today's list. Sovereign quantum procurement is the credibility signal this sector trades on, so momentum buyers get a validation headline *and* a Friday-selloff discount to buy against. The honest counterweight is **size**: £8.4m is ~6% of the £140m round and immaterial to a **$3.66bn** market cap, and the competitors on the same list won larger awards — exactly how AInvest framed it the next day ("Rigetti Won a UK Quantum Contract. Its Rivals Won Bigger Ones.").
+- Impact: **Partly sustainable, mostly not.** Structural in kind, trivial in magnitude — expect a one-to-two-session repricing, not a trend change. Prior-session volume **45.4M** is the largest in today's list and genuine participation, but Friday's −11.2% *on that volume* was distribution. Read-through is direct and already visible: QBTS at rank 1 is +7.05% on this news **without any claim to it**. The award is being priced across the basket rather than to the winner — the signature of theme buying.
+- Horizon: **SHORT_TERM** — the contract is structural but too small to reset the earnings path, and **Information Technology is not a favoured sector in the current phase**: Energy leads at +43.5% YTD while the AI-capex unwind keeps Nasdaq the laggard (NDX −0.39% premarket, Nasdaq Composite −2.37% Friday). It does not qualify as a multi-week swing under the sector-rotation table.
+- Opportunity cost: With an empty book nothing is displaced, but **RGTI and QBTS are one trade** and the correlation gate should refuse the second — so these two ranks compete for a single slot, and on catalyst quality **RGTI is the one that deserves it**, since it owns the news rank 1 is borrowing. It still fails the entry checklist: $11.36 is **below the 50-SMA ($11.68) and far below the 200-SMA ($16.02)**. R:R is unreachable at a legal stop — ATR14 $1.11 = 9.8% of price, so a 7-10% stop is **~1 ATR** and a 2:1 target needs a ~20% move to ~$13.70 while risking a stop that noise alone triggers. **Research only; no order.**
+
+#### Deep dive: SATS $76.80 +5.95%
+- Catalyst: **Identity first, because it matters more than the gap.** `WATCHLIST.md` line 61 lists SATS as EchoStar in the space/satellite tier. **EchoStar now trades as `ECHO`.** Nasdaq `SATS` is **Strive, Inc.'s 15.00% Series A Perpetual Preferred**, IPO'd **2026-10-20** (common = `ASST`, a second preferred = `SATA`). Strive is a bitcoin treasury company holding **43,452 BTC** as of Nov 27, **no debt**, ~$2bn of bitcoin and ~$487.6m cash. The move: the 12-02 CISA/NSA advisory drove **BTC down >22% to $40,832**, its lowest since January 2024. **ASST common fell ~20% on 12-03**; **SATS fell 13.09% on 12-04 to $72.49, a record low** (52-wk range **$71.59-$97.00**), taking the yield to **20.72%** on a $15.02 annual dividend. Overnight BTC **rebounded 8-10% to ~$47-48k** on short liquidations, despite **$1.25bn of two-day BTC-ETF redemptions**, and SATS marked $76.80.
+- Why: **Pure balance-sheet beta transmitted through a preferred claim.** The 22% BTC drawdown put Strive's stack — accumulated between roughly **$62k and $83k** (48 BTC @ ~$62,257 late Nov; 251 @ ~$69,853 mid-Nov; 6,182 @ ~$82,732 in Oct) — underwater, which attacks the asset coverage behind a perpetual preferred and repriced SATS as a **credit** risk, not a yield instrument. BTC bouncing restores that coverage arithmetic first and fastest, so SATS bounces mechanically. Two overhangs survive the bounce: the **$1.0bn SATS at-the-market programme (10-26)** is continuous supply into any strength, and a listed **beta of 13.31** amplifies rather than dampens the underlying.
+- Impact: **Mean-reversion bounce off a record low, and the instrument is probably not tradeable here at all.** Prior-session volume **514,812** is by far the thinnest in today's list — two orders of magnitude under the quantum names — so this gap is set on light flow in a **33-session-old** security, the exact profile that gaps back. Read-through is broad, not idiosyncratic: every BTC-treasury proxy is bouncing together (ASST, SATA, MSTR), so this says nothing about Strive. **Checked and ruled out:** SATS dividends **accrue daily** (~$0.0658/business day in late Nov), so the Dec 7 ex-date carries no single mechanical step-down and the gap figure is clean on that count.
+- Horizon: **SHORT_TERM** — a bounce in a security making record lows, with a $1bn ATM overhead and a 13.31 beta to a still-broken underlying (BTC remains below its 50-, 100- and 200-day EMAs). The structural facts point down.
+- Opportunity cost: Nothing is displaced from an empty book, but **this should not reach the trade queue on eligibility, not ranking**. It is a **perpetual preferred — a yield instrument outside the stocks-only universe**; it has only **33 sessions**, so no 200-SMA exists and the long-bias filter can **never** be satisfied (**INDETERMINATE, not a fail** — per the 06:15 entry's correct caveat); and a 13.31 beta is incompatible with sizing that assumes 1.0% of equity per 1-ATR move. On R:R this is the **one name today where the stop is too wide rather than too tight** — ATR14 $2.21 is only 2.9% of price, so a 7-10% stop sits **2.4-3.4 ATR** away — but the 20% cap binds first (`size.mjs`: 232 shares, `cap_applied: true`, ~$17.8k) and there is **no defensible 2:1 target** on a security whose upside is capped near stated value. The real action item is a **scanner/watchlist fix, not a trade**.
+
+#### Deep dive: PEPG $4.68 +5.52%
+- Catalyst: **Nothing dated 12-05 to 12-07 turned up** across the Apify queries — **this gap has no identifiable fresh news**, and that absence is the finding. The standing catalyst is the **2026-11-10 Phase 2 FREEDOM2-DM1 readout** for **PGN-EDODM1** in myotonic dystrophy type 1: **46.5% mean splicing correction at Week 13** in the 10 mg/kg cohort, with functional gains across **myotonia, grip strength and mobility**. The stock more than doubled on the print and finished November **+~124%**, from ~$2.72 on Oct 21. The caveats are substantial and public: **only six treated patients, no p-values reported, and an FDA partial clinical hold still in place**. Separately the company has **voluntarily discontinued PGN-EDO51 and is winding down all DMD-related R&D** to concentrate on DM1. Analyst fair value has moved to **~$13.75 from $12.13** on clearer 10 mg/kg data and an improved funding position.
+- Why: **Momentum residue plus a live re-rating, not a new event.** A binary-style readout in an indication with **no approved disease-modifying therapy** repriced the equity in one day; what follows is position-building by funds that missed the print, plus short covering, which shows up as directionless 5-6% premarket drift on a $4 stock. A 5.52% gap with nothing behind it is the definition of noise in a small-cap biotech and is logged as a **gap in the research**, not dressed up as a signal.
+- Impact: **Most likely a one-day spike in a name that moves this much on no news routinely.** ATR14 $0.56 on a $4.68 price means a **12.0% normal daily range** — 5.52% is well *inside* noise and arguably should not clear a gap threshold in economic terms. Prior-session volume 1.5M is modest. Unlike ranks 1-3 there is **no sector read-through**: no peer is moving with it, which rules out theme-unwind risk but also removes all confirmation. The durable risk is the data itself — six patients, no p-values and a standing **FDA partial clinical hold** mean the November re-rating can be undone by one regulatory headline.
+- Horizon: **SHORT_TERM** for today's move specifically (undated drift, no thesis attached) — though the underlying **DM1 story is the only genuinely LONG_TERM-shaped catalyst in this list**, and deserves a `/research` pass on its own terms rather than as a gapper.
+- Opportunity cost: This is **the one name of the four that passes the 200-SMA long-bias filter** ($4.68 above both the 50-SMA $3.13 and the 200-SMA $2.83) and **the only one uncorrelated with another row** in today's list, so on the entry checklist it is the strongest of a weak field, and with an empty book it displaces nothing. R:R is at least arithmetically reachable: a 10% stop near **$4.21** is **0.83 ATR** and a 2:1 target sits near **$5.62**, far below the ~$13.75 analyst fair value — **but a sub-1-ATR stop in a stock that ranges 12% a day will be taken out by noise**, so the honest reading is that the stop must be wider than the rules permit: same conclusion as the quantum pair, for the opposite reason. What taking it would really cost is **one of three weekly trades spent on a gap with no catalyst**, when the Confluence rule requires **≥1 documented catalyst** and today supplies none. The 06:15 entry's **chase-rule** rejection at +5.52% also stands. **Wait for a dated event or a pullback toward the 50-SMA.**
+
+### Decision
+**No orders. Research-only routine** — execution is gated to `market-open` / `/trade`, both of
+which re-run the full safety check (and **must re-quote**: these prices are `delayed_sip` on a
+~15-minute delay). Book unchanged at **0 positions / 0 open orders / 100% cash**, equity
+$100,000. Weekly trade count **0/3** (week of Dec 7).
+
+**Net new information this run, beyond the 06:15 entry:** (1) RGTI's gap **has a dated owner**
+— the ProQure award, released Saturday 05:00 ET — which overturns the "unexplained theme
+bounce" verdict; (2) QBTS is **confirmed sympathy**, with its only dated news a Dec 15 class
+action deadline and a 26.16% short float; (3) SATS identity **re-confirmed as Strive preferred**
+after today's earlier regression to "EchoStar", now unfixed across three runs; (4) PEPG
+confirmed **catalyst-less** — a genuine research gap, logged as such; (5) all four gaps **widened**
+over the hour, so the 08:00/09:00 runs should expect continuation rather than fade.
+
+**Carried to the operator-review queue:** (a) `WATCHLIST.md` line 61 SATS→EchoStar mislabel
+(3rd run); (b) `gappers-alpaca.sh` `volume` field mislabelled as premarket (blocks the
+documented ≥50,000 premarket filter); (c) `alpaca.sh quote` hardwired to IEX and useless
+premarket; (d) `size.mjs` stale reference prices. All four are pre-existing; none was
+introduced today.
