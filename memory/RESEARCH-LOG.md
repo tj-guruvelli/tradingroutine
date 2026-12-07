@@ -29673,3 +29673,318 @@ intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skippe
 
 No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
 order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
+
+## 2026-12-07 — Pre-market Research (06:15 ET, cloud)
+
+### Account
+- Equity: $100,000.00
+- Cash: $100,000.00 (100% cash, 0% deployed vs 75-85% target)
+- Buying power: $400,000 (non-marginable $100,000)
+- Daytrade count: `daytrade_count` not returned by the account endpoint this run; moot at
+  0 open positions. `balance_asof: 2026-12-04`. 0 positions, 0 open orders (both `[]`).
+  Endpoint confirms PAPER (`paper-api.alpaca.markets`), account PA3D4TLSBETX.
+
+### Market Context
+- **WTI / Brent — the day's live catalyst.** Brent (Feb) **$92.32**, +$0.69/+0.8% vs Friday's
+  $91.63 settle; WTI (Jan) **$83.62**, +$0.47/+0.6% vs $83.15 (Invezz, 09:47-09:48 UK =
+  04:47 ET). Earlier prints were higher — Investing.com via STL.News had WTI **$84.74**
+  (+1.91%) and Brent **$93.43** (+1.96%) at 04:05 ET. **Not a contradiction: Brent hit a
+  session high of $93.50 at 08:55 UK (+2.0%) then gave back $1.18 within the hour**, so the
+  two readings bracket a spike that faded. TradingEconomics CFD at midday: WTI $83.50
+  (+0.42%), Brent $92.75 (+1.22%). Brent is still 3.2% below its $95.33 Dec 2 settle.
+  - **Driver (new, dated, specific):** a cluster of attacks on shipping off the UAE's EAST
+    coast — i.e. OUTSIDE the Strait of Hormuz. The Joint Maritime Information Center
+    confirmed **five attacks Fri-Sun** on tankers anchored off **Fujairah, Khor Fakkan and
+    Dibba**; Marisks reported a possible sixth (Splash247). The Indian-flagged crude tanker
+    **Desh Viraat** was hit by an unknown projectile at the Fujairah anchorage on Dec 5 (all
+    33 crew safe, per India's shipping minister Sonowal); on Sunday UKMTO reported a tanker
+    13nm east of Khor Fakkan hit by a projectile. No group has claimed responsibility.
+    Houthis separately struck Riyadh's Al Faisaliah Tower with a drone and a Farasan Island
+    power plant on Sunday. **Why it matters: Fujairah is the export outlet for Abu Dhabi
+    crude piped overland — the key route AROUND Hormuz.** "Fujairah is no longer outside the
+    threat area" (Martin Kelly, Orbital Risk Intelligence, via Splash247).
+  - **Offsetting the bid (why the rise is small):** Saudi Aramco cut its January Arab Light
+    price to Asia by $1 to **$8 below the Oman/Dubai average — a third straight cut and the
+    deepest discount in Reuters data back to 2003**. Middle East loadings held above 80% of
+    pre-war levels in November. Macquarie sees 2027 supply topping demand by **~3 mb/d** and
+    cut its 2027 Brent forecast to $78 from $82. EIA commercial crude rose for a **4th
+    straight week, +12.4mb combined to 422.2mb** (w/e Nov 27). Supply glut vs war premium.
+- **S&P 500 futures:** **S&P 500 futures 7,299.75, -0.07%**; Dow 50,805.00 -0.01%;
+  **Nasdaq-100 26,833.50 -0.39%**; Russell 2000 2,773.40 ~0.00% (Investing.com via STL.News,
+  03:51-04:11 ET). A flat-to-soft open with tech still the laggard — the AI-capex unwind is
+  decelerating, not reversing. Friday's cash closes (AP): Dow 50,760.79 **-0.77%**, S&P 500
+  7,297.07 **-1.47%**, Nasdaq Composite 24,186.78 **-2.37%**, Russell 2000 2,772.90 -0.21%.
+- **VIX: 21.49**, -0.83% (Investing.com-derived early-session indication, 04:22 ET). Elevated
+  vs the sub-20 regime of early December but not stressed.
+- **Rates / FX / metals:** 10-year Treasury **5.032%**, +0.9bp — a restrictive level going
+  into Wednesday's Fed. US Dollar Index 104.69, -0.20%. Gold $3,818.47, +0.93%.
+- **Overseas:** **German October factory orders -3.1% m/m vs +1.0% expected** (Destatis),
+  **-5.9% excluding large orders**; September revised to +4.9%. DAX -0.43%, Euro Stoxx 50
+  -0.07%, FTSE 100 -0.10%. Asia mixed: Nikkei -0.60%, Kospi -0.34%, Hang Seng +0.36%.
+- **Earnings before open:** nothing tradeable — **MOMO (Hello Group)** pre-open, **TOL (Toll
+  Brothers)** after the close (regardsofwallstreet verified calendar, last checked 2026-12-06).
+  Neither is on the watchlist. Week ahead: Tue AZO/SUNB pre, SNPS/CASY post; **Wed CHWY pre,
+  AVGO + ADBE post**; Thu CIEN/BIRK pre, COST/PL post.
+- **Economic calendar:** today is quiet — quarterly financial reports 10:00 ET, 3-year note
+  auction 13:00 ET. Then **three gates in four sessions**: Tue Dec 8 revised productivity &
+  costs 08:30 ET (BLS); **Wed Dec 9 FOMC decision 14:00 ET + presser 14:30 ET** (Federal
+  Reserve calendar) alongside **EIA weekly crude stocks** and AVGO earnings; **Thu Dec 10
+  November CPI 08:30 ET** (BLS); Fri Dec 11 IEA December oil market report. Invezz reports
+  **markets expect a rate RISE** on Wednesday — consistent with the 10-year at 5.03%, and
+  the same contested-direction read logged on Dec 4.
+- **Sector momentum (YTD):** **Energy is the runaway leader at +43.5%**; worst is
+  **Communication Services -7.4%** (chartrow, Select Sector ETF proxies, as of the Dec 4
+  close). XLE +42.32% YTD / +40.82% 1yr (Investing.com). Energy leadership plus a live
+  war-risk catalyst is the only sector where momentum and today's news agree — which is
+  where this run spent its effort.
+- **AI-complex regime risk — NVDA accounting disclosure.** NVDA filed a **Form NT 10-Q on
+  Fri Dec 4 — its first late-filing notice since 2006** — saying it cannot file its 10-Q for
+  the quarter ended Oct 25 on time, having identified **material weaknesses in internal
+  control over financial reporting**; it **withdrew three internal-control sign-offs
+  including PricewaterhouseCoopers' audit opinion, which "should no longer be relied upon"**
+  (FT, NYT, CNBC, 247wallst, StockTitan). NVDA says the weaknesses did not result in a
+  misstatement of previously issued financials. The weaknesses surfaced through the board's
+  investigation of **CEO Jensen Huang** and a relationship with a former sales chief. This
+  compounds, rather than replaces, Thursday's OpenAI story (WSJ: November sales pace ~20%
+  below its Q4 target, ~$50B annualised vs a ~$70B early-September street estimate —
+  Reuters/CNBC/Guardian/Fortune).
+- **Market-structure note:** Nasdaq's extended-hours rollout **began Sunday evening** (Nasdaq
+  Trader notice ETA2026-77); the 04:00 ET premarket is now a regular session with the 09:30
+  open and 16:00 close auctions unchanged. Liquidity is not uniform across venues — treat
+  overnight prints with extra caution until this regime is characterised.
+
+### Scans run this session (live, not cached)
+- `gappers-alpaca.sh watchlist` (GAP_THRESHOLD default 3.0, feed `delayed_sip`, 15-min delay)
+  — **10 names cleared, 5 UP / 5 DOWN.** **This is the material change from Friday**, which
+  printed 27-for-27 down-gaps pre-market and 10-for-10 by 10:08 ET. The tape has stopped
+  being one-way.
+
+| Sym | $Px | Gap% | Note |
+| --- | --- | ---- | ---- |
+| DPRO | 3.034 | +7.21% | drone microcap |
+| PEPG | 4.68 | +5.52% | biotech, 4-week-old data catalyst |
+| RGTI | 11.25 | +5.37% | quantum |
+| SATS | 76.25 | +5.19% | EchoStar |
+| QBTS | 9.98 | +4.94% | quantum |
+| UFO | 38.46 | -3.00% | space/satellite ETF |
+| CRWV | 46.39 | -3.23% | still the OpenAI-levered neocloud |
+| BKSY | 15.50 | -3.61% | — |
+| BW | 4.3044 | -3.92% | — |
+| AGMH | 0.3788 | -14.12% | sub-$1, excluded on price floor |
+
+- **Full-watchlist breadth at GAP_THRESHOLD=0: 19 up / 32 down / 1 flat of 52 symbols with a
+  fresh price.** Net negative but nothing like Friday. The AI/semi cluster is still the drag
+  (BE -3.12%, CRWV -3.23%, NBIS -2.81%, AMKR -2.43%, GFS -1.79%, ORCL -1.09%, QCOM -1.09%),
+  while **every tanker/shipping name is green** (BWLP +1.25%, TRMD +1.14%, CMBT +1.11%,
+  HAFN +0.99%) — the oil catalyst showing up in the equities.
+- `setup-scan-cloud.mjs` — 60 tickers, **0 hits, 0 errors**. `grade_a_possible: false`
+  (06:15 ET is outside the 10:00-15:30 ET window, so Setup A was not evaluated — expected,
+  not a null result). **BWLP's grade-B from Friday's 15:32 run has dropped off.**
+- **200-SMA + stop-viability screen, all 52 fresh-price watchlist names** (own script, Alpaca
+  daily bars, 1-year window): **12 pass the 200-SMA long-bias filter, 39 fail, 1 has
+  insufficient history.** `stop/ATR` is the ratio of the mandatory 10% trailing stop to
+  ATR(14) — **above ~2 means the stop sits outside normal daily noise**, which is the gate
+  that has silently killed nearly every candidate for months. `tgt-hi` is how far a 2:1
+  target sits above the 60-day high — **negative means 2:1 is reachable inside the existing
+  range**, positive means it needs a fresh breakout.
+
+| SYM | PX | GAP% | 200SMA | v200 | 50SMA | v50 | RSI | ATR% | stop/ATR | 60dHI | 2:1tgt | tgt-hi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MA | 667.50 | -0.08 | 550.17 | +21.3% | 624.06 | +7.0% | 60.8 | 1.97% | 5.07 | 681.40 | 801.00 | +17.6% |
+| RTX | 206.08 | -0.09 | 195.17 | +5.6% | 193.59 | +6.5% | 63.8 | 2.06% | 4.87 | 209.72 | 247.30 | +17.9% |
+| NOC | 584.05 | -0.47 | 574.47 | +1.7% | 530.44 | +10.1% | 69.7 | 2.20% | 4.54 | 595.24 | 700.86 | +17.7% |
+| LMT | 625.99 | -0.18 | 566.18 | +10.6% | 571.60 | +9.5% | 62.8 | 2.45% | 4.09 | 656.35 | 751.19 | +14.4% |
+| ZIM | 31.10 | -0.54 | 27.29 | +14.0% | 29.48 | +5.5% | 61.5 | 2.45% | 4.09 | 31.28 | 37.32 | +19.3% |
+| IRDM | 46.00 | +0.61 | 42.65 | +7.9% | 45.52 | +1.0% | 53.9 | 2.54% | 3.94 | 49.57 | 55.20 | +11.4% |
+| CMBT | 19.10 | +1.11 | 16.02 | +19.3% | 18.21 | +4.9% | 63.0 | 2.86% | 3.50 | 21.19 | 22.92 | +8.2% |
+| BWLP | 22.63 | +1.25 | 21.16 | +6.9% | 23.96 | -5.5% | 43.7 | 3.18% | 3.14 | 26.64 | 27.16 | +1.9% |
+| HAFN | 9.22 | +0.99 | 8.41 | +9.7% | 9.81 | -6.0% | 45.6 | 3.37% | 2.96 | 11.10 | 11.06 | **-0.3%** |
+| MSFT | 452.00 | +0.44 | 447.12 | +1.1% | 516.81 | -12.5% | **27.2** | 3.40% | 2.94 | 559.12 | 542.40 | **-3.0%** |
+| TRMD | 36.30 | +1.14 | 31.96 | +13.6% | 37.25 | -2.6% | 52.3 | 3.50% | 2.86 | 43.28 | 43.56 | +0.6% |
+| PEPG | 4.68 | +5.52 | 2.83 | +65.3% | 3.13 | +49.7% | 62.5 | 8.38% | 1.19 | 6.38 | 5.62 | -12.0% |
+
+### The finding that matters — why 174 sessions found nothing, and what changed
+The log has carried a "10%-stop vs 2:1-R:R structural conflict" as an open operator item for
+months. This screen isolates it: **the conflict is a property of high-ATR names, not of the
+rules.** Every candidate the gappers scan surfaces is a 9-17% ATR mover, where the mandatory
+10% trailing stop is ~1 ATR or less and gets swept by ordinary noise (PEPG today: stop/ATR
+**1.19**; Friday's CRWV/NBIS were below 1.0). **The tanker/shipping complex is the first
+candidate family on this watchlist where that constraint does not bind** — ATR(14) of
+2.9-3.5% of price puts the mandatory stop **2.9-3.5 ATR** wide, and for HAFN (and nearly TRMD
+and BWLP) a 2:1 target sits **inside the existing 60-day range**, so R:R is geometrically
+achievable without demanding a breakout. It also happens to be the one sector with both YTD
+momentum leadership (+43.5%) and a fresh dated catalyst. **This is a durable structural
+finding, not a one-day observation — the scan universe should be widened toward low-ATR
+trending names rather than gap-chasing high-ATR movers.**
+
+The defence cluster (RTX/NOC/LMT) and MA show the mirror problem: excellent stop geometry
+(4-5 ATR) but 2:1 targets **+14-18% above the 60-day high**, which is the same wall that
+blocked Friday's RTX/LMT ideas. Low ATR alone is not enough; the 60-day range has to be wide
+enough to contain the target.
+
+### Trade Ideas
+**1. HAFN (Hafnia) — best R:R geometry on the board. QUEUED, not entered.**
+- Catalyst: the Fujairah/Khor Fakkan tanker attacks of Dec 5-7 (five JMIC-confirmed, possible
+  sixth) repricing Gulf shipping war-risk. Hafnia is a product-tanker owner — direct
+  beneficiary of a freight-rate premium. Sector: Energy, #1 YTD at +43.5%.
+- Levels: px **$9.22** (+0.99%, no chase-rule issue). 10% trailing stop **$8.30** = **2.96
+  ATR** wide. 2:1 target **$11.06**, which is **$0.04 BELOW the 60-day high of $11.10** — the
+  only name screened where 2:1 does not require a new high.
+- **BLOCKED on the confluence rule:** only **1 of 4** indicators fires (price > 200-SMA,
+  +9.7%). RSI 45.6 is neutral, not a signal; no VWAP read premarket; no insider signal found.
+  The rulebook requires >=2. Entry trigger to watch: **a reclaim of the 50-SMA at $9.81** on
+  volume (trend confluence), or a documented insider cluster buy.
+- Note the honest weakness: HAFN is **-6.0% below its 50-SMA**, i.e. a short-term downtrend.
+  The 10% stop at $8.30 also sits below the 200-SMA ($8.41), so a stop-out would coincide
+  with the long-bias filter failing — acceptable, but it means the thesis has one life.
+
+**2. CMBT (CMB.TECH) — strongest trend, blocked by a dated mechanical event.**
+- Strongest fundamentals and trend of the group: above BOTH the 200-SMA (+19.3%) and 50-SMA
+  (+4.9%), RSI 63.0, stop/ATR 3.50. Q3 (Nov 24) **profit up more than 20-fold on record
+  tanker rates** — EPS $1.29 vs $0.76 est., revenue $802.9M vs $580.6M est., net profit
+  $374M including ~$100M of vessel-sale gains, EBITDA above $550M for a third straight
+  quarter (Reuters/Investing.com). Berenberg raised its PT and affirmed Buy (Nov 30); Arctic
+  Securities added it to its model portfolio (Dec 1). Classified Oil & Gas Transportation.
+- **BLOCKED today, and the reason is specific:** CMB.TECH declared a **$0.65/share
+  distribution**, with **NYSE ex-date Wednesday Dec 9** (last day including the right Dec 8,
+  record date Dec 9, payment Dec 17 — S&P Capital IQ via MarketScreener, announced Nov 24).
+  **$0.65 is 3.40% of the $19.10 price.** Opening today means eating a known ~3.4% mechanical
+  drop on Wednesday that would consume a third of a 10% trailing stop with zero thesis
+  damage. **Action: re-evaluate on Thu Dec 10, after the ex-date clears**, against a
+  post-distribution reference near **$18.45**.
+- Secondary weakness: a 2:1 target of $22.92 sits +8.2% above the 60-day high.
+
+**3. TRMD (Torm) — same catalyst, one gate short.**
+- px $36.30 (+1.14%), above 200-SMA +13.6%, stop/ATR **2.86** (compliant). But **below the
+  50-SMA (-2.6%)** and a 2:1 target of $43.56 sits **+0.6% above the 60-day high $43.28** —
+  R:R needs a marginal new high, and confluence is again 1 of 4. Trigger: reclaim **$37.25**
+  (50-SMA); that would supply the second confluence signal and shift the target geometry.
+
+**Ruled out this run, with reasons:**
+- **PEPG +5.52%** — the only gapper above its 200-SMA (+65.3%) and the 2:1 target is
+  reachable (-12.0% vs the 60-day high), but it fails on three counts: (a) **chase rule** —
+  the rulebook forbids entry within 3% of a print >5% up on the day, and it is +5.52%
+  premarket, so $4.68 is a non-compliant entry (a compliant one is <=$4.54); (b) **stale
+  catalyst** — the driver is the Nov 10 Phase 2 FREEDOM2-DM1 10mg/kg topline (mean 46.5%
+  splicing correction vs 6.8% pooled placebo), already worth +81% over 30 days ($2.45 Nov 4
+  -> $4.44 Dec 4); there is **no fresh Dec 7 catalyst** and the next scheduled item is a
+  first option vesting on Dec 8, which is not one; (c) **stop/ATR 1.19** — the thinnest
+  margin of the 12 passing names.
+- **RGTI +5.37% / QBTS +4.94%** — both **BELOW the 200-SMA** (-29.8% and -43.7%), so the
+  long-bias filter blocks them outright. ATR is ~9.5-10.0% of price, so a 10% stop is ~1 ATR.
+  **No Dec 7 catalyst was found:** the Commerce/CHIPS-Act equity-stake story that surfaced in
+  search is **stale and was discarded** — it quotes RGTI at $16.13 and QBTS at $17.46, versus
+  $11.25 and $9.98 today. Treat this pop as an unexplained theme bounce; Dec 4's log already
+  called the previous quantum spike a theme move, not a repricing.
+- **SATS +5.19%** — **cannot be screened.** Alpaca has only **33 daily bars** for SATS
+  (first 2026-10-20), so a true 200-SMA does not exist in this feed; my screen's "200-SMA" of
+  $91.71 is a 33-day average and is identical to the "50-SMA", which is the tell. **Verdict
+  is INDETERMINATE, not a fail** — do not record SATS as having failed the trend filter.
+  Likely a listing/ticker change (EchoStar). Separately, no Dec 7 catalyst was found: all
+  surfaced news is the older $23B AT&T and $17B SpaceX spectrum sales. ATR is only 3.94% of
+  price, so it is worth fixing the history gap rather than leaving it unscreenable.
+- **DPRO +7.21%** — below the 200-SMA (-39.8%), 52% below its 60-day high, no catalyst found.
+- **MSFT** — the interesting near-miss, and the one name that **passes the confluence rule**:
+  RSI **27.2** is a canon oversold buy signal AND price is above the 200-SMA, so **2 of 4**
+  fire, with stop/ATR 2.94 and a 2:1 target 3.0% inside the 60-day high. **Blocked on the
+  catalyst gate:** there is no documented catalyst — it is oversold because of the sector-wide
+  AI de-rating, and the rulebook explicitly excludes bottom-fishing ("drawdown alone is not a
+  catalyst"). Also fragile: at +1.1% it is barely above the 200-SMA, one session from the
+  filter flipping. Logged because if the AI complex stabilises, MSFT is the highest-quality
+  expression on this watchlist, not a microcap.
+- **ZIM** — merger-arb disqualification stands (capped $35.00 cash offer); permanently out of
+  the momentum universe per Dec 3. Screen shows it +19.3% vs the 60-day high on a 2:1 target
+  regardless.
+- The whole AI/semi cluster (CRWV, NBIS, ORCL, AMKR, GFS, BE, KLIC) — still below trend,
+  still correlated into one trade, and now carrying NVDA's accounting overhang on top of the
+  OpenAI revenue story. Nothing to buy.
+
+### Risk Factors
+- **Two binary macro events inside four sessions.** FOMC Wednesday 14:00 ET with a rate
+  **rise** expected into a 5.03% 10-year, then **November CPI Thursday 08:30 ET**. A new
+  position opened today carries both. This alone argues for the patience rule.
+- **Wednesday is triple-stacked for the tanker thesis specifically:** FOMC (a hawkish Fed
+  lifts the dollar and weighs on oil), **EIA crude stocks** (a 5th straight build feeds the
+  surplus case), and AVGO earnings for the AI tape — plus the **IEA report Friday**.
+- **The oil catalyst is fragile and already fading.** Brent round-tripped $93.50 -> $92.32 in
+  under an hour. Aramco's third straight Asian price cut (deepest since 2003), 80%+ Hormuz
+  flows, four weeks of US builds and Macquarie's ~3 mb/d 2027 surplus all cap the war premium.
+  KCM Trade's Tim Waterer: much of the risk is "already being absorbed into the price rather
+  than driving fresh spikes." A tanker-equity entry on a war-risk headline can be stopped out
+  by the surplus narrative without a single further attack.
+- **NVDA's withdrawn audit opinion is a slow-burn risk to the whole AI complex**, independent
+  of fundamentals — an auditor sign-off that "should no longer be relied upon" invites index
+  and mandate-driven selling that does not care about valuation.
+- **German factory orders -3.1% vs +1.0% expected** points to soft industrial demand, which
+  cuts against the cyclical/shipping trade even as the war premium supports it.
+- **Nasdaq's new overnight session started Sunday.** Premarket prints may be less
+  representative than historically, and the routine's 15-min-delayed `delayed_sip` prices
+  compound that. Market-open MUST re-quote before acting on anything above.
+- Energy leadership at +43.5% YTD is a late-cycle signature; per the strategy's own rotation
+  table that favours Energy/Materials/Financials, which is consistent with the tanker queue,
+  but late-cycle leadership is also the most prone to abrupt reversal.
+
+### Data-quality notes (this run)
+- **`mcp__tradingview-data__*` is NOT available in this session** — no MCP server is
+  registered beyond Apify and claude-code-remote. All technicals above were computed from
+  **Alpaca daily bars** with my own ATR(14)/RSI(14)/SMA implementations rather than
+  `combined_analysis`. No grade/stock_score was available.
+- **Apify `rag-web-browser` is not exposed on this connector either.** Available tools are
+  `apify--web-search` (links + snippets only, no page content) and `apify--web-fetch`. Used
+  both: search to locate, fetch to read. **Lesson confirmed from Friday — searching then
+  fetching 2-3 specific URLs is far more productive than per-ticker queries.** Every
+  numeric fact above came from a fetched page, not a snippet.
+- **YAHOO BLOCK — one catch worth recording.** `regardsofwallstreet.com/premarket` is not a
+  Yahoo URL and passed the `-site:` suffix, but its own methodology note states *"Futures,
+  index and stock quotes are delayed feeds from Yahoo Finance."* **All of its quote data was
+  therefore discarded** and the index/VIX/oil/yield figures above were re-sourced from
+  Investing.com (via STL.News), AP, TradingEconomics and Invezz. Its **earnings calendar** is
+  separately sourced ("the site's verified calendar") and is the only thing cited from it.
+  **The `-site:` suffix cannot catch Yahoo-sourced data served from a non-Yahoo domain — the
+  rule needs to be read as "no Yahoo-sourced numbers", not "no finance.yahoo.com URLs."**
+  The suffix also still does not cover `tw.stock.yahoo.com` (flagged Dec 4, unfixed).
+- **`scripts/size.mjs` is badly stale, worse than the known `feed=iex` lag.** It returned
+  RGTI **$7.85** vs $11.24 live, QBTS **$7.00** vs $9.98, DPRO **$2.16** vs $3.034, PEPG
+  $4.14 vs $4.68 and SATS $86.10 vs $76.25. RGTI's $7.85 is exactly the **Nov 25** close —
+  i.e. it is pulling a window roughly **7 sessions old**, not one bar late. **Its ATR values
+  were not used for the stop math above**; all ATR% figures are computed from bars against
+  the live price. This needs fixing before `size.mjs` is trusted for an order.
+- **`gappers-alpaca.sh`'s stale-quote defect from Friday is FIXED** — it now accepts only a
+  same-day trade print, or a same-day quote midpoint with a spread <=2%, and skips a symbol
+  rather than faking a price. The KLIC-style byte-identical repeat did not recur. Its
+  `volume` field remains the **prior completed session's** full-day volume, not premarket
+  volume (documented in-script) — so **no premarket-participation claim is made above**, and
+  figures like RGTI's 45.4M are Friday's tape, not this morning's.
+- `alpaca.sh bars` uses the IEX feed, so bar **volumes** are a partial tape (RGTI 2.5M vs the
+  45.4M consolidated figure); bar **closes** match the snapshot prev_close exactly, so OHLC
+  is reliable for ATR/SMA/RSI while volume is not.
+- `daytrade_count` is still absent from the account endpoint payload.
+- Oil prints disagreed across providers by up to ~1.3%; resolved by timestamping each and
+  identifying the faded spike rather than picking one. Recommend always capturing the quote
+  time for commodities.
+
+### Decision
+**HOLD — no orders placed.** 0 positions, 0 open orders, 100% cash unchanged.
+
+Per the rulebook, no candidate clears every gate: HAFN, TRMD and BWLP have the catalyst, the
+sector and a compliant stop but only **1 of 4** confluence signals; CMBT is the strongest
+setup but is blocked by a **$0.65 distribution going ex on the NYSE Wednesday Dec 9** (3.4%
+of price); MSFT is the only name clearing the confluence rule but has **no catalyst** and
+being oversold in a sector de-rating is explicitly excluded; PEPG fails the **chase rule** at
++5.52% with a four-week-old catalyst; RGTI/QBTS/DPRO fail the **200-SMA filter**; SATS is
+**unscreenable** on 33 bars. Two binary macro events (FOMC Wed, CPI Thu) sit inside four
+sessions. Patience > activity.
+
+**Dated watch queue — the first concrete one in weeks:**
+1. **HAFN** — enter only on a **50-SMA reclaim above $9.81** (second confluence signal).
+   Then: stop 10% trailing, 2:1 target ~$11.06, which sits inside the 60-day range.
+2. **CMBT** — **re-evaluate Thu Dec 10**, after the Dec 9 NYSE ex-date, off a ~$18.45 base.
+3. **TRMD** — trigger is a **reclaim of $37.25** (50-SMA).
+4. **MSFT** — only if a documented catalyst appears; do not buy the drawdown alone.
+
+Weekly trade count: **0/3 (week of Dec 7 — a fresh week, full capacity)**. 107th trading day
+since launch (Jul 9) with zero entries; **175th+ straight no-trade session**. The
+confirmed-live-vs-$10k-baseline mismatch (equity $100,000 vs the ~$10,000 mandate, flagged
+Jul 27) remains **unresolved and pending operator review**. The 10%-stop/2:1-R:R conflict is
+no longer merely "open" — this run **diagnoses it as an ATR-selection problem** and names a
+candidate family where it does not bind; that recommendation is the operator's to accept.
