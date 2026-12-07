@@ -30416,3 +30416,235 @@ this run by splitting the alert into 4 parts ([1/4]..[4/4]), all delivered** (me
 the ClickUp fallback's non-zero HTTP status propagate** — as written, a routine can report
 success having notified nobody. This affects every routine that sends a long alert, not just
 gappers.
+
+## 2026-12-07 — Gappers (auto-scan 10:08 ET, cloud)
+
+### Gappers (auto-scan 10:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 195.87 | −9.11 | 4,353,699 | **Day 4 of the unconfirmed-order give-back, now with TWO dated same-day drivers**: Bloomberg Intelligence cut 2027-30 **neocloud capex ~40% to $754.8bn** (from $1.27trn), and **Tesla filed an 8-K ENDING MERGER TALKS WITH SPACEX** — the same SpaceX whose Starbase air permit was BE's entire Dec 1 catalyst |
+| 2 | BW | 4.15 | −7.48 | 852,809 | No company news; momentum unwind in a $4 AI-power proxy that ran **+71% from $3.10 (Nov 5) to $5.30 (Dec 2)**, now complex beta on the same BI capex cut, with a **Dec 1 Pomerantz class-action reminder** in the background |
+| 3 | AMKR | 31.35 | −5.89 | 273,042 | No same-day Amkor news; advanced-packaging beta to **NVDA −5.6%** + the BI capex cut, on top of its own unresolved **Communications downturn (−28% y/y in Q3, another sequential decline guided for Q4)** |
+| 4 | NBIS | 95.94 | −5.62 | 6,284,821 | **The BI capex cut is aimed squarely at Nebius's funding model**; 4th straight session of the Dec 4 OpenAI-miss selloff. Partly offset by **Morgan Stanley naming NBIS a beneficiary in all 3 of its AI scenarios** (Stocktwits, Dec 7 03:02 ET) |
+| 5 | OKLO | 18.66 | −5.57 | 1,222,237 | **The only name here with POSITIVE same-day company news** — multi-year **americium-241 supply deals with Zeno Power**, first commercial isotope offtake for Oklo Isotopes — **and it is down anyway**, swamped by the de-rating plus **BofA $80→$40 and UBS $41→$26** inside a week |
+
+**Deep-dive cap: 5.** Exactly 5 symbols cleared the gate (|gap| ≥ 5%, price ≥ $3), so all 5 sit
+inside the cap and all 5 got the full deep dive. **No ranks 6-10 exist — nothing was dropped
+to quick-scan-only.**
+
+### What changed since the 09:08 ET run (this is the material delta)
+
+1. **A single dated, named, sector-wide driver now exists — and it is a forecast cut, not a
+   tape wobble.** **Bloomberg Intelligence analyst Mandeep Singh, Dec 7, 2026: projected
+   neocloud capital spending for 2027-2030 cut to $754.8bn from $1.27trn — roughly −40%, or
+   $515bn removed** — on financing, permitting and construction hurdles. *"Through mid-2026,
+   conditions supported aggressive neocloud expansion… Nearly every enabling condition has
+   since weakened."* Sector growth now seen slowing from ~40% in 2027 to **high single digits
+   in 2028**. BI also cut **Microsoft capex −11%** and **Amazon −2%**, citing opposition to
+   new data centres after the US midterms. Verified across **five independent non-Yahoo
+   sources** (datacenterdynamics.com, explainx.ai, shattered.io, trenddigest.com, byte.eco)
+   plus the Stocktwits write-up. **This is the cause of 4 of today's 5 gaps.**
+2. **The BE↔SpaceX link is no longer inference — it is a filed event.** The 09:08 entry
+   flagged the Tesla/SpaceX merger-talks collapse as *"inference from timing, not a reported
+   one."* **Correcting that: Tesla filed a Form 8-K on Dec 7 terminating merger talks with
+   SpaceX over valuation and dissolved its special committee** (Reuters, CNN, techrepublic,
+   qz, valueaddvc — all non-Yahoo). TSLA **−11.6%** live. SpaceX has lost access to Tesla's
+   balance sheet to fund the ~$24bn Starbase build that was BE's whole Dec 1 catalyst.
+3. **The screen has WIDENED from 2 names to 5, and beyond the pure AI complex.** BW, AMKR and
+   OKLO joined; BE deepened **−7.01% → −9.11%** and NBIS held (−5.50% → −5.62%). The common
+   thread is no longer "neocloud" but **anything whose demand story is AI data-centre capex**
+   — fuel cells (BE), legacy power/turbines (BW), advanced packaging (AMKR), neocloud (NBIS),
+   SMR nuclear (OKLO).
+4. **Confirmed live: this is a sub-sector de-rating, NOT broad risk-off.** Alpaca 5-min IEX
+   bars, 10:10 ET: **SPY −0.56%, QQQ −1.05%** against **NVDA −5.57%, GEV −6.63%, VRT −6.21%,
+   IREN −6.15%, SMR −6.03%, FCEL −4.47%, CRWV −3.62%, TSLA −11.59%**. The complex is moving
+   **5-10x the index**. The 09:08 entry's read of a "complex-wide AI risk-off" driven by
+   NDX futures −1.1% **understates what is actually happening**: the index is nearly fine and
+   one theme is being repriced.
+5. **OKLO is the tell.** It is the only name on the board with **positive, dated, company-specific
+   news today** (first commercial isotope offtake — Zeno Power americium-241 deals, plus the
+   Oklahoma deep-borehole cold pilot and Groves-1 initial criticality in the prior week) and
+   it is **still down 5.6%**. When good company news cannot hold a stock up, the move is not
+   about the companies.
+6. **CoreWeave added dilution supply to the complex today** — a **$3bn offering** plus the
+   **$4.3bn delayed-draw term loan** and an OpenAI placement disclosure (Stocktwits, Dec 7).
+   Its CFO publicly defended the financing model the same morning. CRWV remains the name
+   losing its Nasdaq-100 seat on Dec 11 (NBIS retained — unchanged from 09:08).
+
+### Data-quality flags
+
+✅ **Yahoo block held clean across all 7 queries.** Used the native Apify **`blockedDomains`
+array** (`["finance.yahoo.com","uk.finance.yahoo.com","sg.finance.yahoo.com",
+"ca.finance.yahoo.com","au.finance.yahoo.com","nz.finance.yahoo.com","yahoo.com"]`) **plus**
+the text `-site:` suffix the routine specifies. **Zero finance.yahoo.com results on any query.**
+Note the provider silently resolved to **duckduckgo**, not google, on every call. **Operator
+action still open from 11-11: migrate every routine/command from the suffix to `blockedDomains`.**
+
+⚠️ **Yahoo-adjacent sourcing, handled.** The stockrow.com `/news` aggregator pages (used for
+BE/BW/AMKR/NBIS/OKLO story timelines) are themselves non-Yahoo, but a majority of their
+underlying article links are **finance.yahoo.com-hosted Zacks / Simply Wall St / GuruFocus
+RSS items.** Every fact cited in this entry was sourced from the **non-Yahoo** links only —
+Trefis, The Motley Fool, TIKR, 24/7 Wall St., Barchart, Stocktwits, blockspace.media,
+proactiveinvestors, powermag, marketbeat, datacenterdynamics, CNN, Reuters-via-virginiabusiness,
+techrepublic, qz, tickeron, stockstory, ainvest, GlobeNewswire-via-chroniclejournal. **No
+Yahoo-hosted number appears above.**
+
+⚠️ **CORRECTING a near-miss in this run.** The Stocktwits page header rendered a stale ticker
+strip (**SPY +0.64%, QQQ +1.18%, TSLA +11.72%**) which flatly contradicts the live tape. It was
+**caught and discarded** against Alpaca bars (SPY −0.56%, QQQ −1.05%, TSLA −11.59%) and is
+**not used anywhere above.** Logging it because a scraped page's decorative header is a
+plausible-looking data source that is **not dated and not the article's content** — treat
+page chrome as unusable in every routine.
+
+⚠️ **`Vol` semantics CHANGED this run and the mislabel is now worse, not better.** The
+`gappers-alpaca.sh` field is `dailyBar.v` (script comment lines 152-155). The 07:08/08:08/09:08
+runs fired pre-open, so `dailyBar` was empty and it fell back to the **prior session's**
+consolidated volume. **This run fired 38 minutes AFTER the cash open, so the same field is now
+TODAY'S partial-session consolidated volume** — a different quantity under the same key, with
+no flag in the output. ***6th consecutive run; the fix should emit an explicit
+`volume_basis` field rather than only renaming.*** The **≥50,000 premarket-volume filter
+could not be applied as specified**; applied to today's partial-session volume as-is (all 5
+clear it trivially).
+
+⚠️ **Alpaca `feed=sip` still returns `{"bars": null}`** for this account (not entitled). All
+bars/SMAs/ATR/RSI below are **`feed=iex`**, i.e. IEX-only volume ≈ 2.4% of consolidated. The
+"est. 20-day avg volume" figures are therefore **scaled estimates** (IEX 20-day avg ÷ the
+measured Dec-4 consolidated/IEX ratio of 2.41% for BE and 2.445% for NBIS; the same ~2.43%
+scalar applied to BW/AMKR/OKLO, which have no measured consolidated print to calibrate against).
+**Explicitly not measured consolidated averages** — flagging rather than presenting them clean.
+
+⚠️ **Gap magnitude is time-of-print dependent, and it changes the screen.** Scan prints
+(10:08 ET snapshot) vs live 5-min IEX bars (10:10 ET):
+
+| Sym | Scan 10:08 | Live 10:10 | Δ | Still ≥5%? |
+|---|---|---|---|---|
+| BE | −9.11% | −8.65% | 0.46pp | yes |
+| BW | −7.48% | −6.59% | 0.89pp | yes |
+| AMKR | −5.89% | **−4.31%** | 1.58pp | **NO** |
+| NBIS | −5.62% | **−6.11%** | 0.49pp (widened) | yes |
+| OKLO | −5.57% | **−4.61%** | 0.96pp | **NO** |
+
+**Ranks 3 and 5 (AMKR, OKLO) would NOT clear the 5% screen two minutes after the scan.** Treat
+their inclusion as print-time-dependent. **NBIS is the only name widening into the session** —
+everything else is being bought off the lows.
+
+⚠️ **WATCHLIST.md `SATS` DATA ERROR — still unfixed** (12-03, 12-04, and all four 12-07 runs).
+Line 61 lists `SATS` as "EchoStar"; Nasdaq `SATS` is **Strive Inc.'s 15.00% Series A Perpetual
+Preferred** (beta 13.31, bitcoin-backed). SATS did not clear today's screen, so it is not
+load-bearing — but **the row is still wrong and `/trade` would act on it.** Fix or drop.
+
+⚠️ **Equity is $100,000, not the ~$10,000 baseline** in CLAUDE.md / TRADING-STRATEGY.md line 7.
+Confirmed live: equity **$100,000.00**, cash **$100,000.00**, buying power $400,000,
+`balance_asof: 2026-12-04`, **0 positions, 0 open orders**, account PA3D4TLSBETX, PAPER
+(`paper-api.alpaca.markets`). Flagged Jul 27, still open — it sets `risk_dollars` at
+**$1,000/trade** and the 20% cap at **$20,000**, 10× the documented figures.
+
+### 200-SMA long-bias + stop-viability + volume-confirmation screen
+(Alpaca 1Day IEX bars, 385 sessions thru 12-04; live prices from the 10:08 scan)
+
+**All five FAIL the 200-SMA filter. AMKR is the ONLY one whose 10% stop exceeds 1 ATR.**
+
+| Sym | Px | 20-SMA | v20 | 50-SMA | v50 | 200-SMA | v200 | >200? | RSI14 | ATR14 | ATR% | 10%stop | stop/ATR | 2:1 tgt | 60dHI | 60dLO |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BE | 195.87 | 185.88 | **+5.4%** | 220.12 | −11.0% | 225.81 | −13.3% | **NO** | 55.1 | 20.92 | 9.7% | 176.29 | **0.94** | 235.04 | 302.32 | 137.00 |
+| BW | 4.15 | 4.32 | −4.0% | 4.67 | −11.2% | 10.86 | −61.8% | **NO** | 49.8 | 0.49 | 11.0% | 3.73 | **0.84** | 4.97 | 8.03 | 3.07 |
+| AMKR | 31.35 | 34.55 | −9.3% | 40.92 | −23.4% | 55.49 | −43.5% | **NO** | 44.2 | 2.73 | 8.2% | 28.21 | **1.15** | 37.62 | 56.52 | 29.27 |
+| NBIS | 95.94 | 108.99 | −12.0% | 158.66 | −39.5% | 179.87 | −46.7% | **NO** | 42.4 | 14.82 | 14.6% | 86.34 | **0.65** | 115.13 | 255.03 | 75.66 |
+| OKLO | 18.66 | 22.39 | −16.7% | 27.14 | −31.3% | 47.19 | −60.5% | **NO** | 38.0 | 1.99 | 10.1% | 16.79 | **0.94** | 22.39 | 41.27 | 17.30 |
+
+**Volume confirmation** (today's consolidated volume through 10:08 ET = 38 min = 9.7% of the
+session, vs the scaled 20-day average; volume is front-loaded at the open so even 1.0x linear
+pace is really below normal):
+
+| Sym | 38-min vol | est. 20d avg | % of avg day | pace vs linear | confirmed? |
+|---|---|---|---|---|---|
+| BE | 4,353,699 | ~24.4M | 17.8% | **1.83x** | **YES — real distribution** |
+| NBIS | 6,284,821 | ~35.0M | 17.9% | **1.84x** | **YES — real distribution** |
+| OKLO | 1,222,237 | ~17.1M | 7.1% | 0.73x | no — drift |
+| BW | 852,809 | ~13.3M | 6.4% | 0.66x | no — drift |
+| AMKR | 273,042 | ~6.8M | 4.0% | **0.41x** | no — weakest on board |
+
+**ATR(14) sizing** at `risk_pct_per_trade` 1.0% of $100,000 = $1,000 per 1-ATR move
+(all five sit far inside the 20%/$20,000 cap, so size is not the binding constraint — structure is):
+BE 47 sh / $9,206 / 9.2% · BW 2,036 sh / $8,441 / 8.4% · AMKR 366 sh / $11,474 / 11.5% ·
+NBIS 67 sh / $6,428 / 6.4% · OKLO 502 sh / $9,367 / 9.4%.
+
+**Correlation gate**: not binding (0 open positions), but **four of five are one trade** — BE,
+BW, NBIS and OKLO are all AI-data-centre-capex expressions and would almost certainly block
+each other at the >0.75 threshold. AMKR is the only partial diversifier, and only because its
+second driver (Communications/smartphone) is independently broken.
+
+#### Deep dive: BE $195.87 −9.11%
+- Catalyst: BE rose 17-18% on Dec 1 to $227.21 after Bloomberg reported a SpaceX TCEQ air-quality permit listing ~**4.3 GW** of Bloom solid-oxide fuel cells for a ~**$24bn Starbase** AI data centre. **Bloom has still issued no press release, no signed order and no guidance change.** It has now fallen four straight sessions. **Two dated drivers landed today**: (1) **Bloomberg Intelligence's Mandeep Singh cut projected neocloud capex for 2027-2030 to $754.8bn from $1.27trn, ~−40%**, on financing, permitting and construction hurdles, also trimming Microsoft capex 11% and Amazon 2% on post-midterm data-centre opposition; (2) **Tesla disclosed in a Form 8-K that it has TERMINATED merger talks with SpaceX** over valuation and dissolved its special committee (Reuters/CNN) — TSLA −11.6% live. Separately, a law firm opened an investigation on **Dec 5 into Bloom's scandium supply-chain disclosures** and possible China links. Underlying business remains strong: Q3 revenue **$1.236bn, +138% y/y**, 2026 guidance raised a third time to **$4.4-4.6bn**, ~**$20bn backlog**, NTT DATA **900 MW** (shipments from 2027), Oracle **2.8 GW**, a **$367m** Quanta Computer order (Nov 28), and **Brookfield's project-financing framework expanded to $25bn (Dec 4)**.
+- Why: **The unconfirmed leg of a speculative re-rating gives back first when the marginal buyer of AI infrastructure disappears — and today both halves of that buyer were undercut at once.** The permit evidenced *SpaceX's intent*, not *Bloom's bookings*. The sector's capex pool was just cut 40% by the same forecasting house whose Dec 1 report created the spike, and SpaceX simultaneously lost access to Tesla's balance sheet to fund Starbase. **Unlike the 09:08 run, the SpaceX link is no longer inference from timing — the merger termination is a filed, reported event.**
+- Impact: **Volume-confirmed, and one of only two names here where that is true.** 4.35M consolidated shares in the first 38 minutes (9.7% of the session) against an **estimated** ~24M 20-day average — roughly **1.8x normal pace**, i.e. real distribution rather than drift. Still mean-reverting from a high base: at $195.87 BE holds **~+20% vs the $163.02 Nov 27 close**, so four sessions have retraced a bit over half the spike. ATR(14) **$20.92 = 9.7%** of the prior close. Price is **+5.4% above the 20-SMA** but −11.0% vs the 50-SMA and −13.3% vs the 200-SMA; RSI 55.1 — the only name here still above *any* moving average. Sector read-through is the whole story and is uniform: **NVDA −5.6%, GEV −6.6%, VRT −6.2%, IREN −6.2%, SMR −6.0%, FCEL −4.5%, CRWV −3.6%** against **SPY −0.6% / QQQ −1.1%**. A sub-sector de-rating running 5-10x the index, not broad risk-off.
+- Horizon: **SHORT_TERM** — the catalyst was a customer's permit filing and that customer's funding path just narrowed; it converts to LONG_TERM only if Bloom confirms an actual booked order, and until then a quiet non-event removes the whole thesis.
+- Opportunity cost: **Nothing displaced** — 100% cash, **0/6 slots**, **0/3 weekly trades** (week of Dec 7). The cost is a slot plus one of three weekly trades, and **the real cost of acting today is forfeiting the ability to act on a confirmed catalyst later this week**: **FOMC Wed 14:00 ET, AVGO + ADBE Wed post-close, CPI Thu 08:30 ET**. Against today's own list **BE is the best-structured name** — the only one with revenue at scale, a ~$20bn backlog and signed megawatts behind it. R:R is arithmetically live but fails in practice: a mandatory 10% stop at **$176.29** risks **$19.59** and needs **$235.04** for 2:1 — above the Dec 1-3 spike highs ($232-234) but below the **$302.32** 60-day high, so it requires a **fresh breakout**, not a range move. Blockers: **fails the 200-SMA filter by −13.3%**; the 10% stop is only **0.94 ATR** wide so an ordinary day's range takes it out; and the Entry Checklist wants **confluence with trend**, not a catch of a decaying spike mid-unwind. ATR sizing is 47 sh / ~$9,200 / **9.2% of equity** — well inside the 20% cap, so **size is not the constraint; structure is.** Research only; no order.
+
+#### Deep dive: BW $4.15 −7.48%
+- Catalyst: **No Babcock-specific news is dated today.** BW's AI-power claim rests on an **Aug 11 agreement with Siemens Energy for 20 steam turbines — about 1 GW — for its FastPower data-centre projects**, and that is what re-rated the stock **from $3.10 on Nov 5 to $5.30 on Dec 2, a +71% run**. It then fell **7.07% on Friday Dec 4** to $4.60 with, per tickeron, *"no verified news or fundamental catalyst found,"* and is −7.48% again now. Fundamentals from the **Nov 9 Q3** print are genuinely improving: revenue **$290.8m, +109% y/y**; adjusted EBITDA **$17.7m**; bookings **+112% to $228m**; backlog **$2.5bn**; 2026 adjusted EBITDA target of **$80-105m** reaffirmed and a **2027 target of $125-140m** set. Against that, analysts cut average fair value **$22.67 → $17.50** on Nov 11, cutting forecast revenue growth 27.2% → 14.5% and net margin 11.1% → 4.7%. **Pomerantz LLP issued a class-action reminder on Dec 1** covering purchasers from Nov 5 2025 through Mar 11 2026.
+- Why: **A low-priced, high-beta proxy over-recovers and over-gives-back whatever the AI-power complex does**, and a 40% cut to the neocloud capex pool is a direct hit to the FastPower demand story that drove the +71% run. There is **no squeeze or forced-seller mechanic** — it is momentum unwinding into an absent bid, with the open class action as a background drag on any re-rating.
+- Impact: **Continuation of a momentum unwind, not capitulation — and the volume says the same.** 0.85M consolidated shares in the first 38 minutes against an **estimated** ~13M 20-day average, roughly **0.66x** normal pace; because volume is front-loaded at the open, true participation is lighter still. **Drift, not distribution.** ATR(14) **$0.49 = 11.0%** of the prior close, the second-highest relative volatility here. Price is −4.0% / −11.2% / **−61.8%** vs the 20/50/200-SMAs; RSI **49.8** — neutral, which for a name 48% below its $8.03 60-day high means the downtrend has simply resumed from a mid-range bounce. Sector read-through is the same AI-power complex taking BE, GEV, VRT, SMR and FCEL down 4-7% today.
+- Horizon: **SHORT_TERM** — no company catalyst of its own and nothing structural resolved; the move is sector beta expressed through the highest-beta, lowest-priced vehicle available, and that reverses as fast as it arrived.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. The binding comparison is **against BE at rank 1, and BE wins** on every axis that matters: a dated company-linked driver, revenue scale, volume confirmation, and a far smaller distance to its moving averages. **BW cannot clear 2:1 at a legal stop**: ATR at **11.0% of price** makes the mandatory 10% stop only **0.84 ATR** wide ($3.73 from $4.15), so it is near-certain to be taken out on noise alone. Its 2:1 target of **$4.97** is at least inside last week's range (Dec 2 high ~$5.30) — the one point in its favour — but **a target you cannot hold a stop long enough to reach is not an edge.** It fails the 200-SMA filter by **−61.8%**, the second-widest margin here. ATR sizing is ~2,036 sh / ~$8,440 / 8.4% of equity; at a **$4 share price this is also the most slippage-exposed** of the five. Research only; no order.
+
+#### Deep dive: AMKR $31.35 −5.89%
+- Catalyst: **Nothing is dated today for Amkor itself.** Q3 2026 (Oct 26) delivered EPS **$0.76, missing estimates**, on revenue up just **0.2% y/y to $1.99bn** — against **25.6%** growth in Q2. **Communications revenue fell 28% y/y** on smartphone production disruptions, memory constraints and the transfer of SiP programs from Korea to Vietnam, and **management guided another sequential decline for Q4** on revenue of $1.9-2.0bn. Computing hit a record and Automotive/Industrial each grew **37%**, lifting gross margin to **18.3%**. Shares fell **57% from May 10 to Nov 6** (Trefis). Analysts cut modeled fair value **$74.50 → $66.00** in early November while pointing to advanced packaging, AI data-centre programs, Nvidia-related support and the Arizona expansion as the longer-term offset; the company **raised its quarterly dividend on Nov 18**. Today's move is read-through: Amkor sits in **Nvidia's advanced-packaging supply chain** (supplychaindive, Oct 28), so a 40% cut to neocloud capex and **NVDA −5.6%** both land on it directly.
+- Why: **Mechanical supply-chain beta with no squeeze component.** Amkor is paid to package the chips that go into AI data centres, so a forecast cut to the pool of money building those data centres compresses **the one segment that has been offsetting its Communications collapse**. The information is Nvidia's and Bloomberg Intelligence's, not Amkor's — which makes it the **thinnest-conviction catalyst on the list**, and also the one most likely to mean-revert if the complex stabilises.
+- Impact: **Reads as a one-day sympathy spike likely to mean-revert, on the weakest volume on the board**: 0.27M consolidated shares in the first 38 minutes against an **estimated** ~6.8M 20-day average, roughly **0.41x** normal pace. **By 10:10 ET the gap had already narrowed to −4.31% on live bars — it would not clear the 5% screen now.** ATR(14) **$2.73 = 8.2%** of the prior close, the **lowest** relative volatility here. Price is −9.3% / −23.4% / **−43.5%** vs the 20/50/200-SMAs; RSI 44.2. Sector read-through is **semis-and-packaging rather than AI power** — it is moving with NVDA and CRWV, not GEV and VRT — and the **Communications weakness is company-specific damage no sector stabilisation fixes.**
+- Horizon: **SHORT_TERM** — a peer's forecast cut with no Amkor news, on the lightest volume here and with the gap already closing intraday; the one structural item (Communications bottoming) is a Q4-print question in late January, not a this-week driver.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. **AMKR is the one genuinely interesting technical finding on today's list: it is the ONLY name here whose mandatory 10% stop is WIDER than one ATR (1.15 ATR, $28.21 from $31.35)**, so it is the only one not structurally guaranteed to be stopped out by an ordinary day's range — **the recurring 10%-stop / 2:1-R:R conflict in the operator queue does not bind here.** Its 2:1 target of **$37.62** is also inside the 60-day range (high $56.52) and only ~9% above the 20-SMA, so **the geometry is reachable rather than requiring a breakout.** What kills it is everything else: **fails the 200-SMA filter by −43.5%**; **no documented same-day catalyst**, which the Confluence rule requires; volume gives **no confirmation at 0.41x pace**; and the fundamental trend is still deteriorating with a **guided-down Q4**. ATR sizing is ~366 sh / ~$11,470 / **11.5% of equity**, the largest notional of the five. The honest read: **a watch item for a 200-SMA-reclaim setup in 2027, not a trade today.** Research only; no order.
+
+#### Deep dive: NBIS $95.94 −5.62%
+- Catalyst: Nebius fell **11.49% on Dec 4** after the WSJ reported OpenAI's annualized revenue was roughly flat near **$50bn, ~20% below its own internal Q4 target**. Today's further leg has a specific driver: **Bloomberg Intelligence's Mandeep Singh cut projected neocloud capex for 2027-2030 to $754.8bn from $1.27trn** on financing, permitting and construction hurdles — *"nearly every enabling condition has since weakened"* — with sector growth slowing from ~40% in 2027 to **high single digits in 2028**. The same Stocktwits piece (Dec 7, 03:02 ET) carries the offset: **Morgan Stanley lists CRWV and NBIS among beneficiaries in all three of its AI scenarios**, and a **Wells Fargo** note puts Nebius's 3-6 month contracts at **~$45m per megawatt annualized vs ~$20m on 1-3 year deals** — *"the curve for compute is severely backwardated."* Nebius expects **prepayments and borrowing against investment-grade customer contracts to fund 75-85% of its planned $40-45bn of 2027 capex.** Two further items: **Vineland NJ residents sued Nebius, Microsoft and DataOne on Dec 4** over 62 gas generators at the campus tied to Nebius's **$17.4bn Microsoft deal** (DataOne is replacing them with **328 MW of Bloom Energy fuel cells**, pushing remaining Microsoft capacity to **Q2 2027**) — a **direct NBIS↔BE link**; and the **retained Nasdaq-100 seat** confirmed in the 09:08 run is still official for **Dec 11**, with **CoreWeave removed instead**.
+- Why: **A funding-model stock being repriced by a funding-model forecast.** Where a cash-funded operator absorbs a capex-pool cut as a growth deferral, Nebius funds its build-out through **customer prepayments and contract-backed loans**, so a 40% cut to sector capex *plus* explicit warnings about financing and permitting translates **directly into a constraint on its own ability to build** — and **75-85% of a $40-45bn 2027 programme depends on exactly the conditions BI says have weakened.** The Morgan Stanley scenario note is a **relative-winner** call, not a **size-of-the-pie** call, so it does not offset.
+- Impact: **Volume-confirmed continuation, and the most volatile name on the list.** 6.28M consolidated shares in the first 38 minutes against an **estimated** ~35M 20-day average, roughly **1.84x** normal pace — real selling, matching BE. **Unlike the 09:08 run, the gap is WIDENING into the session rather than narrowing** (−5.62% at the scan, **−6.11%** on live bars at 10:10 ET); it is the only name here doing so. ATR(14) **$14.82 = 14.6%** of the prior close. NBIS is **−12.0% / −39.5% / −46.7%** vs its 20/50/200-SMAs with RSI 42.4 — a severe and still-widening downtrend; the 60-day high is **$255.03** against today's $95.94. Sector read-through is **a liability, not an opportunity**: the same basket repricing shared with BE here and **CRWV (−3.6%), IREN (−6.2%)** and Applied Digital off-list, so these names offer **no diversification and unwind together.** **CoreWeave separately announced a $3bn offering plus the $4.3bn loan plan today**, adding dilution supply to the complex.
+- Horizon: **LONG_TERM** — a 40% cut to the sector's four-year capex forecast plus a question over a prepayment-funded build-out are **structural, multi-quarter** drivers. But they are durably **BEARISH**, so for this long-only book LONG_TERM means **stand aside for weeks**, not hold for weeks. Flagging the schema mismatch rather than forcing a bullish read.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. The binding cost is **against BE at rank 1, and BE still wins.** NBIS has **the worst R:R arithmetic on the list**: ATR at **14.6% of price** makes the mandatory 10% trailing stop only **0.65 ATR** wide ($86.34 from $95.94), so it is **statistically near-certain to be hit on noise alone**, and **no stop distance satisfies both the 7-10% rule and a 2:1 reward target**. Its 2:1 target of **$115.13** is at least inside last week's range (Dec 3 high $116.91), which BE's is not — but **a target you cannot hold a stop long enough to reach is not a tradeable edge.** It also **fails the 200-SMA filter by −46.7%**, the widest margin here. ATR sizing is ~67 sh / ~$6,430 / 6.4% of equity — **the smallest notional of the five precisely because the volatility is the largest.** The genuinely new information today — **BI's capex cut** — argues for a **longer stand-aside** than the 09:08 entry's *"revisit after Dec 11 and a 20-SMA reclaim"*, because it moves the bear case **from one customer's revenue miss to the size of the whole addressable build.** Research only; no order.
+
+#### Deep dive: OKLO $18.66 −5.57%
+- Catalyst: **Oklo announced TODAY that it signed multi-year agreements to supply Zeno Power with americium-241** — the **first major commercial isotope offtake deals for Oklo Isotopes**. Zeno will use the material in **radioisotope heating units** designed to keep lunar equipment alive through extreme cold, with a **5-watt unit planned to fly aboard Firefly Aerospace's Blue Ghost lander as soon as 2028.** Oklo and partners also **completed a nonradioactive cold pilot in Oklahoma** on deep-borehole nuclear-waste disposal (Dec 4-7), and its **Groves Isotope Test Reactor achieved initial criticality** in early December — the first reactor to do so under DOE authorization at a **privately owned greenfield site** — with DOE subsequently **clearing the final operations hold point** for unrestricted research, testing and training. Against all of that, the sell-side is cutting hard: **Bank of America halved its target to $40 from $80** on Dec 1-4 while keeping Buy, **pushing assumed first Aurora-Idaho deployment from 2028 to 2029**, and **UBS cut $41 → $26 on Dec 5.** Q3 showed **$1.86m of revenue, a $41.7m net loss, opex +132% y/y**, and **$3.13bn of cash and securities** against an estimated **$6.3bn of 2026-2030 free-cash-flow burn** (Craig-Hallum).
+- Why: **Good news that does not touch the valuation driver gets ignored.** The Zeno deals are *multi-million-dollar* in a stock capitalising a **2029-2034 gigawatt** story, so they cannot offset a 40% cut to the AI data-centre capex pool that underwrites Oklo's **13.85 GW of customer commitments** — including the **Meta Ohio** project — or **two halved price targets inside a week.** OKLO is **the purest duration asset on this list**: no revenue, first commercial reactor 2028-29, so it is the most rate- and sentiment-sensitive name here and **mechanically over-reacts to any re-pricing of AI power.**
+- Impact: **A headline-driven leg of an established downtrend rather than a one-day spike — but the volume confirms neither.** 1.22M consolidated shares in the first 38 minutes against an **estimated** ~17M 20-day average, roughly **0.73x** normal pace, lighter still once open front-loading is accounted for. **By 10:10 ET the gap had narrowed to −4.61% on live bars and it would no longer clear the 5% screen.** ATR(14) **$1.99 = 10.1%** of the prior close. OKLO is **−16.7% / −31.3% / −60.5%** vs its 20/50/200-SMAs with **RSI 38.0** — the weakest momentum and lowest RSI on the list, **approaching but not at oversold.** It sits **$1.36 above its $17.30 60-day low** against a $41.27 high. Sector read-through is the **nuclear/SMR sleeve** of the AI-power complex, moving with **SMR (−6.0%)** and **GEV (−6.6%)**; Oklo trades like speculative duration, not like a utility, which is also **why it sits awkwardly against the rotation table.**
+- Horizon: **SHORT_TERM** — the structural catalysts are real but distant (**first Aurora deployment now 2029** on BofA's own assumption, **Meta Ohio power not before 2030**), so nothing dated today changes a multi-year thesis; the move is sentiment and duration beta.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. Within today's list **OKLO is strictly dominated**: it shares the AI-power thesis with BE but has **$1.86m of quarterly revenue against BE's $1.24bn**, and the one thing it has that BE does not — **positive same-day company news — the market just ignored, which is itself the bearish signal.** R:R geometry is borderline: a 10% stop at **$16.79** risks $1.87 and is **0.94 ATR** wide, so it is taken out by an ordinary day's range, and 2:1 needs **$22.39** — which happens to sit **exactly at the 20-SMA ($22.39)**, so the target is a resistance level rather than clear air. It **fails the 200-SMA filter by −60.5%**. ATR sizing is ~502 sh / ~$9,370 / 9.4% of equity. The disciplined version: **revisit only after Aurora-Idaho reaches a dated construction milestone and the stock reclaims its 20-SMA**; buying a pre-revenue name **60% below its 200-SMA on sector beta is the bottom-fishing the strategy forbids.** Research only; no order.
+
+### Net read
+
+**0 of 5 qualify for a long.** All five are **down-gaps in a long-only book**, all five **fail
+the 200-SMA long-bias filter** (by −13.3% to −61.8%), and on four of five the mandatory 10%
+stop is **≤1.0 ATR** wide, so they cannot clear 2:1 R:R at a legal stop. **Four of the five are
+one trade** — BE, BW, NBIS and OKLO are all AI-data-centre-capex expressions with correlation
+that would block each other.
+
+**The day's actual finding is the driver, not the names.** **Bloomberg Intelligence cut
+2027-2030 neocloud capex ~40%, to $754.8bn from $1.27trn** — $515bn removed — and that single
+forecast, plus **Tesla's 8-K terminating SpaceX merger talks**, explains four of five gaps.
+**Confirmed as a sub-sector de-rating and not broad risk-off**: SPY −0.56% / QQQ −1.05% while
+the complex runs −4% to −7% (NVDA −5.6%, GEV −6.6%, VRT −6.2%, IREN −6.2%, SMR −6.0%,
+TSLA −11.6%). **Only BE and NBIS are volume-confirmed** (~1.8x pace); BW, OKLO and AMKR are
+drifting lower on 0.41-0.73x pace, i.e. absent bid rather than active selling.
+
+**Two items worth carrying forward:**
+1. **AMKR is the only name on this board whose 10% stop exceeds 1 ATR (1.15x)** — the first
+   time in five runs that the 10%-stop / 2:1-R:R structural conflict has *not* bound. Worth a
+   200-SMA-reclaim watch, not a trade: no same-day catalyst, 0.41x volume, guided-down Q4.
+2. **BE remains the only name worth re-examining**, and only **after Bloom confirms an actual
+   booked SpaceX order and reclaims its 200-SMA ($225.81)**. It is the only name still above
+   any moving average (+5.4% vs the 20-SMA) and the only one with revenue, a ~$20bn backlog
+   and signed megawatts behind the thesis.
+
+**NBIS earns a longer stand-aside than the 09:08 entry gave it** — BI's cut moves the bear case
+from one customer's miss to the size of the whole addressable build. **OKLO's ignored positive
+news is the cleanest read on the regime today.**
+
+**No orders placed — this routine is research-only.** Weekly trade count stays **0/3** (week of
+Dec 7); position slots **0/6**. Next gates: **FOMC Wed 14:00 ET**, **AVGO + ADBE Wed
+post-close**, **CPI Thu 08:30 ET**.
+
+**Cadence note:** 4th and final run of the day (07:08 / 08:08 / 09:08 / 10:08 ET). Hit count
+across the day: 1 → ? → 2 → **5**. **The DST cron drift flagged in the 07:08 entry is now
+materially harmful**: this run fired **38 minutes after the cash open**, so it is a market-hours
+scan mislabelled as pre-market, which is why the `Vol` field silently changed meaning (see
+flags) and why two of five names had already fallen out of the screen by 10:10 ET.
+**Operator action: shift cron to `0 13,14,15,16 * * 1-5` UTC for the winter.**
