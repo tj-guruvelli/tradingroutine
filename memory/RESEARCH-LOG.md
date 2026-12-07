@@ -30271,3 +30271,148 @@ legal stop**. BE is the only name worth re-examining, and only **after Bloom con
 actual SpaceX order** and reclaims its 200-SMA. **No orders placed — this routine is
 research-only.** Weekly trade count stays **0/3** (week of Dec 7); position slots **0/6**.
 
+
+## 2026-12-07 — Gappers (auto-scan 09:08 ET, cloud)
+
+### Gappers (auto-scan 09:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BE | 200.40 | −7.01 | 15,389,690 | **Day 3 of the unconfirmed-order give-back, now accelerating into a complex-wide AI risk-off** — Bloomberg: **NDX futures −1.1%, NVDA −5.7% overnight** on the late-10-Q/internal-controls story, and **Tesla slumped after ENDING MERGER TALKS WITH SPACEX** — the same SpaceX whose Starbase air permit was BE's entire catalyst |
+| 2 | NBIS | 96.06 | −5.50 | 28,467,413 | Same AI-capex risk-off extending the Dec 4 **−11.49%** OpenAI-miss selloff — **but the index overhang flagged "disputed" at 08:08 ET has RESOLVED IN NBIS'S FAVOUR: seat RETAINED at $27.8bn mcap vs FWONK $27.5bn, official Dec 11, CRWV removed instead** |
+
+**Deep-dive cap: 5.** Only 2 symbols cleared the gate (|gap| ≥ 5%, price ≥ $3), so both sit
+inside the cap and both got the full deep dive. **No ranks 6-10 exist — nothing was dropped
+to quick-scan-only.**
+
+### What changed since the 08:08 ET run (this is the material delta)
+
+1. **The screen has narrowed to the AI complex alone.** CRWV (−6.20%), SATS (+5.13%) and
+   QBTS (+5.04%) have all dropped off the ≥5% screen; BE's gap **deepened −5.32% → −7.01%**
+   while NBIS held (−5.81% → −5.50%). **Both remaining names are the same trade.**
+2. **A dated same-day macro driver now exists** (absent at 08:08). Bloomberg via The Daily
+   REITBeat, Mon Dec 7: *"Stocks started the week on a choppy note as fears of further
+   turmoil around Nvidia Corp. heaped fresh pressure on the global artificial intelligence
+   trade. S&P 500 futures fell 0.4%. **Nasdaq 100 contracts dropped 1.1%, with Nvidia
+   sliding 5.7% in the new overnight session that began in the US on Sunday. Tesla Inc.
+   slumped after ending merger talks with SpaceX.**"* The 06:15 pre-market run had S&P fut
+   −0.07% / NDX −0.39% — **the tape has deteriorated materially through the morning**, which
+   is what is driving the gaps wider.
+3. **NBIS index overhang resolved — correcting this morning's own entries.** Five outlets
+   (gate.com, ChainCatcher, TokenPost, Binance Square, KuCoin) citing **Selini Capital
+   founder Jordi Alexander**: Nebius **retained** its Nasdaq-100 seat on a **$27.8bn market
+   cap, edging FWONK's $27.5bn** for the 125th slot; **official Dec 11**; **CoreWeave removed
+   instead**. The 08:08 entry recorded this as "disputed (~134th vs top-125 cutoff)" and the
+   07:08 entry likewise. **NBIS and CRWV are no longer the same flow setup into Dec 11** —
+   the forced-seller overhang sits on CRWV only.
+4. **The quantum complex has fully reversed.** MetaCap premarket (09:10 ET, delayed 15m):
+   **QBTS −10.62% at $9.51** — against **+5.04% at 08:08 ET and +7.05% at 07:08 ET**. Also
+   BTQ −14.14%, Horizon Quantum −13.71%, Pasqal −12.75%, Centrus LEU −8.20%. The decaying
+   quantum bid the earlier two runs flagged **did not just fade, it inverted**. Prediction
+   from those entries confirmed.
+5. **NVDA context:** closed **$138.81 Dec 4, −7.81%**, third straight losing session
+   (heygotrade). Separately, Jensen Huang drew bipartisan criticism at a Senate chip-smuggling
+   hearing (nexchron, drduru). Also overnight: **US economy unexpectedly shed 6,000 jobs in
+   November** (Peter Lewis Asian Business & Finance Briefing, Mon Dec 7).
+
+### Data-quality flags
+
+✅ **Yahoo block held clean.** Used the native Apify **`blockedDomains` array** (not the text
+suffix) across all **5 queries** — `["finance.yahoo.com","uk.finance.yahoo.com",
+"sg.finance.yahoo.com","ca.finance.yahoo.com","au.finance.yahoo.com","nz.finance.yahoo.com",
+"yahoo.com"]`. **Zero Yahoo results on any query.** This confirms the 11-11 operator
+finding — the array works where the suffix leaked on 3 of 4 queries. **Operator action
+still open: migrate every routine/command from the suffix to `blockedDomains`.**
+
+⚠️ **NEW — gap magnitude is venue-dependent, and it matters for the screen.** Independent
+second source (stockanalysis.com, 09:10-09:11 ET) vs Alpaca `delayed_sip` (09:08 ET):
+
+| Sym | Alpaca | stockanalysis | Δ | prev_close agreement |
+|---|---|---|---|---|
+| BE | $200.40 / **−7.01%** | $202.80 / **−5.90%** | 1.11pp | $215.51 both ✓ |
+| NBIS | $96.06 / **−5.50%** | $97.36 / **−4.22%** | 1.28pp | $101.65 both ✓ |
+
+Prev closes match exactly on both names, so the divergence is entirely in the live premarket
+print. **On the shallower source NBIS would NOT clear the 5% screen at all.** BE clears on
+both. Treat rank-2 inclusion as source-dependent. NBIS's gap is **narrowing into the open**
+(−5.50% at 09:08 → −4.22% at 09:10), i.e. the premarket low is being bought.
+
+⚠️ `Vol` is **prior-session consolidated volume, not premarket volume** — known
+`gappers-alpaca.sh` mislabel (script comment lines 152-155). The **≥50,000 premarket-volume
+filter could not be applied as specified**; applied to prior-session volume as-is.
+***5th consecutive run.*** Operator-review queue.
+
+⚠️ **Alpaca `feed=sip` returns `{"bars": null}`** for this account (not entitled) — bars in
+this entry are **`feed=iex`** via `scripts/alpaca.sh bars`, i.e. **IEX-only volume ≈ 2.4% of
+consolidated**. The "avg 20-day volume" figures below are therefore **scaled estimates**
+(IEX avg × the Dec-4 consolidated/IEX ratio), explicitly **not measured** consolidated
+averages. Flagging rather than presenting them as clean.
+
+⚠️ **WATCHLIST.md `SATS` DATA ERROR — still unfixed** (12-03, 12-04, and all three 12-07
+runs). Line 61 lists `SATS` as "EchoStar"; Nasdaq `SATS` is **Strive Inc.'s 15.00% Series A
+Perpetual Preferred** (beta 13.31, bitcoin-backed). SATS did not clear today's 09:08 screen,
+so it is not load-bearing this run — but **the row is still wrong and `/trade` would act on
+it.** Fix the row or drop the ticker.
+
+⚠️ **Equity is $100,000, not the ~$10,000 baseline** in CLAUDE.md / TRADING-STRATEGY.md
+line 7. Confirmed live: equity **$100,000.00**, cash **$100,000.00**, buying power $400,000,
+`balance_asof: 2026-12-04`, **0 positions, 0 open orders**, account PA3D4TLSBETX, PAPER
+(`paper-api.alpaca.markets`). Long-standing mismatch flagged Jul 27, still open — it sets
+`risk_dollars` at **$1,000/trade** and the 20% cap at **$20,000**, 10× the documented figures.
+
+### 200-SMA long-bias + stop-viability screen (Alpaca 1Day IEX bars, 274 sessions, thru 12-04)
+
+**Both names FAIL the 200-SMA filter. Neither clears 2:1 R:R at a legal stop.**
+
+| Sym | Px (live) | 20-SMA | v20 | 50-SMA | v50 | 200-SMA | v200 | >200? | RSI14 | ATR14 | ATR% | 10% stop / ATR | 10% stop | 2:1 tgt | 60dHI |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BE | 200.40 | 185.88 | **+7.8%** | 220.12 | −9.0% | 225.81 | −11.3% | **NO** | 56.6 | 20.69 | 9.6% | **0.97** | 180.36 | 240.48 | 302.32 |
+| NBIS | 96.06 | 108.99 | −11.9% | 158.66 | −39.5% | 179.87 | −46.6% | **NO** | 43.7 | 13.05 | 12.8% | **0.74** | 86.45 | 115.28 | 255.03 |
+
+The `10% stop / ATR` column is the whole problem in one number: **both are ≤1.0 ATR**, so the
+mandatory 10% trailing stop is taken out by a single ordinary day's range. This is the
+**10%-stop / 2:1-R:R structural conflict** already in the operator queue — it recurs on every
+high-ATR name and is not a scan artefact. BE is the only one of the two above *any* moving
+average (its 20-SMA).
+
+**Correlation gate**: not binding (0 open positions), but **BE and NBIS are two expressions
+of one AI-capex theme** — entering either would likely block the other at the >0.75 threshold.
+
+#### Deep dive: BE $200.40 −7.01%
+- Catalyst: Third consecutive session of decay in a spike **the company never confirmed**. SpaceX filed a **TCEQ air-quality permit on Nov 13** listing ~**4.3 GW** of Bloom solid-oxide fuel cells for a ~**$24bn Starbase** AI data centre; Bloomberg reported it Nov 30 and BE rose **17.1-18.1% on Dec 1** to $227.21, taking it **+32.2% on the week** from the $163.02 Nov 27 close (Motley Fool, S&P Global Market Intelligence). **Bloom has issued no press release, no signed order, no revenue and no guidance change.** It then fell **5.1% on Dec 4** to $215.51 with **no company-specific catalyst identified** (BestStocks), and is −7.01% premarket now. Today's acceleration has a **dated same-day driver new since 08:08 ET**: NDX futures −1.1%, **NVDA −5.7% overnight** on the late-10-Q/material-weakness story, and **Tesla slumped after ending merger talks with SpaceX**. Underlying business is genuinely strong — a **900-MW global onsite-power agreement with NTT DATA (Nov 5, first shipments 2027)**, the **Oracle agreement expanded to 2.8 GW (Apr 13)**, and TTM revenue of ~**$3.8bn through Sep 30, +~110% y/y**.
+- Why: **A speculative re-rating decaying for want of confirmation, now accelerated by a complex-wide risk-off.** The permit evidences *SpaceX's intent*, not *Bloom's bookings*, and the ~38% two-day spike priced exactly that gap. When the marginal buyer of AI infrastructure disappears — and the NVDA accounting story plus the Senate chip-smuggling hearing are doing precisely that — **the unconfirmed leg of a move gives back first**. The SpaceX/Tesla merger-talks collapse is a plausible second, BE-specific channel, since SpaceX corporate news is now a direct input to the credibility of BE's catalyst; **that link is inference from timing, not a reported one** — flagging it as such rather than asserting it.
+- Impact: **Still a headline spike mean-reverting — but from a high base, and now with the tape against it.** At $200.40 BE holds **~+23% vs the $163.02 Nov 27 close**, so three sessions have retraced **under half** the spike. Volume does **not** confirm capitulation: Dec 4 consolidated volume 15.39M against an **estimated** ~24M 20-day average (scaled from IEX — see data-quality flag), i.e. **below-average participation on the way down**. ATR(14) **$20.69 = 9.6%** of the prior close. BE is **+7.8% above its 20-SMA** but −9.0% vs the 50-SMA and −11.3% vs the 200-SMA; RSI 56.6. Sector read-through is the whole story: **the only other name clearing today's screen is NBIS, also AI-capex**, and the adjacent quantum complex has **flipped hard negative** (QBTS −10.62%, LEU −8.20%, BTQ −14.14%, HQ −13.71%, PSQL −12.75%). This is **complex-wide, not stock-specific**.
+- Horizon: **SHORT_TERM** — the catalyst is a customer's permit filing, not a booking; it converts to LONG_TERM only if Bloom confirms an actual order, and until then a single denial or quiet non-event removes the entire thesis.
+- Opportunity cost: **Nothing displaced** — 100% cash, **0/6 slots**, **0/3 weekly trades** (week of Dec 7). So the cost is a slot plus one of three weekly trades. BE is **the better-structured of today's two names and the only one where 2:1 is arithmetically live**: from $200.40 a 10% stop at **$180.36** implies a **$240.48** target — above the Dec 1-3 spike highs ($232.20-$233.97) but well below the **$302.32** 60-day high, so it needs a **fresh breakout**, not a range move. It still fails on three counts: **fails the 200-SMA filter** (−11.3%); the mandatory 10% stop is **0.97 ATR** wide, so an ordinary day's range takes it out; and the Entry Checklist wants **confluence with trend**, not a catch of a decaying spike mid-unwind on a day the whole complex is risk-off. The real cost of acting now is **forfeiting the ability to act on a confirmed catalyst later this week** — **AVGO + ADBE report Wed post-close, FOMC Wed 14:00 ET, CPI Thu 08:30 ET**. The disciplined version **waits for Bloom's own order confirmation and a 200-SMA reclaim.** Research only; no order.
+
+#### Deep dive: NBIS $96.06 −5.50%
+- Catalyst: Nebius fell **11.49% on Dec 4** from $114.85 to $101.65 on **the heaviest turnover on the tape**, after the WSJ report that **OpenAI's annualized revenue was roughly flat at ~$50bn at end-November, ~20% below its own internal Q4 target** — a demand-visibility shock amplified here because Nebius funds its build-out largely through **customer prepayments and contract-backed loans**. Today's further −5.50% has **no Nebius-specific driver**; it is complex beta (NVDA −5.7% overnight, NDX futures −1.1%). **The materially new fact this run: the index leg has RESOLVED FAVOURABLY.** Five outlets citing **Selini Capital's Jordi Alexander** report Nebius **retained its Nasdaq-100 seat on a $27.8bn market cap against FWONK's $27.5bn** for the 125th slot, **official Dec 11**, with **CoreWeave removed instead**. **This corrects both earlier runs today**, which recorded the seat as disputed at ~134th vs a top-125 cutoff. Business news remains constructive: a **multiyear GPU deal** plus a new **reseller network (CDW, World Wide Technology, TD SYNNEX)** announced at **Nvidia GTC** drove an **8-12.4% rally on Dec 1** to ~$107.
+- Why: **Funding-model sensitivity plus index-flow asymmetry.** Where a cash-funded operator absorbs a client revenue miss as a growth deferral, Nebius's prepayment-and-contract-backed financing converts it **directly into a financing constraint**, so the equity marks down faster than peers. Today's leg is **pure complex beta on an NVDA headline**, not new information about Nebius. Against that, **retaining the seat while CoreWeave is deleted removes a forced-seller overhang from NBIS and transfers it to CRWV** — so the two names, traded as one position through November, now have **divergent flow setups into Dec 11**.
+- Impact: **Continuation, the most volatile name on the list — but the premarket low is already being bought.** Alpaca printed −5.50% at 09:08 ET; stockanalysis.com printed **−4.22% at 09:10 ET** — **the gap is narrowing into the open, not widening.** ATR(14) **$13.05 = 12.8%** of the prior close. NBIS is **−11.9% / −39.5% / −46.6%** vs its 20/50/200-SMAs with **RSI 43.7** — a severe and still-widening downtrend; the 60-day high is **$255.03** against today's $96.06. Dec 4 consolidated volume 28.47M vs an **estimated** ~35M 20-day average. Sector read-through is the point and is **a liability, not an opportunity**: a basket repricing shared with BE here and CRWV/IREN/Applied Digital off-list, so the names offer **no diversification and unwind together**. The **one asymmetry is the index outcome**, which now favours NBIS over CRWV.
+- Horizon: **LONG_TERM** — an AI-capex demand reset plus a question over a prepayment-funded build-out are **structural, multi-quarter** drivers, not a one-day headline. But they are durably **BEARISH**, so for this long-only book LONG_TERM means **stand aside for weeks**, not hold for weeks. Flagging the schema mismatch rather than forcing a bullish read.
+- Opportunity cost: **Nothing displaced** — empty book, 0/6 slots, 0/3 weekly trades. The binding cost is **against BE at rank 1, and BE wins.** NBIS's R:R arithmetic is **the worse of the two**: ATR(14) at **12.8% of price** makes the mandatory 10% trailing stop only **0.74 ATR** wide ($86.45 from $96.06), so it is **statistically near-certain to be hit on noise alone**, and **no stop distance satisfies both the 7-10% rule and a 2:1 reward target**. Its 2:1 target of **$115.28 is at least inside last week's range** (Dec 3 high $116.91), which BE's is not — but **a target you cannot hold a stop long enough to reach is not a tradeable edge**. It also **fails the 200-SMA filter by the widest margin on the list (−46.6%)**. The genuinely new information — **the retained index seat** — is a reason to **stop treating NBIS as the redundant half of the CRWV trade** and to re-examine it **after the Dec 11 confirmation and a reclaim of at least the 20-SMA**, not a reason to buy a −5.5% gap into an NVDA-driven complex selloff **two days before the FOMC**. Research only; no order.
+
+### Net read
+
+**0 of 2 qualify for a long.** Both are **down-gaps in a long-only book**, both **fail the
+200-SMA long-bias filter**, and on both the mandatory 10% stop is **≤1.0 ATR** wide, so
+**neither clears 2:1 R:R at a legal stop**. The screen has **narrowed to a single theme** —
+AI-capex — and that theme is **being repriced downward with a dated same-day driver**
+(NVDA −5.7% overnight, NDX futures −1.1%), so the two names offer **no diversification from
+each other**. BE remains the only name worth re-examining, and only **after Bloom confirms an
+actual SpaceX order and reclaims its 200-SMA**. NBIS earns a **watch, not a buy**, on the
+newly-resolved index seat — revisit **after Dec 11** and a 20-SMA reclaim. **No orders placed
+— this routine is research-only.** Weekly trade count stays **0/3** (week of Dec 7); position
+slots **0/6**. Next gates: **FOMC Wed 14:00 ET**, **AVGO + ADBE Wed post-close**,
+**CPI Thu 08:30 ET**.
+
+⚠️ **NEW — `scripts/telegram.sh` has no message-length handling.** The full STEP 6 deep-dive
+message (~4.7k chars) returned **HTTP 400 from the Telegram API**, and the ClickUp fallback
+then **also returned 400** on the same oversized body — so **both notification channels failed
+silently with exit 0** (the wrapper only propagates a failure when ClickUp *also* fails to
+run, not when it returns an error status). Telegram's `sendMessage` hard cap is **4096
+characters**. A one-line probe sent fine, confirming credentials are good. **Worked around
+this run by splitting the alert into 4 parts ([1/4]..[4/4]), all delivered** (message_id
+538-541). **Operator action: add chunking at ~3,900 chars to `scripts/telegram.sh`, and make
+the ClickUp fallback's non-zero HTTP status propagate** — as written, a routine can report
+success having notified nobody. This affects every routine that sends a long alert, not just
+gappers.
