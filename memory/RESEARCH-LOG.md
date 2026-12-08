@@ -30674,3 +30674,274 @@ widened).
 
 No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
 order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
+
+## 2026-12-08 — Pre-Market Research (Day 108, Tuesday, cloud run)
+
+Run time **06:06–06:20 ET**. **Market OPEN today 09:30–16:00 ET (full session)** —
+confirmed from `/v2/clock` (`is_open:false`, `next_open: 2026-12-08T09:30:00-05:00`,
+`next_close: 2026-12-08T16:00:00-05:00`). Day counter advances to **Day 108**.
+
+Research tools: **Apify healthy** — `apify--web-search` 6/6 returned (0.9–10.7s,
+`provider: duckduckgo`), `apify--web-fetch` 7/7 returned. **`mcp__Apify__apify--rag-web-browser`
+still not a registered tool name (13th consecutive run)** — `routines/pre-market.md` STEP 3
+names it; the live tools are `apify--web-search` / `apify--web-fetch`. `mcp__tradingview-data__*`
+**not registered** — all technicals (ATR14, RSI14, SMA20/50/200, 20-day volume) computed
+locally from Alpaca daily bars.
+
+**Yahoo discipline — a new failure mode, caught and handled.** The `-site:` triple suffix was
+appended to every query and **zero finance.yahoo.com URLs surfaced in any result set.** But two
+pages that *did* surface **self-disclose Yahoo Finance as their price feed**:
+`regardsofwallstreet.com/premarket` ("Futures, index and stock quotes are delayed feeds from
+Yahoo Finance") and `raspberrytrades.com/stock-market-today` ("Built … from Yahoo Finance
+prices"). **Every price, futures, VIX and yield figure from both pages was DISCARDED** and
+re-sourced: indices/sectors/single-names from **Alpaca**, VIX from **Cboe**, futures/yields/
+macro from **TradingEconomics**, oil from **priceofoil.com**. Their *non-price* content (the
+Nasdaq-sourced economic and earnings calendars; the Fox IR press release) is used with
+attribution. Separately, two of raspberrytrades' own mover-explanation links pointed at
+finance.yahoo.com — **not followed.** **Action for the operator: the `-site:` suffix blocks
+Yahoo *URLs* but not Yahoo-*fed* aggregators; the rule needs a second leg — check a page's
+stated data source before citing any number off it.**
+
+### Account snapshot
+| Field | Value |
+|---|---|
+| Equity | **$100,000.00** |
+| Cash | **$100,000.00** (100%) |
+| Buying power | $400,000 (regt $200,000; non-marginable $100,000) |
+| Positions | **0** |
+| Open orders | **0** |
+| Day-trade count | **0** (field absent from `/v2/account`; zero trades ever placed) |
+| `balance_asof` | 2026-12-07 (advanced from 12-04) |
+| Deployed | **0%** vs the 75–85% rule — 108th straight session out of compliance |
+| Circuit breaker | **not tripped** — equity at peak, 0% drawdown |
+| Account | PAPER (`PA3D4TLSBETX`, paper-api endpoint) |
+
+### Market context
+
+| Input | Reading | Source |
+|---|---|---|
+| Futures (06:13 ET) | **US Top 500 7,245.19 +0.31% · US Top 30 50,472 +0.10% · US Tech 100 26,606 +0.57%** — NDX futures were up ~1% overnight; **AI trade bouncing** | TradingEconomics CFD |
+| Overnight driver | **NVDA +~2%** premarket after its finance team said it expects to **complete the delayed quarterly SEC filings Wednesday** (governance-related delay); MU, SNDK, CRWV, NBIS rebounding off Monday's losses | TradingEconomics |
+| Monday's cash close | **Nasdaq Composite −1.49% · S&P 500 −1.02% · Dow −0.67%**; NVDA −5.69% (reports of restricted chips used in China), TSLA −10.36%, SpaceX −2.89% | TradingEconomics |
+| SPY | **$721.09** (−0.97% d1, −1.51% 5d, −1.95% 20d); **−4.23% vs SMA50** — downtrend | Alpaca |
+| QQQ | **$644.13** (−1.59% d1, −2.11% 5d); **−7.50% vs SMA50** — worst of the three | Alpaca |
+| IWM | **$271.45** (−1.61% d1); **−1.61% vs SMA50** | Alpaca |
+| VIX | **22.43** Dec-7 close (−3.57%, prev close 23.26, session range 22.41–24.71); **22.34 Dec-8** | **Cboe** / TradingEconomics |
+| 10-yr yield | **5.021%** (+0.017 d/d); eased to ~4.99% intraday Tue — **3rd straight session of declines** | TradingEconomics |
+| Curve | 2Y 4.82 · 3Y 4.84 · 5Y 4.86 · 7Y 4.93 · **10Y 5.02** · 20Y 5.42 · 30Y 5.37 | TradingEconomics |
+| WTI | **$82.12** (−1.64% 24h) | priceofoil.com 10:46 UTC |
+| Brent | **$90.25** (−2.07% 24h); Brent-WTI **+$8.13** | priceofoil.com |
+| Nat gas (Henry Hub) | **$3.50/MMBtu** (−0.28%) | priceofoil.com |
+| Gold / Dollar | Gold near a **3-week high** ahead of the Fed; **dollar edges higher** | TradingEconomics |
+| CPI (Sep) | **3.70%** (prev 3.40%) | TradingEconomics |
+| Fed funds target | **3.75–4.00%** going into the meeting | frenzycap /ZQ |
+| Unemployment (Nov) | **4.00%** (prev 4.10%) | TradingEconomics |
+
+**THE REGIME IS THE STORY: the Fed is HIKING into a contracting labor market.**
+- **FOMC Dec 8–9. Decision Wed Dec 9 14:00 ET + press conference 14:30 + a new SEP/dot plot.**
+- **Fed Funds futures (/ZQ) price a 25bp HIKE at 99%** (1% >25bp, **0% hold, 0% cut**), implied
+  **+25bp**, EFFR after **4.144%**. A month ago (Nov 6) *hold* was 24%. TradingEconomics puts the
+  same number at ~95% with 5% on a **50bp** hike — **logged as a source discrepancy; both agree a
+  hike is near-certain and the direction is up.** This would be the **second hike of 2026** after
+  September's — the first in more than three years.
+- **And yet: November NFP showed the US economy LOST 6,000 jobs** vs +90k expected (released Fri
+  Dec 4), with the prior two months revised **down** and wage growth only +0.2%. The market has
+  cut its 2027 expectation from three more quarter-point hikes to **two**.
+- **This morning, 06:00 ET: NFIB Small Business Optimism fell to 95.2** (Nov) from 97.8, vs 98.5
+  consensus — **lowest since October 2024.** Net **9%** of owners expect better conditions in six
+  months, **−17pts MoM**, lowest since Sep 2024. Dunkelberg cites "high uncertainty, elevated
+  borrowing costs and labor shortages."
+- **Net:** tightening policy + 3.7% CPI + a job-shedding labor market + two-year-low small-business
+  sentiment. **The variable Wednesday is not the hike — it is the 2027 dot path**, and that is not
+  priced. **Per the strategy's own rotation table this tape is late-cycle/recessionary** (Energy /
+  Materials / Financials, then Utilities / REITs / Staples) — **not technology.**
+
+**Sector momentum (Alpaca, 20-session % change through the Dec-7 close; `vs50` = price vs SMA50):**
+
+| Sector | 1 sess | 5 sess | 20 sess | vs SMA50 |
+|---|---|---|---|---|
+| **XLC Comm Svcs** | **+1.76%** | +0.61% | **+4.94%** | **+2.23%** |
+| XLI Industrials | −2.19% | +0.01% | +2.62% | −0.28% |
+| XLP Staples | −0.21% | +1.35% | +2.59% | **+4.82%** |
+| XLU Utilities | −0.50% | +1.42% | +2.39% | +3.72% |
+| XLE Energy | −0.62% | +0.50% | +1.41% | −2.95% |
+| XLRE Real Estate | −0.38% | +1.14% | +0.45% | +3.15% |
+| XLV Health Care | −0.02% | +1.12% | +0.28% | +3.31% |
+| XLY Cons Disc | −2.18% | −2.41% | −0.20% | +1.35% |
+| XLB Materials | −1.64% | −0.21% | −0.47% | +1.32% |
+| XLF Financials | −0.31% | −1.01% | −1.57% | +0.37% |
+| XLK Technology | −2.21% | −2.78% | −4.58% | **−11.92%** |
+| **SMH Semis** | **−3.99%** | **−5.64%** | **−8.75%** | **−18.79%** |
+
+**XLC was the only sector up on Monday and leads over 20 sessions. Semis are the epicentre of
+the de-rating** (−18.8% below their own 50-SMA). The AI-capex unwind flagged in the 12-07 runs
+(Bloomberg Intelligence's ~40% cut to 2027-30 neocloud capex) is intact — this morning's bounce
+is a one-session reflex off an NVDA filings-timing headline, not a thesis change.
+
+### Today's releases / events (ET)
+- **06:00 NFIB Small Business Optimism (Nov) — OUT: 95.2** vs 98.5 cons, 97.8 prior. **2-yr low.**
+- **08:15** ADP weekly employment change (prior +21.0k)
+- **08:30** **US International Trade in Goods & Services (Oct)** — cons **−$119.3bn** vs −$105.0bn
+- **08:30** **Nonfarm Productivity (Q3)** cons **3.6%** vs 1.4% · **Unit Labor Costs** cons **−0.7%** vs 1.2%
+- **08:55** Redbook · **11:30** Atlanta Fed GDPNow (3.1% exp) · **12:00** EIA Short-Term Energy Outlook
+- **13:00** **$39bn 10-year note auction** (prior stop 5.020%) — *the day's main non-equity risk*
+- **16:30** API weekly crude stocks (prior −1.191M)
+- **All day: FOMC meeting DAY 1** (decision tomorrow)
+- **Earnings BMO:** AZO, ASO, CNM, OLLI, SAIL, SUNB, UNFI
+- **Earnings AMC:** SNPS, LULU, CASY, AVAV, BRZE, BHP (GME unconfirmed)
+- **Ahead:** **FOMC decision + dot plot Wed Dec 9 14:00** · **AVGO + ADBE Wed post-close** ·
+  **CPI (Nov) Thu Dec 10 08:30** · $22bn 30-yr auction Thu
+
+### Full-universe strategy screen (62 names: 60-ticker watchlist + FOXA, WEC)
+Alpaca 1Day bars, 275 sessions, through the Dec-7 close. Gates: **price > SMA200** (rule 7 long-bias)
+**AND price > SMA50 AND RSI14 < 70 AND a 10% stop ≥ 1.0 ATR** (the 2:1-R:R-at-a-legal-stop test).
+
+**11 of 62 pass all four — and that is the headline. For the first time in 177 sessions a name
+clears every mechanical gate *and* carries a dated same-day catalyst in the #1 sector.**
+
+| Ticker | Last | vs SMA200 | vs SMA50 | vs SMA20 | RSI14 | ATR14 | 10% stop | 20d vol (IEX) |
+|---|---|---|---|---|---|---|---|---|
+| **FOXA** | $69.80 | **+12.2%** | +7.0% | +4.8% | **56.2** | 3.0% | **3.33 ATR** | 342,371 |
+| V | $433.55 | +22.4% | +6.7% | +2.7% | 55.0 | 2.0% | 5.11 ATR | 335,787 |
+| MA | $674.53 | +22.4% | +7.7% | +2.9% | 55.8 | 2.0% | 4.95 ATR | 168,873 |
+| LMT | $618.33 | +9.2% | +7.8% | +3.6% | 63.6 | 2.2% | 4.60 ATR | 46,990 |
+| RTX | $203.12 | +4.1% | +4.8% | +2.3% | 64.0 | 1.9% | 5.17 ATR | 145,376 |
+| NOC | $575.14 | +0.2% | +8.2% | +3.7% | 64.5 | 2.2% | 4.56 ATR | 42,646 |
+| WEC | $119.23 | +6.2% | +6.3% | +1.2% | 58.0 | 1.4% | 7.22 ATR | 177,874 |
+| INFY | $13.19 | +7.5% | +9.5% | +5.5% | 66.5 | 3.0% | 3.38 ATR | 1,349,954 |
+| ZIM | $31.78 | +16.4% | +7.6% | +6.2% | **69.2** | 2.5% | 4.02 ATR | 74,966 |
+| PEPG | $4.49 | +59.1% | +41.9% | +7.1% | 57.6 | 7.4% | 1.35 ATR | 268,680 |
+| APT | $5.96 | +12.0% | +3.7% | −1.4% | 38.6 | 5.13 ATR | — | **1,043** |
+
+Rejected-but-above-SMA200 (8): META, MSFT, SYNA, HAFN, BWLP, TRMD, IRDM — all **below SMA50**;
+CMBT — **RSI 78.2**. **42 of 60 watchlist names sit below their 200-SMA** — the long-only universe
+is still mostly disqualified. QMMM/PTNM skipped (<200 bars of history).
+
+**Dropped on liquidity/quality, not on the gates:** **APT** (1,043-share 20-day IEX average —
+untradeable, and still flagged `⚠ unresolved` in WATCHLIST.md) and **PEPG** ($4.49 pre-revenue
+biotech, +59% over its 200-SMA, 7.4% ATR — the exact bottom-of-the-quality-barrel momentum the
+strategy's valuation guardrails exist to exclude).
+
+### Trade ideas
+
+**1. FOXA — Fox Corp Class A · Communication Services · PRIMED, NOT TODAY**
+- **Catalyst (dated, confirmed from the issuer's PR Newswire release of Dec 1):** CFO **Steve
+  Tomsic presents at the UBS Global Media & Communications Conference TODAY, ~11:15 ET**, live
+  webcast + replay at investor.foxcorporation.com.
+- **Honest caveat on that catalyst:** a fireside chat is a *soft* event — StockTitan's own scoring
+  reads it **impact Low / sentiment Neutral.** It is a dated opportunity for guidance, not a
+  guidance event. FOX did close +2.42% the day the participation was announced.
+- **Strategic backdrop (the real story):** **Roku acquisition completed Nov 6, 2026** — Roku, Tubi,
+  FOX One and Red Seat Ventures now sit inside FOX Digital Platforms. Q1 FY27 reported Nov 2.
+- **Levels:** last **$69.80**; SMA20 $66.60 · SMA50 $65.22 · SMA200 **$62.23 (+12.2%)**; RSI14 56.2;
+  ATR14 **$2.09 (3.0%)**; 60-day range **$60.26–$70.67**. Sits **1.2% under its 60-day high.**
+- **Entry trigger:** daily close **> $70.67** (the 60-day high), **no earlier than Thu Dec 10** —
+  i.e. *after* the FOMC decision and *after* Thursday's CPI print has been seen.
+  **Alternate:** pullback to the SMA20 **$66.60** that holds, with RSI14 > 45.
+- **Stop:** 10% trailing GTC → **$63.60** on a $70.67 fill. **3.38 ATR wide** (will not be taken out
+  by an ordinary day's range) and 10% > the 3% minimum distance. ✓
+- **Target:** 2:1 → **$84.80** (+20%). **No overhead resistance inside the 60-day range.**
+- **Size (ATR rule):** 1.0% × $100,000 = $1,000 ÷ $2.09 = **478 sh ≈ $33,780 = 33.8% of equity** →
+  **20% cap binds → 283 sh ≈ $20,000.**
+- **Confluence: 3 of 4** — above SMA200 ✓, RSI neutral-constructive (56.2, not overbought) ✓,
+  **sector = XLC, the #1 sector and the only one up Monday** ✓. Correlation gate: n/a, empty book.
+- **Why not today:** the catalyst is soft, the position would be 20% of equity, and the **dot plot
+  lands in 28 hours.** Rule 11.
+
+**2. V — Visa · Financials · WATCH (fails the catalyst requirement)**
+- Best *mechanical* name on the board: **$433.55, +22.4% vs SMA200**, +6.7% vs SMA50, RSI 55.0,
+  ATR 2.0% so a 10% stop is **5.11 ATR** wide. 60-day range $357.01–$442.12.
+- **No documented catalyst → fails the Entry Checklist's confluence rule**, which requires ≥1.
+  Logged, not traded. **MA is a near-identical twin** ($674.53, +22.4% vs SMA200, RSI 55.8) — the
+  two would also block each other on the correlation gate, so this is one slot, not two.
+- **If a catalyst appears:** trigger a close > **$442.12**; stop **$397.91** (10%, 5.1 ATR);
+  target **$530.54** (2:1). Size 117 sh ≈ $50.7k → **20% cap → 46 sh ≈ $20,000.**
+
+**3. Defense sleeve — LMT / RTX / NOC · WATCH (fails the sector gate)**
+- All three clear the mechanical gates: **LMT $618.33** (+9.2% vs SMA200, RSI 63.6),
+  **RTX $203.12** (+4.1%, RSI 64.0), **NOC $575.14** (**+0.2%** vs SMA200 — marginal, RSI 64.5).
+- **But rule 9 fails at the sector level: XLI is −3.5% vs its 200-SMA and below its 50-SMA**, and it
+  was down −2.19% Monday. RSI 63–65 is the warm end of the range, and three defense names are one
+  correlated trade, not three. **Revisit if XLI reclaims its 50-SMA.**
+
+**Also-examined, rejected:**
+- **INFY $13.19** — passes every mechanical gate (+7.5% vs SMA200, 10% stop = 3.38 ATR, 1.25x
+  volume) and sits right on a long base pivot. **Rejected: no catalyst, and the last one was
+  negative** — Q2 FY27 (Oct 23) **cut FY27 revenue guidance to 1–2%** cc growth. The ₹18,000cr
+  buyback headlines that surface on a search are **from 2025 — a year stale, not a catalyst.**
+  RSI 66.5 is also the warmest of the passing names.
+- **WEC $119.23** — passes the gates, and XLU has decent defensive momentum (+2.4% / 20 sess, above
+  its 50-SMA). **Rejected: the FOMC is hiking into a bond proxy**, and at a 1.4% ATR a 2:1 (+20%)
+  target is ~14 ATR away — months of hold time for a 2:1 the strategy wants inside a swing.
+- **ZIM $31.78** — **RSI 69.2, within 0.8 points of the 70 no-new-long line**, and $0.02 off its
+  60-day high. No entry room.
+
+### Carry-forward watch items from 12-07 — both RESOLVED as no-trades
+- **BE (Bloom Energy) $195.22** — still **−13.6% vs its SMA200 ($226.05)**, so it still **fails the
+  long-bias filter**; ATR 10.9% means the mandatory 10% stop is only **0.92 ATR** wide, so it still
+  cannot clear 2:1 at a legal stop. On the catalyst: the SpaceX 4.3GW figure remains **an air-quality
+  permit application SpaceX filed with the TCEQ (dated Nov 13), not a booked Bloom order** — the
+  condition set on 12-07 (a *confirmed* order + a 200-SMA reclaim) is **unmet.** Fundamentals are
+  genuinely strong (Q3 record revenue $1,235.8m, +138% YoY; FY26 guide $4.4–4.6bn; S&P 500 add;
+  Oracle MSA up to 2.8GW) — the stock is simply 13.6% below the line the rulebook draws. Still watch.
+- **AMKR (Amkor) $31.63** — **−42.9% vs its SMA200.** Its 10% stop is 1.17 ATR (the geometry works),
+  but it fails the 200-SMA filter by the widest margin of any prior candidate. **Watch, not a trade.**
+
+### Risk factors for the day
+1. **FOMC dot plot in 28 hours.** The 25bp hike is 99% priced; **the 2027 path is not.** A 20%-of-
+   equity long opened today is a bet on a dot plot, not on a thesis.
+2. **Policy/data divergence.** Hiking while November payrolls **shed 6,000 jobs** and NFIB prints a
+   two-year low. Either the Fed is wrong or the data is — a hawkish dot plot into that is the tail.
+3. **$39bn 10-yr auction at 13:00 ET** with the 10-yr at 5.02% and the 30-yr at 5.37%. A weak stop
+   ahead of the decision is the day's main cross-asset risk.
+4. **Confirmed index downtrend.** SPY, QQQ and IWM are **all below their 50-SMAs** (−4.2% / −7.5% /
+   −1.6%). **1 of 12 sectors rose Monday.** This morning's futures bid is a one-session AI reflex on
+   an NVDA *filings-timing* headline — not a resolution of the capex de-rating.
+5. **VIX 22.43, elevated and +15.6% over 20 sessions.** Volatility is expanding, not contracting.
+6. **Two more event gates inside 48h:** AVGO + ADBE Wed post-close, **CPI Thu 08:30** against a
+   3.7% September print.
+7. **The 20% cap binds on every single candidate.** ATR sizing at 1.0% risk wants 33–50% of equity
+   on FOXA and V, so every entry is cap-constrained — which means **actual risk per 1-ATR move is
+   below 1.0%** and the 10%-stop/2:1 geometry is doing the real work. The inverse of the structural
+   conflict flagged in prior runs; **worth an operator decision on whether `risk_pct_per_trade`
+   should scale up when the cap binds.**
+
+### Decision
+
+**HOLD. No orders placed.**
+
+**But this is a materially different HOLD from the previous 176.** Every prior session's answer was
+"nothing qualifies." Today **FOXA qualifies on the mechanics, on the sector and on a dated catalyst**
+— and it is being passed over for one reason only: **the FOMC dot plot lands tomorrow at 14:00 ET,
+the catalyst is a soft fireside chat, and the rulebook says patience > activity.** Buying 1.2% under
+a 60-day high the day before a binary macro event, at the 20% position cap, is the trade the
+discipline exists to prevent. There are only 3 new trades a week available; none should be spent here.
+
+**FOXA is now a primed, pre-planned entry, earliest Thu Dec 10:** close > $70.67, 10% trailing GTC
+stop at $63.60, target $84.80, 283 shares (~$20,000). Alternate entry: a held pullback to $66.60.
+**V stays on watch pending a documented catalyst. The defense sleeve stays on watch pending XLI
+reclaiming its 50-SMA.**
+
+Weekly trade count **0/3** (week of Dec 7); position slots **0/6**; deployed **0%**.
+
+### Flags
+- **Confirmed-live-vs-$10k-baseline mismatch** (flagged Jul 27): CLAUDE.md and the routine both say
+  ~$10,000; the live paper account is **$100,000**. **178th straight session. Operator review pending.**
+- **0% deployed vs the 75–85% rule** — 108th straight session out of compliance. The rule and the
+  long-bias filter are in direct conflict in a tape where 42 of 60 watchlist names are below their
+  200-SMA; **this needs an operator decision, not another day of silent non-compliance.**
+- **`scripts/alpaca.sh bars` hardcodes `feed=iex`** — every volume figure above is the IEX subset
+  and understates consolidated volume (prior runs measured ~26x). Volumes are therefore used **only
+  as ratios against each name's own 20-day IEX average**, never as absolute levels. The one place
+  this bites: **LAKE's 3,658-share print** and **APT's 1,043-share average** may be less illiquid
+  than they look. Fix: omit `feed` from the bars call.
+- **`scripts/alpaca.sh quote` is useless pre-market** — all six symbols returned the stale 16:00 ET
+  Dec-7 closing-auction quote (`t: 21:00:00Z`) with absurd spreads (FOX $59.56 / $66.13). **No clean
+  pre-market print was available on an approved feed, so pre-market levels are logged as a GAP**
+  rather than taken off a Yahoo-fed page. All entry triggers above are therefore specified on
+  **daily closes**, which is the right granularity anyway.
+- **Rate-hike-probability source discrepancy:** frenzycap /ZQ says **99%** 25bp / 1% >25bp;
+  TradingEconomics says **~95%** 25bp / 5% **50bp**. Both logged; not reconciled.
+- **DST cron drift (flagged 12-07): FIXED in effect.** This run fired **06:06 ET, 3h24m before the
+  open** — a genuine pre-market run, not a market-hours scan mislabelled. The 12-07 recommendation
+  (`0 13,14,15,16 * * 1-5` UTC for the winter) appears to be in force or moot; no action needed.
