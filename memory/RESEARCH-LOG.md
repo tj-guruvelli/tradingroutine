@@ -31174,3 +31174,123 @@ Unchanged by this run; today's third scan again gave it nothing to relieve it wi
 **No notification sent** — STEP 6 fires only on `hits > 0` or a scan error; this run had neither.
 **No orders placed. Research only** (STEP 8). Prices are **15-min delayed** (`delayed_sip`);
 market-open / `/trade` must re-quote.
+
+## 2026-12-08 — Gappers (auto-scan 10:08 ET, cloud)
+
+### Gappers (auto-scan 10:08 ET, cloud)
+
+**1 qualifying gapper — the first of the day after three consecutive zero-hit runs.**
+`GAP_THRESHOLD=5.0 bash scripts/gappers-alpaca.sh watchlist` across ~60 watchlist tickers
+returned **1 raw hit, 1 passing filters.**
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | CMCSA | 27.105 | +7.73% | 8,810,363 | Wolfe Research (John Janedis) upgrade, extending Monday's UBS-conference "2027 reset" rally |
+
+**Deep dive: cap is 5, candidates were 1** — so ranks 2–10 are empty and got neither quick-scan
+nor deep-dive treatment. Nothing was dropped silently; there was nothing to drop. No fields
+fabricated.
+
+**Not a pre-market gap.** Market opened 09:30 ET; this is an **intraday extension**. CMCSA
+opened **$26.19 (+4.1%)** off the $25.16 Dec-7 close and ran to a **$27.18** session high, i.e.
+momentum buyers added ~3.6pp after the bell. Live quote at 10:09 ET: **bid $27.00 / ask $27.01.**
+
+#### Deep dive: CMCSA $27.105 +7.73%
+
+- **Catalyst:** Wolfe Research analyst **John Janedis upgraded CMCSA on Dec 8** — Benzinga's
+  analyst-action table lists it as an *Upgrade* with **no published price target**; the 09:08 ET
+  scan sourced the same action as *peer perform → outperform* from a MarketBeat instant alert
+  published **08:06 ET**. Benzinga's "Why Is It Moving?" tag reads: *"Comcast shares are trading
+  higher after Wolfe Research upgraded its rating."* The upgrade is the trigger, not the story.
+  The story is **Monday's UBS Global Media and Communications Conference**, where CFO **Jason
+  Armstrong** confirmed the **NBCUniversal–Sky separation remains on track for mid-2027**, creating
+  **two investment-grade companies split roughly 50/50 by revenue**, and detailed what *Light
+  Reading* reported as **the largest cost transformation in Comcast's history** — billions in
+  savings, *"not a budget exercise."* Armstrong also guided to **record 2026 wireless additions
+  (435,000 mobile lines)**, **narrower broadband subscriber losses**, and **25% of the network on
+  multi-gigabit symmetrical speeds by year-end**. CMCSA closed Dec 7 at **$25.16 (+2.9%)** on
+  **$1.15B turnover (+43% d/d)**. Two same-day press releases (Cisco Global Service Provider
+  Partner of the Year, 10:00 ET; 5,000 unserved West Virginia homes connected, 09:29 ET) are
+  immaterial to a $96B cap and are **not** the driver.
+- **Why:** A single-broker upgrade firing on an already-primed **sum-of-the-parts re-rating**. A
+  dated separation plus a quantified savings program gives value buyers something to underwrite,
+  and at **8.0x P/E with a 5.21% dividend yield** off a house consensus of *"Hold"* (10 Buy / 11
+  Hold / 4 Sell), an upgrade forces short-term repositioning in a name nobody was long.
+- **Impact:** Volume **confirms but does not overwhelm** — **9.41M shares by 09:56 ET vs a 30.72M
+  full-day average** (Benzinga), roughly **1.5–2x normal pace**. That is real participation, the
+  opposite of the 07:08 ET names (BW / BKSY / SATS) that faded for three straight hours on
+  thin-book prints. Against sustainability: the upgrade carries **no price target**, October's
+  analyst flow was almost entirely **PT cuts** (TD Cowen $39→$36, Evercore $30→$29, Freedom
+  $29→$25; only Wells Fargo $23→$25 raised, Dec 3), and **revenue is still −6.1% YoY**. **Sector
+  read-through is weak-to-absent** — no Comm Svcs peer is moving with it (0.5%-threshold sweep:
+  META +2.29%, NYT +0.56%; no CHTR/T/VZ signal). Single-name repositioning on a broker note, not
+  a sector bid. **RSI has jumped to 67** on today's candle (55.4 through the Dec-7 close),
+  closing on the canon's **>70 no-new-long** line.
+- **Horizon: LONG_TERM** — a dated mid-2027 corporate separation plus a multi-billion cost
+  program is a structural guidance/structure reset, not a headline; and **XLC is the strongest
+  sector in today's pre-market table on 1-session (+1.76%), 20-session (+4.94%) and vs-SMA50
+  (+2.23%)**. Caveat: **XLC is not a late-cycle sector** under TRADING-STRATEGY.md's rotation
+  table (Energy / Materials / Financials for this tape), so the sector **passes on momentum and
+  fails on cycle positioning.**
+- **Opportunity cost:** Displaces **nothing** on paper — 0/6 positions, 100% cash, **0/3 trades
+  used** (week of Dec 7) — and it is the **only** qualifying name today, so no higher-ranked
+  gapper is given up. The binding cost is **R:R, and it fails.** A mandatory **10% trailing stop
+  at $27.10 sits $2.71 away**, so **2:1 needs ~+20% to $32.5**. That is **above MarketBeat's
+  $28.81 average target (+6.5% implied)** and only **level with Benzinga's $32.56 consensus
+  (+20.4%)** — *source discrepancy, logged* — meaning the 2:1 minimum demands capturing the
+  **entire 12-month analyst target**, which is a 1:1 setup against any realistic objective.
+  **Confluence also fails: 1 of 4 vs the required 2.** Research only; no size given, no order.
+
+#### Confluence detail (the rule, scored)
+
+| Test | Reading | Verdict |
+|---|---|---|
+| **200-SMA** | $27.10 vs **SMA200 $25.42** → **+6.4% above** | ✅ **PASS** — *first watchlist name above its 200-day in weeks*, the exact test every prior gapper this week failed |
+| **VWAP** | price **$26.95–27.18** vs session VWAP **$26.878** → **above** | ❌ per the canon, price *above* VWAP is the sell-side read; buying here is chasing |
+| **RSI(14)** | **67** (Benzinga, incl. today) / 55.4 thru Dec-7 close | ❌ no buy signal — canon's buy is <30; 67 is 3pts off the no-new-long line |
+| **Insider** | nothing found | ❌ no signal |
+
+**Score 1/4 — fails the ≥2 confluence requirement.** Not actionable.
+
+#### The ATR/stop conflict is *inverted* here — worth the operator's attention
+
+Every rejected gapper since Nov has died on the same structural problem: the mandated 10%
+trailing stop was **narrower** than 1 ATR, so a legal stop could not clear 2:1 R:R. **CMCSA is
+the first name in weeks where the opposite is true.** ATR14 = **$0.693**, only **2.6% of price**,
+so the 10% stop is **~3.9 ATR wide** — a genuinely defensible stop. The trade still fails, but it
+fails on **target distance**, not on stop geometry. Under `size.mjs` logic (1.0% of $100k equity
+per 1-ATR move) the ATR-based size would be ~$39k, so the **20%-of-equity cap binds** and would
+govern. Logged as the first clean data point on the other side of the 10%-stop/2:1-R:R conflict
+flagged since Jul 27.
+
+#### Near-misses and exclusions at 10:08 (context only — none qualify)
+
+| Sym | $Price | Gap% | Why it fails |
+|---|---|---|---|
+| AGMH | **$0.4201** | **−6.69%** | clears the 5% gate but **fails the $3.00 price floor** — 4th consecutive run, same rejection |
+| OPEN | **$1.025** | **−5.09%** | clears the 5% gate, **fails the $3.00 price floor** — new entrant vs the 09:08 run |
+| PEPG | $4.285 | −4.57% | below gate (and a down-gap) |
+| BE | $188.05 | −3.70% | watch item from Dec 7 — **still falling**, no 200-SMA reclaim; AI-capex unwind intact |
+| MSFT | $472.14 | +2.96% | below gate; largest large-cap up-mover after CMCSA |
+| BKSY | $15.46 | +2.86% | still ~2.7pp below its 07:08 print, consistent with the completed fade |
+
+**Coverage check (scan is not broken).** Re-ran at `GAP_THRESHOLD=0.5`: **42 rows** across the
+full watchlist, well differentiated (CMCSA +7.61 → BCI +0.51), with CMCSA the clear standout and
+no other name within 1pp of the gate on the upside. Data path is live.
+
+**Account:** $100,000 equity, **0 open positions, 100% cash — 0% deployed** vs the 75–85% rule.
+Unchanged by this run (research-only). Day-trade count 0.
+
+**Carried-forward action items** (unchanged; neither is a trade):
+1. **`memory/WATCHLIST.md:61`** still reads `SATS (EchoStar)`. Nasdaq **SATS is Strive's 15%
+   Series A Perpetual Preferred**; EchoStar common is **ECHO**. Not fixed here — research-only
+   routine, does not edit the universe.
+2. **`gappers-alpaca.sh` emits no `premarket_volume`** — the field is `daily.v or prev.v`
+   (`scripts/gappers-alpaca.sh:152-155`), so the routine's `≥50,000` premarket filter is a
+   **silent no-op on every run**. With the market open it reports **today's volume so far**
+   (8.81M for CMCSA), not premarket volume; pre-open it reports the *prior* session's. Either
+   populate the field or drop the filter from the routine text. **5th run flagging.**
+
+**Notification sent** — `hits > 0`, so STEP 6 fired with the full deep-dive block.
+**No orders placed. Research only** (STEP 8). Prices are delayed-SIP on the snapshot path;
+market-open / `/trade` must re-quote before any action.

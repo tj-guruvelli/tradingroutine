@@ -1,70 +1,27 @@
 {
-  "scanned_at": "2026-12-08T09:09:20-05:00",
+  "scanned_at": "2026-12-08T10:08:00-05:00",
   "deep_dive_cap": 5,
-  "scan": {
-    "source": "scripts/gappers-alpaca.sh watchlist",
-    "feed": "delayed_sip (15-min delayed)",
-    "gap_threshold_pct": 5.0,
-    "min_price": 3.0,
-    "watchlist_size_scanned": "~60 tickers (memory/WATCHLIST.md)",
-    "raw_hits": 1,
-    "passed_filters": 0,
-    "filtered_out": [
-      {
-        "symbol": "AGMH",
-        "gap_pct": -6.73,
-        "price": 0.4199,
-        "reason": "price $0.42 below $3.00 floor"
-      }
-    ],
-    "premarket_volume_field": "NOT POPULATED by gappers-alpaca.sh - the >=50,000 premarket-volume filter could not be applied; the volume shown is the prior full-session consolidated volume from the snapshot dailyBar (4th consecutive run flagging this)",
-    "actionable_setups": 0,
-    "deep_dive_note": "Zero tickers cleared the >=5% gate at a tradable price, so STEP 2 (catalyst fetch) and STEP 3 (top-5 deep dive) had no inputs. Deep-dive cap is 5; candidates were 0; ranks 6-10 likewise empty. No deep-dive fields emitted rather than fabricated.",
-    "coverage_check": "Re-ran at GAP_THRESHOLD=0.5 to prove the empty result is a real quiet tape and not a broken scan: 38 rows returned across the full watchlist with well-differentiated prices. Scan is healthy; the gate is simply not being cleared.",
-    "note": "0 qualifying gappers - third consecutive zero-hit run today. The fade documented at 08:08 ET has now fully completed: BW, BKSY and SATS all cleared 5% at 07:08 and have stayed below the gate for two further hours as real pre-market liquidity arrived. No orders placed; research only."
-  },
-  "decay_across_todays_runs": [
-    {"symbol": "BW",   "gap_0708_pct": 5.68,   "gap_0808_pct": 2.22,  "gap_0908_pct": 1.48,  "price_0708": 4.28,   "price_0808": 4.14,   "price_0908": 4.11,   "verdict": "faded below gate at 08:08, still fading - gap now 1/4 of its 07:08 print"},
-    {"symbol": "BKSY", "gap_0708_pct": 5.59,   "gap_0808_pct": 2.40,  "gap_0908_pct": 2.13,  "price_0708": 15.87,  "price_0808": 15.39,  "price_0908": 15.35,  "verdict": "faded below gate, flat since 08:08 - 04:05 ET gap print never recovered"},
-    {"symbol": "SATS", "gap_0708_pct": 5.11,   "gap_0808_pct": 2.57,  "gap_0908_pct": 3.95,  "price_0708": 74.31,  "price_0808": 72.52,  "price_0908": 73.49,  "verdict": "partial recovery but still below gate; mislabeled preferred share, see 07:08 entry"},
-    {"symbol": "AGMH", "gap_0708_pct": -15.26, "gap_0808_pct": -9.24, "gap_0908_pct": -6.73, "price_0708": 0.3815, "price_0808": 0.4086, "price_0908": 0.4199, "verdict": "still the only >=5% mover; still fails the $3.00 price floor on all three runs"}
-  ],
-  "near_misses_0908": [
-    {"symbol": "DPRO",  "gap_pct": 4.86, "price": 2.59,  "note": "closest to the 5% gate of any name all day, but $2.59 fails the $3.00 price floor - cannot qualify even if it clears the gap threshold"},
-    {"symbol": "SATS",  "gap_pct": 3.95, "price": 73.49, "note": "recovering off the 08:08 low, still 1.05pp below the gate"},
-    {"symbol": "AMPX",  "gap_pct": 3.94, "price": 6.90,  "note": "grinding up all morning (+3.77 at 08:08), never extended"},
-    {"symbol": "CMCSA", "gap_pct": 3.34, "price": 26.00, "note": "NEW entrant vs the 08:08 run - only large-cap mover on the list; catalyst identified, see cmcsa_note"}
-  ],
-  "cmcsa_note": {
-    "symbol": "CMCSA",
-    "gap_pct": 3.34,
-    "price": 26.0,
-    "qualifies": false,
-    "why_logged": "Does NOT clear the 5% gate so it is NOT a qualifying gapper and gets no deep-dive fields. Logged because it is the only large-cap mover on the list, the only NEW entrant vs the 08:08 run, and the first watchlist name in weeks to trade ABOVE its 200-day MA - the exact test every prior gapper failed.",
-    "catalyst": "Wolfe Research upgraded Comcast from 'peer perform' to 'outperform' in a note to clients Tuesday morning (MarketBeat instant alert published 2026-12-08T13:06Z = 08:06 ET, sourced to Benzinga).",
-    "context": {
-      "prev_close": 25.16,
-      "ma_50": 23.36,
-      "ma_200": 25.47,
-      "above_200_sma": true,
-      "pe": 7.96,
-      "beta": 0.67,
-      "market_cap_usd": 89340000000,
-      "consensus_rating": "Hold",
-      "avg_price_target": 28.81,
-      "analyst_split": "10 Buy / 11 Hold / 4 Sell",
-      "last_earnings": "Q3 reported 2026-10-22: EPS $1.07 vs $0.99 est (beat $0.08); revenue $29.30B vs $29.22B est but DOWN 6.1% YoY",
-      "range_12mo": "low $20.48 / high $32.85"
-    },
-    "read": "A single-broker upgrade on a stock whose own consensus is still 'Hold' is a weak catalyst, and the average price target of $28.81 implies only ~11% upside from $26. Revenue is declining 6.1% YoY; the EPS beat is cost-driven, not growth. The NBCUniversal split remains the real structural story but is not today's news. Sector is Communication Services, which is NOT a leading sector in the TRADING-STRATEGY.md rotation table. Not a setup; noted for context only.",
-    "source_url": "https://www.marketbeat.com/instant-alerts/analyst-comcast-nasdaq-cmcsa-stock-rating-upgraded-by-wolfe-research-2026-12-08/"
-  },
-  "account": {
-    "equity": 100000.0,
-    "cash": 100000.0,
-    "open_positions": 0,
-    "pct_deployed": 0.0,
-    "note": "0% deployed vs the 75-85% rule - standing condition, unchanged by this run."
-  },
-  "gappers": []
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "CMCSA",
+      "price": 27.105,
+      "gap_pct": 7.73,
+      "premarket_volume": 8810363,
+      "catalyst": "Wolfe Research (John Janedis) upgraded Comcast, extending Monday's UBS-conference 2027-reset rally",
+      "headlines": [
+        "Benzinga 'Why Is It Moving?': Comcast shares are trading higher after Wolfe Research upgraded its rating (Dec 8, 2026)",
+        "Stock Market Today, Dec. 7: Comcast Rises as Management Outlines 2027 Reset at UBS Conference (Nasdaq/fool.com, Dec 7)",
+        "Comcast CFO sees record wireless growth, billions in cost savings as company prepares for split (Seeking Alpha, Dec 7)",
+        "Comcast Business Named Cisco's Global Service Provider Partner of the Year (StockTitan PR, Dec 8 10:00 ET)",
+        "Comcast Connects More Than 5,000 Previously Unserved Homes and Businesses Across West Virginia (StockTitan PR, Dec 8 09:29 ET)"
+      ],
+      "catalyst_detail": "Wolfe Research analyst John Janedis upgraded CMCSA on Dec 8 (listed as an Upgrade with no published price target on Benzinga's analyst-action table; the 09:08 ET scan sourced it as peer perform -> outperform via a MarketBeat instant alert published 08:06 ET). The upgrade lands on top of Monday's real driver: at the UBS Global Media and Communications Conference CFO Jason Armstrong confirmed the NBCUniversal-Sky separation remains on track for mid-2027, creating two investment-grade companies split roughly 50/50 by revenue, and detailed what Light Reading reported as the largest cost transformation in Comcast's history, worth billions in savings. Armstrong also guided to record 2026 wireless additions (435,000 mobile lines), narrower broadband subscriber losses, and 25% of the network upgraded to multi-gigabit symmetrical speeds by year-end. CMCSA closed Dec 7 at $25.16 (+2.9%) on $1.15B turnover; today it opened $26.19 (+4.1%) and ran to $27.18.",
+      "why": "A single-broker upgrade acting as the trigger on an already-primed re-rating story. The mechanism is sum-of-the-parts: a confirmed mid-2027 split date plus a quantified cost-savings program gives value buyers a dated catalyst to underwrite, and at a 8.0x P/E with a 5.2% dividend yield the stock screens cheap enough that an upgrade from a 'Hold'-consensus starting point forces short-term repositioning. Note the move is NOT a pre-market gap -- it is an intraday extension; the opening gap was +4.1% and momentum buyers added another 3.6pp in the first 30 minutes.",
+      "impact": "Volume confirms, but not overwhelmingly: 9.41M shares by 09:56 ET against a 30.72M full-day average (Benzinga) -- roughly 1.5-2x normal pace, real participation rather than a thin-book print, which is the opposite of the 07:08 ET names (BW/BKSY/SATS) that faded all morning. Sustainability is the open question: the upgrade carries no published price target, Comcast's own Oct-26 analyst flow was almost all PT CUTS (TD Cowen $39->$36, Evercore $30->$29, Freedom $29->$25), and revenue is still shrinking 6.1% YoY. Sector read-through is weak-to-absent: no Communication Services peer is moving with it (META +2.29%, NYT +0.56% on the 0.5%-threshold sweep; no CHTR/T/VZ signal), so this reads as single-name repositioning on a broker note, not a sector bid. RSI has jumped to 67 on today's candle -- approaching the canon's >70 no-new-long line.",
+      "horizon": "LONG_TERM",
+      "horizon_reasoning": "The catalyst is structural, not headline: a dated mid-2027 corporate separation plus a multi-billion cost program is a guidance/structure reset of the kind the routine defines as LONG_TERM, and Communication Services (XLC) is the single strongest sector on 1-session, 20-session and vs-SMA50 momentum in today's pre-market table. The caveat is that XLC is NOT one of the late-cycle sectors (Energy/Materials/Financials) that TRADING-STRATEGY.md's rotation table favors in this tape, so the sector passes on momentum and fails on cycle positioning.",
+      "opportunity_cost": "Displaces nothing on paper -- 0/6 positions open, 100% cash, 0/3 trades used this week (week of Dec 7) -- and it is the only qualifying name on today's list, so there is no higher-ranked gapper to give up. The real cost is the R:R test, and it fails: a mandatory 10% trailing stop at $27.10 sits $2.71 away, so 2:1 needs roughly +20% to $32.5. That is above MarketBeat's $28.81 average target (+6.5% implied) and only level with Benzinga's $32.56 consensus (+20.4%) -- a flagged source discrepancy -- meaning the 2:1 minimum requires capturing the entire 12-month analyst target, which is a 1:1 setup against any realistic objective. Confluence also fails: of {VWAP, RSI, 200-SMA, insider}, only 200-SMA passes cleanly ($27.10 vs SMA200 $25.42, +6.4% -- the first watchlist name above its 200-day in weeks); price is ABOVE session VWAP $26.88 (a sell-side read per the canon, i.e. chasing), RSI 67 gives no buy signal, and no insider signal was found. 1 of 4 vs the required 2. Mechanically this IS the first gapper in weeks whose 10% stop is WIDER than 1 ATR (ATR14 $0.693 = 2.6% of price, so the stop is ~3.9 ATR) -- the structural 10%-stop/2:1-R:R conflict is inverted here, and the 20%-of-equity cap would bind the ATR-based size. Research only; no size recommended, no order placed."
+    }
+  ]
 }
