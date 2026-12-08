@@ -3537,3 +3537,32 @@ exceeds 1 ATR) are the two watch items, neither actionable today.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-04`, buying power $400,000, 0 positions, 0 open orders). Matches today's midday snapshot exactly. Midday run found zero candidates open for re-check; broad AI-capex-unwind down-gap set (BE, BW, AMKR, NBIS, OKLO) all failed the 200-SMA filter, correlation gate, or 2:1 R:R-at-legal-stop test. Trades today: none. Weekly trade count: 0/3 (week of Dec 7). Day counter advances to 107 — 176th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Tue Dec 8): pre-market run rescans the setup-scan + gappers pool, with BE (pending confirmed Bloom/SpaceX order + 200-SMA reclaim) and AMKR (pending 200-SMA reclaim) as watch items. **Notification:** `scripts/clickup.sh` returned HTTP 400 again (re-confirmed — placeholder `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID`, ongoing since Sep 18, operator fix pending); delivered via `scripts/telegram.sh` instead (`ok:true`, message_id 546), per CLAUDE.md's Telegram-primary/ClickUp-fallback precedent.
+
+### Dec 08, Midday Scan (Day 108, Tuesday, cloud run)
+**No action — zero open positions, nothing to cut/tighten/re-check.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+10:08 ET gappers scan: CMCSA +7.73% on a Wolfe Research upgrade (sum-of-the-parts
+re-rating off the NBCUniversal-Sky separation + cost-transformation plan) was the
+lone qualifier past the 5% gate, but failed on confluence (1/4, needs >=2 — RSI 67
+and price-above-VWAP both sell-side reads) and R:R (10% stop needs +20% to 2:1,
+above MarketBeat's consensus target). Research-only, no order. AGMH/OPEN cleared
+the gap gate but failed the $3 price floor; BE still falling, no 200-SMA reclaim.
+Weekly trade count 0/3 (week of Dec 7) going in.
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+`alpaca.sh account`: equity $100,000.00, cash $100,000.00 (100%), buying
+power $400,000, 0 positions, 0 open orders (`balance_asof: 2026-12-07`).
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, nothing held is moving.
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Dec 7). 108th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 177th+ straight session,
+operator review pending. No candidate currently open for re-check; CMCSA is
+the only live watch item from today (fails confluence + R:R, not actionable
+unless RSI cools and target distance improves).
