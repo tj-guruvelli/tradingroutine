@@ -31034,3 +31034,58 @@ price floor.
 
 **No orders placed. Research only** (STEP 8 — execution belongs to market-open / `/trade`,
 which must re-quote: this scan's prices are 15 minutes delayed).
+
+### Gappers (auto-scan 08:08 ET, cloud)
+
+**0 qualifying gappers.** `GAP_THRESHOLD=5.0 bash scripts/gappers-alpaca.sh watchlist` across
+~60 watchlist tickers returned **1 raw hit, 0 passing filters**.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | *no ticker cleared ≥5% at a price ≥ $3.00* |
+
+**Filtered out:** AGMH −9.24% @ **$0.41** — fails the **$3.00 price floor**. (Only ≥5% mover on
+the list; same rejection as the 07:08 run.)
+
+**Deep dive: none.** STEP 2 (catalyst fetch) and STEP 3 (top-5 deep dive) had **no inputs** —
+cap is 5, candidates were 0, ranks 6–10 likewise empty. No fields fabricated.
+
+#### The finding is DECAY, not a quiet tape
+
+All three names that cleared 5% in **today's own 07:08 ET run** had **faded below the gate** one
+hour later, as real pre-market liquidity arrived:
+
+| Sym | 07:08 ET | 08:08 ET | Price 07:08 → 08:08 | Verdict |
+|---|---|---|---|---|
+| BW | **+5.68%** | +2.22% | $4.28 → $4.14 | faded below gate |
+| BKSY | **+5.59%** | +2.40% | $15.87 → $15.39 | faded below gate |
+| SATS | **+5.11%** | +2.57% | $74.31 → $72.52 | faded below gate (mislabeled preferred — see 07:08 entry) |
+| AGMH | −15.26% | −9.24% | $0.3815 → $0.4086 | still sub-$3, still excluded |
+
+The 07:08 entry rejected all three on hard rules (below 200-SMA, ATR14 **larger** than the
+mandated 10% trail, neither could clear **2:1 R:R** at a defensible stop). **The fade is
+independent confirmation**: those were 04:00–07:00 ET thin-tape prints, not signals. BKSY's gap
+print was stamped **04:05 ET** on minimal size — exactly the pattern that does not survive
+contact with the 08:00 book. The gate did its job twice over.
+
+**Coverage check (scan is not broken).** An empty result at a 5% gate can mean a healthy quiet
+tape or a dead scan, and the two must not be confused. Re-ran at `GAP_THRESHOLD=1.5`: **26 rows
+across the full watchlist** (AMPX +3.77, BE +3.14, RR +3.03, CRWV +2.92, KLIC +2.77, AMKR +2.66
+… KTOS +1.52). Data path is live; nothing is simply **moving ≥5%**. Tape reads broadly risk-on
+but shallow — the AI-power/space complex is bid 2–3% without a single name extending.
+
+**Account:** $100,000 equity, **0 open positions, 100% cash — 0% deployed** vs the 75–85% rule,
+109th consecutive session. Unchanged by this run; today's scan gave it nothing to relieve it with.
+
+**Carried-forward action items** (unchanged from 07:08, neither is a trade):
+1. **`memory/WATCHLIST.md:61`** still reads `SATS (EchoStar)`. Nasdaq **SATS is Strive's 15%
+   Series A Perpetual Preferred**; EchoStar common is **ECHO**. Every scan keeps ranking a
+   bitcoin-linked preferred as a space stock. Not fixed here — this routine is research-only and
+   does not edit the universe.
+2. **`gappers-alpaca.sh` emits no `premarket_volume`**, so the routine's `≥50,000` filter is a
+   **silent no-op on every run**; the `volume` column is the *prior session's* consolidated
+   volume. Either populate the field or drop the filter from the routine text. **3rd run flagging.**
+
+**No notification sent** — STEP 6 fires only on `hits > 0` or a scan error; this run had neither.
+**No orders placed. Research only** (STEP 8). Prices are **15-min delayed** (`delayed_sip`);
+market-open / `/trade` must re-quote.
