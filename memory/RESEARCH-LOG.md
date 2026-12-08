@@ -30945,3 +30945,92 @@ Weekly trade count **0/3** (week of Dec 7); position slots **0/6**; deployed **0
 - **DST cron drift (flagged 12-07): FIXED in effect.** This run fired **06:06 ET, 3h24m before the
   open** — a genuine pre-market run, not a market-hours scan mislabelled. The 12-07 recommendation
   (`0 13,14,15,16 * * 1-5` UTC for the winter) appears to be in force or moot; no action needed.
+
+
+### Gappers (auto-scan 07:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BW | 4.28 | +5.68 | 3,768,579 | **No company news — newest BW item is the Nov 9 Q3 report, 4 weeks stale.** This is the bounce leg of a two-day round trip: *this same scan* flagged BW yesterday 10:08 ET **DOWN −7.48% at $4.15** on the Bloomberg Intelligence neocloud capex cut; closed $4.05, now bid $4.28. Dec 1 Pomerantz class-action reminder still in the background |
+| 2 | BKSY | 15.87 | +5.59 | 865,736 | **No same-day news; the print is 04:05 ET on minimal size.** Real catalysts are 6–13 days old and already sold: **NRO expanded the EOCL contract Dec 1 (base subscription +3X, Gen-3 Assured Access)**, **Dec 2 Investor Day** (FY26 $140–150M rev; 3–5yr targets 30%+ growth / 40%+ adj-EBITDA margin), EpochGeo acquired Nov 25, Mizuho initiated Outperform $37 Nov 24 — and it still **closed Dec 7 at its 52-week low** |
+| 3 | SATS | 74.31 | +5.11 | 437,773 | **DATA ERROR, not a gapper.** SATS is **Strive Inc's 15% Series A perpetual PREFERRED** (Nasdaq, IPO Oct 20 2026), **not EchoStar** as `WATCHLIST.md:61` labels it — EchoStar common is now **ECHO**. Today **Dec 8 is its ex-dividend date** ($15.02 annual, 21.25% yield), and the gap print had already faded to **$72.39 (+2.39%)** by 07:00 ET |
+
+**Deep-dive cap: 5.** Only **3** symbols cleared the gate (|gap| ≥ 5%, price ≥ $3), so all 3 sit
+inside the cap and all 3 got the full deep dive. **No ranks 4–10 exist — nothing was dropped to
+quick-scan-only.** One raw hit was filtered: **AGMH −15.26% at $0.3815**, rejected on the $3.00
+price floor.
+
+**Scan integrity caveats (two, both material).**
+1. **The `premarket_volume ≥ 50,000` filter was NOT applied — the field does not exist.**
+   `scripts/gappers-alpaca.sh` emits `{symbol, prev_close, current, gap_pct, volume}`, where
+   `volume` is the **prior full session's** consolidated volume from the snapshot `dailyBar`,
+   not pre-market volume. The Vol column above is therefore Dec-7 volume, and the routine's
+   third filter silently no-ops on every run.
+2. **Feed is `delayed_sip`, 15 minutes behind, and one row had already decayed past the
+   threshold by the time of the scan.** SATS printed $74.31 (+5.11%) in the snapshot but was
+   $72.39 (+2.39%) at 07:00 ET on a non-Yahoo cross-check — i.e. **below this scan's own 5%
+   gate.** BW ($4.28 @ 06:44 ET) and BKSY ($15.87 @ 04:05 ET) both cross-checked exactly.
+   `scripts/alpaca.sh quote` is useless pre-market for confirmation: it returns Dec-7 16:00 ET
+   closing-auction spreads (BKSY $12.64 × $20.52; SATS $60.41 × $81.02).
+
+**Bottom line: 3 hits, ZERO actionable setups.** Locally-computed technicals (Alpaca daily bars;
+`mcp__tradingview-data__*` unavailable in cloud) against the Entry Checklist:
+
+| | BW | BKSY |
+|---|---|---|
+| Price (Dec 7 close) | $4.05 | $15.03 |
+| px vs **SMA200** | **−62.6%** | **−43.8%** |
+| px vs SMA50 | −12.4% | −22.6% |
+| RSI14 | 46.9 | **24.6** |
+| **ATR14** | **$0.498 = 12.3% of px** | **$1.615 = 10.7% of px** |
+| Position in 252-bar range | 5% (low $3.06) | **1% (low $14.65)** |
+| Last session vol vs 20d avg | **0.58×** | **0.81×** |
+| `size.mjs` suggested | 1,916 sh | 558 sh |
+
+- **Both fail the 200-SMA long-bias filter outright** — the canon permits longs only above the
+  daily 200-SMA. BW is 62.6% below it, BKSY 43.8% below.
+- **Both have ATR14 LARGER than the mandated 10% trailing stop.** A 10% GTC trail on either name
+  sits *inside one day of ordinary noise* and would be swept by routine chop. A defensible
+  1.5-ATR stop is ~18% (BW) / ~16% (BKSY) wide, which needs a **~36% / ~32% target** to clear the
+  **2:1 R:R minimum** — $5.80 on BW (above its whole post-unwind range) and ~$21 on BKSY (above
+  its 50-SMA). **Neither can clear 2:1 at any defensible stop distance.**
+- **Both violate the chase rule** — "no entry within 3% of a print > 5% up on the day."
+- **Confluence: ≤ 1 of 4** on both (BKSY's oversold RSI only) vs the required ≥ 2 **plus** a
+  documented catalyst. Neither has a catalyst dated today.
+- **Both are Industrials**, which is **off-phase**: with CPI 3.70% and rising and the Fed about to
+  hike, the rotation table puts us late-cycle → **Energy, Materials, Financials**.
+- Volume confirms nothing — both bounced on **below-average** participation.
+
+#### Deep dive: BW $4.28 +5.68%
+- **Catalyst:** No dated same-day or overnight catalyst. Newest BW news of any kind is the **Nov 9 Q3 2026 report** (revenue $291M **+109% YoY**; net income $94M incl. a warrant revaluation; 2026 adj EBITDA reaffirmed $80–105M, **2027 set at $125–140M**) — four weeks stale. What actually happened is a two-day round trip: this scan flagged BW yesterday at 10:08 ET **down −7.48% at $4.15** on the **Bloomberg Intelligence neocloud capex cut** (2027–30 spend cut ~40% to $754.8bn from $1.27trn), it closed Dec 7 at $4.05, and it is now bid $4.28 pre-market. Overhang: a **Dec 1 Pomerantz class-action reminder** plus several 2026 shareholder-suit releases.
+- **Why:** Mechanical oversold bounce in a high-beta $4 AI-power proxy, not a re-rating. BW ran **+71% from $3.10 (Nov 5) to $5.30 (Dec 2)**, gave it all back on the BI capex cut, and is retracing ~one ATR of that unwind alongside a risk-on premarket (**NDX futures +0.57%, NVDA +2%** after saying it expects to complete its delayed SEC filings Wednesday). **The capex cut that caused the decline has not been retracted.**
+- **Impact:** Reads as a headline-free spike likely to mean-revert. Volume does not confirm — Dec 7 was **0.58× the 20-day average**, so selloff and bounce are both on thin participation. Sector read-through is **negative**: the whole AI-power complex (BE −9.1%, OKLO −5.6%, NBIS −5.6% in yesterday's scan) is de-rating on the same BI forecast, and BW is its highest-beta, lowest-priced expression.
+- **Horizon:** **SHORT_TERM** — a bounce inside an intact downtrend (−62.6% vs SMA200, 5% up its 252-bar range off a $3.06 low), in a sector that is off-phase for late cycle.
+- **Opportunity cost:** **Displaces nothing** — 100% cash, 0 positions, all 6 slots and 3/3 weekly trades free. The binding constraint is quality, not capacity, and BW fails on arithmetic: **ATR14 = 12.3% of price**, so the mandated 10% trail sits inside one day of noise; a 1.5-ATR stop (~18%) needs a **~36% target (~$5.80)** for 2:1, above the entire post-unwind range. Also fails the 200-SMA filter and the chase rule. **Cannot clear 2:1 R:R at any defensible stop. No trade.**
+
+#### Deep dive: BKSY $15.87 +5.59%
+- **Catalyst:** No dated same-day driver; the gap print is **04:05 ET**, the very start of pre-market, on minimal size. The genuinely good news is 6–13 days old and has already been sold: the **NRO expanded the EOCL contract Dec 1** with a **3× increase in base subscription** plus Gen-3 Assured Access; the **Dec 2 Investor Day** guided FY26 revenue to **$140–150M** with 3–5 year targets of **30%+ growth and 40%+ adj-EBITDA margin**; **Q3 (Nov 5) was a record** — $42.8M revenue **+118% YoY**, $12.8M adj EBITDA, 30% margin, guidance raised; **EpochGeo** acquired Nov 25; **Mizuho initiated Outperform, $37 PT** Nov 24. Despite all of it BKSY **closed Dec 7 at its 52-week low ($15.03)**.
+- **Why:** Oversold mechanical bounce, not a catalyst response. **RSI14 = 24.6** (most oversold in the scan) and price is pinned **1% up its 252-bar range**, sitting on the $14.65 low. Mechanism is **beta 2.78** meeting a risk-on tape in a name where a few thousand shares at 4am move the quote. The honest signal is bearish: record results, a 3× government contract expansion, an investor day and a $37 initiation all landed inside five weeks **and the stock still made a new low** — a de-rating of the space/defense complex overwhelming company execution.
+- **Impact:** Almost certainly mean-reverting. The 04:05 ET stamp and **0.81× 20-day-average** volume confirm nothing, and no sympathy move appeared in the space complex by 07:00 ET. Peers (PL, RKLB, RDW) are in the same de-rating, and **Jefferies already cut its target to $27 from $33**, calling Q3 the "clearest proof yet" of its concern. A bounce off a 52-week low on 6-day-old news **into an FOMC hike** is not a sustainable setup.
+- **Horizon:** **SHORT_TERM** — the structural catalysts (NRO 3×, Gen-3, the Investor Day framework) are real and LONG_TERM *in nature*, but the market has had 6+ days to price them and answered with a new low. **Today's move is not those catalysts**; it is a thin oversold bounce. Until price reclaims the 50-SMA ($19.41, **+29% away**) the durable thesis is unconfirmed, and Industrials is off-phase late-cycle.
+- **Opportunity cost:** **Displaces nothing** — 0 positions, 100% cash, 3/3 weekly trades. Against today's own list it ranks **ahead of BW on thesis quality** (real contracts, record results, 7 analysts at Strong Buy, $35.91 mean target) but **behind on tradability**. Hard-rule arithmetic blocks it: **ATR14 = 10.7% of price**, so the 10% trail is again inside one ATR; a 1.5-ATR stop (~16%) needs a **~32% target (~$21)** for 2:1, above the 50-SMA. Fails the 200-SMA filter (−43.8%) and the chase rule; **confluence ≤ 1 of 4** vs the required 2. **Best research candidate of the three, but not a trade today.** Correct action: watch for a **reclaim of $19.40 on above-average volume** — do not buy the 4am print.
+
+#### Deep dive: SATS $74.31 +5.11% — INSTRUMENT MISLABEL, excluded
+- **Catalyst:** An instrument-identity error the watchlist introduced; it should never have reached a deep dive. **`memory/WATCHLIST.md:61` lists "SATS (EchoStar)"** — but **EchoStar common now trades as ECHO**, and **Nasdaq: SATS is Strive, Inc.'s 15% Series A Perpetual Preferred Stock**, IPO'd **Oct 20 2026** alongside a **$1.0bn at-the-market program**. Strive (ASST) is a **bitcoin-treasury vehicle holding 43,542 BTC**, recently buying at **~$51,050/BTC vs ~$80,500 in late October**. Two further facts kill the signal: **today, Dec 8, is the ex-dividend date** on a **$15.02 annual dividend (21.25% stated yield)**, so the quote mechanically reprices today; and the +5.11% came from a 15-min-delayed print of $74.31 that had **already decayed to $72.39 (+2.39%)** by 07:00 ET — **below this scan's own 5% gate**.
+- **Why:** No equity mechanism at all. A perpetual preferred is priced off its dividend schedule, the **5.02% 10-year yield** and the credit of the issuer's bitcoin NAV — not momentum. The apparent gap is the sum of an **ex-dividend date**, a **stale delayed-feed tick**, and a **bid-ask artifact** (`alpaca.sh quote` returns a Dec-7 closing-auction spread of **$60.41 × $81.02**, 34% wide — noise, not a market).
+- **Impact:** Not sustainable, not interpretable as a sector signal. It sits at its 52-week low ($70.54) because Strive's **bitcoin NAV is impaired**, and the stated **beta of 13.31** is itself evidence the quote series is unreliable. Read-through is to **crypto-treasury credit, not satellite/space** — which is exactly why the mislabel matters: **this slot has been scanning a bitcoin-linked preferred while the log believed it was watching EchoStar.**
+- **Horizon:** **SHORT_TERM** — not a candidate on any horizon. Beyond failing every momentum test, a 15% perpetual preferred is a **fixed-income hybrid**, and TRADING-STRATEGY.md restricts the book to **common stocks**. This belongs excluded at the universe level, not ranked.
+- **Opportunity cost:** **Zero** — nothing to displace, nothing worth taking. The cost already incurred is **research time and watchlist integrity**: this row consumed a top-3 deep-dive slot on a mislabeled instrument. **Action is a data fix, not a trade** — correct `WATCHLIST.md:61` to **"ECHO (EchoStar)"** or drop the slot. Note **`config/rules.json` `watchlist_tiers.immediate` does NOT contain SATS**, so the two files are already out of sync and the scan is picking up the stale `WATCHLIST.md` entry.
+
+**ACTION ITEMS for the operator (3, all data-integrity, none a trade):**
+1. **Fix `memory/WATCHLIST.md:61`** — `SATS (EchoStar)` → `ECHO (EchoStar)`, or drop the slot.
+   Left as-is, every future scan keeps ranking a bitcoin-linked preferred share as a space stock.
+   Not changed by this run: the routine is research-only and does not edit the universe.
+2. **`gappers-alpaca.sh` does not emit `premarket_volume`**, so the routine's `≥ 50,000` filter
+   is a silent no-op on every run; the `volume` it does emit is the *prior session's*. Either add
+   the field or drop the filter from the routine text.
+3. **Standing, unchanged: 0% deployed vs the 75–85% rule, 108th consecutive session.** Today's
+   scan does not relieve it — all 3 hits fail the Entry Checklist on hard rules. The gate is
+   working as designed; the universe is the problem, not the gate.
+
+**No orders placed. Research only** (STEP 8 — execution belongs to market-open / `/trade`,
+which must re-quote: this scan's prices are 15 minutes delayed).
