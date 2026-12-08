@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-08T08:09:15-05:00",
+  "scanned_at": "2026-12-08T09:09:20-05:00",
   "deep_dive_cap": 5,
   "scan": {
     "source": "scripts/gappers-alpaca.sh watchlist",
@@ -12,23 +12,53 @@
     "filtered_out": [
       {
         "symbol": "AGMH",
-        "gap_pct": -9.24,
-        "price": 0.4086,
-        "reason": "price $0.41 below $3.00 floor"
+        "gap_pct": -6.73,
+        "price": 0.4199,
+        "reason": "price $0.42 below $3.00 floor"
       }
     ],
-    "premarket_volume_field": "NOT POPULATED by gappers-alpaca.sh - the >=50,000 premarket-volume filter could not be applied; the volume shown is the prior full-session consolidated volume from the snapshot dailyBar (3rd consecutive run flagging this)",
+    "premarket_volume_field": "NOT POPULATED by gappers-alpaca.sh - the >=50,000 premarket-volume filter could not be applied; the volume shown is the prior full-session consolidated volume from the snapshot dailyBar (4th consecutive run flagging this)",
     "actionable_setups": 0,
-    "deep_dive_note": "Zero tickers cleared the >=5% gate at a tradable price, so STEP 2 (catalyst fetch) and STEP 3 (top-5 deep dive) had no inputs. No deep-dive fields are emitted rather than fabricated. Ranks 6-10 likewise empty.",
-    "coverage_check": "Re-ran at GAP_THRESHOLD=1.5 to prove the empty result is a real quiet tape and not a broken scan: 26 rows returned across the full watchlist. Scan is healthy; the gate is simply not being cleared.",
-    "note": "0 qualifying gappers. The material finding is DECAY, not absence: all three names that cleared 5% in today's 07:08 ET run faded below the gate once real pre-market liquidity arrived - BW +5.68%->+2.22%, BKSY +5.59%->+2.40%, SATS +5.11%->+2.57%. Yesterday's run rejected all three on hard rules anyway (sub-200-SMA, ATR14 > the mandated 10% trail, cannot clear 2:1 R:R); the fade independently confirms those 04:00-07:00 ET prints were thin-tape artifacts rather than signals. No orders placed; research only."
+    "deep_dive_note": "Zero tickers cleared the >=5% gate at a tradable price, so STEP 2 (catalyst fetch) and STEP 3 (top-5 deep dive) had no inputs. Deep-dive cap is 5; candidates were 0; ranks 6-10 likewise empty. No deep-dive fields emitted rather than fabricated.",
+    "coverage_check": "Re-ran at GAP_THRESHOLD=0.5 to prove the empty result is a real quiet tape and not a broken scan: 38 rows returned across the full watchlist with well-differentiated prices. Scan is healthy; the gate is simply not being cleared.",
+    "note": "0 qualifying gappers - third consecutive zero-hit run today. The fade documented at 08:08 ET has now fully completed: BW, BKSY and SATS all cleared 5% at 07:08 and have stayed below the gate for two further hours as real pre-market liquidity arrived. No orders placed; research only."
   },
-  "decay_vs_0708_run": [
-    {"symbol": "BW",   "gap_0708_pct": 5.68,  "gap_0808_pct": 2.22, "price_0708": 4.28,  "price_0808": 4.14,  "verdict": "faded below gate"},
-    {"symbol": "BKSY", "gap_0708_pct": 5.59,  "gap_0808_pct": 2.40, "price_0708": 15.87, "price_0808": 15.39, "verdict": "faded below gate"},
-    {"symbol": "SATS", "gap_0708_pct": 5.11,  "gap_0808_pct": 2.57, "price_0708": 74.31, "price_0808": 72.52, "verdict": "faded below gate; mislabeled preferred share, see 07:08 entry"},
-    {"symbol": "AGMH", "gap_0708_pct": -15.26,"gap_0808_pct": -9.24,"price_0708": 0.3815,"price_0808": 0.4086,"verdict": "still only >=5% mover; still fails $3.00 price floor"}
+  "decay_across_todays_runs": [
+    {"symbol": "BW",   "gap_0708_pct": 5.68,   "gap_0808_pct": 2.22,  "gap_0908_pct": 1.48,  "price_0708": 4.28,   "price_0808": 4.14,   "price_0908": 4.11,   "verdict": "faded below gate at 08:08, still fading - gap now 1/4 of its 07:08 print"},
+    {"symbol": "BKSY", "gap_0708_pct": 5.59,   "gap_0808_pct": 2.40,  "gap_0908_pct": 2.13,  "price_0708": 15.87,  "price_0808": 15.39,  "price_0908": 15.35,  "verdict": "faded below gate, flat since 08:08 - 04:05 ET gap print never recovered"},
+    {"symbol": "SATS", "gap_0708_pct": 5.11,   "gap_0808_pct": 2.57,  "gap_0908_pct": 3.95,  "price_0708": 74.31,  "price_0808": 72.52,  "price_0908": 73.49,  "verdict": "partial recovery but still below gate; mislabeled preferred share, see 07:08 entry"},
+    {"symbol": "AGMH", "gap_0708_pct": -15.26, "gap_0808_pct": -9.24, "gap_0908_pct": -6.73, "price_0708": 0.3815, "price_0808": 0.4086, "price_0908": 0.4199, "verdict": "still the only >=5% mover; still fails the $3.00 price floor on all three runs"}
   ],
+  "near_misses_0908": [
+    {"symbol": "DPRO",  "gap_pct": 4.86, "price": 2.59,  "note": "closest to the 5% gate of any name all day, but $2.59 fails the $3.00 price floor - cannot qualify even if it clears the gap threshold"},
+    {"symbol": "SATS",  "gap_pct": 3.95, "price": 73.49, "note": "recovering off the 08:08 low, still 1.05pp below the gate"},
+    {"symbol": "AMPX",  "gap_pct": 3.94, "price": 6.90,  "note": "grinding up all morning (+3.77 at 08:08), never extended"},
+    {"symbol": "CMCSA", "gap_pct": 3.34, "price": 26.00, "note": "NEW entrant vs the 08:08 run - only large-cap mover on the list; catalyst identified, see cmcsa_note"}
+  ],
+  "cmcsa_note": {
+    "symbol": "CMCSA",
+    "gap_pct": 3.34,
+    "price": 26.0,
+    "qualifies": false,
+    "why_logged": "Does NOT clear the 5% gate so it is NOT a qualifying gapper and gets no deep-dive fields. Logged because it is the only large-cap mover on the list, the only NEW entrant vs the 08:08 run, and the first watchlist name in weeks to trade ABOVE its 200-day MA - the exact test every prior gapper failed.",
+    "catalyst": "Wolfe Research upgraded Comcast from 'peer perform' to 'outperform' in a note to clients Tuesday morning (MarketBeat instant alert published 2026-12-08T13:06Z = 08:06 ET, sourced to Benzinga).",
+    "context": {
+      "prev_close": 25.16,
+      "ma_50": 23.36,
+      "ma_200": 25.47,
+      "above_200_sma": true,
+      "pe": 7.96,
+      "beta": 0.67,
+      "market_cap_usd": 89340000000,
+      "consensus_rating": "Hold",
+      "avg_price_target": 28.81,
+      "analyst_split": "10 Buy / 11 Hold / 4 Sell",
+      "last_earnings": "Q3 reported 2026-10-22: EPS $1.07 vs $0.99 est (beat $0.08); revenue $29.30B vs $29.22B est but DOWN 6.1% YoY",
+      "range_12mo": "low $20.48 / high $32.85"
+    },
+    "read": "A single-broker upgrade on a stock whose own consensus is still 'Hold' is a weak catalyst, and the average price target of $28.81 implies only ~11% upside from $26. Revenue is declining 6.1% YoY; the EPS beat is cost-driven, not growth. The NBCUniversal split remains the real structural story but is not today's news. Sector is Communication Services, which is NOT a leading sector in the TRADING-STRATEGY.md rotation table. Not a setup; noted for context only.",
+    "source_url": "https://www.marketbeat.com/instant-alerts/analyst-comcast-nasdaq-cmcsa-stock-rating-upgraded-by-wolfe-research-2026-12-08/"
+  },
   "account": {
     "equity": 100000.0,
     "cash": 100000.0,

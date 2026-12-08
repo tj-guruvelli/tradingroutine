@@ -31089,3 +31089,88 @@ but shallow — the AI-power/space complex is bid 2–3% without a single name e
 **No notification sent** — STEP 6 fires only on `hits > 0` or a scan error; this run had neither.
 **No orders placed. Research only** (STEP 8). Prices are **15-min delayed** (`delayed_sip`);
 market-open / `/trade` must re-quote.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+
+**0 qualifying gappers.** `GAP_THRESHOLD=5.0 bash scripts/gappers-alpaca.sh watchlist` across
+~60 watchlist tickers returned **1 raw hit, 0 passing filters** — the **third consecutive
+zero-hit run** today.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | *no ticker cleared ≥5% at a price ≥ $3.00* |
+
+**Filtered out:** AGMH −6.73% @ **$0.42** — fails the **$3.00 price floor**. Same single name,
+same rejection, for the third run running.
+
+**Deep dive: none.** STEP 2 (catalyst fetch) and STEP 3 (top-5 deep dive) had **no inputs** —
+cap is **5**, candidates were **0**, ranks 6–10 likewise empty. No fields fabricated.
+
+#### The 07:08 fade is now complete
+
+The decay flagged at 08:08 ET did not reverse. All three names that cleared 5% in today's
+07:08 run have now spent two further hours below the gate:
+
+| Sym | 07:08 ET | 08:08 ET | 09:08 ET | Price 07:08 → 09:08 | Verdict |
+|---|---|---|---|---|---|
+| BW | **+5.68%** | +2.22% | **+1.48%** | $4.28 → $4.11 | still fading; gap now ¼ of its 07:08 print |
+| BKSY | **+5.59%** | +2.40% | **+2.13%** | $15.87 → $15.35 | flat since 08:08; the 04:05 ET print never recovered |
+| SATS | **+5.11%** | +2.57% | **+3.95%** | $74.31 → $73.49 | partial bounce, still 1.05pp below gate (mislabeled preferred — see 07:08 entry) |
+| AGMH | −15.26% | −9.24% | **−6.73%** | $0.3815 → $0.4199 | still sub-$3, still excluded |
+
+The 07:08 entry rejected all three on hard rules (below 200-SMA, ATR14 **larger** than the
+mandated 10% trail, none could clear **2:1 R:R** at a defensible stop). Three hours of tape has
+now confirmed that call twice over: these were 04:00–07:00 ET thin-book prints, not signals.
+**The gate was right and the fade cost nothing** — the correct outcome of a no-trade morning.
+
+#### Near-misses at 09:08 (context only — none qualify)
+
+| Sym | $Price | Gap% | Why it fails |
+|---|---|---|---|
+| DPRO | $2.59 | +4.86% | Closest to the gate all day — but **$2.59 fails the $3.00 floor**, so it cannot qualify even if the gap clears |
+| SATS | $73.49 | +3.95% | Recovering off the 08:08 low, still below gate |
+| AMPX | $6.90 | +3.94% | Ground up all morning (+3.77 at 08:08), never extended |
+| CMCSA | $26.00 | +3.34% | **NEW** vs the 08:08 run — only large-cap mover; see below |
+
+#### CMCSA — the one name with a real, dated catalyst (does NOT qualify)
+
+Not a gapper (+3.34% vs the 5% gate) and gets **no deep-dive fields**. Logged because it is the
+only large-cap mover on the list, the only new entrant since 08:08, and — notably — **the first
+watchlist name in weeks trading above its 200-day MA**, the exact test every prior gapper failed.
+
+- **Catalyst:** **Wolfe Research upgraded Comcast "peer perform" → "outperform"** in a Tuesday
+  morning client note (MarketBeat instant alert, published **08:06 ET**, sourced to Benzinga).
+- **Technicals:** $26.00 vs **200-day $25.47** (above) and 50-day $23.36. 12-mo range
+  $20.48–$32.85. PE **7.96**, beta 0.67, mkt cap $89.3B.
+- **Analyst context:** consensus is still **"Hold"** — 10 Buy / 11 Hold / 4 Sell — with an average
+  target of **$28.81**, i.e. only **~11% implied upside** from $26.
+- **Fundamentals:** Q3 (2026-10-22) EPS **$1.07 vs $0.99** est, a $0.08 beat; revenue $29.30B
+  topped the $29.22B estimate but was **down 6.1% YoY**.
+- **Read — not a setup.** A single-broker upgrade against a house consensus of "Hold" is a weak
+  catalyst, and ~11% to the average target cannot support the **2:1 R:R** minimum once a 10%
+  trailing stop is attached. Revenue is shrinking 6.1% YoY; the beat is cost-driven, not growth.
+  The NBCUniversal split is the real structural story but **is not today's news**. Sector is
+  Communication Services, **not** a leading sector in the TRADING-STRATEGY.md rotation table.
+  Context only — no action.
+
+**Coverage check (scan is not broken).** An empty result at a 5% gate can mean a healthy quiet
+tape or a dead scan, and the two must never be confused. Re-ran at `GAP_THRESHOLD=0.5`:
+**38 rows across the full watchlist** with well-differentiated prices (DPRO +4.86, SATS +3.95,
+AMPX +3.94, RR +3.63, CMCSA +3.34, KLIC +2.77, META +2.14 … NIO −0.93). Data path is live;
+nothing is simply **moving ≥5% at a tradable price**. Tape reads mildly risk-on but shallow.
+
+**Account:** $100,000 equity, **0 open positions, 100% cash — 0% deployed** vs the 75–85% rule.
+Unchanged by this run; today's third scan again gave it nothing to relieve it with.
+
+**Carried-forward action items** (unchanged; neither is a trade):
+1. **`memory/WATCHLIST.md:61`** still reads `SATS (EchoStar)`. Nasdaq **SATS is Strive's 15%
+   Series A Perpetual Preferred**; EchoStar common is **ECHO**. Every scan keeps ranking a
+   bitcoin-linked preferred as a space stock. Not fixed here — this routine is research-only and
+   does not edit the universe.
+2. **`gappers-alpaca.sh` emits no `premarket_volume`**, so the routine's `≥50,000` filter is a
+   **silent no-op on every run**; the `volume` column is the *prior session's* consolidated
+   volume. Either populate the field or drop the filter from the routine text. **4th run flagging.**
+
+**No notification sent** — STEP 6 fires only on `hits > 0` or a scan error; this run had neither.
+**No orders placed. Research only** (STEP 8). Prices are **15-min delayed** (`delayed_sip`);
+market-open / `/trade` must re-quote.
