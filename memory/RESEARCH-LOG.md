@@ -31294,3 +31294,15 @@ Unchanged by this run (research-only). Day-trade count 0.
 **Notification sent** — `hits > 0`, so STEP 6 fired with the full deep-dive block.
 **No orders placed. Research only** (STEP 8). Prices are delayed-SIP on the snapshot path;
 market-open / `/trade` must re-quote before any action.
+
+### Setup Scan (15:32 ET, cloud)
+60 tickers checked. `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET
+intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skipped_reason:
+"outside 10:00-15:30 ET"`). 1 hit, grade B only, 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| CMCSA | B | Momentum confluence | daily swing | ADX14 28.92, EMA9 $25.11 > EMA21 $24.85, RSI 55.36, px $27.28 vs SMA200 $25.42 |
+
+No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
+order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
