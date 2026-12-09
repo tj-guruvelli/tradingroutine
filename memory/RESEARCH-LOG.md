@@ -31661,3 +31661,101 @@ noise on a sub-$3 microcap, excluded either way.
 
 **No orders placed. Research only** — gappers is never an execution path. Prices are
 delayed-SIP; market-open / `/trade` must re-quote before any action.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+
+**Run slot:** 08:00 ET, 2nd of the 4 daily cloud gappers runs (08/09/10/11 ET). Not a
+duplicate re-fire — the 06:06 pre-market and 07:08 gappers runs both already logged today.
+Universe: `memory/WATCHLIST.md` (~60 tickers, synced with `config/rules.json`
+`watchlist_tiers.immediate`) via `GAP_THRESHOLD=5.0 scripts/gappers-alpaca.sh watchlist`.
+
+**Env:** `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_DATA_ENDPOINT`, `TELEGRAM_BOT_TOKEN`,
+`TELEGRAM_CHAT_ID`, `CLICKUP_API_KEY` all set. No `.env` present.
+
+**Tooling:** `mcp__Apify__apify--rag-web-browser` still **not a registered tool name**
+(15th consecutive run) — `routines/gappers-cloud.md` STEP 2/3 names it; the live tools are
+`apify--web-search` / `apify--web-fetch`, both used here and both healthy (search 2/2 in
+1.8–3.6s, fetch 1/1). `mcp__tradingview-data__*` not registered — all technicals computed
+locally from Alpaca daily bars. **Yahoo discipline:** the `-site:` triple suffix was appended
+to both queries; **zero finance.yahoo.com URLs surfaced**, and the catalyst was taken from the
+company's own press release (avinc.com), not an aggregator.
+
+**Data-quality caveat:** `alpaca.sh quote AVAV` returned a stale IEX quote
+(timestamped 2026-12-08T21:00Z, 98.80/111.25 spread) and was **discarded**; price/gap come
+from the delayed-SIP snapshot `latestTrade`. Daily bars return on the IEX feed, so **volume is
+understated** (closes/SMAs unaffected — SMA50/SMA200 reconcile exactly to the 07:08 run).
+Market-open / `/trade` must re-quote before any action.
+
+Part A — quick scan:
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | AVAV | 119.75 | +14.44 | 2,204,591 (prior session; premarket vol n/a) | FY27 Q2 beat after Dec 8 close — record rev $549.5M (+16% y/y), $1.2B bookings / 2.2 book-to-bill, record $2.0B funded backlog (+80% y/y), FY27 guidance raised across all metrics |
+
+**Rejected:** WLDS $1.29 (+8.86%) — **price below the $3.00 floor.** 8,276 shares prior-session
+volume; sign-flipped yet again vs the 07:08 run (+9.70% at $1.30). Noise on a sub-$3 microcap.
+
+**Premarket-volume gate not applied (field unpopulated):** Alpaca's snapshot endpoint exposes
+no premarket-volume field — the scanner's `volume` is the **last completed session's full-day
+volume** (`scripts/gappers-alpaca.sh:152-155`). The 50k premarket minimum was therefore
+inapplicable, not waived.
+
+**Deep-dive cap: 5.** Only **1** row cleared the gates, so **ranks 2–5 do not exist** —
+nothing was dropped from the deep dive and there is no quick-scan-only tier (ranks 6–10) this
+run.
+
+Part B — deep dive:
+
+#### Deep dive: AVAV $119.75 +14.44%
+
+- **Catalyst:** AV reported FY27 Q2 (quarter ended Oct 31, 2026) after the Dec 8 close.
+  Revenue was a record **$549.5M, +16% y/y** from $472.5M — Autonomous Systems $395.2M, Space/
+  Cyber/Directed Energy $154.2M, with **SCDE returned to positive adjusted EBITDA**. Gross
+  margin rose to **27% from 22%** and income from operations swung to **+$7.1M from −$30.2M**;
+  adjusted EBITDA **$80.4M vs $45.0M** and non-GAAP EPS **$0.89 vs $0.44** — roughly double
+  y/y. Bookings **$1.2B (2.2 book-to-bill)**; funded backlog a record **$2.0B, +80% y/y** and
+  up from $1.2B at Apr 30. **FY27 guidance raised on every line** to revenue $2.175–2.275B and
+  non-GAAP EPS $3.50–3.82. Source: **company press release, avinc.com** (2026-12-08 21:11 UTC)
+  + Q2-2027 call highlights. **No Yahoo source used.**
+- **Why:** A ~2x y/y adjusted-EPS print *plus* a raise on every guidance line resets forward
+  estimates in a single report, and a 2.2 book-to-bill with 80% funded-backlog growth converts
+  that beat into **visible multi-quarter revenue** rather than one good quarter. The stock went
+  in **~71% below its 52w high ($408.11)** and below its 50-day, so positioning was defensive —
+  a beat this size forces covering and pulls momentum buyers in at the same moment the gap
+  **reclaims SMA50 ($117.94), the first reclaim since October.**
+- **Impact:** **Split — fundamentals strong, structure says fade risk.** The gap is
+  **unconfirmed on volume**: the 2.20M shares in the scanner output is **Dec 8's full session**
+  (0.92x its own 20-day average on that feed) — the *pre-report* session, not today's demand;
+  premarket volume is not observable here. Price clears SMA50 by only **1.5%** while sitting
+  **−26.1% below SMA200 ($162.13)** and landing back inside the whole Oct–Nov distribution
+  (20d high $127.67, Nov high $128.46), so every further advance chews through supply. **The
+  premarket bid is already slipping:** $120.91/+15.55% at 07:08 ET → **$119.745/+14.44% at
+  08:08 ET.** **No sector read-through** — none of the other 8 defense/counter-UAS watchlist
+  names (KTOS, LMT, NOC, ONDS, RCAT, RKLB, RTX, UMAC) gapped ≥5%, so this is idiosyncratic.
+  **FOMC decision + dot plot 14:00 ET and the Warsh presser 14:30 ET** are live intraday fade
+  catalysts, with **November CPI tomorrow morning.**
+- **Horizon:** **LONG_TERM** — a record $2.0B funded backlog (+80%), 2.2 book-to-bill and a
+  raised full-year guide is a structural multi-quarter reset that survives a gap fade; what
+  fails today is the **entry**, not the thesis.
+- **Opportunity cost:** **Nothing to displace** — $100,000 equity, **100% cash, 0/6 position
+  slots, 0/3 weekly trades** (week of Dec 7), and AVAV is the only qualifying row, so no
+  higher-ranked gapper competes with it. The real cost is spending the week's single best trade
+  slot and risk budget **into an FOMC decision with November CPI the next morning.** R:R clears
+  arithmetically but barely in practice: at $119.745 with **ATR14 $7.60** (`scripts/size.mjs`;
+  local IEX bars compute $6.53), a 10% trailing stop sits at **$107.77** — $11.97 / **1.6 ATR**,
+  defensible and far outside the 3% minimum — so 2:1 demands **$143.69 (+20.0%)**, a full round
+  trip through the October breakdown range with the first shelf at **$127.67–128.46.** ATR
+  sizing gives **131 shares (~$15.7k, 15.7% of equity**, inside the 20% cap), but the 10% stop
+  makes true risk **~$1,568 = 1.57% of equity, above the 1.0% per-trade target.** **Three hard
+  rules block the entry regardless:** 200-SMA long-bias filter **FAIL** (−26.1%); chase rule
+  **FAIL** (+14.44% vs the 5% extension limit); **confluence 0–1 of 4** (200-SMA fails; a
+  +14.4% gap is far above any VWAP; **RSI14 47.4** pre-gap is neutral, not the <30 trigger; no
+  insider signal found). Research only — no trade decision, no size recommendation.
+
+**Consistency with the 06:06 and 07:08 ET runs:** this is a **third confirming read, not new
+information.** Pre-market caught AVAV at $120.00 (+14.68%), gappers at 07:08 at $120.91
+(+15.55%), and both rejected it on the same three rules. At 08:08 it prints **$119.745
+(+14.44%)** — the gap has now **faded for two consecutive reads** — and the verdict is
+unchanged. The one genuinely new datapoint this run is that fade.
+
+**No orders placed. Research only** — gappers is never an execution path.

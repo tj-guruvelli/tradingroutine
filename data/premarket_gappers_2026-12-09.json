@@ -1,36 +1,46 @@
 {
-  "scanned_at": "2026-12-09T12:10:00Z",
-  "scanned_at_et": "2026-12-09 07:10 ET",
-  "run": "gappers-cloud",
-  "universe": "memory/WATCHLIST.md (60 tickers, synced with config/rules.json watchlist_tiers.immediate)",
-  "feed": "alpaca delayed_sip snapshots (15-min delayed)",
-  "filters": {"min_abs_gap_pct": 5.0, "min_price": 3.0, "min_premarket_volume": 50000},
-  "premarket_volume_note": "Alpaca's snapshot endpoint exposes no premarket-volume field; the volume shown is the prior completed session's full-day consolidated volume. The >=50k premarket-volume filter was therefore not applied (field not populated), per STEP 1.",
+  "scanned_at": "2026-12-09T13:08:30Z",
+  "scan_time_et": "08:08",
+  "run_label": "gappers-cloud 08:00 ET slot (2nd of 4 today)",
   "deep_dive_cap": 5,
-  "deep_dive_note": "Cap is 5. Only 1 row cleared the gates, so the full qualifying list got the deep dive; there is no quick-scan-only tier (ranks 2-10 do not exist today). Nothing was silently dropped.",
-  "excluded": [
-    {"symbol": "WLDS", "price": 1.3, "gap_pct": 9.7, "reason": "price $1.30 < $3.00 floor; prior-session volume 8,276 shares makes the print untradeable noise"}
+  "deep_dive_note": "Cap is 5. Only 1 row cleared the gates, so ranks 2-5 do not exist (nothing was dropped from the deep dive). No quick-scan-only tier this run.",
+  "universe_scanned": "memory/WATCHLIST.md (~60 tickers, synced with config/rules.json watchlist_tiers.immediate)",
+  "filters": {
+    "gap_pct_abs_min": 5.0,
+    "price_min": 3.0,
+    "premarket_volume_min": 50000,
+    "premarket_volume_applied": false,
+    "premarket_volume_note": "Alpaca's snapshot endpoint exposes no premarket-volume field; the scanner's `volume` is the last COMPLETED session's full-day volume (AVAV 2,204,591 = Dec 8), so the 50k premarket gate was not applicable and was not applied."
+  },
+  "rejected": [
+    {"symbol": "WLDS", "price": 1.29, "gap_pct": 8.86, "reason": "price $1.29 < $3.00 floor", "note": "sub-$3 microcap, 8,276 shares prior-session volume; sign-flipped again vs the 07:08 ET run (was +9.70% at $1.30). Noise."}
   ],
+  "data_quality": {
+    "feed": "delayed_sip snapshot for price/gap; daily bars via IEX (volume understated, closes/SMA unaffected)",
+    "iex_quote_stale": "alpaca.sh quote AVAV returned a yesterday-21:00Z IEX quote with a 98.80/111.25 spread - not usable; snapshot latestTrade used instead",
+    "requote_required": true
+  },
   "gappers": [
     {
       "rank": 1,
       "symbol": "AVAV",
-      "price": 120.91,
+      "price": 119.745,
       "prev_close": 104.64,
-      "gap_pct": 15.55,
+      "gap_pct": 14.44,
       "premarket_volume": null,
       "prior_session_volume": 2204591,
-      "catalyst": "Q2 FY2027 results Dec 8 after the close: record revenue $549.5M (+16% YoY), non-GAAP EPS $0.89 vs ~$0.43 consensus, record funded backlog $2.0B (+80% YoY), and FY27 guidance raised across every metric.",
+      "catalyst": "AeroVironment reported fiscal-2027 Q2 results after Monday's close (Dec 8) with record revenue of $549.5M (+16% y/y), $1.2B of bookings for a 2.2 book-to-bill, a record $2.0B funded backlog (+80% y/y) and raised FY27 guidance across every metric.",
       "headlines": [
-        "AeroVironment Announces Fiscal 2027 Second Quarter Results - avinc.com (Dec 8, 2026)",
-        "AeroVironment Beat Expectations, Revises Guidance - Earnings Whispers"
+        "AeroVironment Announces Fiscal 2027 Second Quarter Results - avinc.com (2026-12-08 21:11 UTC, primary source)",
+        "AeroVironment Inc (AVAV) (Q2 2027) Earnings Call Highlights: Record Revenue, $2 Billion Backlog and Raised Guidance - GuruFocus"
       ],
-      "catalyst_detail": "AeroVironment reported FQ2-27 (quarter ended Oct 31) after the close on Dec 8: record Q2 revenue of $549.5M, up 16% YoY from $472.5M, with Autonomous Systems at $395.2M and Space/Cyber/Directed Energy at $154.2M. Gross margin rose to 27% from 22% and income from operations swung to +$7.1M from -$30.2M a year ago; non-GAAP adjusted EBITDA was $80.4M vs $45.0M and non-GAAP EPS $0.89 vs $0.44. The order book is the headline: bookings of $1.2B, a 2.2 book-to-bill, and record funded backlog of $2.0B, up 80% YoY and up from $1.2B at the April 30 fiscal year-end. Management raised FY27 guidance across all metrics to revenue of $2.175-2.275B, adjusted EBITDA $315-335M and non-GAAP EPS $3.50-3.82, and said SCDE returned to positive adjusted EBITDA. Source: company press release (avinc.com), cross-checked against Earnings Whispers and public.com. No Yahoo source used.",
-      "why": "A 2x consensus EPS beat combined with a guidance raise across every line resets forward estimates upward in one print, and the 2.2 book-to-bill plus 80% backlog growth converts that into visible multi-quarter revenue rather than a single good quarter. The stock came into the print down roughly 70% from its 52-week high of $408.25 and sitting on its 20-day, so positioning was defensive; a beat of this size forces short covering and pulls in momentum buyers at the same time the gap reclaims the 50-day ($117.94), the first such reclaim since October.",
-      "impact": "Mixed, and the technicals argue for fade risk despite the fundamentals. The prior session traded 2.20M shares vs a 20-day average of 1.21M (1.8x), but that is the pre-report session; today's premarket volume is not measurable on this feed (no snapshot field, and the IEX bars path returns no premarket bars for AVAV), so the usual volume-confirmation check cannot be run and the gap must be treated as unconfirmed. The move reclaims SMA50 $117.94 but leaves price 25.4% below SMA200 $162.12 and inside the entire Oct-Nov distribution zone (Oct range $113.15-145.44, Nov high $128.51) - every bounce has to chew through that supply. Sector read-through is absent: no other defense/counter-UAS watchlist name (KTOS, RCAT, ONDS, UMAC, RKLB) gapped 5% or more, so this is idiosyncratic rather than a sector bid, and Industrials XLI is -3.6% vs its own 200-day and -1.2% over 20 sessions. FOMC at 14:00 ET with the dot plot and the Warsh presser at 14:30 is a live intraday fade catalyst.",
+      "catalyst_detail": "AV reported FY27 Q2 (quarter ended Oct 31, 2026) after the Dec 8 close. Revenue was a record $549.5M, up 16% y/y from $472.5M, split Autonomous Systems $395.2M / Space-Cyber-Directed-Energy $154.2M, with SCDE returned to positive adjusted EBITDA. Gross margin rose to 27% from 22% and income from operations swung to +$7.1M from -$30.2M; non-GAAP adjusted EBITDA was $80.4M vs $45.0M and non-GAAP EPS $0.89 vs $0.44 - roughly double the year-ago figure and well above the ~$0.44-0.79 range the prior-year comparisons set. Bookings were $1.2B (2.2 book-to-bill) and funded backlog hit a record $2.0B, up 80% y/y and up from $1.2B at April 30. Management raised full-year FY27 guidance across all metrics, to revenue $2.175-2.275B and non-GAAP EPS $3.50-3.82. Sourced from the company press release on avinc.com plus the Q2-2027 call highlights; no Yahoo source used.",
+      "why": "A ~2x y/y adjusted-EPS print combined with a raise on every guidance line resets forward estimates in a single report, and a 2.2 book-to-bill with 80% funded-backlog growth converts that beat into visible multi-quarter revenue rather than one good quarter. The stock went into the print ~71% below its 52-week high ($408.11) and below its 50-day, so positioning was defensive; a beat this size forces short covering and pulls momentum buyers in at the same moment the gap reclaims SMA50 ($117.94) - the first reclaim since October.",
+      "impact": "Split: the fundamentals are strong, the chart says fade risk. The gap is UNCONFIRMED ON VOLUME - Alpaca exposes no premarket volume field, so the 2.20M shares in the scanner output is Dec 8's full session (0.92x its own 20-day average on the same feed), i.e. the pre-report session, not today's demand. Price clears SMA50 by only 1.5% while sitting 26.1% BELOW SMA200 ($162.13) and landing back inside the entire Oct-Nov distribution (20-day high $127.67, Nov high $128.46), so every further advance has to chew through overhead supply. The premarket bid is already slipping: $120.91/+15.55% at 07:08 ET, $119.745/+14.44% now at 08:08 ET. No sector read-through - none of the other 8 defense/counter-UAS names on the watchlist (KTOS, LMT, NOC, ONDS, RCAT, RKLB, RTX, UMAC) gapped >=5%, so this is idiosyncratic, not a sector bid. FOMC decision 14:00 ET, dot plot 14:00 ET and the Warsh press conference 14:30 ET are live intraday fade catalysts, with November CPI the next morning.",
       "horizon": "LONG_TERM",
-      "horizon_reasoning": "The catalyst is structural, not a headline: a record $2.0B funded backlog up 80% YoY with a 2.2 book-to-bill and a raised full-year guide is a multi-quarter revenue reset, not a one-day print - so the thesis would survive a gap fade, even though the current technical structure (25% below a declining 200-day) means the entry, not the thesis, is what fails today.",
-      "opportunity_cost": "Nothing to displace: the account is $100,000, 100% cash, 0 open positions, 0 of 3 weekly trades used (week of Dec 7), and AVAV is the only qualifying row on today's list, so there is no higher-ranked gapper competing with it either. The real cost is the week's trade budget and risk budget spent into an FOMC decision with November CPI the next morning. R:R does clear the bar arithmetically: at $120.91 with ATR14 $7.60 (6.3% of price), a 10% trailing stop sits at $108.82 = 1.6 ATR, defensible and well outside the 3% minimum distance, and the 2:1 target is $145.10 (+20%) - but that target requires a full round trip back through the October breakdown range, with the first real shelf at the November high $128.51. Against that, three rules block the entry outright: the 200-SMA long-bias filter FAILS (-25.4% vs SMA200), the chase rule FAILS (a +15.55% print, limit is 5%), and confluence scores 0-1 of 4 (200-SMA fails, a +15.6% gap is far above any VWAP which is the canon's sell-side read, RSI14 is ~59 projected at this price and neutral rather than the <30 buy trigger, no insider signal found). Research only - no order, no size recommendation."
+      "horizon_reasoning": "A record $2.0B funded backlog (+80%), a 2.2 book-to-bill and a raised full-year guide is a structural multi-quarter reset, not a headline - the thesis survives a gap fade; what fails today is the entry, not the story.",
+      "opportunity_cost": "Nothing to displace: $100,000 equity, 100% cash, 0 of 6 position slots used, 0 of 3 weekly trades used (week of Dec 7), and AVAV is the only qualifying row so no higher-ranked gapper competes with it. The real cost is spending the week's single best trade slot and risk budget INTO an FOMC decision at 14:00 ET with November CPI the following morning. R:R clears arithmetically but barely in practice: at $119.745 with ATR14 $7.60 per scripts/size.mjs (local IEX bars compute $6.53), a 10% trailing stop sits at $107.77 - a $11.97 / 1.6-ATR distance, defensible and far outside the 3% minimum - and the 2:1 minimum therefore demands $143.69, i.e. +20.0%, a full round trip through the October breakdown range with the first supply shelf at $127.67-128.46. ATR sizing would be 131 shares (~$15.7k, 15.7% of equity, inside the 20% cap) but the 10% stop makes true risk ~$1,568 = 1.57% of equity, above the 1.0% per-trade target. Three hard rules still block the entry regardless: 200-SMA long-bias filter FAIL (-26.1%), chase rule FAIL (+14.44% vs the 5% extension limit), and confluence 0-1 of 4 (200-SMA fails; a +14.4% gap is far above any VWAP; RSI14 47.4 pre-gap is neutral, not the <30 trigger; no insider signal found). Research only - no trade decision, no size recommendation.",
+      "blocking_rules": ["200-SMA long-bias filter: FAIL (-26.1% vs SMA200 $162.13)", "Chase rule: FAIL (+14.44% gap vs 5% max extension)", "Confluence rule: 0-1 of 4, needs >=2"]
     }
   ]
 }
