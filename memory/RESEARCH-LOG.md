@@ -31879,3 +31879,15 @@ CMCSA   B      Momentum confluence   daily swing   ADX14 30.08, EMA9 25.55 > EMA
 CMCSA detail: curr_px $26.99, prev_daily_high $27.43, prev_daily_close $27.31, SMA200 $25.40, today_hod $27.68, daily_volume 3,805,910 vs avg_daily_volume_30 2,009,959.
 
 No grade-A hits -> no Telegram alert per rule. Candidate only, not a trade decision — feeds `/trade` or next `market-open.md` run via `data/setup-scan_cloud_2026-12-09_1532ET.json`.
+
+### Setup Scan (17:32 ET, cloud)
+60 symbols checked. Grade A not evaluated (outside 10:00-15:30 ET window, `grade_a_possible: false`, reason: "outside 10:00-15:30 ET"). 1 grade-B hit, 0 grade-A, 0 errors.
+
+```
+TICKER  GRADE  SETUP(S)              TIMEFRAME     TRIGGER
+CMCSA   B      Momentum confluence   daily swing   ADX14 30.08, EMA9 25.55 > EMA21 25.07, RSI14 69.04
+```
+
+CMCSA detail: curr_px $27.09, prev_daily_high $27.43, prev_daily_close $27.31, SMA200 $25.40, today_hod $27.68, daily_volume 3,805,910 vs avg_daily_volume_30 2,009,959. Unchanged from the 15:32 ET run this session (same single grade-B hit, same symbol).
+
+No grade-A hits -> no Telegram alert per rule. Candidate only, not a trade decision — feeds `/trade` or next `market-open.md` run via `data/setup-scan_cloud_2026-12-09_1732ET.json`.
