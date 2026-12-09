@@ -31759,3 +31759,111 @@ information.** Pre-market caught AVAV at $120.00 (+14.68%), gappers at 07:08 at 
 unchanged. The one genuinely new datapoint this run is that fade.
 
 **No orders placed. Research only** — gappers is never an execution path.
+
+### Gappers (auto-scan 09:09 ET, cloud)
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | AVAV | 119.65/120.24 — last 120.00 | +14.68% | n/a (see note) | Record FY27 Q2 after the Dec 8 close — revenue $549.5M (+16% y/y), non-GAAP EPS $0.89 vs $0.42 consensus, funded backlog $2.0B (+80%) — and FY27 guidance raised on every line |
+
+**Universe:** all 61 watchlist tickers scanned via `scripts/gappers-alpaca.sh watchlist`
+(`GAP_THRESHOLD=5.0`). Scanner returned 2 rows; **1 cleared the gate.** Rejected:
+**WLDS** $1.29 / +8.86% — fails *both* the $3.00 price floor and the 50,000-share volume
+floor (8,276).
+
+**Volume note (new this run — resolved a gap the earlier runs flagged as unknown):**
+today's premarket volume is **not observable on this data subscription**, now confirmed
+rather than assumed. The IEX feed returns **zero premarket bars** for AVAV, the bars
+endpoint **rejects `feed=delayed_sip`**, and recent SIP data is blocked by the
+subscription. The `2,204,591` the scanner prints is `dailyBar.v` = **Dec 8's full
+pre-report session** (vs a 20-day average of 42,316 on the partial IEX feed), *not*
+today's demand. Logged as `null` rather than fabricated.
+
+**Deep-dive cap: 5.** Only **1** row cleared the gates, so **ranks 2–5 do not exist** —
+nothing was dropped from the deep dive, and there is no quick-scan-only tier (ranks 6–10)
+this run.
+
+Part B — deep dive:
+
+#### Deep dive: AVAV $120.00 +14.68%
+
+- **Catalyst:** AV reported FY27 Q2 (quarter ended Oct 31, 2026) after Tuesday's close.
+  Record revenue **$549.5M, +16% y/y** from $472.5M — Autonomous Systems **$395M (+31% y/y,
+  72% of total)** on loitering munitions, TITAN counter-drone and uncrewed aircraft;
+  Space/Cyber/Directed Energy **−10% to $154M** on the SCAR contract termination but back to
+  **positive adjusted EBITDA (~$12M)** on directed energy. Adjusted EBITDA **$80.4M vs
+  $45.0M**, non-GAAP EPS **$0.89 vs $0.44 (+102% y/y)** against a **$0.42 consensus**; GAAP
+  net income swung to **+$12.8M from −$17.1M**. Bookings **$1.2B (2.2 book-to-bill)**; funded
+  backlog a record **~$2.0B (+80% y/y)**, total funded+unfunded **~$3.8B (+34% q/q)** —
+  including a **$940M** AxS award ($315M funded task order), a **$465M** U.S. Army LOCUST
+  production contract and two international **LOCUST X3** orders totaling **$455M**. **FY27
+  guidance raised on every line**: revenue **$2.175–2.275B**, adjusted EBITDA **$315–335M**,
+  adjusted EPS **$3.50–3.82**, with management claiming full revenue visibility to the
+  midpoint. Source: **company press release, avinc.com** (2026-12-08) + the Q2 FY2027 call
+  transcript. **No Yahoo source used.**
+- **Why:** A **~2x y/y adjusted-EPS print that more than doubled the $0.42 consensus**, *plus*
+  a raise on every guidance line, resets forward estimates in a single report, and a 2.2
+  book-to-bill with 80% funded-backlog growth converts that beat into **visible multi-quarter
+  revenue** rather than one good quarter. The stock went in **~71% below its 52w high
+  ($408.11)**, below its 50-day, **RSI14 47.4** — positioning was defensive, so a beat this
+  size forces covering and pulls momentum buyers in at the same moment the gap **reclaims
+  SMA50 ($117.94), the first reclaim since October.**
+- **Impact:** **Split — and the call detail makes the fundamental read WEAKER than the
+  headline, not stronger.** Three qualifiers surfaced from the transcript **this run** that
+  the 06:06 / 07:08 / 08:08 reads did not have:
+  **(1) part of the beat was borrowed from Q3** — the CFO said some favorable sales were
+  **pulled forward into Q2**, and guided **Q3 adjusted EBITDA margin to only ~12% vs ~19.5%
+  in Q4**, a margin trough pressured by higher R&D and SG&A (H2 split ~45% Q3 / ~55% Q4).
+  **(2) the backlog growth rate is a one-quarter peak** — the CFO warned first-half orders
+  were *also* pulled forward and the **2.2 book-to-bill is not expected to persist under a
+  continuing resolution.**
+  **(3) cash burn** — Q2 **FCF −$99M**, operating CF −$11M, and management expects
+  **negative free cash flow for the full year** with **capex 12–13% of revenue.**
+  Guidance also **explicitly assumes a continuing resolution and excludes a shutdown**; the
+  CEO said a shutdown would not halt production but could delay **customer acceptance of
+  deliveries and export licenses.** (Also noted: a **$17M inventory reserve / supplier
+  cancellation charge** on the Switchblade 600 Block 1 transition, and a BlueHalo IT material
+  weakness not remediated until H1 CY2027.)
+  Structurally the gap is **unconfirmed on volume** — today's premarket volume is not
+  observable (see volume note). Price clears SMA50 by only **1.8%** while sitting **−26.0%
+  below SMA200 ($162.13)**, landing back inside the whole Oct–Nov distribution (**20d high
+  $127.67**), so every further advance chews through supply. **No sector read-through** —
+  the 61-ticker scan produced no other defense/counter-UAS gapper ≥5% (KTOS, LMT, NOC, ONDS,
+  RCAT, RKLB, RTX, UMAC all quiet), so this is idiosyncratic. **FOMC decision + dot plot
+  14:00 ET and the Warsh presser 14:30 ET** are live intraday fade catalysts, with
+  **November CPI tomorrow morning.**
+- **Horizon:** **LONG_TERM** — a record ~$2.0B funded backlog (+80%), ~$3.8B total backlog and
+  a raised full-year guide are a structural multi-quarter reset that survives a gap fade, and
+  the directed-energy franchise the CEO sized at **>$1B within 2–3 years** extends the runway.
+  What fails today is the **entry**, not the thesis; the pull-forward, the Q3 margin trough and
+  full-year negative FCF argue for **patience on timing**, not against the thesis.
+- **Opportunity cost:** **Nothing to displace** — $100,000 equity, **100% cash, 0/6 position
+  slots, 0/3 weekly trades** (week of Dec 7), **no open orders**, and AVAV is the only
+  qualifying row, so no higher-ranked gapper competes with it. The real cost is spending the
+  week's single best trade slot and risk budget **into an FOMC decision this afternoon with
+  November CPI the next morning**, on a name whose **own CFO just guided the next quarter to a
+  margin trough.** R:R clears arithmetically but barely in practice: at $120.00 with **ATR14
+  $7.60** (`scripts/size.mjs`), a 10% trailing stop sits at **$108.00** — $12.00 / **1.58
+  ATR**, defensible and far outside the 3% minimum — so 2:1 demands **$144.00 (+20.0%)**, a
+  full round trip through the October breakdown range with the first supply shelf at
+  **$127.67.** ATR sizing gives **131 shares (~$15.7k, 15.7% of equity**, inside the 20% cap),
+  but the 10% stop makes true risk **~$1,572 = 1.57% of equity, above the 1.0% per-trade
+  target.** **Three hard rules block the entry regardless:** 200-SMA long-bias filter **FAIL**
+  (−26.0%); chase rule **FAIL** (+14.68% vs the 5% extension limit); **confluence 0–1 of 4**
+  (200-SMA fails; a +14.7% gap is far above any VWAP; **RSI14 47.4** pre-gap is neutral, not
+  the <30 trigger; no insider signal found). Research only — no trade decision, no size
+  recommendation.
+
+**Consistency with the 06:06 / 07:08 / 08:08 ET runs:** the **verdict is unchanged** — same
+three rules block it on all four reads. Two things are genuinely new this run:
+1. **The fade reversed.** $120.00 (+14.68%) at 06:06 → $120.91 (+15.55%) at 07:08 →
+   **$119.745 (+14.44%)** at 08:08 → **$120.00 (+14.68%) at 08:52 ET**, bid/ask
+   **$119.65/$120.24** (tight). The "faded for two consecutive reads" note from 08:08 no
+   longer holds; the gap is **flat to its 06:06 level and holding** into the open.
+2. **The earnings-call detail above** — pull-forward into Q2, a ~12% Q3 EBITDA-margin trough,
+   book-to-bill explicitly not sustainable, and full-year negative FCF. This **does not change
+   the LONG_TERM horizon** but it removes the "clean unambiguous blowout" framing of the
+   earlier runs and reinforces waiting for a base rather than chasing.
+3. Premarket volume confirmed **unobservable** rather than merely unreported (see volume note).
+
+**No orders placed. Research only** — gappers is never an execution path.
