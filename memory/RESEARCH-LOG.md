@@ -31318,3 +31318,276 @@ intraday-breakout window, so Setup A was not evaluated this run (`setup_a_skippe
 
 No grade-A hits — no Telegram/ClickUp alert sent per rule (STEP 4). Candidate only, not an
 order — feeds `market-open.md`'s next read of `data/setup-scan_cloud_*.json`.
+
+## 2026-12-09 — Pre-Market Research (Day 109, Wednesday, cloud run)
+
+Run time **06:06–06:20 ET**. **Market OPEN today 09:30–16:00 ET (full session)** —
+confirmed from `/v2/clock` (`is_open:false`, `next_open: 2026-12-09T09:30:00-05:00`,
+`next_close: 2026-12-09T16:00:00-05:00`). Endpoint confirmed **PAPER**
+(`paper-api.alpaca.markets/v2`). Day counter advances to **Day 109**.
+
+Env check: all 7 vars set (`ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, `ALPACA_ENDPOINT`,
+`ALPACA_DATA_ENDPOINT`, `CLICKUP_API_KEY`, `CLICKUP_WORKSPACE_ID`, `CLICKUP_CHANNEL_ID`).
+No `.env` present; wrappers read process env.
+
+Research tools: **Apify healthy but rate-limited** — `apify--web-search` 6/8 returned
+(0.7–6.0s, `provider: duckduckgo`), **2 timed out at 60s** (the "top catalysts today" and
+"sector momentum YTD" queries); both topics were re-sourced by other means rather than
+retried. `apify--web-fetch` 4/4 returned. **`mcp__Apify__apify--rag-web-browser` still not a
+registered tool name (14th consecutive run)** — `routines/pre-market.md` STEP 3 names it; the
+live tools are `apify--web-search` / `apify--web-fetch`. `mcp__tradingview-data__*` **not
+registered** — all technicals (ATR14, RSI14, SMA50/200, sector returns) computed locally from
+Alpaca daily bars.
+
+**Yahoo discipline.** The `-site:` triple suffix was appended to every query and
+**zero finance.yahoo.com URLs surfaced in any result set.** Two self-disclosed Yahoo-fed pages
+did surface again: `raspberrytrades.com/stock-market-today` ("Built … from Yahoo Finance
+prices") and `regardsofwallstreet.com/premarket`. **Every price, futures, VIX, yield and sector
+figure from both was DISCARDED** and re-sourced: indices/sectors/single-names from **Alpaca**,
+VIX from **Cboe direct**, futures/macro from **TradingEconomics**, oil from
+**TradingEconomics**. Their *non-price* content (Nasdaq-sourced economic + earnings calendars,
+the base/pivot geometry on CVNA/GRND/AXSM) is used with attribution. Note also that
+raspberrytrades' own mover-attribution links point at finance.yahoo.com articles for MANU and
+COGT — **those two explanations were not used.**
+
+### Account snapshot (06:08 ET)
+
+| Field | Value |
+|---|---|
+| Equity | **$100,000.00** |
+| Cash | **$100,000.00 (100%)** |
+| Buying power | $400,000 (`regt` $200,000, non-marginable $100,000) |
+| Portfolio value | $100,000.00 |
+| Open positions | **0** |
+| Open orders | **0** |
+| Day-trade count | **0** (no `daytrade_count` field returned; 0 trades ever placed) |
+| `balance_asof` | 2026-12-08 |
+| Status | ACTIVE, `trading_blocked:false`, `account_blocked:false` |
+
+**Deployment 0% vs the 75–85% rule — 179th+ consecutive session.** The
+confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) is still unresolved; operator review
+pending.
+
+### Market context
+
+**The day is a single event.** FOMC decision **14:00 ET**, dot plot/economic projections
+**14:00 ET**, Warsh press conference **14:30 ET** — and **November CPI lands tomorrow (Dec 10)**,
+i.e. the Fed decides *before* the inflation print (Admirals). Consensus is a **+25bp hike to
+4.00–4.25%**, the second hike in three meetings after September's move to 3.75–4.00% (KPMG);
+Reuters' Dec-2 economist poll was effectively unanimous and also looks for **another hike in
+Q1 2027**. Futures price it as near-certain. **The risk today is not the hike — it is the 2027
+dot plot and the presser.**
+
+| Measure | Level | Source |
+|---|---|---|
+| S&P 500 futures | **−0.4%** | TradingEconomics |
+| Nasdaq 100 futures | **−0.8%** (leading the decline) | TradingEconomics |
+| Dow futures | −0.4% | TradingEconomics |
+| **VIX spot** | **22.67, +3.85% (+0.84)** · prev close 21.83 · open 22.71 | **Cboe direct** |
+| VIX 52wk | high 40.03 / low 13.38 | Cboe |
+| WTI crude | **$82.06, −0.29%** · −4.63% 1mo · +40.4% 1yr | TradingEconomics |
+| Brent | **$90.38, −0.41%** · −1.21% 1mo · +45.3% 1yr | TradingEconomics |
+| Nat gas | $3.57, −0.95% | TradingEconomics |
+| Fed funds (pre-decision) | 4.00% | TradingEconomics |
+| US CPI (Sep) | 3.70% (prev 3.40%) | TradingEconomics |
+| Unemployment (Nov) | 4.00% (prev 4.10%) | TradingEconomics |
+
+**Index trend — the long-bias filter is failing at the index level.** Computed from Alpaca
+daily bars (Dec 8 closes): **SPY $724.57, −1.4% vs its own SMA200 ($735.00)** and −3.7% vs
+SMA50; RSI14 46.8. **QQQ $649.90, −5.2% vs SMA200** ($685.63), −6.5% vs SMA50; RSI14 48.1.
+**SMH $423.02, −19.7% vs SMA200, −13.2% in 20 sessions, −9.4% in 5.** The AI/semi unwind
+flagged Dec 7 is not over.
+
+**Other releases today (NY time, Nasdaq calendar via raspberrytrades):** MBA mortgage data
+07:00 (30yr prev 7.28%), **Existing Home Sales 10:00** (exp. 3.65M vs prev 3.75M), Wholesale
+Inventories 10:00 (exp. +0.9%), **Crude Oil Inventories 10:30** (exp. +1.500M vs prev +3.288M).
+
+**Earnings today:** nothing material before the open. **After the close: AVGO** (EPS est.
+$3.45) **and ADBE** (est. $5.11) — and separately **NVDA's delayed quarterly report is due
+later today**, with Jensen Huang returning to Congress for further testimony and the company
+under scrutiny over allegations a Chinese executive diverted chips to China on behalf of
+Megaspeed International (TradingEconomics). **Three semi/AI-complex events stacked onto FOMC
+day, into an SMH already 19.7% below its 200-day.**
+
+### Sector momentum (computed from Alpaca daily bars, Dec 8 close)
+
+| Sector | Px | YTD | 20d | 5d | vs SMA50 | vs SMA200 |
+|---|---|---|---|---|---|---|
+| **Energy XLE** | 62.67 | **+37.3%** | +1.1% | −0.7% | −2.7% | **+4.2%** |
+| Health Care XLV | 185.07 | +19.0% | −1.8% | +2.4% | +3.0% | **+14.0%** |
+| Cons. Staples XLP | 92.00 | +18.4% | +1.2% | +1.6% | +4.1% | +8.0% |
+| Materials XLB | 51.13 | +10.9% | −3.4% | −1.1% | +0.1% | −0.1% |
+| Technology XLK | 159.57 | +10.6% | **−6.6%** | −3.7% | −10.3% | −7.4% |
+| Semis SMH | 423.02 | +13.3% | **−13.2%** | −9.4% | −18.3% | **−19.7%** |
+| Real Estate XLRE | 44.08 | +9.2% | −1.3% | +1.1% | +2.8% | +1.1% |
+| Industrials XLI | 166.76 | +5.6% | −1.2% | −1.9% | −0.4% | −3.6% |
+| **SPY (bench)** | 724.57 | **+6.0%** | −3.7% | −2.0% | −3.7% | −1.4% |
+| Financials XLF | 56.36 | +2.6% | −2.8% | −0.8% | +0.5% | +3.9% |
+| Utilities XLU | 43.71 | +1.2% | −0.2% | −0.4% | +2.4% | −1.2% |
+| Cons. Disc. XLY | 117.20 | −1.0% | −3.1% | −3.5% | +1.1% | +1.5% |
+| **Comm. Svcs XLC** | 111.75 | −4.4% | **+4.1%** (best) | +0.8% | +3.9% | +0.1% |
+
+Read: **Energy is the YTD leader (+37.3%) and the only cycle-correct sector** (late-cycle table
+= Energy/Materials/Financials) **that also clears its own 200-day.** XLC owns the 20-session
+window (+4.1%) but is the **worst YTD sector (−4.4%)** and is *not* cycle-correct. The AI
+complex (XLK, SMH) is the clear funding source for everything rotating.
+
+### Trade ideas (3) — with catalyst + entry/stop/target
+
+**None is actionable today.** All three are logged with the exact trigger that would make them
+actionable, plus the rule that currently blocks them.
+
+**1. GRND (Grindr) — primary watch. Base breakout above a *rising* 200-day.**
+- **Catalyst (confirmed, non-Yahoo):** Q3-26 revenue **+22% to $141M**; FY26 guidance **raised
+  to ≥$560M revenue / $236M adj. EBITDA**; initial **FY27 outlook ≥$705M revenue (+26%) /
+  ≥$275M adj. EBITDA** (company IR). CFO John North + CPO AJ Balance presented at the
+  **Raymond James TMT & Consumer Conference Dec 8, 10:40 ET** (company press release).
+- **Technicals (Alpaca):** px **$15.33**, **SMA200 $14.03 (+9.3%, rising)**, SMA50 $14.17,
+  **ATR14 $0.62 (4.0% of px)**, RSI14 62.15. Base geometry: **85 sessions**, resistance
+  **$15.48 tested 8×**, floor held 5×, range narrowed to 14% of its start — price sits **1.0%
+  under the pivot.**
+- **Entry trigger:** daily close **> $15.48** on above-average volume, **and not before
+  Dec 10** (i.e. after the FOMC print clears).
+- **Stop:** 10% trailing GTC → **~$13.93** at a $15.48 fill. That is **2.5 ATR wide** — a
+  defensible stop, and above the rising SMA200.
+- **Target:** 2:1 → **+20% = $18.58**.
+- **Size (`size.mjs` logic):** 1.0% of $100k = $1,000 risk per 1-ATR move → $1,000/$0.62 ≈
+  1,613 sh ≈ $25.0k, so the **20%-of-equity cap binds at $20,000** (~1,291 sh at $15.48).
+- **BLOCKER: confluence 1/4** (200-SMA passes; RSI 62 is no buy signal, canon buy is <30; no
+  insider signal found; VWAP read neutral-at-best 1% under a pivot). Needs **≥2**. Not
+  actionable even on a clean breakout unless a second indicator or an insider print appears.
+
+**2. CMCSA (Comcast) — carried watch from Dec 8. Pullback-only.**
+- **Catalyst (confirmed, non-Yahoo):** **Wolfe Research upgrade to Outperform from Peer
+  Perform, Dec 8** (Benzinga, MarketBeat), closing **+8.55% at $27.31** on 52.8M shares, on the
+  **mid-2027 NBCUniversal/Sky separation** into two roughly 50-50-revenue investment-grade
+  entities. CFO Jason Armstrong at the **UBS Global Media conference Dec 7**: record 2026
+  wireless adds (435,000 mobile lines), narrowing broadband losses, 25% of network upgraded to
+  multi-gig symmetrical by year-end.
+- **Technicals (Alpaca):** px **$27.31**, **SMA200 $25.40 (+7.5%)**, SMA50 $23.47, **ATR14
+  $0.82 (3.0% of px)**, RSI14 65.11. Sector XLC is the 20-session momentum leader (+4.1%).
+- **Entry trigger:** **pullback to $25.80–26.40** (prior-breakout retest, still above SMA200)
+  with **RSI14 back under 60**. **No entry at $27+.**
+- **Stop:** 10% trailing → **~$23.76** at a $26.40 fill (**3.2 ATR** — the stop geometry here
+  is the best on the board).
+- **Target:** 2:1 → +20% = **$31.68**.
+- **BLOCKERS, three of them:** (a) **confluence 1/4** — 200-SMA passes, RSI 65 is no buy, price
+  above VWAP is the canon's sell-side read, no insider signal; (b) **chase rule** — "no entry
+  within 3% of a print > 5% up on the day" and yesterday printed **+8.55%**; (c) **R:R vs a
+  realistic objective** — the 2:1 target $31.68 sits **above MarketBeat's ~$28.81 consensus**,
+  so 2:1 demands the entire 12-month analyst target. **Second consecutive day logging (c).**
+
+**3. Energy (XLE / single-name follow-on) — cycle-correct, momentum-deficient. Watch only.**
+- **Rationale:** the strategy's late-cycle rotation table favors Energy/Materials/Financials.
+  **XLE is the YTD leader (+37.3%) and +4.2% above its 200-day** — the only sector that is both
+  cycle-correct and past the long-bias filter.
+- **Why no entry:** **"Follow sector momentum" is not satisfied.** XLE is **−2.7% vs its
+  50-day** and only **+1.1% in 20 sessions**, and the commodity is working against it: WTI
+  **$82.06, −4.63% on the month** *despite* escalating Persian Gulf tanker attacks, Hormuz mine
+  strikes, and Bessent signalling intensified Iran sanctions — because **OPEC+ is holding
+  quotas into 2027**, Saudi Aramco cut January Asian prices to multi-decade lows, and the
+  **IEA, Goldman, JPMorgan and Macquarie all flag a 2027 surplus** (TradingEconomics). Buying
+  energy equity here is a cycle bet *against* the commodity trend.
+- **Re-trigger:** **XLE close > $64.40** (50-day reclaim) **on a WTI close > $85**. Then
+  re-screen single names rather than buying the ETF.
+
+### Rejected — the strongest catalyst in weeks, and it still fails
+
+**AVAV (AeroVironment) +14.68% premarket to $120.00** (gap scan, 2.20M shares) — the only
+watchlist name past the 5% gate.
+- **Catalyst is genuinely strong:** Q2-FY27 reported **Dec 8 AMC — EPS $0.89 vs $0.42
+  consensus (a 112% beat)**, revenue **$549.5M vs $509.8M est., +16.3% YoY**, **record
+  backlog**, **FY27 guidance raised** (MarketBeat, Seeking Alpha, WallStreetObserver).
+- **And it still does not qualify:**
+  - **200-SMA filter: FAIL.** Px $104.70 close vs **SMA200 $162.13 (−35.4%)**. Even at the
+    $120 premarket print it is **~26% below its 200-day.** The long-bias filter is explicit.
+  - **Chase rule: FAIL, explicitly.** "No entry within 3% of a print > 5% up on the day" —
+    this is **+14.68%**.
+  - **Confluence: 0–1 of 4.** 200-SMA fails; a +14.7% gap is far above any VWAP (sell-side read
+    per canon); RSI14 50.17 pre-gap is neutral, not a buy (<30); no insider signal found.
+  - Only the stop geometry is fine: **ATR14 $6.14 (5.9% of px)**, so a 10% stop is ~1.7–2.0 ATR.
+- **A third distinct flavor of the same structural conflict** — worth the operator's attention.
+  Rejections since November have died on: (i) the 10% stop being **narrower than 1 ATR** (Nov /
+  Dec-7 gappers), (ii) the 2:1 target sitting **above analyst consensus** (CMCSA, Dec 8 + today),
+  and now (iii) a **post-earnings gapper with a 112% EPS beat and record backlog rejected purely
+  on the 200-SMA filter + chase rule** — in a tape where **SPY itself is below its own
+  200-day**. In a market-wide drawdown the 200-SMA filter structurally excludes every
+  post-earnings breakout, which is the one setup this tape is still producing. **Not a
+  recommendation to change the rule — the rule was followed, and on an FOMC morning it is
+  probably protecting the account. Flagging the pattern, not overriding it.**
+
+**Other gap-scan rows (context only, none qualify):** WLDS −7.06% ($1.10, fails the $3.00
+price floor), CMBT −3.68%, BCI +3.46% (below gate), AMPX −3.28%, RGTI −3.03% ($10.61, 22.3M
+shares — quantum name bleeding with the AI complex). **Breakout-radar names screened and
+rejected on the 200-SMA filter:** **CVNA** $77.47, **−44.3% vs SMA200** (pivot $77.59, 0.1%
+below — tempting geometry, fails the filter outright); **AXSM** $150.95, **−22.1% vs SMA200**
+(pivot $153.00); **BE** $188.70, **−16.6% vs SMA200** — the Dec-7 watch item **still has no
+200-SMA reclaim**, 3rd run confirming.
+
+### Risk factors for the day
+
+1. **FOMC 14:00 ET + presser 14:30 ET.** A +25bp hike to 4.00–4.25% is near-fully priced; the
+   tradeable risk is the **2027 dot plot** and Warsh's guidance on the *pace* of further
+   tightening, with Reuters' panel already looking for another hike in Q1 2027.
+2. **November CPI tomorrow (Dec 10)** — the Fed is deciding one day *before* the print, so a
+   hawkish dot plot can be immediately re-priced Thursday morning. Two-day event risk, not one.
+3. **The long-bias filter is broken at the index level.** SPY −1.4% and QQQ −5.2% vs their own
+   200-days. Any long today is a long in a confirmed downtrend.
+4. **Semi/AI complex: three stacked events.** NVDA's **delayed** quarterly report today +
+   Huang's Congressional testimony + the Megaspeed chip-diversion allegations, then **AVGO and
+   ADBE after the close** — into an SMH already **−19.7% vs its 200-day and −13.2% in 20
+   sessions**. A miss or a weak guide compounds the unwind into Thursday's CPI.
+5. **Rates: the US 10-year at ~5.00%** keeps compressing long-duration growth — the exact
+   cohort that produces the gap-up setups this scan keeps surfacing.
+6. **Geopolitical/oil asymmetry.** Persian Gulf tanker attacks, Hormuz mine strikes and
+   intensifying Iran sanctions are *not* lifting crude (WTI −4.63% on the month) because of the
+   OPEC+/surplus backdrop. Energy equities get the headline bid without the commodity tailwind —
+   a bad risk-reward shape.
+7. **Chase risk is the live behavioral hazard today**, not inactivity: AVAV (+14.7% premarket)
+   and CMCSA (+8.55% yesterday) are both exactly the kind of print the chase rule exists for.
+8. **Infrastructure noise:** reported service disruptions affecting Apple, Claude and Cloudflare
+   overnight (TradingEconomics) — relevant only as a reason to distrust any single thin quote.
+
+### Decision
+
+**HOLD. No orders. Zero new positions.** The default is HOLD and today the evidence is
+one-directional: **0 of the day's candidates clear the confluence gate** (best score 1/4), the
+two strongest catalysts (AVAV, CMCSA) are **explicit chase-rule violations**, **SPY and QQQ are
+both below their own 200-day**, VIX is 22.67 and +30% over 20 sessions, and the single largest
+scheduled risk event of the quarter prints at **14:00 ET** with CPI the next morning.
+
+**Weekly trade count stays 0/3 (week of Dec 7)** — deliberately preserved for a post-FOMC,
+post-CPI tape where the regime is legible. **100% cash into an FOMC hike is the correct side of
+this particular day**, even though 0% deployed violates the 75–85% rule on every other day.
+
+**Next actionable checkpoint:** Thursday Dec 10 pre-market, after both the dot plot and
+November CPI. **GRND > $15.48 is the cleanest trigger on the board** (only candidate with a
+rising 200-day beneath it, a defensible 2.5-ATR stop, and a target inside a realistic range) —
+it still needs a second confluence indicator. CMCSA needs the **$25.80–26.40 retest** with
+RSI < 60. BE and the gap-down AI complex remain no-touch pending a 200-SMA reclaim.
+
+### Flags (carried forward)
+
+1. **`memory/WATCHLIST.md:61`** still reads `SATS (EchoStar)`. Nasdaq **SATS is Strive's 15%
+   Series A Perpetual Preferred**; EchoStar common is **ECHO**. Not fixed here — research-only
+   routine does not edit the universe. **Nth consecutive flag.**
+2. **`scripts/gappers-alpaca.sh` emits no `premarket_volume`** — the field is `daily.v or
+   prev.v` (`scripts/gappers-alpaca.sh:152-155`), so the routine's `≥50,000` premarket filter is
+   a **silent no-op on every run**. Pre-open (this run) it reports the *prior* session's volume.
+   Either populate the field or drop the filter from the routine text. **6th run flagging.**
+3. **`routines/pre-market.md` STEP 3 names `mcp__Apify__apify--rag-web-browser`**, which has
+   never been a registered tool name. Live tools are `apify--web-search` / `apify--web-fetch`.
+   **14th consecutive run** — the routine text should be corrected.
+4. **`scripts/clickup.sh` has returned HTTP 400 since Sep 18** (placeholder
+   `CLICKUP_WORKSPACE_ID` / `CLICKUP_CHANNEL_ID`). Operator fix pending.
+5. **Equity $100,000 vs the $10,000 mandate** (flagged Jul 27) — **179th+ straight session**
+   unresolved. Every position-sizing number in this log is computed off $100k, so the 20% cap is
+   $20,000 per position rather than $2,000. Operator review pending.
+6. **Structural: the 10%-stop / 2:1-R:R / 200-SMA conflict now has three documented failure
+   modes** (stop narrower than 1 ATR; 2:1 target above analyst consensus; post-earnings gapper
+   excluded by the 200-SMA filter in an index-level downtrend). Three distinct rejections of
+   genuine catalysts in three sessions. Operator decision needed on whether this is the rule
+   working as intended in a drawdown, or a regime-conditional gate worth revisiting.
+
+**No orders placed. Research only.** Prices are delayed-SIP on the snapshot path; market-open /
+`/trade` must re-quote before any action.
