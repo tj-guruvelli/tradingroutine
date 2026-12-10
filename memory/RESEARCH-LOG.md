@@ -32202,3 +32202,66 @@ Flags from this run:
    queries succeeded. Catalyst sourcing fell back to `web-fetch` on the issuer/aggregator page,
    which is what produced the independent 04:17 ET timestamp confirmation.
 5. **$100k equity vs the $10k documented baseline** — still live, carried forward.
+
+### Gappers (auto-scan 08:08 ET, cloud) — 08:00 slot
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | **No qualifying gappers.** Sole raw hit AGMH $0.4679 / -5.42% excluded by the $3.00 price floor. |
+
+Deep dive: **not performed** — deep_dive_cap is 5, but zero tickers cleared the STEP 1 filters
+(|gap| >= 5.0%, price >= $3.00). No ranks 6-10 either, so nothing was dropped to quick-scan only.
+No Apify catalyst queries were issued, since there was no qualifying ticker to research.
+
+**Coverage verified — the empty result is real, not a feed failure.** Re-ran the same scan at a
+1.5% threshold as a control: 17 rows returned across the 60-ticker universe, so Alpaca data was
+live for the full watchlist. The tape is simply quiet above 5%.
+
+Sub-threshold context (1.5-5.0%, research only, none actionable):
+
+| Sym | $Price | Gap% | Vol |
+| --- | ------ | ---- | --- |
+| AGMH | 0.4679 | -5.42 | 64,817 |
+| DPRO | 2.44 | -4.31 | 445,328 |
+| NBIS | 97.10 | -3.01 | 22,043,760 |
+| CRWV | 45.58 | -2.90 | 46,431,615 |
+| BKSY | 16.37 | -2.62 | 824,033 |
+| BMNR | 12.18 | -2.56 | 55,404,929 |
+| BLSH | 21.20 | -2.17 | 1,680,133 |
+| KLIC | 58.02 | -2.13 | 457,558 |
+| QCOM | 157.75 | -2.00 | 7,409,907 |
+| OKLO | 19.32 | -1.93 | 8,322,732 |
+| BW | 4.15 | -1.89 | 3,813,070 |
+| PEPG | 4.24 | -1.85 | 1,645,396 |
+| AMKR | 31.46 | -1.78 | 3,444,755 |
+| NIO | 2.35 | +1.73 | 42,885,133 |
+| ONDS | 4.05 | -1.70 | 34,873,360 |
+| RGTI | 11.1150 | -1.64 | 28,677,237 |
+| GFS | 38.04 | -1.55 | 2,868,138 |
+
+Tape read: **16 of 17 rows negative, NIO the lone green.** Uniform, shallow, sector-indifferent
+selling across semis (QCOM, AMKR, KLIC, GFS), AI/datacenter (NBIS, CRWV), quantum (RGTI), nuclear
+(OKLO) and space (BKSY) — no single sector leading. That breadth-without-depth pattern is
+positioning ahead of the **08:30 ET CPI print**, not a news-driven move. The next slot (09:00 ET)
+fires after that print and is the one likely to produce real gaps.
+
+**QTUM artifact confirmed resolved.** The 07:12 ET run ranked QTUM #1 at -5.66% and flagged it as a
+lone odd-lot print rather than a genuine NAV move. This scan does not return QTUM at any threshold
+down to 1.5%, which validates that call — the print vanished, as that run predicted it would on the
+opening auction. Flag #1 from 07:12 (no minimum-print-size / minimum-prints guard in
+`gappers-alpaca.sh`) therefore stands as a confirmed, reproducible gap in the scanner, now with
+evidence on both sides: it admitted a false row at 07:12 and the row self-cleared by 08:08.
+
+**Net: no actionable gapper. No orders. 0/3 weekly trades used (week of Dec 7).**
+
+Flags from this run:
+1. **`gappers-alpaca.sh` minimum-print-size guard — now confirmed, not just suspected.** See the
+   QTUM paragraph above. Same suggested fix as 07:12: require `minuteBar.n >= 2` **or** trade size
+   >= 500 sh, **or** apply the existing 2%-spread test on the trade path as well as the
+   quote-midpoint path.
+2. **No notification sent** — STEP 6 gates on `hits > 0 OR scan errored`; this run had zero hits
+   and no error, so the channel was deliberately left quiet per the routine.
+3. **`rag-web-browser` tool name still wrong in `routines/gappers-cloud.md`** — available tools are
+   `apify--web-search` / `apify--web-fetch`. 17th consecutive run carrying this flag. Not exercised
+   this run (no catalyst queries needed), but still unfixed in the routine file.
+4. **$100k equity vs the $10k documented baseline in CLAUDE.md** — still live, carried forward.
