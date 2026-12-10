@@ -32265,3 +32265,89 @@ Flags from this run:
    `apify--web-search` / `apify--web-fetch`. 17th consecutive run carrying this flag. Not exercised
    this run (no catalyst queries needed), but still unfixed in the routine file.
 4. **$100k equity vs the $10k documented baseline in CLAUDE.md** — still live, carried forward.
+
+### Gappers (auto-scan 09:08 ET, cloud) — 09:00 slot
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | **No qualifying gappers.** Sole raw hit AGMH $0.4679 / -5.42% excluded by the $3.00 price floor. |
+
+Deep dive: **not performed** — deep_dive_cap is 5, but zero tickers cleared the STEP 1 filters
+(|gap| >= 5.0%, price >= $3.00). No ranks 6-10 either, so nothing was dropped to quick-scan only.
+No Apify catalyst queries were issued, since there was no qualifying ticker to research.
+
+**Coverage verified — the empty result is real, not a feed failure.** Re-ran the same scan at a
+1.5% threshold as a control: **23 rows** returned across the 60-ticker universe (up from 17 at
+08:08), so Alpaca data was live for the full watchlist and the tape is in fact *more* active than
+an hour ago — just not above 5%.
+
+**CPI landed in line and defused the gap risk.** November CPI printed at 08:30 ET: **headline 3.7%
+y/y, core 2.9% y/y, both matching consensus** (CBS News, Business Insider, Reuters-syndicated wire
+via USA Today / maseconomics — *zero* finance.yahoo.com URLs surfaced in the result set, `-site:`
+triple suffix plus `blockedDomains` both applied). The 08:08 run predicted this slot would be "the
+one likely to produce real gaps" because it fires post-print. That prediction was **wrong, and
+instructively so**: an in-line print is a non-event for single names: it removed the uncertainty
+without repricing anything, so the pre-print positioning drift simply continued rather than
+resolving into gaps.
+
+Sub-threshold context (1.5-5.0%, research only, none actionable):
+
+| Sym | $Price | Gap% | Vol |
+| --- | ------ | ---- | --- |
+| AGMH | 0.4679 | -5.42 | 64,817 |
+| DPRO | 2.44 | -4.31 | 445,328 |
+| NBIS | 96.10 | -4.01 | 22,043,760 |
+| CRWV | 45.25 | -3.60 | 46,431,615 |
+| BMNR | 12.10 | -3.20 | 55,404,929 |
+| OKLO | 19.2053 | -2.51 | 8,322,732 |
+| QCOM | 156.94 | -2.50 | 7,409,907 |
+| WLDS | 1.29 | +2.38 | 44,103 |
+| AMKR | 31.27 | -2.37 | 3,444,755 |
+| QBTS | 9.74 | -2.31 | 23,109,486 |
+| RGTI | 11.04 | -2.30 | 28,677,237 |
+| BE | 189.33 | -2.20 | 10,978,718 |
+| ASTS | 26.35 | -2.12 | 12,460,076 |
+| LUNR | 10.04 | -2.05 | 9,434,541 |
+| KLIC | 58.11 | -1.97 | 457,558 |
+| STM | 41.03 | -1.91 | 8,292,119 |
+| RCAT | 2.12 | -1.85 | 4,992,219 |
+| ONDS | 4.0450 | -1.82 | 34,873,360 |
+| OPEN | 1.15 | -1.71 | 47,475,565 |
+| BW | 4.16 | -1.65 | 3,813,070 |
+| RR | 0.61 | -1.61 | 4,618,629 |
+| RDW | 6.78 | -1.60 | 12,182,712 |
+| RKLB | 57.16 | -1.55 | 12,447,039 |
+
+Tape read: **22 of 23 rows negative, WLDS the lone green** (and on 44k shares, i.e. noise — NIO,
+the single green row at 08:08, has since gone flat/red). The risk-off breadth from the 08:00 slot
+**widened rather than reversed** after an in-line CPI: same sector-indifferent character (semis
+QCOM/AMKR/KLIC/STM, AI-datacenter NBIS/CRWV, quantum RGTI/QBTS, nuclear OKLO/BE, space
+ASTS/LUNR/RDW/RKLB), and the leaders got *worse* — NBIS -3.01% -> -4.01%, CRWV -2.90% -> -3.60%,
+BMNR -2.56% -> -3.20%. Reading this as **the Dec 9 hawkish-hold-plus-2027-tightening message being
+digested, not the CPI print**: high-beta/long-duration growth is bleeding uniformly, which is a
+rate-path move, not a news move. Nothing in it is a gap setup.
+
+**AGMH is now a third-consecutive-run stale row.** It has printed the identical $0.4679 / -5.42% /
+64,817 sh triple at 07:12, 08:08 and 09:08 ET. Volume not advancing across three scans an hour
+apart means this is one frozen snapshot being re-served, not a live quote. Harmless today (the
+price floor rejects it anyway) but it would be a false positive the moment a sub-$3 name is ever
+allowed through, and it is the same root cause as the QTUM artifact — no staleness/print-quality
+guard on the feed path.
+
+**Net: no actionable gapper. No orders. 0/3 weekly trades used (week of Dec 7).**
+
+Flags from this run:
+1. **`gappers-alpaca.sh` has no staleness guard** — new, distinct from the print-size flag. AGMH
+   served a byte-identical row (price, gap, volume) across three scans spanning ~2h. Suggested fix:
+   reject a row whose `minuteBar`/snapshot timestamp is older than N minutes, and/or whose volume
+   has not advanced since the previous scan of the same session.
+2. **`gappers-alpaca.sh` minimum-print-size guard** — carried forward, confirmed at 07:12/08:08 via
+   QTUM. Require `minuteBar.n >= 2` **or** trade size >= 500 sh, **or** apply the existing 2%-spread
+   test on the trade path as well as the quote-midpoint path.
+3. **No notification sent** — STEP 6 gates on `hits > 0 OR scan errored`; this run had zero hits and
+   no error, so the channel was deliberately left quiet per the routine.
+4. **`rag-web-browser` tool name still wrong in `routines/gappers-cloud.md`** — available tools are
+   `apify--web-search` / `apify--web-fetch`. 18th consecutive run carrying this flag. Exercised this
+   run for the CPI cross-check (1/1 query returned, 4.8s, `provider: duckduckgo`) and the substitute
+   worked fine; still unfixed in the routine file.
+5. **$100k equity vs the $10k documented baseline in CLAUDE.md** — still live, carried forward.

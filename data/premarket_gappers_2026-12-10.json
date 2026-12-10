@@ -1,14 +1,27 @@
 {
-  "scanned_at": "2026-12-10T13:09:07.501395+00:00",
+  "scanned_at": "2026-12-10T14:09:43.667712+00:00",
   "routine": "gappers-cloud",
-  "run_slot": "08:00 ET (fired 08:08 ET)",
+  "run_slot": "09:00 ET (fired 09:08 ET)",
   "gap_threshold": 5.0,
   "universe": "memory/WATCHLIST.md / rules.json watchlist_tiers.immediate (60 tickers)",
   "feed": "Alpaca (scripts/gappers-alpaca.sh watchlist)",
   "deep_dive_cap": 5,
   "raw_hits_at_threshold": 1,
   "genuine_hits": 0,
-  "note": "Only raw hit was AGMH -5.42% at $0.4679, excluded by the $3.00 price floor. Zero qualifying gappers. Coverage verified live by re-running at a 1.5% threshold, which returned 17 rows, so the empty result is a genuinely quiet tape and not a feed failure. QTUM, which ranked #1 at -5.66% in the 07:12 ET run, is absent from this scan entirely, confirming that run's flag that the print was a lone odd-lot artifact. 16 of 17 sub-threshold rows are negative: broad risk-off ahead of the 08:30 ET CPI print. No deep dive performed: no ticker cleared the filters.",
+  "note": "Only raw hit was AGMH -5.42% at $0.4679, excluded by the $3.00 price floor. Zero qualifying gappers, so no deep dive and no Apify catalyst queries. Coverage verified live by re-running at a 1.5% threshold, which returned 23 rows (up from 17 at the 08:08 run), confirming the feed was live across the full universe and the empty result is a quiet tape above 5%. November CPI printed in line at 08:30 ET (headline 3.7% y/y, core 2.9% y/y), which defused rather than created gap risk: the 08:08 run's prediction that this post-print slot would produce real gaps was wrong. 22 of 23 sub-threshold rows are negative and the leaders deteriorated vs 08:08 (NBIS -3.01 to -4.01, CRWV -2.90 to -3.60, BMNR -2.56 to -3.20), reading as digestion of the Dec 9 hawkish hold plus 2027 tightening signal, i.e. a rate-path move in high-beta growth, not a news move. AGMH served a byte-identical row across all three scans today (07:12/08:08/09:08) with volume not advancing, indicating a stale snapshot and a missing staleness guard in gappers-alpaca.sh.",
+  "cpi_cross_check": {
+    "release": "US CPI, November 2026, released 2026-12-10 08:30 ET",
+    "headline_yoy": 3.7,
+    "core_yoy": 2.9,
+    "vs_consensus": "in line on both",
+    "sources": [
+      "cbsnews.com",
+      "businessinsider.com",
+      "usatoday.com",
+      "maseconomics.com"
+    ],
+    "yahoo_urls_in_results": 0
+  },
   "gappers": [],
   "sub_threshold_context": [
     {
@@ -26,93 +39,129 @@
     },
     {
       "symbol": "NBIS",
-      "price": 97.1,
-      "gap_pct": -3.01,
+      "price": 96.1,
+      "gap_pct": -4.01,
       "volume": 22043760
     },
     {
       "symbol": "CRWV",
-      "price": 45.58,
-      "gap_pct": -2.9,
+      "price": 45.25,
+      "gap_pct": -3.6,
       "volume": 46431615
     },
     {
-      "symbol": "BKSY",
-      "price": 16.37,
-      "gap_pct": -2.62,
-      "volume": 824033
-    },
-    {
       "symbol": "BMNR",
-      "price": 12.18,
-      "gap_pct": -2.56,
+      "price": 12.1,
+      "gap_pct": -3.2,
       "volume": 55404929
     },
     {
-      "symbol": "BLSH",
-      "price": 21.2,
-      "gap_pct": -2.17,
-      "volume": 1680133
-    },
-    {
-      "symbol": "KLIC",
-      "price": 58.02,
-      "gap_pct": -2.13,
-      "volume": 457558
-    },
-    {
-      "symbol": "QCOM",
-      "price": 157.75,
-      "gap_pct": -2.0,
-      "volume": 7409907
-    },
-    {
       "symbol": "OKLO",
-      "price": 19.32,
-      "gap_pct": -1.93,
+      "price": 19.2053,
+      "gap_pct": -2.51,
       "volume": 8322732
     },
     {
-      "symbol": "BW",
-      "price": 4.15,
-      "gap_pct": -1.89,
-      "volume": 3813070
+      "symbol": "QCOM",
+      "price": 156.94,
+      "gap_pct": -2.5,
+      "volume": 7409907
     },
     {
-      "symbol": "PEPG",
-      "price": 4.24,
-      "gap_pct": -1.85,
-      "volume": 1645396
+      "symbol": "WLDS",
+      "price": 1.29,
+      "gap_pct": 2.38,
+      "volume": 44103
     },
     {
       "symbol": "AMKR",
-      "price": 31.46,
-      "gap_pct": -1.78,
+      "price": 31.27,
+      "gap_pct": -2.37,
       "volume": 3444755
     },
     {
-      "symbol": "NIO",
-      "price": 2.35,
-      "gap_pct": 1.73,
-      "volume": 42885133
-    },
-    {
-      "symbol": "ONDS",
-      "price": 4.05,
-      "gap_pct": -1.7,
-      "volume": 34873360
+      "symbol": "QBTS",
+      "price": 9.74,
+      "gap_pct": -2.31,
+      "volume": 23109486
     },
     {
       "symbol": "RGTI",
-      "price": 11.115,
-      "gap_pct": -1.64,
+      "price": 11.04,
+      "gap_pct": -2.3,
       "volume": 28677237
     },
     {
-      "symbol": "GFS",
-      "price": 38.04,
+      "symbol": "BE",
+      "price": 189.33,
+      "gap_pct": -2.2,
+      "volume": 10978718
+    },
+    {
+      "symbol": "ASTS",
+      "price": 26.35,
+      "gap_pct": -2.12,
+      "volume": 12460076
+    },
+    {
+      "symbol": "LUNR",
+      "price": 10.04,
+      "gap_pct": -2.05,
+      "volume": 9434541
+    },
+    {
+      "symbol": "KLIC",
+      "price": 58.11,
+      "gap_pct": -1.97,
+      "volume": 457558
+    },
+    {
+      "symbol": "STM",
+      "price": 41.03,
+      "gap_pct": -1.91,
+      "volume": 8292119
+    },
+    {
+      "symbol": "RCAT",
+      "price": 2.12,
+      "gap_pct": -1.85,
+      "volume": 4992219
+    },
+    {
+      "symbol": "ONDS",
+      "price": 4.045,
+      "gap_pct": -1.82,
+      "volume": 34873360
+    },
+    {
+      "symbol": "OPEN",
+      "price": 1.15,
+      "gap_pct": -1.71,
+      "volume": 47475565
+    },
+    {
+      "symbol": "BW",
+      "price": 4.16,
+      "gap_pct": -1.65,
+      "volume": 3813070
+    },
+    {
+      "symbol": "RR",
+      "price": 0.61,
+      "gap_pct": -1.61,
+      "volume": 4618629
+    },
+    {
+      "symbol": "RDW",
+      "price": 6.78,
+      "gap_pct": -1.6,
+      "volume": 12182712
+    },
+    {
+      "symbol": "RKLB",
+      "price": 57.16,
       "gap_pct": -1.55,
-      "volume": 2868138
+      "volume": 12447039
     }
   ]
 }
