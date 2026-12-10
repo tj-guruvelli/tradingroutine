@@ -32495,3 +32495,18 @@ APT     B      Momentum confluence   daily swing   ADX 35.4, EMA9 $6.05 > EMA21 
 
 No Telegram alert sent (0 grade-A hits, per rule). Candidates logged for `/trade` or
 `market-open.md` to pick up from `data/setup-scan_cloud_2026-12-10_1532ET.json` — no orders placed.
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible`: false — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so
+Setup A was not evaluated this run (no grade-A hits possible). 60/60 watchlist tickers checked,
+0 errors. 2 grade-B hits (momentum confluence: ADX14 > 20 AND EMA9 > EMA21), 0 grade-A/C hits —
+same two names as the 15:32 ET run this session, prices updated.
+
+```
+TICKER  GRADE  SETUP(S)              TIMEFRAME     TRIGGER
+AVAV    B      Momentum confluence   daily swing   ADX 25.8, EMA9 $109.77 > EMA21 $108.39, RSI 67.5, px $138.75
+APT     B      Momentum confluence   daily swing   ADX 35.4, EMA9 $6.05 > EMA21 $5.98, RSI 59.5, px $6.08
+```
+
+No Telegram alert sent (0 grade-A hits, per rule). Candidates logged for `/trade` or
+`market-open.md` to pick up from `data/setup-scan_cloud_2026-12-10_1732ET.json` — no orders placed.
