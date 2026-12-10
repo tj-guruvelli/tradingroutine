@@ -1,167 +1,50 @@
 {
-  "scanned_at": "2026-12-10T14:09:43.667712+00:00",
-  "routine": "gappers-cloud",
-  "run_slot": "09:00 ET (fired 09:08 ET)",
-  "gap_threshold": 5.0,
-  "universe": "memory/WATCHLIST.md / rules.json watchlist_tiers.immediate (60 tickers)",
-  "feed": "Alpaca (scripts/gappers-alpaca.sh watchlist)",
+  "scanned_at": "2026-12-10T15:11:28Z",
   "deep_dive_cap": 5,
-  "raw_hits_at_threshold": 1,
-  "genuine_hits": 0,
-  "note": "Only raw hit was AGMH -5.42% at $0.4679, excluded by the $3.00 price floor. Zero qualifying gappers, so no deep dive and no Apify catalyst queries. Coverage verified live by re-running at a 1.5% threshold, which returned 23 rows (up from 17 at the 08:08 run), confirming the feed was live across the full universe and the empty result is a quiet tape above 5%. November CPI printed in line at 08:30 ET (headline 3.7% y/y, core 2.9% y/y), which defused rather than created gap risk: the 08:08 run's prediction that this post-print slot would produce real gaps was wrong. 22 of 23 sub-threshold rows are negative and the leaders deteriorated vs 08:08 (NBIS -3.01 to -4.01, CRWV -2.90 to -3.60, BMNR -2.56 to -3.20), reading as digestion of the Dec 9 hawkish hold plus 2027 tightening signal, i.e. a rate-path move in high-beta growth, not a news move. AGMH served a byte-identical row across all three scans today (07:12/08:08/09:08) with volume not advancing, indicating a stale snapshot and a missing staleness guard in gappers-alpaca.sh.",
-  "cpi_cross_check": {
-    "release": "US CPI, November 2026, released 2026-12-10 08:30 ET",
-    "headline_yoy": 3.7,
-    "core_yoy": 2.9,
-    "vs_consensus": "in line on both",
-    "sources": [
-      "cbsnews.com",
-      "businessinsider.com",
-      "usatoday.com",
-      "maseconomics.com"
-    ],
-    "yahoo_urls_in_results": 0
-  },
-  "gappers": [],
-  "sub_threshold_context": [
+  "slot": "10:00 ET",
+  "note": "Only 2 of 4 raw hits cleared the filters (price >= $3.00), so the deep dive covers both qualifiers. No ranks 6-10 exist; nothing was dropped to quick-scan only. Ranking flipped between two scans 3 min apart (15:08Z: PL rank 1 / PEPG rank 2; 15:11Z canonical: PEPG rank 1 / PL rank 2) - both names were still extending intraday.",
+  "excluded": [
+    {"symbol": "SATL", "price": 2.59, "gap_pct": 6.58, "reason": "price floor < $3.00"},
+    {"symbol": "NIO", "price": 2.4403, "gap_pct": 5.64, "reason": "price floor < $3.00"}
+  ],
+  "gappers": [
     {
-      "symbol": "AGMH",
-      "price": 0.4679,
-      "gap_pct": -5.42,
-      "volume": 64817,
-      "excluded_by": "price_floor_3.00"
+      "rank": 1,
+      "symbol": "PEPG",
+      "price": 4.69,
+      "gap_pct": 8.56,
+      "premarket_volume": 496230,
+      "catalyst": "No fresh news today - PepGen is drifting higher on continued momentum from its Nov 10 Phase 2 FREEDOM2-DM1 readout, into a FREEDOM-OLE interim readout due January 2027.",
+      "headlines": [
+        "PepGen Reports Third Quarter 2026 Financial Results and Recent Corporate Highlights (Business Wire, Nov 10 2026)",
+        "PepGen Surges 139% After Positive Phase 2 DM1 Trial Data (ainvest, Nov 10 2026)",
+        "PepGen Announces Proposed $125.0 Million Public Offering of Common Stock (Business Wire, Nov 10 2026)"
+      ],
+      "catalyst_detail": "There is no company-specific news dated Dec 9 or Dec 10; the most recent PepGen press release is still Nov 10, 2026. On that date the 10 mg/kg cohort of the Phase 2 FREEDOM2-DM1 trial of PGN-EDODM1 (myotonic dystrophy type 1) showed 46.5% mean splicing correction, the highest reported in a multiple-dose DM1 study, and the stock rose ~139-146% in one session. PepGen simultaneously reported Q3 2026 results and launched a $125.0M common-stock offering (plus an $18.75M underwriter option) on top of the $117.2M cash it held at Jun 30, funding operations well past its next readouts. Per pdufa.bio, the next catalysts are a FREEDOM-OLE open-label-extension interim (10 mg/kg safety, 5 mg/kg) in January 2027 - known to the month only, no specific day - and the FREEDOM2-DM1 12.5 mg/kg cohort in 1H 2027. There is no FDA decision on file.",
+      "why": "This is pre-readout run-up, not a news move. The information that repriced the stock arrived a month ago and was already paid for in a single 139% session; what is moving price now is positioning ahead of the January FREEDOM-OLE interim, in a $4 biotech where a modest shift in buying pressure moves the quote a long way. The simultaneous $125M raise removed the financing overhang that usually caps this kind of drift, so the run has less resistance than a typical post-data biotech.",
+      "impact": "Reads as a continuation of a month-long drift rather than a one-day spike, but the volume does not confirm conviction: 496k shares against a 213,771-share 30-day average is only ~2.3x, and the last five sessions ran 94k-133k, so this is a thin tape being pushed, not institutional accumulation. The stock has already travelled from a $2.33 close to today's $4.69 and now sits 68% above its 200-SMA ($2.80), 45% above its 50-SMA ($3.24) and 10% above its 20-SMA ($4.27) - extended on every timeframe. pdufa.bio's own base rate across 1,154 FDA decisions is the warning: the median name rose 17.2% at its best point in the 120 trading days before a decision but was only 4.3% higher the day before it, i.e. most of the pre-event move is given back before the event resolves. No sector read-through: no other biotech in the 60-name universe is moving, this is isolated single-stock action.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "The structural catalyst is real but is six-plus weeks out and dated to the month only, so there is no event to hold into on a defined timeline - only drift that the base rate says tends to be surrendered before the readout.",
+      "opportunity_cost": "Displaces nothing held: the account is 100% cash at $100,000 equity with 0 open positions and 0 of 3 weekly trades used (week of Dec 7), so the only thing consumed is one weekly trade slot with two trading days left in the week. The binding problem is the stop geometry, not the slot. ATR(14) is $0.292, i.e. 6.2% of price, so the rulebook's -7% manual cut sits at $4.36 - just $0.33, or 1.1 ATR, below the entry. A name that moves 6% in an average session will take out that stop on noise alone, weeks before the January readout can resolve. The 10% trailing stop at $4.22 does clear a 2:1 target of $5.63 (+20%), which is below the 52-week high of $6.81 and below the lowest analyst target of $6.00, so 2:1 is arithmetically reachable - but only by ignoring the -7% cut rule that would fire first. It also fails the Confluence rule outright: 200-SMA is the single passing indicator (price above it), price is above VWAP on a gap-up (a no-new-long read per the Indicator Canon), and no catalyst is documented as having occurred today, while the rule requires >= 2 indicators AND >= 1 documented catalyst."
     },
     {
-      "symbol": "DPRO",
-      "price": 2.44,
-      "gap_pct": -4.31,
-      "volume": 445328
-    },
-    {
-      "symbol": "NBIS",
-      "price": 96.1,
-      "gap_pct": -4.01,
-      "volume": 22043760
-    },
-    {
-      "symbol": "CRWV",
-      "price": 45.25,
-      "gap_pct": -3.6,
-      "volume": 46431615
-    },
-    {
-      "symbol": "BMNR",
-      "price": 12.1,
-      "gap_pct": -3.2,
-      "volume": 55404929
-    },
-    {
-      "symbol": "OKLO",
-      "price": 19.2053,
-      "gap_pct": -2.51,
-      "volume": 8322732
-    },
-    {
-      "symbol": "QCOM",
-      "price": 156.94,
-      "gap_pct": -2.5,
-      "volume": 7409907
-    },
-    {
-      "symbol": "WLDS",
-      "price": 1.29,
-      "gap_pct": 2.38,
-      "volume": 44103
-    },
-    {
-      "symbol": "AMKR",
-      "price": 31.27,
-      "gap_pct": -2.37,
-      "volume": 3444755
-    },
-    {
-      "symbol": "QBTS",
-      "price": 9.74,
-      "gap_pct": -2.31,
-      "volume": 23109486
-    },
-    {
-      "symbol": "RGTI",
-      "price": 11.04,
-      "gap_pct": -2.3,
-      "volume": 28677237
-    },
-    {
-      "symbol": "BE",
-      "price": 189.33,
-      "gap_pct": -2.2,
-      "volume": 10978718
-    },
-    {
-      "symbol": "ASTS",
-      "price": 26.35,
-      "gap_pct": -2.12,
-      "volume": 12460076
-    },
-    {
-      "symbol": "LUNR",
-      "price": 10.04,
-      "gap_pct": -2.05,
-      "volume": 9434541
-    },
-    {
-      "symbol": "KLIC",
-      "price": 58.11,
-      "gap_pct": -1.97,
-      "volume": 457558
-    },
-    {
-      "symbol": "STM",
-      "price": 41.03,
-      "gap_pct": -1.91,
-      "volume": 8292119
-    },
-    {
-      "symbol": "RCAT",
-      "price": 2.12,
-      "gap_pct": -1.85,
-      "volume": 4992219
-    },
-    {
-      "symbol": "ONDS",
-      "price": 4.045,
-      "gap_pct": -1.82,
-      "volume": 34873360
-    },
-    {
-      "symbol": "OPEN",
-      "price": 1.15,
-      "gap_pct": -1.71,
-      "volume": 47475565
-    },
-    {
-      "symbol": "BW",
-      "price": 4.16,
-      "gap_pct": -1.65,
-      "volume": 3813070
-    },
-    {
-      "symbol": "RR",
-      "price": 0.61,
-      "gap_pct": -1.61,
-      "volume": 4618629
-    },
-    {
-      "symbol": "RDW",
-      "price": 6.78,
-      "gap_pct": -1.6,
-      "volume": 12182712
-    },
-    {
-      "symbol": "RKLB",
-      "price": 57.16,
-      "gap_pct": -1.55,
-      "volume": 12447039
+      "rank": 2,
+      "symbol": "PL",
+      "price": 12.63,
+      "gap_pct": 6.85,
+      "premarket_volume": 3041795,
+      "catalyst": "Pre-earnings positioning with no new company-specific news - Planet Labs reports Q3 FY2027 tonight after the close, with options pricing a 19% post-print move.",
+      "headlines": [
+        "Why Is Planet Labs Stock Surging on Wednesday? (Benzinga, Dec 9 2026)",
+        "Planet Labs PBC Third Quarter of Fiscal 2027 Earnings Call - Dec 10, 2026, 2:00 PM PT (investors.planet.com)",
+        "Planet Labs Ahead of Q3 Earnings: How to Approach the Stock Now? (Zacks)"
+      ],
+      "catalyst_detail": "Planet Labs reports Q3 fiscal 2027 results today, Dec 10, after the closing bell, with the call at 2:00 PM PT / 5:00 PM ET per the company's own investor-relations event page. Benzinga, covering yesterday's +5% session, states explicitly that the move was pre-earnings positioning 'with no new company-specific news driving the activity' - and today's continuation has produced no fresh release either. Consensus is a loss of $0.03 per share on revenue of $104.27M, against a prior quarter (ended Jul 31, 2026) that set a record $116.1M on 58% year-over-year growth, and an $815M backlog. Options were pricing a 19.06% post-earnings move, roughly $828M of the $4.34B market cap. One caveat on sourcing: a tickeron post attributed Wednesday's move to a Bloomberg report that Planet is expanding into data-center and AI-infrastructure monitoring; that could not be corroborated and Benzinga states the opposite, so it is treated as unverified and is not relied on here.",
+      "why": "The mechanism is an expectations gap being front-run, not information being absorbed. Nothing was disclosed; traders are buying a beaten-down name into a binary print after four consecutive quarters of beats, and the 19% implied move tells you the options market expects the print itself - not the positioning - to set the price. Today's gap is simply yesterday's bid continuing with one session left before the answer arrives.",
+      "impact": "The volume is the genuinely notable part: 3.04M shares by 10:11 ET against a 478,685-share 30-day average is over 6x a full day's normal turnover inside the first 40 minutes, after yesterday's 1.55M (3.2x). The bid/ask is $12.79/$12.81, a 0.16% spread, so this is real liquidity rather than a thin print. There is also sector read-through that was absent an hour ago: the space complex has turned green together - SATL +6.2%, RKLB +2.3%, BKSY +1.6%, RDW +1.5% - a clean reversal of the 09:08 slot, where ASTS/LUNR/RDW/RKLB were all red in a uniformly risk-off tape (22 of 23 rows negative). But sustainability past tonight is not knowable: whatever this move is, it is fully resolved in about seven hours, and the technical backdrop is hostile - PL is 50% below its 200-SMA ($25.06), 7% below its 50-SMA ($13.57), has carried a death cross since August, and sits roughly 77% below its 52-week high of $51.76.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "Whatever thesis exists is settled by tonight's print; a position taken now is a bet on an unknown earnings outcome, which is the opposite of a durable multi-week structure, and the 200-SMA failure means it does not align with any sector-rotation phase worth holding through.",
+      "opportunity_cost": "Again displaces no holding - 0 open positions, 100% cash, 0 of 3 weekly trades used - so the cost is one weekly slot. The disqualifying issue is that this setup cannot clear the 2:1 reward:risk minimum honestly. On paper it looks fine: ATR(14) is $0.884 (7.0% of price), a 10% trailing stop sits at $11.37 for $1.26 of risk (1.4 ATR), and a 2:1 target of $15.15 is above the 50-SMA but inside the analyst average of $22.08. But the 10% trailing GTC stop the rulebook mandates cannot protect a position through an overnight earnings gap - it converts to a market order at the open. With a 19.06% implied move, the adverse case is roughly $10.23, which fills well below the $11.37 stop, so true risk is about -19% against a +20% target: 1:1, not 2:1. The rulebook's own stop mechanics are structurally unable to cap the loss here, which makes the measured R:R fictional. Confluence is 1/4 at best - 200-SMA fails badly, price is above VWAP on a gap-up (a no-new-long read), and the 'catalyst' has not occurred yet - so it fails the >= 2 indicators AND >= 1 documented catalyst test. Taking PL over PEPG would also be choosing the worse-located chart of today's two on a day when neither qualifies."
     }
   ]
 }

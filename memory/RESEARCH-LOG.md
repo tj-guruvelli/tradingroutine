@@ -32351,3 +32351,133 @@ Flags from this run:
    run for the CPI cross-check (1/1 query returned, 4.8s, `provider: duckduckgo`) and the substitute
    worked fine; still unfixed in the routine file.
 5. **$100k equity vs the $10k documented baseline in CLAUDE.md** — still live, carried forward.
+
+### Gappers (auto-scan 10:11 ET, cloud) — 10:00 slot
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PEPG | 4.69 | +8.56 | 496,230 | No fresh news — momentum drift from the Nov 10 Phase 2 FREEDOM2-DM1 readout into a FREEDOM-OLE interim due Jan 2027 |
+| 2 | PL | 12.63 | +6.85 | 3,041,795 | Pre-earnings positioning, no new company news — Q3 FY2027 reports tonight after the close, options pricing a 19% move |
+
+**First qualifying gappers of the day.** The 07:12, 08:08 and 09:08 slots all returned zero
+hits; this slot returned two. Deep dive covers **both** qualifiers — `deep_dive_cap` is 5 and
+only 2 names cleared STEP 1, so there are no ranks 6-10 and nothing was dropped to quick-scan
+only. Raw hits were 4; **SATL $2.59 / +6.58%** and **NIO $2.4403 / +5.64%** were excluded by
+the $3.00 price floor (both were green, i.e. the floor is discarding the broader risk-on turn,
+not just noise).
+
+**Ranking flipped mid-scan.** A 15:08Z read had PL rank 1 (+7.87%) and PEPG rank 2 (+6.02%);
+the canonical 15:11Z read has PEPG rank 1 (+8.56%) and PL rank 2 (+6.85%). Both names were
+still extending three minutes apart. Rank order here is the 15:11:28Z snapshot. Live quotes
+confirm both are real, not stale prints: **PL $12.79/$12.81** (0.16% spread), **PEPG
+$4.69/$4.71** (0.43% spread), volume advancing on every re-read.
+
+#### Deep dive: PEPG $4.69 +8.56%
+
+- Catalyst: No company-specific news dated Dec 9 or Dec 10 — the most recent PepGen release is
+  still **Nov 10, 2026**, when the 10 mg/kg cohort of Phase 2 FREEDOM2-DM1 (PGN-EDODM1,
+  myotonic dystrophy type 1) showed **46.5% mean splicing correction**, the highest reported in
+  a multiple-dose DM1 study, and the stock rose ~139-146% in one session. PepGen reported Q3
+  2026 results the same day and launched a **$125.0M** common-stock offering (plus $18.75M
+  underwriter option) on top of $117.2M cash at Jun 30, funding operations past its next
+  readouts. Next catalysts per pdufa.bio: **FREEDOM-OLE open-label-extension interim (10 mg/kg
+  safety, 5 mg/kg) in January 2027** — month only, no specific day — and the FREEDOM2-DM1
+  12.5 mg/kg cohort in 1H 2027. No FDA decision on file.
+- Why: Pre-readout run-up, not a news move. The information that repriced this stock arrived a
+  month ago and was paid for in a single 139% session. What moves price now is positioning into
+  the January interim, in a $4 biotech where a modest shift in buying pressure travels a long
+  way — and the simultaneous $125M raise removed the financing overhang that normally caps this
+  kind of drift, so the run has less resistance than a typical post-data biotech.
+- Impact: Continuation of a month-long drift rather than a one-day spike, but **volume does not
+  confirm it**: 496k shares vs a 213,771 30-day average is only ~2.3x, and the last five
+  sessions ran 94k-133k — a thin tape being pushed, not accumulation. Extended on every
+  timeframe: **+68% over the 200-SMA ($2.80), +45% over the 50-SMA ($3.24), +10% over the
+  20-SMA ($4.27)**, having travelled from a $2.33 close in a month. pdufa.bio's own base rate
+  is the warning: across 1,154 FDA decisions the median name rose 17.2% at its best point in
+  the 120 trading days before a decision but was only **4.3% higher the day before it** — most
+  of the pre-event move gets surrendered before the event resolves. No sector read-through; no
+  other biotech in the 60-name universe is moving.
+- Horizon: **SHORT_TERM** — the structural catalyst is real but six-plus weeks out and dated to
+  the month only, so there is no event to hold into on a defined timeline, only drift the base
+  rate says tends to be given back.
+- Opportunity cost: Displaces **nothing held** — 100% cash, $100,000 equity, 0 open positions,
+  0/3 weekly trades used (week of Dec 7), so the only thing consumed is one weekly slot with
+  two trading days left. The binding problem is **stop geometry**: ATR(14) is $0.292 = 6.2% of
+  price, so the -7% manual cut sits at **$4.36, just $0.33 (1.1 ATR) below entry**. A name that
+  moves 6% in an average session takes that out on noise alone, weeks before January can
+  resolve. The 10% trail at $4.22 does clear a 2:1 target of $5.63 (+20%) — below the $6.81
+  52-week high and below the lowest analyst target of $6.00 — so 2:1 is arithmetically
+  reachable, but only by ignoring the -7% cut that fires first. Fails Confluence outright:
+  **1/4** (200-SMA pass only; price above VWAP on a gap-up is a no-new-long read; no catalyst
+  documented as having occurred today) against a rule requiring >= 2 indicators AND >= 1
+  documented catalyst.
+
+#### Deep dive: PL $12.63 +6.85%
+
+- Catalyst: Planet Labs reports **Q3 FY2027 today after the closing bell**, call 2:00 PM PT /
+  5:00 PM ET per the company's own IR event page. Benzinga, covering yesterday's +5% session,
+  states explicitly it was pre-earnings positioning "with no new company-specific news driving
+  the activity" — and today's continuation has produced no fresh release either. Consensus is a
+  **-$0.03 EPS on $104.27M revenue**, against a prior quarter (ended Jul 31) that set a record
+  $116.1M on 58% y/y growth, with an $815M backlog. Options were pricing a **19.06%**
+  post-earnings move, ~$828M of the $4.34B cap. *Sourcing caveat:* a tickeron post attributed
+  Wednesday's move to a Bloomberg report on Planet expanding into data-center / AI-infrastructure
+  monitoring; that could **not** be corroborated and Benzinga states the opposite, so it is
+  treated as unverified and not relied on here.
+- Why: An expectations gap being front-run, not information being absorbed. Nothing was
+  disclosed; traders are buying a beaten-down name into a binary print after four consecutive
+  beats, and the 19% implied move says the options market expects **the print**, not the
+  positioning, to set the price. Today's gap is yesterday's bid continuing with one session left
+  before the answer lands.
+- Impact: The volume is the notable part — **3.04M shares by 10:11 ET vs a 478,685 30-day
+  average is over 6x a normal full day inside the first 40 minutes**, after yesterday's 1.55M
+  (3.2x), and the 0.16% spread says real liquidity, not a thin print. There is also **sector
+  read-through that was absent an hour ago**: the space complex has turned green together —
+  SATL +6.2%, RKLB +2.3%, BKSY +1.6%, RDW +1.5% — a clean reversal of the 09:08 slot where
+  ASTS/LUNR/RDW/RKLB were all red in a 22-of-23-negative tape. But sustainability past tonight
+  is unknowable: the move fully resolves in ~7 hours, and the backdrop is hostile — **50% below
+  the 200-SMA ($25.06), 7% below the 50-SMA ($13.57)**, death cross since August, ~77% below
+  the $51.76 52-week high.
+- Horizon: **SHORT_TERM** — whatever thesis exists is settled by tonight's print, so a position
+  now is a bet on an unknown earnings outcome, the opposite of a durable structure; the 200-SMA
+  failure also means it aligns with no sector-rotation phase worth holding through.
+- Opportunity cost: Displaces no holding (0 positions, 100% cash, 0/3 weekly trades), so the
+  cost is one weekly slot — but the setup **cannot clear the 2:1 minimum honestly**. On paper it
+  passes: ATR(14) $0.884 (7.0%), a 10% trail at $11.37 for $1.26 risk (1.4 ATR), a 2:1 target of
+  $15.15 above the 50-SMA and inside the $22.08 analyst average. In reality **the mandated 10%
+  trailing GTC stop cannot protect through an overnight earnings gap** — it converts to a market
+  order at the open. At a 19.06% implied move the adverse case is ~$10.23, filling well below
+  the $11.37 stop, so true risk is ~-19% against a +20% target: **1:1, not 2:1**. The rulebook's
+  own stop mechanics are structurally unable to cap this loss, which makes the measured R:R
+  fictional. Confluence **1/4** at best (200-SMA fails badly; above VWAP on a gap-up; the
+  "catalyst" has not occurred yet).
+
+**Net: two qualifying gappers, both binary-event run-ups, neither actionable.** Both are
+"nothing happened today" moves — PEPG drifting into a January readout, PL front-running a print
+seven hours away — and both fail the Confluence rule at 1/4 with no catalyst documented as having
+*occurred*. PL additionally fails the 2:1 R:R test once overnight gap risk is priced honestly
+rather than assuming the trailing stop holds. **No orders. Research only. 0/3 weekly trades used
+(week of Dec 7).** The one genuinely new piece of information this slot: the risk-off breadth that
+dominated 07:12-09:08 has partially reversed in the space complex, which is worth carrying into
+the midday and market-open runs.
+
+Flags from this run:
+1. **PL earnings tonight after the close (5:00 PM ET call), 19% implied move** — if any later
+   routine considers PL, the 10% trailing stop does not cap the risk; a gap fills through it.
+   Carry this into the midday/market-open slots today.
+2. **`rag-web-browser` tool name still wrong in `routines/gappers-cloud.md`** — available tools
+   are `apify--web-search` / `apify--web-fetch`. 19th consecutive run carrying this flag.
+   Exercised fine again this run (5 queries + 2 page fetches, `provider: duckduckgo`, zero
+   finance.yahoo.com URLs in any result set; `-site:` triple suffix applied on every query and
+   `blockedDomains` on one as a belt-and-braces control).
+3. **Benzinga `/quote/<TICKER>` fallback path returns HTTP 403 to WebFetch** — the STEP 2
+   documented fallback is dead as written. `apify--web-fetch` against a specific Benzinga
+   *article* URL worked fine (full article body returned), so the fix is to route the fallback
+   through Apify rather than WebFetch, or to search for the article URL first.
+4. **$3.00 price floor discarded 2 of 4 raw hits, both green** (SATL +6.58%, NIO +5.64%) on a
+   day when direction mattered — the floor is doing its job on quality but is also hiding the
+   risk-on turn. Worth logging sub-$3 green hits as context rather than dropping them silently.
+5. **tickeron attributed a catalyst that could not be corroborated** (PL / Bloomberg data-center
+   story, contradicted by Benzinga's explicit "no new company-specific news"). Treat tickeron as
+   non-citable for catalyst attribution.
+6. **$100k equity vs the $10k documented baseline in CLAUDE.md** — still live, carried forward.
