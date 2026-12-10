@@ -3608,3 +3608,53 @@ AVGO/ADBE earnings and NVDA's delayed report after the close.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-08`, buying power $400,000, 0 positions, 0 open orders). Matches today's midday snapshot exactly. FOMC decision day (hike + dot plot 14:00 ET, Warsh presser 14:30 ET) and AVGO/ADBE earnings + NVDA's delayed report after close were the day's key events, but index long-bias filter stayed failing (SPY/QQQ/SMH all below SMA200, VIX 22.67) and no candidate cleared the gap/confluence/R:R gates. Trades today: none. Weekly trade count: 0/3 (week of Dec 7). Day counter advances to 109 — 180th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Thu Dec 10): pre-market run rescans setup-scan + gappers pool; Nov CPI print also due, watch for vol regime change post-FOMC.
+
+### Dec 10, Market-Open (Day 110, Thursday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (Day 110, 06:06-06:25 ET): **DECISION: HOLD**, 3 candidates
+evaluated (CMCSA, AVAV, NSIT), 0 pass. Fed hiked 25bp to 4.00-4.25% on Dec 9
+with hawkish 2027 signal; Nov CPI due 08:30 ET today (3h20m after that run);
+index long-bias filter fails on SPY/QQQ/SMH simultaneously; VIX 21.50.
+TRADE-LOG tail: weekly trade count 0/3 (week of Dec 7).
+
+STEP 2: setup-scan — latest file `data/setup-scan_cloud_2026-12-09_1732ET.json`
+(60 candidates checked, 17:32 ET run). 1 hit, grade B: **CMCSA** (already on
+the STEP 1 list; rsi14 69.04, unchanged from elevated). Merged candidate
+list: **CMCSA, AVAV, NSIT** (3 total, no new names added).
+
+STEP 3: Live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-09`). `positions`/`orders` both `[]`. Live quotes:
+CMCSA ap $28.20/bp $25.98, AVAV ap $146.69/bp $132.76, NSIT ap $195.40/bp
+$147.92 — all three carry a stale `2026-12-09T21:00:00Z` (16:00 ET prior
+close) timestamp with 8-30%+ bid/ask spreads, consistent with pre-market's
+note that free IEX premarket coverage is sparse for these names.
+
+STEP 4 — hard-check pass/fail, all 3 candidates:
+- **CMCSA** — FAIL: confluence 1/4 (200-SMA pass only; RSI14 69.0/69.04
+  per both pre-market and setup-scan is a no-new-long read, not the <30 buy
+  trigger; price above VWAP after a 2-day run; no insider signal). Watch
+  condition from pre-market ("RSI14 cools below ~60") not met — RSI
+  unchanged vs yesterday. Secondary: 2:1 target $32.60 needs +20%, above
+  the stock's entire 2026 range.
+- **AVAV** — FAIL: 200-SMA fail (-13.3%, $139.98 vs $161.52), chase-rule
+  fail (+33.7% single-session gap vs the 5% extension limit), confluence
+  ~1/4.
+- **NSIT** — FAIL: no documented catalyst (rulebook explicitly requires
+  one; a 40-session base is a chart, not a catalyst), confluence 1/4,
+  volume 0.67x the 30-day average under the base (no accumulation).
+
+3 candidates evaluated, 0 pass — STEPs 5-6 (orders/stops) skipped. No trade
+fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push mandatory — STEP 7 (this entry) logged pass/fail
+reasoning for all 3 candidates.
+
+Weekly trade count: 0/3 (week of Dec 7). 110th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 181st+ straight session,
+operator review pending. No candidate currently open for re-check; CMCSA
+remains the closest (watch item unmet), AVAV needs a 200-SMA reclaim, NSIT
+needs a documented catalyst.
