@@ -32134,3 +32134,71 @@ trade slot and 1–2% of equity into that is the trade the strategy was written 
    not just the hostname) rather than relying on the run noticing.
 5. **`alpaca.sh` has no `clock` subcommand** — prior entries cite `/v2/clock` for session
    confirmation; that is not reachable through the wrapper as written.
+
+### Gappers (auto-scan 07:12 ET, cloud)
+
+Universe: 60 watchlist tickers. Threshold |gap| >= 5.0%, price >= $3.00. Feed: delayed_sip.
+**2 raw rows at threshold, 0 genuine gappers.** Deep dive covered all 2 available rows — fewer
+than the cap of 5 because only 2 rows existed, not because ranks 3–10 were dropped.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | QTUM | 120.55 | -5.66 | 100 (pm) / 214,489 (prior sess) | **ARTIFACT** — one 100-sh print at 04:17 ET, no trade since; no fund catalyst |
+| 2 | AGMH | 0.4679 | -5.42 | 64,817 (prior sess) | **EXCLUDED** — fails $3.00 price floor; no catalyst found |
+
+Note: the `volume` field from `gappers-alpaca.sh` is the prior completed session's full-day
+volume, not pre-market volume (documented in the script). The 50,000-share pre-market volume
+filter therefore had no populated field to act on and was not applied.
+
+#### Deep dive: QTUM $120.55 -5.66%
+
+- Catalyst: **None.** The -5.66% comes entirely from one 100-share trade at 04:17 ET on exchange
+  D — the only print in its minute bar (n=1, v=100) — with no trade since (checked 07:1x ET).
+  Live market is 120.55 bid / 130.00 ask: a $9.45 spread, 7.5% of price, so "last price" sits on
+  a lone bid-side odd lot. stockanalysis.com renders the identical number stamped "4:17 AM EST",
+  confirming it is the same single stale print, not a second source agreeing on a real move.
+  Only fund news in the window is Roundhill launching a competing quantum ETF (QC, ~17h ago).
+- Why: Microstructure, not information. QTUM traded just 214,489 shares all prior session on
+  $4.54B of assets, so pre-market depth is nil. A single odd lot at the bid sets the last price,
+  and the scanner's trade-over-quote guard — written to reject stale wide *quotes* — accepts it
+  because the print carries today's timestamp. The guard has no minimum-size or minimum-prints
+  test; that is the hole this row fell through.
+- Impact: **Not sustainable — nothing to sustain.** The basket refutes it: QTUM is adjusted-
+  equal-weight over 92 holdings topped by NET 2.30%, ARQQ 2.21%, Global Unichip 2.16%, PLTR
+  1.90%, NEC 1.85% — broad tech, not a pure quantum basket — and its liquid quantum components
+  in this same scan are down only ~1.8% (QBTS -1.81%, RGTI -1.77%). A real -5.66% NAV move needs
+  a tech-wide crash that is not in the tape. Genuine read-through is a mild broad risk-off tilt:
+  BKSY -2.80, LPG -2.78, DPRO -2.75, BMNR -2.56, CRWV -2.41, NBIS -2.39, QCOM -2.12 — a tape
+  sitting on its hands ahead of the 08:30 ET CPI print.
+- Horizon: SHORT_TERM — neither label really fits a data artifact; SHORT_TERM by default because
+  there is no durable thesis at all. Expect the print to vanish on the opening auction.
+- Opportunity cost: **Displaces nothing** — account flat at $100,000 cash, 0/6 position slots and
+  0/3 weekly trades used (week of Dec 7). It still cannot clear the gates: Confluence needs >=2
+  aligned indicators AND >=1 documented catalyst, and the catalyst is absent — an automatic fail,
+  and being an ETF, no single-name catalyst can ever be documented for it. The 2:1 R:R minimum is
+  also unreachable at a sane stop, since the 10% trailing stop mechanically demands ~+20% from a
+  fund with 13.29% trailing 1-yr total return and beta 1.44. Research only, non-trade.
+
+#### Deep dive: AGMH $0.4679 -5.42% — not performed
+
+- Excluded by the $3.00 price floor before deep dive. For the record: sub-$1 Nasdaq microcap,
+  64,817 shares in the prior full session; -5.42% is a 2.7-cent move inside a wide spread, and
+  catalyst search returned only generic quote pages. No tradeable information content.
+
+**Net: no actionable gapper. No orders. 0/3 weekly trades used.**
+
+Flags from this run:
+1. **`gappers-alpaca.sh` lacks a minimum-print-size / minimum-prints guard.** The existing guard
+   rejects stale wide quotes but passes a lone 100-share odd lot, which is how a fake -5.66% ETF
+   gap reached rank 1 today. Suggested fix: require `minuteBar.n >= 2` **or** trade size >= 500
+   sh, **or** reject when the quoted spread exceeds ~2% of price (the same 2% test already applied
+   on the quote-midpoint path, just never applied on the trade path). Low-effort, high-value.
+2. **Yahoo block held clean** — the `-site:` suffix was appended to both Apify queries and no
+   finance.yahoo.com URL appeared in either result set. Nothing discarded.
+3. **`rag-web-browser` tool name still wrong in `routines/gappers-cloud.md`** — the available
+   tools are `apify--web-search` / `apify--web-fetch`. Same flag as the pre-market run (16th
+   consecutive). Used the equivalents as the routine's own fallback clause allows.
+4. **Apify `web-search` timed out once at 60s** on the quantum-sector query; the per-ticker
+   queries succeeded. Catalyst sourcing fell back to `web-fetch` on the issuer/aggregator page,
+   which is what produced the independent 04:17 ET timestamp confirmation.
+5. **$100k equity vs the $10k documented baseline** — still live, carried forward.

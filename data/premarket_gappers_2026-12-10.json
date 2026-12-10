@@ -1,0 +1,111 @@
+{
+  "scanned_at": "2026-12-10T12:11:47.272473+00:00",
+  "routine": "gappers-cloud",
+  "gap_threshold": 5.0,
+  "universe": "memory/WATCHLIST.md (60 tickers, rules.json watchlist_tiers.immediate)",
+  "feed": "delayed_sip (15-min delayed)",
+  "deep_dive_cap": 5,
+  "raw_hits_at_threshold": 2,
+  "genuine_hits": 0,
+  "note": "Both rows at >=5% are non-tradeable. QTUM is a confirmed data artifact (one 100-share print at 04:17 ET, no trade since, 7.5% quoted spread); AGMH fails the $3.00 price floor. Deep dive ran on all 2 available rows -- fewer than the cap of 5 because only 2 rows existed, not because ranks 3-10 were dropped.",
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "QTUM",
+      "price": 120.55,
+      "prev_close": 127.78,
+      "gap_pct": -5.66,
+      "premarket_volume": 100,
+      "prior_session_volume": 214489,
+      "data_quality": "ARTIFACT \u2014 single 100-share print at 04:17 ET (minuteBar n=1, v=100); quote 120.55 x 130.00 (7.5% spread)",
+      "catalyst": "No fund- or holding-specific catalyst; the only recent QTUM news is Roundhill launching a competing quantum-computing ETF (QC) ~17h ago, which does not explain a -5.7% move.",
+      "headlines": [
+        "Roundhill Launches Quantum Computing ETF in Competitive Field (ETF Trends, ~17h ago)"
+      ],
+      "catalyst_detail": "There is no catalyst. The -5.66% is sourced entirely from one 100-share trade at 04:17 ET on exchange D, which was the only print in its minute bar, and no trade has occurred since (checked 07:1x ET). The live market is 120.55 bid / 130.00 ask -- a $9.45 spread, 7.5% of price -- so the 'last price' sits exactly on a lone bid-side odd lot. stockanalysis.com independently renders the identical figure stamped '4:17 AM EST', confirming it is the same single stale print rather than two sources agreeing on a real move. Only fund news in the window is a competitor ETF launch.",
+      "why": "Microstructure, not information. QTUM traded only 214,489 shares in the entire prior session despite $4.54B in assets, so pre-market depth is effectively nil. A single odd lot executed at the bid sets the last-trade price, and the scanner's trade-over-quote guard -- written to reject stale wide quotes -- accepts it because the print carries today's timestamp. The guard filters stale quotes but has no minimum-size or minimum-prints test, which is the gap this row fell through.",
+      "impact": "Not sustainable, because there is nothing to sustain; expect the move to disappear on the opening auction. The basket refutes it directly: QTUM is adjusted-equal-weight across 92 holdings topped by NET 2.30%, ARQQ 2.21%, Global Unichip 2.16%, PLTR 1.90%, NEC 1.85% -- broad tech, not a pure quantum basket -- and its liquid quantum components in this same scan are down only ~1.8% (QBTS -1.81%, RGTI -1.77%). A true -5.66% NAV move would require a tech-wide crash that is not in the tape. Real sector read-through is a mild, broad risk-off tilt: BKSY -2.80%, LPG -2.78%, DPRO -2.75%, BMNR -2.56%, CRWV -2.41%, NBIS -2.39%, QCOM -2.12% -- consistent with a tape waiting on the 08:30 ET CPI print.",
+      "horizon": "SHORT_TERM",
+      "horizon_reasoning": "Neither label truly fits a data artifact; SHORT_TERM by default because there is no durable thesis of any kind -- the print should mean-revert within minutes of the open, not days.",
+      "opportunity_cost": "Displaces nothing: the account is flat at $100,000 cash, 0 of 6 position slots used and 0 of 3 weekly trades used (week of Dec 7), so no existing holding or higher-ranked gapper would be given up. It still cannot clear the gates. The Confluence rule needs >=2 aligned indicators AND >=1 documented catalyst; the catalyst is absent, which is an automatic fail, and as an ETF no single-name catalyst can ever be documented for it. The 2:1 R:R minimum is also unreachable at a sane stop: the 10% trailing stop mechanically demands a ~+20% target from a fund with 13.29% trailing 1-yr total return and beta 1.44. Research only -- no size recommended, non-trade."
+    },
+    {
+      "rank": 2,
+      "symbol": "AGMH",
+      "price": 0.4679,
+      "prev_close": 0.4947,
+      "gap_pct": -5.42,
+      "premarket_volume": null,
+      "prior_session_volume": 64817,
+      "data_quality": "EXCLUDED \u2014 fails the $3.00 minimum price filter",
+      "catalyst": "No catalyst found; searches returned only generic quote pages. Sub-$1 Nasdaq microcap that traded just 64,817 shares in the prior full session, so a -5.42% move is a 2.7-cent tick inside a wide spread.",
+      "headlines": []
+    }
+  ],
+  "sub_threshold_context": [
+    {
+      "symbol": "BKSY",
+      "gap_pct": -2.8
+    },
+    {
+      "symbol": "LPG",
+      "gap_pct": -2.78
+    },
+    {
+      "symbol": "DPRO",
+      "gap_pct": -2.75
+    },
+    {
+      "symbol": "BMNR",
+      "gap_pct": -2.56
+    },
+    {
+      "symbol": "CRWV",
+      "gap_pct": -2.41
+    },
+    {
+      "symbol": "NBIS",
+      "gap_pct": -2.39
+    },
+    {
+      "symbol": "BW",
+      "gap_pct": -2.36
+    },
+    {
+      "symbol": "BLSH",
+      "gap_pct": -2.26
+    },
+    {
+      "symbol": "KLIC",
+      "gap_pct": -2.13
+    },
+    {
+      "symbol": "QCOM",
+      "gap_pct": -2.12
+    },
+    {
+      "symbol": "PL",
+      "gap_pct": 2.02
+    },
+    {
+      "symbol": "QBTS",
+      "gap_pct": -1.81
+    },
+    {
+      "symbol": "RGTI",
+      "gap_pct": -1.77
+    },
+    {
+      "symbol": "NIO",
+      "gap_pct": 1.73
+    },
+    {
+      "symbol": "ONDS",
+      "gap_pct": -1.7
+    },
+    {
+      "symbol": "AMKR",
+      "gap_pct": -1.69
+    }
+  ]
+}
