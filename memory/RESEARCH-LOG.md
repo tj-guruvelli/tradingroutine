@@ -32568,3 +32568,25 @@ Only 2 hits (watchlist, |gap|>=5%). Apify RAG timed out; used Apify web-search s
 - Impact: 168K volume, headline pop prone to fade; direction unconfirmed.
 - Horizon: SHORT_TERM, mixed print, thin volume, no structural catalyst.
 - Opportunity cost: Illiquid sub-$10 small cap; noisy stop makes 2:1 R:R doubtful. Not actionable.
+
+### Gappers (auto-scan 09:11 ET, cloud) — 2026-12-11
+Only 2 hits >=5% (Apify RAG timed out on 3 of 4 calls; catalysts via Apify web-search).
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PL | 10.67 | -13.67 | 36.26M | Q3 beat but FY rev guide top cut ($435M vs $441M); sell-the-news |
+| 2 | LAKE | 8.34 | +5.29 | 168K | Q3 rev miss ($48.38M vs $50.04M), loss narrowed; thin volume |
+Deep-dive cap 5; only 2 qualified.
+
+#### Deep dive: PL $10.67 -13.67%
+- Catalyst: Q3 FY27 rev $107.1M (+32%) beat own guide, EBITDA outlook raised, record contract; FY revenue top cut to $435M from $441M, below Street.
+- Why: Sell-the-news after 2-day pre-earnings run-up; guide ceiling cut outweighed beat.
+- Impact: 36M volume = real repricing; likely pressure/chop. Possible space-peer read-through (RKLB, ASTS, BKSY).
+- Horizon: SHORT_TERM, guidance-driven falling knife, no base.
+- Opportunity cost: Fails no-chase/2:1 R:R at sane stop; cash book, nothing displaced. Wait for base.
+
+#### Deep dive: LAKE $8.34 +5.29%
+- Catalyst: Q3 rev $48.38M vs $50.04M est; net loss narrowed to $2.69M; stock -24% on week.
+- Why: Likely oversold bounce / relief after guidance held; thin float exaggerates.
+- Impact: 168K volume, bounce prone to fade.
+- Horizon: SHORT_TERM, mixed print, illiquid, no structural catalyst.
+- Opportunity cost: Illiquid sub-$10 small cap; noisy stop, 2:1 R:R doubtful. Not actionable.
