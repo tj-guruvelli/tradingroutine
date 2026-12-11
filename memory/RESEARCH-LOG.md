@@ -32510,3 +32510,25 @@ APT     B      Momentum confluence   daily swing   ADX 35.4, EMA9 $6.05 > EMA21 
 
 No Telegram alert sent (0 grade-A hits, per rule). Candidates logged for `/trade` or
 `market-open.md` to pick up from `data/setup-scan_cloud_2026-12-10_1732ET.json` — no orders placed.
+
+### 2026-12-11 — Pre-Market Research (Fri, Day 111)
+Research via Apify `apify--web-search` (duckduckgo, triple -site: suffix on all 4 queries, zero yahoo URLs). Snippet-only, no page fetches — numbers below are aggregator snippets, not cross-verified. `rag-web-browser` name still wrong in routine (tool is `apify--web-search`/`apify--web-fetch`).
+
+**Account:** equity $100,000.00 | cash $100,000.00 | buying power $400,000 | 0 positions | 0 open orders | daytrade count n/a (0). $100k vs $10k baseline mismatch still open.
+
+**Market context**
+- Thu Dec 10 close (nexqual snippet): S&P 500 -2.91% @ 7,046.57, Nasdaq -3.03% @ 23,334.34, Dow -3.13% @ 49,148.59. Big risk-off day (CPI day, post-FOMC).
+- VIX closed 26.23 Dec 10 (+26.5%; portfolio-terminal/vixchart/thetrading.tools agree); intraday 27.26 later; term structure in BACKWARDATION day 1 (VIX3M 25.83). Dec low 18.38 (Dec 2).
+- Futures 06:00 ET (raspberrytrades): ES +0.0%, NQ +0.2%, RTY -0.1% — flat after the selloff. S&P in downtrend: -6.2% vs 50d, -4.3% vs 200d, -10.0% from high (correction territory). Bloomberg: tech selloff "ran out of steam", NQ erased a 1.5% loss.
+- Oil (crudeoilnow, single source): Brent ~$101.36, WTI ~$84.21. Elevated; unusual Brent-WTI spread (~$17) — treat as unverified.
+- Calendar: CPI/FOMC already out. Next high-impact: Core PPI Tue Dec 15. No major US releases found for today. Earnings calendars returned only index pages (no named BMO reporters) — gap.
+- Sector momentum YTD / held-ticker news: N/A (no positions); sector query skipped, gap.
+
+**Ideas (none actionable — watch only)**
+1. AVAV — setup-scan grade B (ADX 25.8, RSI 67.5, px ~$139). Fails 200-SMA (-13%) + chase rule. Only on 200-SMA reclaim. Entry n/a / stop 10% trail / target n/a.
+2. APT — grade B (ADX 35.4, px ~$6.1, sub-$10 low-liquidity). No catalyst documented. Skip.
+3. CMCSA — RSI ~69, no-new-long. Watch for RSI <60 pullback; entry ~$26-27 / stop -8% / target needs 2:1.
+
+**Risks:** Regime flipped to risk-off (S&P -10% from high, VIX 26 backwardation) — long-only book should stay in cash; rebound/dead-cat both possible. Core PPI Tue; oil >$100 Brent inflation channel; Friday quad-witching-style volatility possible (Dec 18 is opex — verify). Weekly review due this afternoon.
+
+**Decision: HOLD.** 0 trades; 0/3 weekly used. Capital preservation; circuit-breaker not in play (0 positions).
