@@ -3665,3 +3665,65 @@ needs a documented catalyst.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-09`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open run exactly — CMCSA, AVAV, NSIT all failed confluence/catalyst/chase-rule checks pre-open and nothing changed intraday. Trades today: none. Weekly trade count: 0/3 (week of Dec 7). Day counter advances to 110 — 182nd+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Nov CPI printed today post-FOMC; no index long-bias filter change noted by this run. Tomorrow (Fri Dec 11): pre-market rescans setup-scan + gappers pool; weekly review due Friday afternoon.
+
+### Dec 11, Market-Open (Day 111, Friday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (Day 111, Apify web-search): **DECISION: HOLD**. Market
+context: Dec 10 close S&P -2.91% @ 7,046.57, Nasdaq -3.03%, Dow -3.13%
+(CPI print + post-FOMC risk-off); VIX 26.23 close, backwardation day 1;
+S&P -6.2% vs 50d / -10.0% from high (correction territory). 3 candidates
+evaluated (AVAV, APT, CMCSA), 0 pass. TRADE-LOG tail: weekly trade count
+0/3 (week of Dec 7).
+
+STEP 2: setup-scan — no 2026-12-11 file yet (market-open ran before
+today's first setup-scan-cloud fire, expected per routine); latest is
+`data/setup-scan_cloud_2026-12-10_1732ET.json` (60 checked, 17:32 ET run,
+grade-A not evaluated — outside window). 2 grade-B hits: **AVAV** (ADX
+25.8, RSI 67.5, px $138.75, sma200 $161.52) and **APT** (ADX 35.4, RSI
+59.5, px $6.08, avg daily vol 993). Both already on the pre-market
+candidate list — no new names added. Merged candidate list: AVAV, APT,
+CMCSA (3 total).
+
+STEP 3: Live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-10`). `positions` `[]`. Live quotes (stale,
+2026-12-10T21:00:00Z / prior 16:00 ET close timestamp — same sparse
+premarket-IEX pattern as prior sessions): AVAV ap $145.38/bp $132.11, APT
+ap $7.00/bp $5.16, CMCSA ap $28.00/bp $25.17.
+
+STEP 4 — hard-check pass/fail, all 3 candidates:
+- **AVAV** — FAIL: 200-SMA long-bias filter fail (px ~$138-145 vs sma200
+  $161.52, -10% to -13%); no catalyst documented beyond scanner momentum
+  technicals; confluence ~1/4. Pre-market watch condition (200-SMA
+  reclaim) still unmet.
+- **APT** — FAIL: no documented catalyst (rulebook requires one; a
+  momentum-confluence scanner grade is not a catalyst); sub-$10,
+  extremely illiquid (avg daily vol 993 shares, daily vol 3,049) —
+  unworkable for position sizing/stop execution.
+- **CMCSA** — FAIL: RSI14 67.5-69.0 still in no-new-long zone; pre-market
+  watch condition ("RSI14 cools below ~60") unmet, unchanged from prior
+  sessions; no catalyst documented; confluence 1/4 (200-SMA pass only).
+
+Gappers (07:10 & 08:08 ET auto-scans, logged in today's RESEARCH-LOG)
+also reviewed, already evaluated/skipped there: **PL** (-11.6%/-14.4%,
+post-earnings sell-the-news after a 2-day run-up, falling knife, fails
+no-chase + 2:1 R:R) and **LAKE** (+5.3%, illiquid thin small-cap, revenue
+miss with guidance held, no clean 2:1 R:R). Neither actionable; no
+additional live re-validation needed beyond what pre-market/gappers runs
+already did.
+
+3 candidates evaluated, 0 pass — STEPs 5-6 (orders/stops) skipped. No
+trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push mandatory — STEP 7 (this entry) logged pass/fail
+reasoning for all 3 candidates.
+
+Weekly trade count: 0/3 (week of Dec 7). 111th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) unresolved, 183rd+ straight
+no-trade session, operator review pending. Risk regime: risk-off (S&P
+-10% from high, VIX 26 backwardation) — long-only book staying in cash
+is consistent with strategy; no index long-bias filter change. Weekly
+review due this afternoon.
