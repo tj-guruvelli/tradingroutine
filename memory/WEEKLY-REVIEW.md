@@ -805,3 +805,45 @@ Template for each entry:
 - Escalate the bundled operator item again: $10k/$100k baseline mismatch (~22+ weeks), ClickUp placeholder IDs (~11+ weeks), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
 - Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; this week's ZIM self-correction is further evidence the discipline catches its own mistakes before they become trades, not just that it avoids forcing bad ones
 ### Overall Grade: C
+
+## Week ending 2026-12-11
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | -3.13% (SPY proxy: $728.16 → $705.35, Alpaca daily bars, Fri Dec 4 close → Fri Dec 11 close) |
+| Bot vs S&P | +3.13% |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no closed trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A (no trades) |
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| — | — | — | — | No trades closed this week |
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| — | — | — | — | 0 open positions |
+### What Worked
+- Discipline held all 5 sessions through the sharpest macro week since Nov 20 — a 25bp Fed hike + hawkish 2027 dot-plot (Dec 9), Nov CPI (Dec 10), and a broad AI-capex-unwind down-gap set (BE, BW, AMKR, NBIS, OKLO on a Bloomberg Intelligence ~40% 2027-2030 neocloud capex cut + Tesla's 8-K terminating SpaceX merger talks) — the tape ended the week with S&P -2.91% on Dec 10 alone, VIX 26.23 and in backwardation, S&P -10% from its high (correction territory) by Friday
+- Zero positions meant zero exposure to the week's two worst single days (Dec 9 FOMC, Dec 10 CPI/risk-off -2.91%) — same "patience has real teeth" pattern as Nov 6 and Nov 20, now a third clear data point
+- Correctly held CMCSA at arm's length for a full week (Dec 8-11) despite a genuine Wolfe-upgrade catalyst (+7.73% Dec 8) — RSI14 stayed 67-69 (no-new-long zone) every session, confluence never cleared 1/4, and the "RSI cools below ~60" watch condition from Dec 8 was explicitly re-checked and still unmet on Dec 11
+- Correctly disqualified AVAV (200-SMA fail, -10 to -13%; chase-rule fail, +33.7% single-session gap) and APT (no documented catalyst; 993 shares/day avg liquidity, unworkable for sizing) on repeat appearances rather than re-opening either on momentum alone
+- Account/position state re-confirmed live via `alpaca.sh` every session — no reliance on stale cached figures
+### What Didn't Work
+- 24th consecutive zero-entry week (111 trading days since launch, Jul 9) — sat in 100% cash; this week's variance was favorable (+3.13% vs S&P) but the streak itself remains the dominant structural fact about the account
+- **Market-Open TRADE-LOG entries missing for 3 of 5 sessions this week** (Dec 7, Dec 8, Dec 9 — only Dec 10 and Dec 11 have a dedicated Market-Open entry; Midday/EOD snapshots exist for all 5 days and RESEARCH-LOG confirms pre-market/gappers ran every day). This is a recurrence of the exact logging-gap pattern flagged in the Nov 13 and Nov 20 reviews — "resolved" claims on this item keep not holding for more than 1-2 weeks at a time
+- `tradingview-data` MCP still unavailable (reconfirmed via ToolSearch — no `mcp__tradingview-data__*` tools registered); the Alpaca-bars fallback remains unwired into the pre-market/gappers confluence check
+- `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID` directly re-verified this review (literal placeholder values, 30/28-char strings that are not real ClickUp IDs) — unresolved since first found Sep 18, now 13th+ straight week confirmed broken; this review's own STEP 6 send is expected to fail for the same reason, Telegram used as the fallback channel per the Dec 7 TRADE-LOG precedent
+- The $100k live equity vs $10k baseline mismatch (TRADING-STRATEGY.md/PROJECT-CONTEXT.md, flagged every session since Jul 27) and the 10%-stop/2:1-R:R structural conflict (quantified 17/17 and 28/29 in the Nov 13/Nov 20 reviews) both remain open with zero operator action to date
+### Key Lessons
+- A third straight real-drawdown week (Nov 6 -2.69%, Nov 20 -8.43%, now this week's -3.13% on a correction-confirming tape) where zero positions produced zero drawdown is no longer a single data point — "patience > activity" is earning its keep specifically in risk-off weeks, while the multi-week opportunity cost in calm/up weeks (still dominated by Aug 7's -3.6% miss) is the cost side of the same coin
+- The Market-Open logging gap recurring a 3rd time (Nov 13, Nov 20, now Dec 7-9) despite being flagged as "re-verify next week" in both prior reviews confirms it is not a one-off — it needs an actual fix (e.g. an explicit log-write check in the Market-Open routine) rather than another week of manual re-confirmation
+- No standing infra item (ClickUp credential, baseline mismatch, R:R structural conflict, tradingview-data MCP) shipped a fix this week — all four are now multi-week-plus overdue and the dominant risk to the review/notification process, distinct from the trading discipline itself, which kept filtering correctly under real macro stress
+### Adjustments for Next Week
+- Fix the Market-Open TRADE-LOG logging gap at the source rather than re-verifying it weekly — 3rd recurrence (Nov 13, Nov 20, Dec 7-9) of the same pattern after being called "resolved" twice
+- Escalate the bundled operator item again: $10k/$100k baseline mismatch (~23+ weeks), ClickUp placeholder IDs (13th+ straight week), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
+- Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; this week's CMCSA/AVAV repeat-disqualifications on unmet watch conditions show the rules are being applied consistently across sessions, not just on first pass
+### Overall Grade: B
