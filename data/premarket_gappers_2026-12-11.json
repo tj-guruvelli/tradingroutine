@@ -1,1 +1,42 @@
-{"scanned_at":"2026-12-11T12:10:20Z","deep_dive_cap":5,"gappers":[{"rank":1,"symbol":"PL","price":10.92,"gap_pct":-11.63,"premarket_volume":36257764,"catalyst":"Planet Labs trimmed FY27 revenue outlook to $430-435M (satellite delivery timing) despite Q3 beat (rev $107.1M, +31.8% y/y); shares plunged up to 22% on Dec 10.","headlines":["Planet Labs shares plunge as company cuts revenue outlook (Seeking Alpha)","Satellite Firm Planet Labs Plunges After Trimming Sales Outlook (Bloomberg, 2026-12-10)","Planet Labs exceeds Q3 CY2026 expectations but stock drops 16.4% (StockStory)"],"catalyst_detail":"Fiscal Q3 FY27 revenue $107.1M (+31.8% y/y) beat, adj. EBITDA $9.3M vs ~$2.4M loss expected, but top of FY27 revenue guide was trimmed to $430-435M on satellite-delivery timing and Q4 guide ($115.5M) came ~7% below consensus. Stock already ~80% off YTD high amid space-sector selloff after the SpaceX IPO.","why":"Guidance cut/soft Q4 outweighs the beat; momentum holders exit in an already risk-off tape (S&P -10% from high, VIX 26).","impact":"Premarket volume 36M is very heavy (capitulation-style), sector-wide space weakness is a read-through. Gap vs prior close is a continuation of the Dec 10 drop; mean-reversion bounce possible but no base formed.","horizon":"SHORT_TERM","opportunity_cost":"Long-only book, 0 positions, 0/3 weekly trades used; a falling-knife long fails the no-chase/200-SMA and sector-rotation rules (space = out of favor); 2:1 R:R not achievable at a 10% trail stop below a broken level. Skip; nothing displaced."}]}
+{
+  "scanned_at": "2026-12-11T13:10:01.474724Z",
+  "deep_dive_cap": 5,
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "PL",
+      "price": 10.58,
+      "gap_pct": -14.4,
+      "premarket_volume": 36257764,
+      "catalyst": "Planet Labs fell ~14% after fiscal Q3 FY27 earnings (reported Thu after close); had rallied ~17% in 2 days into the print.",
+      "headlines": [
+        "Planet Labs Stock Jumps Ahead of Q3 Earnings Today (TipRanks)",
+        "Planet Labs stock down 80% from YTD high: will earnings turn the tide? (Invezz, 12/09)"
+      ],
+      "catalyst_detail": "PL reported fiscal Q3 2027 results after the close on Dec 10 following an 8% and 9.4% two-day run-up (Deutsche Bank buy-the-dip call). Stock is down ~80% from its YTD high. Specific beat/miss and guidance details were not retrievable this run (Apify RAG timed out; search returned snippets only).",
+      "why": "Sell-the-news after a pre-earnings run-up; reaction implies results/guidance disappointed vs elevated expectations.",
+      "impact": "Volume 36M is very heavy (volume field is day-to-date, not strictly pre-market), so the move is real repricing, not thin. Likely continued pressure/mean-revert uncertainty; space/Earth-observation peers may read through.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "Post-earnings gap-down in a downtrending stock; no confirmed durable thesis.",
+      "opportunity_cost": "Long-only strategy: a gap-down fails the entry checklist, nothing to displace; a bounce long would be catching a falling knife and cannot clear 2:1 R:R at a sane stop until it stabilizes."
+    },
+    {
+      "rank": 2,
+      "symbol": "LAKE",
+      "price": 8.34,
+      "gap_pct": 5.29,
+      "premarket_volume": 168170,
+      "catalyst": "Lakeland Industries fiscal Q3 FY27 earnings (Dec 10 after close): revenue $48.4M vs $50.0M est, high-single-digit growth guidance maintained.",
+      "headlines": [
+        "Lakeland Misses Revenue, But Stock Plunges Anyway (AInvest)",
+        "Lakeland Q3 2027 earnings call transcript (Seeking Alpha, Dec 10)"
+      ],
+      "catalyst_detail": "LAKE reported fiscal Q3 2027 on Dec 10 after close: revenue $48.38M missed $50.04M consensus; guidance for high-single-digit growth maintained; one source says profitability improved, another shows EPS -$0.27 vs +$0.06 est (conflicting, unverified). Stock is gapping up 5.3% on ~168K shares.",
+      "why": "Likely relief on maintained guidance and margin commentary despite the top-line miss; low-float small cap, so thin volume exaggerates the move.",
+      "impact": "Thin volume (168K) and a revenue miss make this read as a headline-driven pop prone to fade. AInvest headline suggests a negative reaction elsewhere, so direction is unconfirmed.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "Mixed print, thin volume, no structural catalyst.",
+      "opportunity_cost": "Sub-$10 small cap with wide spreads; would displace any stronger-conviction setup and a tight stop would likely be hit by noise, so 2:1 R:R is doubtful. Not actionable."
+    }
+  ]
+}

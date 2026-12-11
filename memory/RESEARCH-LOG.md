@@ -32547,3 +32547,24 @@ Only 1 hit >=5% gap, price>=$3 across watchlist; deep dive cap 5 (1 qualifying).
 - Impact: 36M premarket volume = heavy, capitulation-like; space-sector read-through weak; no base formed.
 - Horizon: SHORT_TERM, headline/guidance-driven, no durable long thesis, sector out of favor.
 - Opportunity cost: Long-only, 0 positions, 0/3 weekly trades; falling knife fails no-chase/200-SMA rules and 2:1 R:R at 10% trail. Skip; nothing displaced.
+
+### Gappers (auto-scan 08:08 ET, cloud) — 2026-12-11
+Only 2 hits (watchlist, |gap|>=5%). Apify RAG timed out; used Apify web-search snippets (Yahoo blocked). Deep dive covers both (<=5 cap).
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PL | 10.58 | -14.4 | 36.3M | Fiscal Q3 FY27 earnings sell-the-news after 2-day run-up |
+| 2 | LAKE | 8.34 | +5.29 | 168K | Fiscal Q3 FY27 earnings: rev $48.4M vs $50.0M est, guidance held |
+
+#### Deep dive: PL $10.58 -14.4%
+- Catalyst: Q3 FY27 results after close Dec 10 following ~17% two-day run-up; stock ~80% below YTD high. Beat/miss and guidance details not retrieved.
+- Why: Sell-the-news; results/guidance apparently disappointed vs elevated expectations.
+- Impact: 36M volume is heavy, real repricing; possible EO/space peer read-through.
+- Horizon: SHORT_TERM, post-earnings gap-down in a downtrend, no confirmed durable thesis.
+- Opportunity cost: Long-only; gap-down fails entry checklist. Bounce long = falling knife, no 2:1 R:R at a sane stop yet.
+
+#### Deep dive: LAKE $8.34 +5.29%
+- Catalyst: Q3 FY27 (Dec 10 AMC): rev $48.38M vs $50.04M est, high-single-digit growth guide maintained; profitability data conflicting across sources.
+- Why: Likely relief on guidance/margins despite top-line miss; thin float exaggerates.
+- Impact: 168K volume, headline pop prone to fade; direction unconfirmed.
+- Horizon: SHORT_TERM, mixed print, thin volume, no structural catalyst.
+- Opportunity cost: Illiquid sub-$10 small cap; noisy stop makes 2:1 R:R doubtful. Not actionable.
