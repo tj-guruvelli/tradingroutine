@@ -32532,3 +32532,18 @@ Research via Apify `apify--web-search` (duckduckgo, triple -site: suffix on all 
 **Risks:** Regime flipped to risk-off (S&P -10% from high, VIX 26 backwardation) — long-only book should stay in cash; rebound/dead-cat both possible. Core PPI Tue; oil >$100 Brent inflation channel; Friday quad-witching-style volatility possible (Dec 18 is opex — verify). Weekly review due this afternoon.
 
 **Decision: HOLD.** 0 trades; 0/3 weekly used. Capital preservation; circuit-breaker not in play (0 positions).
+
+## 2026-12-11 — Gappers (auto-scan 07:10 ET, cloud)
+### Gappers (auto-scan 07:10 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PL | 10.92 | -11.63 | 36.3M | FY27 revenue outlook trimmed to $430-435M (delivery timing); Q3 beat but Q4 guide ~7% below consensus |
+
+Only 1 hit >=5% gap, price>=$3 across watchlist; deep dive cap 5 (1 qualifying). Apify RAG browser timed out on 2 of 3 queries; used apify web-search fallback (Yahoo blocked).
+
+#### Deep dive: PL $10.92 -11.63%
+- Catalyst: Q3 FY27 rev $107.1M (+31.8% y/y) beat; adj. EBITDA $9.3M vs ~$2.4M loss expected; FY27 revenue top end trimmed to $430-435M (satellite delivery timing); Q4 guide ~7% below consensus. Stock ~80% off YTD high after space-sector selloff post-SpaceX IPO.
+- Why: Guidance cut outweighs beat; momentum holders exit in risk-off tape.
+- Impact: 36M premarket volume = heavy, capitulation-like; space-sector read-through weak; no base formed.
+- Horizon: SHORT_TERM, headline/guidance-driven, no durable long thesis, sector out of favor.
+- Opportunity cost: Long-only, 0 positions, 0/3 weekly trades; falling knife fails no-chase/200-SMA rules and 2:1 R:R at 10% trail. Skip; nothing displaced.
