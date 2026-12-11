@@ -32641,3 +32641,16 @@ Deep-dive cap 5 (ranks 6-9 quick-scan only). Excluded <$3: NIO, DPRO. Apify RAG 
 - Horizon: SHORT_TERM, sector move, catalyst unconfirmed
 - Opportunity cost: Sub-$10 foreign-listed shipper; shipping sector not in current rotation leaders; no displacement, 2:1 R:R unproven.
 
+
+### Setup Scan (15:32 ET, cloud)
+`grade_a_possible`: false — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so
+Setup A was not evaluated this run (no grade-A hits possible). 60/60 watchlist tickers checked,
+0 errors. 1 grade-B hit (momentum confluence: ADX14 > 20 AND EMA9 > EMA21), 0 grade-A/C hits.
+
+```
+TICKER  GRADE  SETUP(S)              TIMEFRAME     TRIGGER
+CMBT    B      Momentum confluence   daily swing   ADX 22.3, EMA9 $18.93 > EMA21 $18.34, RSI 59.5, px $18.58
+```
+
+No Telegram alert sent (0 grade-A hits, per rule). Candidate logged for `/trade` or
+`market-open.md` to pick up from `data/setup-scan_cloud_2026-12-11_1532ET.json` — no orders placed.

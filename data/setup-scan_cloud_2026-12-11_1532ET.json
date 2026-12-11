@@ -1,0 +1,34 @@
+{
+  "scanned_at": "2026-12-11T20:32:30.256Z",
+  "ny_time": "15:32",
+  "candidates_checked": 60,
+  "grade_a_possible": false,
+  "setup_a_evaluated_at_ny": null,
+  "setup_a_skipped_reason": "outside 10:00-15:30 ET",
+  "hits": [
+    {
+      "symbol": "CMBT",
+      "result": "hit",
+      "grade": "B",
+      "setups": [
+        "B"
+      ],
+      "curr_px": 18.58,
+      "prev_daily_high": 19.28,
+      "prev_daily_close": 19.17,
+      "sma200": 16.12,
+      "sma200_window_days": 200,
+      "pmh": null,
+      "today_hod": 18.64,
+      "rsi14": 59.47,
+      "adx14": 22.3,
+      "ema9": 18.93,
+      "ema21": 18.34,
+      "premarket_volume": 0,
+      "daily_volume": 92383,
+      "avg_daily_volume_30": 57399,
+      "setup_a_checkable": false
+    }
+  ],
+  "errors": []
+}
