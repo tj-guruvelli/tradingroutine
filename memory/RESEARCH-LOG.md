@@ -32654,3 +32654,16 @@ CMBT    B      Momentum confluence   daily swing   ADX 22.3, EMA9 $18.93 > EMA21
 
 No Telegram alert sent (0 grade-A hits, per rule). Candidate logged for `/trade` or
 `market-open.md` to pick up from `data/setup-scan_cloud_2026-12-11_1532ET.json` — no orders placed.
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible`: false — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so
+Setup A was not evaluated this run (no grade-A hits possible). 60/60 watchlist tickers checked,
+0 errors. 1 grade-B hit (momentum confluence: ADX14 > 20 AND EMA9 > EMA21), 0 grade-A/C hits.
+
+```
+TICKER  GRADE  SETUP(S)              TIMEFRAME     TRIGGER
+CMBT    B      Momentum confluence   daily swing   ADX 22.3, EMA9 $18.93 > EMA21 $18.34, RSI 59.5, px $18.53
+```
+
+No Telegram alert sent (0 grade-A hits, per rule). Candidate logged for `/trade` or
+`market-open.md` to pick up from `data/setup-scan_cloud_2026-12-11_1732ET.json` — no orders placed.
