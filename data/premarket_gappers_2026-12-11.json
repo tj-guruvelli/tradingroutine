@@ -1,36 +1,118 @@
 {
-  "scanned_at": "2026-12-11T14:11:05.150111Z",
+  "scanned_at": "2026-12-11T15:12:00Z",
   "deep_dive_cap": 5,
+  "note": "volume = session volume at scan time; excluded NIO ($2.62) and DPRO ($2.35) under $3; deep-dive from search snippets (Apify rag-web-browser timed out mostly)",
   "gappers": [
     {
       "rank": 1,
       "symbol": "PL",
-      "price": 10.67,
-      "gap_pct": -13.67,
-      "premarket_volume": 36257764,
-      "catalyst": "Q3 FY27 beat (rev $107.1M, +32%) but FY revenue guide top cut to $435M from $441M; stock -17% after hours.",
-      "headlines": [
-        "Planet Labs Stock Tumbles Despite Q3 Beats, Largest Contract Win Ever (Benzinga)",
-        "Planet Labs Misses Guidance, Stock Tumbles Despite Earnings Beat (AInvest)"
-      ],
-      "catalyst_detail": "Planet reported Q3 FY27 revenue of $107.1M (+32% y/y), above its own $101-105M guide, and raised FY adjusted EBITDA outlook. It trimmed the top of the FY revenue range to $435M from $441M, below Street, and announced its largest contract ever (reported ~EUR450M defense deal). The stock had run up ~2 days into the print.",
-      "why": "Sell-the-news after a pre-earnings run-up: trimmed revenue ceiling below consensus outweighed the beat and contract win.",
-      "impact": "Very heavy volume (36M) confirms real repricing, not thin-tape noise; large gap down likely to see continued pressure or choppy base. Space/satellite peers (RKLB, ASTS, SATL, BKSY) may see read-through.",
+      "price": 10.7,
+      "gap_pct": -13.45,
+      "premarket_volume": 5295128,
+      "catalyst": "Q3 FY27 beat (rev $107.1M +32%) but FY revenue top end trimmed on satellite-delivery timing; sell-the-news (Bloomberg/Barron's).",
+      "headlines": [],
+      "catalyst_detail": "Reported Q3 FY27 after the bell Dec 10: revenue $107.1M (+32%), EBITDA positive, but trimmed the top of FY revenue guide citing satellite-delivery timing. Stock was down ~80% from YTD high going in; fell 12-19% after hours.",
+      "why": "Guide-ceiling cut outweighed the beat; momentum holders exit on lowered outlook.",
+      "impact": "5.3M shares by 10:08 ET is real repricing, likely pressure/chop. Space peers (BKSY, LUNR) are down in sympathy.",
       "horizon": "SHORT_TERM",
-      "horizon_reason": "Guidance-driven selloff on a falling knife; no long entry thesis until a base forms.",
-      "opportunity_cost": "Long-only book is in cash; a catch-the-knife long fails no-chase and likely 2:1 R:R at a sane stop (-7% cut vs. unclear support). No displacement; wait for a base."
+      "horizon_reason": "guidance-driven falling knife, no base",
+      "opportunity_cost": "Long-only book, falling knife fails no-chase and 2:1 R:R at a sane stop; nothing displaced. Already skipped in earlier runs today."
     },
     {
       "rank": 2,
-      "symbol": "LAKE",
-      "price": 8.3392,
-      "gap_pct": 5.29,
-      "premarket_volume": 168170,
-      "catalyst": "Q3 FY27 (Dec 10): rev $48.38M missed $50.04M est; net loss narrowed to $2.69M; stock had fallen ~24% over the week.",
-      "headlines": [
-        "Lakeland Misses Revenue, But Stock Plunges Anyway (AInvest)",
-        "Lakeland Industries: Fiscal Q3 Earnings Snapshot (AP)"
-      ]
+      "symbol": "BKSY",
+      "price": 15.23,
+      "gap_pct": -7.92,
+      "premarket_volume": 103103,
+      "catalyst": "No company-specific news found; likely sympathy with PL's post-earnings space-sector selloff (inferred).",
+      "headlines": [],
+      "catalyst_detail": "No BlackSky-specific headline found (search returned only quote/IR pages). Move coincides with PL's post-earnings drop; low volume (103K).",
+      "why": "Space/geospatial imaging peer de-rating after PL guide trim (inferred, unconfirmed).",
+      "impact": "Thin volume; sympathy moves tend to mean-revert or follow PL. Sector read-through negative.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "sympathy move, no durable thesis",
+      "opportunity_cost": "Catching a sympathy knife in a risk-off tape; no clean 2:1 R:R. Ranks below nothing actionable; cash book, no displacement."
+    },
+    {
+      "rank": 3,
+      "symbol": "LUNR",
+      "price": 9.28,
+      "gap_pct": -5.98,
+      "premarket_volume": 1468474,
+      "catalyst": "No company-specific news found; likely space-sector sympathy with PL (inferred).",
+      "headlines": [],
+      "catalyst_detail": "No Intuitive Machines-specific headline found. Down with PL/BKSY on space-sector weakness; 1.47M shares.",
+      "why": "Sector sympathy after PL's guide trim (inferred, unconfirmed).",
+      "impact": "Moderate volume, not conviction-level. Sector read-through negative.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "sympathy move, no structural catalyst",
+      "opportunity_cost": "Sub-$10 name in a weak sector; fails no-chase and sector-momentum rules. Nothing displaced; not actionable."
+    },
+    {
+      "rank": 4,
+      "symbol": "BWLP",
+      "price": 22.48,
+      "gap_pct": -5.82,
+      "premarket_volume": 82397,
+      "catalyst": null,
+      "headlines": [],
+      "catalyst_detail": "No catalyst found; catalyst fetch (Apify) timed out and web search returned nothing relevant for BWLP.",
+      "why": "Unknown; cause not established.",
+      "impact": "82K volume, thin; likely noise or low-liquidity drift.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "no identified thesis",
+      "opportunity_cost": "Unknown catalyst and thin liquidity; cannot clear 2:1 R:R with confidence. Not actionable."
+    },
+    {
+      "rank": 5,
+      "symbol": "HAFN",
+      "price": 9.23,
+      "gap_pct": -5.82,
+      "premarket_volume": 512462,
+      "catalyst": "No fresh catalyst confirmed; tanker group weak (HAFN/TRMD/LPG all down 5%+); Hafnia previously dropped its Torm bid (older news).",
+      "headlines": [],
+      "catalyst_detail": "No fresh Hafnia headline confirmed. Whole product-tanker group (TRMD, LPG) is down 5%+ today. Earlier news: Hafnia dropped its Torm takeover bid and is distributing Torm shares to investors.",
+      "why": "Sector-wide shipping selloff; HAFN also holds Torm shares so is exposed to TRMD weakness.",
+      "impact": "512K shares, group-wide, so likely sector flow rather than idiosyncratic. Read-through negative for TRMD/LPG.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "sector move, catalyst unconfirmed",
+      "opportunity_cost": "Sub-$10 foreign-listed shipper; shipping sector not in current rotation leaders; no displacement, 2:1 R:R unproven."
+    },
+    {
+      "rank": 6,
+      "symbol": "PEPG",
+      "price": 4.62,
+      "gap_pct": 5.72,
+      "premarket_volume": 167915,
+      "catalyst": null,
+      "headlines": []
+    },
+    {
+      "rank": 7,
+      "symbol": "TRMD",
+      "price": 35.62,
+      "gap_pct": -5.69,
+      "premarket_volume": 194448,
+      "catalyst": "Tanker-group weakness alongside HAFN/LPG; no company-specific headline confirmed.",
+      "headlines": []
+    },
+    {
+      "rank": 8,
+      "symbol": "LPG",
+      "price": 48.28,
+      "gap_pct": -5.24,
+      "premarket_volume": 55775,
+      "catalyst": "Shipping-group weakness alongside HAFN/TRMD; no company-specific headline confirmed.",
+      "headlines": []
+    },
+    {
+      "rank": 9,
+      "symbol": "CRWV",
+      "price": 41.66,
+      "gap_pct": -5.17,
+      "premarket_volume": 10102463,
+      "catalyst": "Nvidia warned some neocloud partners face funding delays/infrastructure hurdles; CRWV and NBIS fell (TipRanks).",
+      "headlines": []
     }
   ]
 }

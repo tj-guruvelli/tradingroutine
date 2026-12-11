@@ -32590,3 +32590,54 @@ Deep-dive cap 5; only 2 qualified.
 - Impact: 168K volume, bounce prone to fade.
 - Horizon: SHORT_TERM, mixed print, illiquid, no structural catalyst.
 - Opportunity cost: Illiquid sub-$10 small cap; noisy stop, 2:1 R:R doubtful. Not actionable.
+
+### Gappers (auto-scan 10:11 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PL | 10.7 | -13.45% | 5,295,128 | Q3 FY27 beat (rev $107.1M +32%) but FY revenue top end trimmed on satellite-delivery timing; sell-the-news (Bloomberg/Barron's). |
+| 2 | BKSY | 15.23 | -7.92% | 103,103 | No company-specific news found; likely sympathy with PL's post-earnings space-sector selloff (inferred). |
+| 3 | LUNR | 9.28 | -5.98% | 1,468,474 | No company-specific news found; likely space-sector sympathy with PL (inferred). |
+| 4 | BWLP | 22.48 | -5.82% | 82,397 | n/a (not found) |
+| 5 | HAFN | 9.23 | -5.82% | 512,462 | No fresh catalyst confirmed; tanker group weak (HAFN/TRMD/LPG all down 5%+); Hafnia previously dropped its Torm bid (older news). |
+| 6 | PEPG | 4.62 | +5.72% | 167,915 | n/a (not found) |
+| 7 | TRMD | 35.62 | -5.69% | 194,448 | Tanker-group weakness alongside HAFN/LPG; no company-specific headline confirmed. |
+| 8 | LPG | 48.28 | -5.24% | 55,775 | Shipping-group weakness alongside HAFN/TRMD; no company-specific headline confirmed. |
+| 9 | CRWV | 41.66 | -5.17% | 10,102,463 | Nvidia warned some neocloud partners face funding delays/infrastructure hurdles; CRWV and NBIS fell (TipRanks). |
+
+Deep-dive cap 5 (ranks 6-9 quick-scan only). Excluded <$3: NIO, DPRO. Apify RAG timed out on most calls; catalysts from Apify web-search snippets (Yahoo blocked).
+
+#### Deep dive: PL $10.7 -13.45%
+- Catalyst: Reported Q3 FY27 after the bell Dec 10: revenue $107.1M (+32%), EBITDA positive, but trimmed the top of FY revenue guide citing satellite-delivery timing. Stock was down ~80% from YTD high going in; fell 12-19% after hours.
+- Why: Guide-ceiling cut outweighed the beat; momentum holders exit on lowered outlook.
+- Impact: 5.3M shares by 10:08 ET is real repricing, likely pressure/chop. Space peers (BKSY, LUNR) are down in sympathy.
+- Horizon: SHORT_TERM, guidance-driven falling knife, no base
+- Opportunity cost: Long-only book, falling knife fails no-chase and 2:1 R:R at a sane stop; nothing displaced. Already skipped in earlier runs today.
+
+#### Deep dive: BKSY $15.23 -7.92%
+- Catalyst: No BlackSky-specific headline found (search returned only quote/IR pages). Move coincides with PL's post-earnings drop; low volume (103K).
+- Why: Space/geospatial imaging peer de-rating after PL guide trim (inferred, unconfirmed).
+- Impact: Thin volume; sympathy moves tend to mean-revert or follow PL. Sector read-through negative.
+- Horizon: SHORT_TERM, sympathy move, no durable thesis
+- Opportunity cost: Catching a sympathy knife in a risk-off tape; no clean 2:1 R:R. Ranks below nothing actionable; cash book, no displacement.
+
+#### Deep dive: LUNR $9.28 -5.98%
+- Catalyst: No Intuitive Machines-specific headline found. Down with PL/BKSY on space-sector weakness; 1.47M shares.
+- Why: Sector sympathy after PL's guide trim (inferred, unconfirmed).
+- Impact: Moderate volume, not conviction-level. Sector read-through negative.
+- Horizon: SHORT_TERM, sympathy move, no structural catalyst
+- Opportunity cost: Sub-$10 name in a weak sector; fails no-chase and sector-momentum rules. Nothing displaced; not actionable.
+
+#### Deep dive: BWLP $22.48 -5.82%
+- Catalyst: No catalyst found; catalyst fetch (Apify) timed out and web search returned nothing relevant for BWLP.
+- Why: Unknown; cause not established.
+- Impact: 82K volume, thin; likely noise or low-liquidity drift.
+- Horizon: SHORT_TERM, no identified thesis
+- Opportunity cost: Unknown catalyst and thin liquidity; cannot clear 2:1 R:R with confidence. Not actionable.
+
+#### Deep dive: HAFN $9.23 -5.82%
+- Catalyst: No fresh Hafnia headline confirmed. Whole product-tanker group (TRMD, LPG) is down 5%+ today. Earlier news: Hafnia dropped its Torm takeover bid and is distributing Torm shares to investors.
+- Why: Sector-wide shipping selloff; HAFN also holds Torm shares so is exposed to TRMD weakness.
+- Impact: 512K shares, group-wide, so likely sector flow rather than idiosyncratic. Read-through negative for TRMD/LPG.
+- Horizon: SHORT_TERM, sector move, catalyst unconfirmed
+- Opportunity cost: Sub-$10 foreign-listed shipper; shipping sector not in current rotation leaders; no displacement, 2:1 R:R unproven.
+
