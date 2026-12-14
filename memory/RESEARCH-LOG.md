@@ -32721,3 +32721,6 @@ for CMBT (grade-B hit, setup-scan_cloud_2026-12-11_1732ET.json):
   market-open.md STEP 4, CMBT fails the catalyst check and is skipped —
   consistent with the 2026-12-14 pre-market research entry's prior
   determination ("no documented catalyst; fails checklist").
+
+### Gappers (auto-scan 09:08 ET, cloud)
+No qualifying gappers. Only raw hit: AGMH $0.43 (-12.44%, vol 31k) — fails price>=$3 filter. No deep dives. No notification sent (0 hits).
