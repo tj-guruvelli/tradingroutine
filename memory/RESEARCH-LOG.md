@@ -32694,3 +32694,6 @@ No Telegram alert sent (0 grade-A hits, per rule). Candidate logged for `/trade`
 
 ### Decision
 **HOLD** — 100% cash, no qualified catalyst+confluence setup. Weekly trades 0/3.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+No qualifying gappers (0 hits). Only >=5% mover: AGMH -12.44% @ $0.43 (vol 31k) — below $3 price floor, discarded. No deep dives.
