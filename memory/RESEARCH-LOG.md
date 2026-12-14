@@ -32775,3 +32775,11 @@ Theme: AI-infra/neocloud relief bounce (Broadcom-led chips Fri, CRWV financing t
 - Opportunity cost: Fails fresh-catalyst check. 5-9% daily swings; 2:1 needs ~$220+ target that assumes the SpaceX deal. Save slot for post-ORCL setup.
 
 Rank 6 (PEPG) quick-scan only — no catalyst found.
+
+### Setup Scan (15:32 ET, cloud)
+`grade_a_possible`: false — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so
+Setup A was not evaluated this run (no grade-A hits possible). 60/60 watchlist tickers checked,
+0 errors. 0 grade-A/B/C hits — no setups fired this run.
+
+No Telegram alert sent (0 grade-A hits, per rule). No candidates logged this run —
+`data/setup-scan_cloud_2026-12-14_1532ET.json` has an empty `hits` array.
