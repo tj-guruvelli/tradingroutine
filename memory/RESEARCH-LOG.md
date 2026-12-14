@@ -32783,3 +32783,12 @@ Setup A was not evaluated this run (no grade-A hits possible). 60/60 watchlist t
 
 No Telegram alert sent (0 grade-A hits, per rule). No candidates logged this run —
 `data/setup-scan_cloud_2026-12-14_1532ET.json` has an empty `hits` array.
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible`: false — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window
+(`setup_a_skipped_reason`: "outside 10:00-15:30 ET"), so Setup A was not evaluated this run
+(no grade-A hits possible). 60/60 watchlist tickers checked, 0 errors. 0 grade-A/B/C hits —
+no setups fired this run.
+
+No Telegram alert sent (0 grade-A hits, per rule). No candidates logged this run —
+`data/setup-scan_cloud_2026-12-14_1732ET.json` has an empty `hits` array.
