@@ -32724,3 +32724,54 @@ for CMBT (grade-B hit, setup-scan_cloud_2026-12-11_1732ET.json):
 
 ### Gappers (auto-scan 09:08 ET, cloud)
 No qualifying gappers. Only raw hit: AGMH $0.43 (-12.44%, vol 31k) — fails price>=$3 filter. No deep dives. No notification sent (0 hits).
+
+### Gappers (auto-scan 10:08 ET, cloud)
+Filter: |gap|>=5%, price>=$3. Dropped: NIO $2.86 +8.8%, SATL $2.35 -5.24% (sub-$3). 6 hits; deep dive capped at top 5 (rank 6 PEPG quick-scan only). Sources: Apify web-search + web-fetch (MarketBeat news feeds, msn, MoneyGuyMutants daily outlook); Yahoo-hosted headlines in feeds ignored.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | CRWV | 44.02 | +8.01 | 10.56M | $4.3B investment-grade term loan closed; AI-infra relief bounce (offset: NDX removal Dec 21) |
+| 2 | BW | 4.03 | +7.05 | 450k | No company news; sympathy with AI-power names |
+| 3 | NBIS | 89.43 | +6.10 | 4.36M | Keeps Nasdaq-100 seat (only neocloud left); Cloudflare edge-AI tie-up |
+| 4 | ORCL | 102.93 | +5.91 | 7.99M | Run-up into FQ2 earnings after close; ~15% implied move |
+| 5 | BE | 185.21 | +5.27 | 1.97M | No new news; bounce after -23% in 6 days (SpaceX 4.3GW plan unconfirmed) |
+| 6 | PEPG | 4.99 | +5.05 | 151k | None found |
+
+Theme: AI-infra/neocloud relief bounce (Broadcom-led chips Fri, CRWV financing today) into ORCL print tonight. Nothing actionable pre-ORCL.
+
+#### Deep dive: CRWV $44.02 +8.01%
+- Catalyst: Closed $4.3B IG-rated delayed-draw term loan, ~7.4% implied yield vs 7.9% Q3 WACD (12.2% at IPO). Follows Dec 7-8 $9.5B debt+equity package funding $132.5B backlog through 2027. Offset: Nasdaq-100 deletion before Dec 21 open after ~65% drop since June.
+- Why: Cheaper IG funding answers last week's neocloud funding scare (Nscale pause, NVDA 10-Q) → short covering + dip buying.
+- Impact: Heavy vol (10.6M) but relief bounce inside downtrend (-20% last week). NBIS moving with it. Index-deletion selling + ORCL tonight = binary.
+- Horizon: SHORT_TERM, relief rally vs forced index selling; no trend change.
+- Opportunity cost: 100% cash, 0/3 weekly → displaces nothing, but competes with NBIS (same theme, better balance sheet). Daily range > stop room; 2:1 R:R doubtful before ORCL.
+
+#### Deep dive: BW $4.03 +7.05%
+- Catalyst: No BW-specific headline (feed last updated Dec 11). Background: Q3 rev +109% to $290.8M, 2027 adj. EBITDA target $125-140M, pipeline >$16B, Nov insider buys. Overhang: open class action. ±8-10% daily whipsaw all December.
+- Why: High-beta small-cap power-gen name moving with AI-power complex (BE up); no new info.
+- Impact: Modest vol; alternating 8-10% days → mean-reversion likely.
+- Horizon: SHORT_TERM, no catalyst; fails Entry Checklist.
+- Opportunity cost: Not a candidate. Noise > any sane stop; 2:1 R:R not achievable. Save the slot.
+
+#### Deep dive: NBIS $89.43 +6.10%
+- Catalyst: Keeps Nasdaq-100 seat as only neocloud after CRWV removal. -34% in a month on Nscale/NVDA warning. Supports: Canaccord Buy $190 PT, BlackRock ~$300M add, Cloudflare partnership. Negatives: investor probe into $40B AI-cloud revenue claims; D.A. Davidson halved PT.
+- Why: Removes index-deletion risk that hit its peer, keeps passive demand; plus sector short covering.
+- Impact: 4.4M early vol solid; sector-wide relief. Weekend chart read = failed breakout. Hinges on ORCL capex/funding commentary.
+- Horizon: SHORT_TERM, removed negative ≠ new driver; downtrend until ORCL/MU confirm.
+- Opportunity cost: Best of the neocloud cluster — pick over CRWV, not both (corr gate). Pre-ORCL entry adds event risk; 2:1 only on post-print pullback.
+
+#### Deep dive: ORCL $102.93 +5.91%
+- Catalyst: FQ2 after close today. Consensus ~$1.89 EPS, $21.3B rev, $13.4B cloud. Options imply ~15% move. -49% YTD (ATH $345) on OpenAI concentration, ~$169B debt, record CDS, FCF negative until FY2029.
+- Why: Pre-earnings squeeze — bearish skew/IV >130% unwinding + new OpenAI model easing AI sentiment.
+- Impact: Heavy vol, but run-up ≠ catalyst; real catalyst after close. Miss/funding strain would erase gap and hit AI group.
+- Horizon: SHORT_TERM, event positioning; re-evaluate on results tomorrow.
+- Opportunity cost: Holding through 15% implied move breaks risk discipline (gaps through 10% trail). Wait; a clean funding/guidance reset could make it LONG_TERM and outrank CRWV/NBIS.
+
+#### Deep dive: BE $185.21 +5.27%
+- Catalyst: No BE-specific headline (feed last updated Dec 12). +35% early Dec on unconfirmed 4.3GW SpaceX fuel-cell plan, then -23% in 6 sessions. 2 customers = 69% of last-Q revenue; officer/director investigation open.
+- Why: Dip buying in high-momentum AI-power name as AI-infra bounces.
+- Impact: ~2M vol normal-elevated; technical bounce. BW read-through. Fades if ORCL disappoints.
+- Horizon: SHORT_TERM, unconfirmed deal + no fresh catalyst.
+- Opportunity cost: Fails fresh-catalyst check. 5-9% daily swings; 2:1 needs ~$220+ target that assumes the SpaceX deal. Save slot for post-ORCL setup.
+
+Rank 6 (PEPG) quick-scan only — no catalyst found.
