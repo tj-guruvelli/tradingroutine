@@ -32697,3 +32697,6 @@ No Telegram alert sent (0 grade-A hits, per rule). Candidate logged for `/trade`
 
 ### Gappers (auto-scan 07:08 ET, cloud)
 No qualifying gappers (0 hits). Only >=5% mover: AGMH -12.44% @ $0.43 (vol 31k) — below $3 price floor, discarded. No deep dives.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+- 0 hits (>=5% gap, >=$3). Only raw row: AGMH $0.43 -12.44% (sub-$3, filtered). No deep dive.
