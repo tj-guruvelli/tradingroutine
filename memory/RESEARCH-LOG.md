@@ -32667,3 +32667,30 @@ CMBT    B      Momentum confluence   daily swing   ADX 22.3, EMA9 $18.93 > EMA21
 
 No Telegram alert sent (0 grade-A hits, per rule). Candidate logged for `/trade` or
 `market-open.md` to pick up from `data/setup-scan_cloud_2026-12-11_1732ET.json` — no orders placed.
+
+## 2026-12-14 — Pre-market Research (Mon)
+
+**Source note:** Apify RAG browser mostly failed (3 timeouts, 1 junk YouTube result, 2 paywalled/403 pages). Fell back to native WebSearch (Yahoo domains blocked). Figures are snapshot aggregates from secondary sites, unverified.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count 0 (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-11
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- S&P futures ~+0.2% to +0.6% (~7,107 in one brief); Nasdaq-100 futures +0.4% to +1.2%. Bounce after worst week in months (2nd straight weekly loss).
+- Oil: WTI -~6% Fri to ~$77.20 (lowest close since Aug); Brent ~$85. Driver: House resolution to end Iran hostilities (Hormuz headlines).
+- VIX ~23.25 (-11%), curve back to contango (was 26 backwardation).
+- Releases: Tue PPI, Wed retail sales, Thu ECB. No FOMC this week (met Dec 8-9; next Jan 26-27). Sources conflict on Dec 9 outcome (hike vs hold) — unverified.
+- Earnings: ORCL after close today (AI-trade test); Tue HEICO/Nordson; Wed Jabil/Toro; Thu ACN/KMX/CTAS/NKE/GIS; MU in focus this week.
+
+### Trade ideas (watch only, none actionable pre-open)
+1. **Oil-relief beneficiaries (airlines/transports)** — catalyst: WTI -6%, Iran de-escalation. Entry only on confirmed hold above Friday close with volume; stop -7%; target +14% (2:1). Needs sector momentum proof; not yet.
+2. **AI/semis rebound (MU/NVDA)** — catalyst: ORCL print tonight, MU +6.6% pre-mkt. No chase; wait for post-ORCL reaction. Entry on pullback to 20-EMA; stop 7-10%; target 2:1. RSI/200-SMA check required.
+3. **CMBT** (grade-B setup scan, ADX 22, EMA9>EMA21, RSI ~59) — no documented catalyst; fails checklist until one found.
+
+### Risks
+- ORCL after-hours gap risk to AI names; PPI/retail sales prints; Iran headline reversal (oil spike); risk-off regime (S&P ~-10% from high) though VIX easing.
+
+### Decision
+**HOLD** — 100% cash, no qualified catalyst+confluence setup. Weekly trades 0/3.
