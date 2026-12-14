@@ -32700,3 +32700,24 @@ No qualifying gappers (0 hits). Only >=5% mover: AGMH -12.44% @ $0.43 (vol 31k) 
 
 ### Gappers (auto-scan 08:08 ET, cloud)
 - 0 hits (>=5% gap, >=$3). Only raw row: AGMH $0.43 -12.44% (sub-$3, filtered). No deep dive.
+
+### Market-Open catalyst fetch — CMBT (Dec 14, cloud run)
+STEP 4 of market-open requires a fresh catalyst fetch (via Apify web-search/
+web-fetch) before a STEP 2 scanner candidate without one can pass. Fetched
+for CMBT (grade-B hit, setup-scan_cloud_2026-12-11_1732ET.json):
+- `web-search` "CMBT stock news today catalyst -site:finance.yahoo.com ..."
+  returned only quote/stats pages (MarketBeat, MarketWatch, WSJ, TradingView,
+  stockanalysis.com) — no headline in the snippets themselves.
+- `web-fetch` on marketbeat.com/stocks/NYSE/CMBT/news/ returned the full
+  headline list. Most recent same-day item: "Cmb.Tech: 3 Key Takeaways for
+  Long-Term Investors" (fool.com, ~4h old) — generic long-term commentary,
+  not a fresh company-specific event. Next most recent: "This shipping stock
+  eyes fresh entry, tests support amid 90% rally" (msn.com, Dec 11) — notes
+  CMBT is already +90% off its low, i.e. late-stage momentum, not a fresh
+  entry catalyst. The real underlying catalyst is the Q3 2026 earnings beat
+  (record tanker rates, profit surge) from Nov 24 — 3 weeks stale, already
+  priced in per the "90% rally" framing.
+- **Conclusion: nothing usable as a fresh, same-day catalyst.** Per
+  market-open.md STEP 4, CMBT fails the catalyst check and is skipped —
+  consistent with the 2026-12-14 pre-market research entry's prior
+  determination ("no documented catalyst; fails checklist").

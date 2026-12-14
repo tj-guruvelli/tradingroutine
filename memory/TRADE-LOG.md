@@ -3734,3 +3734,61 @@ review due this afternoon.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-10`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open run: AVAV, APT, CMCSA all failed confluence/catalyst/chase-rule checks pre-open and nothing changed intraday. Trades today: none. Weekly trade count: 0/3 (week of Dec 7). Day counter advances to 111 — 183rd+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Risk regime stays risk-off (S&P -10% from high, VIX 26 backwardation); long-only book staying in cash is consistent with strategy. Weekly review due this afternoon. Tomorrow (Sat Dec 12): market closed, no scheduled runs.
+
+### Dec 14, Market-Open (Day 112, Monday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-14, mostly WebSearch fallback — Apify RAG timed
+out/paywalled): **DECISION: HOLD**. Market context: S&P futures +0.2-0.6%,
+Nasdaq-100 futures +0.4-1.2% (bounce after 2nd straight weekly loss); WTI
+-~6% Fri to ~$77.20 on Iran de-escalation headlines; VIX ~23.25 (easing from
+26 backwardation to contango). 3 watch-only ideas, none actionable pre-open:
+(1) oil-relief airlines/transports — no ticker named yet, needs confirmed
+hold above Friday close w/ volume; (2) AI/semis MU/NVDA — catalyst is the
+ORCL print tonight AMC, hasn't happened, no pullback-to-20-EMA entry to
+check yet; (3) CMBT — flagged no documented catalyst. TRADE-LOG tail:
+weekly trade count 0/3 (week of Dec 7, now rolling into new week Dec 14).
+
+STEP 2: setup-scan — no 2026-12-14 file yet (market-open ran before today's
+first setup-scan-cloud fire, expected). Latest is
+`data/setup-scan_cloud_2026-12-11_1732ET.json` (60 checked, 17:32 ET run,
+grade-A not evaluated — outside window). 1 grade-B hit: **CMBT** (ADX 22.3,
+EMA9 $18.93 > EMA21 $18.34, RSI 59.5, px $18.53) — same name already flagged
+in pre-market research. Merged candidate list: CMBT only (oil-relief idea
+has no ticker to validate; AI/semis has no ticker until post-ORCL reaction).
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-11`). `positions` `[]`. Live quotes (stale,
+2026-12-11T21:00:00Z prior-close timestamps — same sparse-feed pattern as
+prior sessions): MU ap $760.75/bp $758.44, NVDA bp $121.60 (ap $0 — bad
+tick), CMBT ap $21.35/bp $15.71 (wide/unreliable spread).
+
+STEP 4 — hard-check pass/fail:
+- **CMBT** — FAIL: no documented catalyst at pre-market research time, so
+  fetched one via Apify web-search + web-fetch (logged in today's
+  RESEARCH-LOG under "Market-Open catalyst fetch — CMBT"). Most recent
+  same-day item was generic long-term commentary (fool.com), not a fresh
+  company-specific event; the real catalyst (Q3 earnings beat) is 3 weeks
+  stale and already priced in per a Dec 11 "90% rally" headline. Fetch
+  returned nothing usable — fails catalyst check per rulebook (momentum
+  confluence alone is not a catalyst).
+- **Oil-relief (airlines/transports)** — FAIL: no symbol identified, "hold
+  above Friday close w/ volume" condition unproven/unverifiable this run.
+- **AI/semis (MU/NVDA)** — FAIL: pre-event wait, catalyst (ORCL print) has
+  not occurred yet at market open; no pullback-to-20-EMA entry exists to
+  validate.
+
+1 named candidate (CMBT) + 2 unnamed watch ideas evaluated, 0 pass —
+STEPs 5-6 (orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push mandatory — STEP 7 (this entry) logged pass/fail
+reasoning, and STEP 4 logged a fetched catalyst to RESEARCH-LOG.
+
+Weekly trade count: 0/3 (week of Dec 14, new week). 112th trading day since
+launch (Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-
+vs-$10k-baseline mismatch (flagged Jul 27) still unresolved, 184th+ straight
+no-trade session, operator review pending. Risk regime: cautiously
+risk-on tilt (futures green, VIX easing, oil relief) but no setup clears
+catalyst + confluence + R:R gates yet.
