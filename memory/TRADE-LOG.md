@@ -3799,3 +3799,63 @@ catalyst + confluence + R:R gates yet.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open run: CMBT and two unnamed watch ideas (oil-relief airlines/transports, AI/semis MU/NVDA pre-ORCL-print) all failed catalyst/confluence/R:R checks; nothing changed intraday. Trades today: none. Weekly trade count: 0/3 (week of Dec 14). Day counter holds at 112 — 184th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Risk regime: cautiously risk-on tilt (futures green, VIX easing, oil relief) but no setup cleared gates. Tomorrow (Tue Dec 15): pre-market re-check oil-relief/AI-semis ideas post-ORCL print; watch for CMBT catalyst refresh.
+
+### Dec 15, Market-Open (Day 113, Tuesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-15): **DECISION: HOLD**. Market context: Mon S&P
+-1.15%, chip-export/NVDA worry; Tue futures green (+0.8-0.9%), Nov PPI due
+8:30 ET, ORCL beat AMC (EPS $2.04 vs $1.89, cloud +80%) but fails long-bias
+filter outright. 3 ideas: (1) **NET** — catalyst $8.6B AI-infra deal (fresh,
+company-specific), close $311.55 > 200-SMA $267.52 (passes long-bias), entry
+gated on holding >$320 (20-SMA) after first 30 min of **regular session**
+post-PPI, no pre-open chase; (2) ORCL — FAILS long-bias filter outright
+($98.56 << 200-SMA $149.46, RSI ~32); watch-only, no entry; (3) REITs
+(PLD/WELL) — no ticker named, thesis-only, not actionable. TRADE-LOG tail:
+weekly trade count 0/3 (week of Dec 14).
+
+STEP 2: setup-scan — no 2026-12-15 file yet (this run fired at 08:34 ET,
+before market open and before today's first setup-scan-cloud fire,
+expected). Latest is `data/setup-scan_cloud_2026-12-14_1732ET.json` (60
+checked, grade-A not evaluated — outside 10:00-15:30 ET window) — **0
+grade-A/B/C hits**, same as the 15:32 ET run that day. No scanner
+candidates to merge. Combined candidate list: NET only (ORCL already fails
+long-bias; REIT idea has no ticker).
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-14`). `positions` `[]`, `orders` `[]`. Quotes: NET
+ap $333.90/bp $300.67, ORCL ap $102.75/bp $94.41 — both timestamped
+2026-12-14T21:00:00Z (prior session's close print, not live pre-market —
+known sparse-feed gap before the 09:30 ET open). Run clock: 08:34 ET,
+**56 minutes before market open (09:30 ET)**.
+
+STEP 4 — hard-check pass/fail:
+- **NET** — FAIL: entry trigger is an explicit post-open confirmation
+  ("holds >$320 after first 30 min of the regular session post-PPI, no
+  pre-open chase" per today's RESEARCH-LOG Decision). Market has not opened
+  yet at this run's clock time and the quote feed carries no live
+  pre-market print to substitute — the trigger is structurally untestable
+  this run, not just unmet. Per rulebook (no chase, no entry without a
+  confirmed trigger), skip. Re-check once the market-open run (or a
+  reschedule) lands after 10:00 ET.
+- **ORCL** — FAIL: already established in pre-market research — $98.56 far
+  below 200-SMA $149.46, RSI ~32; fails the long-bias (200-SMA) filter
+  outright, no entry regardless of catalyst strength.
+- **REITs (PLD/WELL)** — FAIL: no specific ticker identified; thesis-only,
+  confluence never checked.
+
+1 named candidate (NET) + 1 disqualified-on-trend name (ORCL) + 1 unnamed
+watch idea evaluated, 0 pass — STEPs 5-6 (orders/stops) skipped. No trade
+fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push mandatory — STEP 7 (this entry) logged pass/fail
+reasoning for every candidate per the rulebook, even with zero trades.
+
+Weekly trade count: 0/3 (week of Dec 14). 113th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 185th+ straight
+no-trade session, operator review pending. Risk regime: cautiously
+risk-on (futures green, ORCL beat) but this run landed pre-open — no
+post-open price action exists yet to clear NET's entry trigger.
