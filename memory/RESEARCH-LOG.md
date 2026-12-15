@@ -32825,3 +32825,6 @@ No Telegram alert sent (0 grade-A hits, per rule). No candidates logged this run
 
 ### Decision
 **HOLD** — 100% cash. NET is the only name with fresh catalyst + 200-SMA filter; recheck at market-open post-PPI, no pre-open chase. Weekly trades 0/3.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+No qualifying gappers (0 hits). Only >=5% mover: AGMH -11.36% @ $0.46 (vol 37k) — below $3 price floor, discarded. No deep dives.
