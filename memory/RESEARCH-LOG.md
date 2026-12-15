@@ -32792,3 +32792,36 @@ no setups fired this run.
 
 No Telegram alert sent (0 grade-A hits, per rule). No candidates logged this run —
 `data/setup-scan_cloud_2026-12-14_1732ET.json` has an empty `hits` array.
+
+## 2026-12-15 — Pre-market Research (Tue)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session; same actor family). Yahoo suffix appended to every query; 0 Yahoo URLs returned. Econ-calendar query returned 0 results — PPI timing sourced from CNBC live blog instead.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count 0 (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-14
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Mon: S&P -1.15% to 6,984.58, Nasdaq -1.2%, Dow ~-500. Drivers: chip-export scrutiny (senators push to revoke NVDA China licences ahead of Lutnick testimony), AI-financing worry, hawkish 2027 Fed-hike pricing. NVDA -3.1% to $123.62, lowest close since May 2025; INTC/QCOM ~-5%. REITs held flat as yields fell (2Y 4.72%, 10Y 4.85%).
+- Futures (CNBC, early Tue): S&P +0.88%, NDX +0.83%, Dow +0.79%. Asia lower (Kospi -2.4%, SK Hynix -5%, TSMC -2.4%); Stoxx 600 -0.2%. "Sell the rally" tape per Nuveen; thin holiday liquidity.
+- Oil: WTI ~$77.4-78.1, Brent ~$84.5-85.7 (onevalor/nabdmal aggregates) — flat vs Mon.
+- VIX: Mon close 24.61 (+5.85%) per portfolio-terminal/1kpips; one recap says 23.82 — conflict, unverified. Overnight ~23.7.
+- Releases: **Nov PPI 8:30 ET** (cons -0.1% m/m, +6.0% y/y; Oct was +6.5% y/y, ~4-yr high). Wed retail sales. BoE/ECB expected to hike this week. Anthropic post-IPO lockup expires today (300M+ shares); joins NDX Dec 21.
+- Earnings: ORCL beat after close — EPS $2.04 vs $1.89, rev $22.1B (+38%), cloud $14.3B (+80%), Q3 guide +36-40%; but FCF -$24.4B, capex $30.8B, debt ~$135B. Shares +2.9% pre-mkt (~$101-102). BMO today: HEI, NDSN, WOR, others small.
+- Other: NET +4.7% AH on $8.6B 7-yr AI infra deal (unnamed US AI co); TSLA +2.3% (EU approves assisted driving); AZN buying RYTM $128/sh cash.
+- Sector YTD (thru Dec 14, historyofmarket): Energy +32.1% best, Comm Services -11.3% worst; S&P TR +3.2%.
+
+### Trade ideas (watch only — PPI first)
+1. **NET (Cloudflare)** — catalyst: $8.6B AI infra contract (fresh, company-specific). Technicals (Alpaca IEX daily): close $311.55 > 200-SMA $267.52; below 20-SMA $320.36/50-SMA $315.11; RSI ~55; 20d range $274.6-384.7 (very wide). AH ~$326 = gap back above 20/50-SMA. Entry: only if holds >$320 (20-SMA) after first 30 min post-PPI; stop 10% trail (~$293 on $326); target ~$385 (20d high) → ~1.8:1 at $326 — needs entry ≤$318 for 2:1. Capex $2.3B is a funding overhang. Size via `scripts/size.mjs NET`.
+2. **ORCL** — catalyst: FQ2 beat + strong guide. FAILS long-bias filter: $98.56 << 200-SMA $149.46, RSI ~32, 50-SMA $120.47. No entry; watch only for base-build. FCF/debt overhang.
+3. **REITs (PLD/WELL)** — catalyst: falling yields, Mon relative strength. Thesis only; needs PPI soft print + ticker-level confluence check. Not actionable.
+
+### Risks
+- PPI hot print → rate-hike pricing ↑, tech sell-the-rally repeat.
+- Chip-export headlines / Lutnick testimony (NVDA/semis gap risk).
+- Anthropic lockup supply hitting AI-sentiment names; NDX rebalance flows into Dec 21 (CRWV deletion).
+- VIX mid-20s, thin holiday liquidity, BoE/ECB hikes.
+
+### Decision
+**HOLD** — 100% cash. NET is the only name with fresh catalyst + 200-SMA filter; recheck at market-open post-PPI, no pre-open chase. Weekly trades 0/3.
