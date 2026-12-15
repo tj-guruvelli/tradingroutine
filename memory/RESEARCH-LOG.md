@@ -32831,3 +32831,19 @@ No qualifying gappers (0 hits). Only >=5% mover: AGMH -11.36% @ $0.46 (vol 37k) 
 
 ### Gappers (auto-scan 08:08 ET, cloud)
 No qualifying gappers (0 hits). Only >=5% mover: AGMH -5.13% @ $0.49 (vol 37k) — below $3 price floor, discarded. No deep dives.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+1 hit. AGMH -8.2% @ $0.47 discarded (<$3). Deep-dive cap 5 (only 1 qualified). Apify web-search (RAG browser not exposed), Yahoo suffix on both queries, 0 Yahoo URLs.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ORCL | 103.95 | +5.43 | 69.2M* | FQ2 beat: rev $22.1B +38%, cloud +80%, Q3 guide +36-40% |
+
+*Alpaca vol field likely cumulative/prior-session, not pure pre-mkt — unverified.
+
+#### Deep dive: ORCL $103.95 +5.43%
+- Catalyst: Beat FQ2 rev guide by ~$1B: rev $22.1B (+38%), cloud $14.3B (+80%) on new OCI capacity, adj EPS $2.04 vs $1.89, Q3 guide +36-40%. Offset: FCF -$24.4B, capex $30.8B, debt ~$135B. ~60% off ATH into print.
+- Why: Beat-and-raise in a de-rated AI-cloud name → short-cover + dip-buying; capacity conversion eases "capex never pays" fear.
+- Impact: Positive read-through to AI-infra (NET, neoclouds). Cash burn/debt overhang unresolved; oversold bounce in downtrend, fades unless it reclaims 50-SMA ~$120.
+- Horizon: SHORT_TERM, below 200-SMA $149.46 — no durable trend; guidance reset not yet confirmed by price.
+- Opportunity cost: Fails long-bias filter. Competes with NET for 1/3 weekly slots; corr gate → not both. 2:1 needs ~$120 tgt vs ~$96 stop — marginal, counter-trend. Watch only.
