@@ -32861,3 +32861,15 @@ No qualifying gappers (0 hits). Only >=5% mover: AGMH -5.13% @ $0.49 (vol 37k) �
 - Impact: 28.1M shares by ~10:08 ET — heavy, real participation, not a thin spike. Read-through to AI-infra (NET, neoclouds). Still ~$13 below 50-SMA (~$120) and far below 200-SMA ($149.46); counter-trend bounce until 50-SMA reclaimed.
 - Horizon: SHORT_TERM, below 200-SMA — guidance reset not yet a trend; revisit LONG_TERM only on 50-SMA reclaim.
 - Opportunity cost: Fails long-bias (200-SMA) filter. Competes with NET for 1 of 3 weekly slots; corr gate → not both. Chasing +8% widens stop: ~$98.6 (gap-fill) stop vs ~$120 tgt ≈ 1.7:1 — fails 2:1. Watch only.
+
+### Setup Scan (15:32 ET, cloud)
+`grade_a_possible`: false — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window
+(`setup_a_skipped_reason`: "outside 10:00-15:30 ET"), so Setup A was not evaluated this run
+(no grade-A hits possible). 60/60 watchlist tickers checked, 0 errors. 1 grade-B hit, 0 grade-A/C.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| CMBT | B | Momentum confluence | daily swing | ADX14 20.07, EMA9 $18.59 > EMA21 $18.29, px $17.58 |
+
+No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
+`data/setup-scan_cloud_2026-12-15_1532ET.json` for `/trade` or `market-open.md` to pick up.
