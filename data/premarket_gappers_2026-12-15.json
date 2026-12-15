@@ -1,19 +1,24 @@
 {
-  "scanned_at": "2026-12-15T14:08:00Z",
+  "scanned_at": "2026-12-15T15:08:54Z",
   "deep_dive_cap": 5,
   "gappers": [
-    {"rank": 1, "symbol": "ORCL", "price": 103.95, "gap_pct": 5.43, "premarket_volume": 69203520,
-     "catalyst": "FQ2 beat after Mon close: rev $22.1B (+38%), cloud $14.3B (+80%), EPS $2.04 vs $1.89, Q3 guide +36-40% (investor.oracle.com, CNBC, IBD).",
-     "headlines": [
-       "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion (investor.oracle.com)",
-       "Oracle Earnings: Cloud Revenue Jumps 80%, but Cash Burn Deepens (markets.com)",
-       "Oracle Stock Rallies As Tech Giant's Revenue Jumps 38% (investors.com)"
-     ],
-     "catalyst_detail": "Oracle beat FQ2 revenue guidance by ~$1B: revenue $22.1B (+38%), cloud $14.3B (+80%) as new OCI capacity came online, adj EPS $2.04 vs $1.89, Q3 guide +36-40%. Offset: FCF -$24.4B on $30.8B capex, debt ~$135B. Stock was ~60% off ATH into the print (TheStreet).",
-     "why": "Beat-and-raise on AI cloud revenue triggers short-covering and dip-buying in a heavily de-rated name; capacity-conversion evidence eases the 'capex never pays' worry.",
-     "impact": "Alpaca vol field 69.2M looks like cumulative/prior-session, not pure pre-mkt — unverified. Read-through to AI-infra peers (NET/CRWV/neoclouds) positive. Cash burn + debt overhang unresolved; deeply oversold bounce inside a downtrend tends to fade unless it reclaims the 50-SMA (~$120).",
-     "horizon": "SHORT_TERM",
-     "opportunity_cost": "Fails long-bias filter: ~$104 << 200-SMA $149.46, 50-SMA $120.47 (per today's pre-market). Would compete with NET for 1 of 3 weekly slots; correlated AI-infra exposure means not both. 2:1 needs ~$120 target vs ~$96 stop (prior close area) — marginal, and against trend. Watch only."
+    {
+      "rank": 1,
+      "symbol": "ORCL",
+      "price": 106.58,
+      "gap_pct": 8.09,
+      "premarket_volume": 28056484,
+      "catalyst": "FQ2 beat-and-raise extending intraday: rev $22.1B +38%, cloud +80%, Q3 guide +36-40%.",
+      "headlines": [
+        "Oracle Stock Rallies As Tech Giant's Revenue Jumps 38% (investors.com)",
+        "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1B (prnewswire)",
+        "Oracle Earnings: Cloud Revenue Jumps 80%, but Cash Burn Deepens (markets.com)"
+      ],
+      "catalyst_detail": "FQ2 (reported 12/14 AMC) rev $22.1B +38%, ~$1B over guide; cloud $14.3B +80%, OCI +146%; Q3 guide +36-40%. Offsets: FCF -$24.4B, backlog slipped to $638B, CFO flagged near-term margin pressure; Citizens JMP cut PT $285->$205 (Buy).",
+      "why": "Beat-and-raise in a ~40% YTD-down AI-cloud name -> short-cover + dip-buy; AH fade on capex/debt reversed into the open.",
+      "impact": "28.1M shares by ~10:08 ET, heavy real participation. Read-through to AI-infra (NET, neoclouds). Still below 50-SMA (~$120) and 200-SMA ($149.46); counter-trend bounce until 50-SMA reclaimed.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Fails 200-SMA long-bias filter. Competes with NET for 1 of 3 weekly slots; corr gate -> not both. ~$98.6 gap-fill stop vs ~$120 tgt ~1.7:1, fails 2:1. Watch only."
     }
   ]
 }

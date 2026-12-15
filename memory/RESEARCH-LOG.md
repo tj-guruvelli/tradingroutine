@@ -32847,3 +32847,17 @@ No qualifying gappers (0 hits). Only >=5% mover: AGMH -5.13% @ $0.49 (vol 37k) �
 - Impact: Positive read-through to AI-infra (NET, neoclouds). Cash burn/debt overhang unresolved; oversold bounce in downtrend, fades unless it reclaims 50-SMA ~$120.
 - Horizon: SHORT_TERM, below 200-SMA $149.46 — no durable trend; guidance reset not yet confirmed by price.
 - Opportunity cost: Fails long-bias filter. Competes with NET for 1/3 weekly slots; corr gate → not both. 2:1 needs ~$120 tgt vs ~$96 stop — marginal, counter-trend. Watch only.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+1 hit. OPEN -6.02% @ $0.87 discarded (<$3). Deep-dive cap 5 (only 1 qualified). Apify web-search, Yahoo suffix + blockedDomains on both queries, 0 Yahoo URLs. ORCL extended +5.43% → +8.09% since 09:08 run, now in regular session.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ORCL | 106.58 | +8.09 | 28.1M | FQ2 beat-and-raise extending intraday: rev $22.1B +38%, cloud +80%, Q3 guide +36-40% |
+
+#### Deep dive: ORCL $106.58 +8.09%
+- Catalyst: FQ2 (reported 12/14 AMC) rev $22.1B +38%, ~$1B over guide; cloud $14.3B +80%, OCI +146%; Q3 guide +36-40%. Offsets: FCF -$24.4B, backlog slipped to $638B, CFO flagged near-term margin pressure; Citizens JMP cut PT $285→$205 (Buy).
+- Why: Beat-and-raise in a ~40% YTD-down AI-cloud name → short-cover + dip-buy; AH fade (capex/debt) reversed into open, buyers absorbing the bear case.
+- Impact: 28.1M shares by ~10:08 ET — heavy, real participation, not a thin spike. Read-through to AI-infra (NET, neoclouds). Still ~$13 below 50-SMA (~$120) and far below 200-SMA ($149.46); counter-trend bounce until 50-SMA reclaimed.
+- Horizon: SHORT_TERM, below 200-SMA — guidance reset not yet a trend; revisit LONG_TERM only on 50-SMA reclaim.
+- Opportunity cost: Fails long-bias (200-SMA) filter. Competes with NET for 1 of 3 weekly slots; corr gate → not both. Chasing +8% widens stop: ~$98.6 (gap-fill) stop vs ~$120 tgt ≈ 1.7:1 — fails 2:1. Watch only.
