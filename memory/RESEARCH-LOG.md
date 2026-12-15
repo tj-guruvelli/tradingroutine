@@ -32873,3 +32873,16 @@ No qualifying gappers (0 hits). Only >=5% mover: AGMH -5.13% @ $0.49 (vol 37k) â
 
 No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
 `data/setup-scan_cloud_2026-12-15_1532ET.json` for `/trade` or `market-open.md` to pick up.
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible`: false â€” 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window
+(`setup_a_skipped_reason`: "outside 10:00-15:30 ET"), so Setup A was not evaluated this run
+(no grade-A hits possible). 60/60 watchlist tickers checked, 0 errors. 1 grade-B hit, 0 grade-A/C
+(same CMBT hit as the 15:32 ET run this session, unchanged).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| CMBT | B | Momentum confluence | daily swing | ADX14 20.07, EMA9 $18.59 > EMA21 $18.29, px $17.58 |
+
+No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
+`data/setup-scan_cloud_2026-12-15_1732ET.json` for `/trade` or `market-open.md` to pick up.
