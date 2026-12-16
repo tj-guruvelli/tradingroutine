@@ -33059,3 +33059,11 @@ setup-scan_cloud_2026-12-15_1732ET.json, px $14.36 at scan time):
 No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 `data/setup-scan_cloud_2026-12-16_1532ET.json` for `/trade` or `market-open.md` to pick up.
 - Opportunity cost: Best catalyst today; competes with NET for 1 of 3 weekly slots. Entry ~$42.64, trail ~$38.38 (risk $4.26) vs 50-SMA $44.80 (0.5:1) / 20d high $46.42 (0.9:1). Fails 2:1. Pass; watch 50-SMA reclaim.
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible`: false — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window
+(`setup_a_skipped_reason`: "outside 10:00-15:30 ET"), so Setup A was not evaluated this run
+(no grade-A hits possible). 60/60 watchlist tickers checked, 0 errors. 0 hits (no grade-A/B/C).
+
+No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
+`data/setup-scan_cloud_2026-12-16_1732ET.json` for `/trade` or `market-open.md` to pick up.
