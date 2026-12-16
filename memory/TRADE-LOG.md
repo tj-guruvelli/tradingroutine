@@ -3986,3 +3986,10 @@ no-trade session, operator review pending. Risk regime: cautiously
 risk-on (chip-export headline bid) but tape has faded 2 straight days and
 this run landed pre-open — NET's pullback/retest trigger remains the only
 live candidate outstanding today, re-checkable at midday.
+
+### Dec 16 — EOD Snapshot (Day 114, Wednesday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-15`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (NET's pullback/retest $326-332 trigger untestable pre-open; CMBT had no fresh catalyst) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 14). Day counter holds at 114 — 189th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Thu Dec 17): pre-market re-check NET's post-open confirmation and any overnight catalyst refresh.
