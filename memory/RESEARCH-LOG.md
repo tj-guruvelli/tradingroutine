@@ -33019,3 +33019,35 @@ setup-scan_cloud_2026-12-15_1732ET.json, px $14.36 at scan time):
 - Impact: Gap ~0.75 ATR (ATR(14) $1.95). Below 20/50/200-SMA ($32.88/$37.67/$54.87); heavy capex/FCF drain is the overhang. Sector-wide move (STM, CRWV also gapping) -> beta, not idiosyncratic; mean-revert risk.
 - Horizon: SHORT_TERM, sector beta bounce off 52w low, no company catalyst.
 - Opportunity cost: Cash -> displaces nothing; correlated with STM/CRWV (same semis bid), ranks below them. R:R fails: entry ~$30.41, 10% trail ~$27.37 (risk $3.04) vs 20-SMA $32.88 (0.8:1); 20d high $37.22 (2.2:1) needs a 50-SMA reclaim first. Downtrend fails long-bias. Pass.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. 3 qualifiers → deep dive covers all (cap 5, none quick-scan only).
+- Run is post-open: price = live, Vol = Alpaca session volume (no premarket field). AMKR/BE dropped below 5% since 09:08.
+- Sources: Apify web-search (RAG browser tool not exposed), Yahoo suffix + blockedDomains; 0 Yahoo URLs. SMA/ATR from Alpaca daily bars.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | RKLB | 52.82 | -7.37 | 6.43M | No company headline found; gap-down vs risk-on tape |
+| 2 | CRWV | 44.18 | +7.13 | 10.79M | Sector semis/AI rebound; Nasdaq-100 exit Dec 21 reported today |
+| 3 | STM | 42.64 | +6.71 | 2.62M | 2nd multibillion AWS AI-laser deal (Amazon warrants ~1.5%, ~$555M) + Almae/Lumiere |
+
+#### Deep dive: RKLB $52.82 -7.37%
+- Catalyst: No RKLB PR, filing or downgrade surfaced (Google + DDG, dateFrom 12/14; quote pages only). Slid from 20d high $61.40; gap breaks 20-SMA $53.98 and 50-SMA $56.23, ~39% off $86.73 high. Cause unverified.
+- Why: Unexplained relative weakness — space/high-beta sold while semis/AI rebound; rotation or undisclosed headline.
+- Impact: ~1.1 ATR (ATR $3.71). Breaks 20-SMA, extends downtrend below 50/100-SMA; no peer confirmed moving. Continuation risk > reversion.
+- Horizon: SHORT_TERM, unexplained gap-down in downtrend.
+- Opportunity cost: Long-only — gap-down below 50-SMA fails Entry Checklist. Dip-buy: entry ~$52.82, trail ~$47.54 (risk $5.28) vs 50-SMA $56.23 (0.6:1) / 20d high $61.40 (1.6:1). Fails 2:1. Pass.
+
+#### Deep dive: CRWV $44.18 +7.13%
+- Catalyst: No PR. Rides chip/memory rebound (NDX futs +1.24% pre-open). NEW: CRWV leaves Nasdaq-100 on Dec 21 → passive selling. Backdrop 12/7 >$9.5B financing (Jane Street stock+warrants).
+- Why: High-beta oversold AI-cloud name amplifies sector bid/short covering; index deletion offsets.
+- Impact: ~0.7 ATR (ATR $4.22). Below 20/50/100-SMA ($45.54/$54.35/$70.98), ~62% off high. Deletion flows + faded semis gaps Mon/Tue → mean-revert.
+- Horizon: SHORT_TERM, no stock catalyst, index-deletion overhang.
+- Opportunity cost: Cash; ranks below STM; correlated w/ STM. Entry ~$44.18, trail ~$39.76 (risk $4.42) vs 20-SMA $45.54 (0.3:1) / 50-SMA $54.35 (2.3:1, unrealistic in downtrend). Pass.
+
+#### Deep dive: STM $42.64 +6.71%
+- Catalyst: NEW vs 09:08: Reuters — ST signed a 2nd multibillion AWS deal for AI data-center lasers/optics; Amazon gets warrants for ~1.5% of ST (~$555M). Ties to ST Lumiere + Almae InP laser buy (same day).
+- Why: Named hyperscaler customer turns AI-optics story into contracted revenue → rerating; semis beta adds.
+- Impact: ~1.4 ATR (ATR $1.94). Gap faded 8.56%→6.71% after open. Above 20-SMA $41.68, below 50-SMA $44.80 / 100-SMA $48.31; warrants dilutive.
+- Horizon: SHORT_TERM for now — structural contract, but below 50-SMA; flips LONG_TERM candidate on close >$44.80.
+- Opportunity cost: Best catalyst today; competes with NET for 1 of 3 weekly slots. Entry ~$42.64, trail ~$38.38 (risk $4.26) vs 50-SMA $44.80 (0.5:1) / 20d high $46.42 (0.9:1). Fails 2:1. Pass; watch 50-SMA reclaim.
