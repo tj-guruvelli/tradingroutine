@@ -32936,3 +32936,27 @@ No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
 - Impact: Premarket participation unverified (vol field = prior day). ~48% off 52w high ($81.41); below 50-SMA $45.11 and 200-SMA $51.94, gap only reclaims 20-SMA $41.73. 12/3 PICadvanced pop ($44.5) faded to ~$40 in 8 sessions → mean-reversion precedent. Semis gap-ups faded Mon + Tue.
 - Horizon: SHORT_TERM, structural news but price in a downtrend below 50/200-SMA; headline gap into a failing tape — don't carry.
 - Opportunity cost: 100% cash, 0/3 weekly trades → displaces nothing; competes with NET (stronger trend). R:R fails: entry ~$42.60, 10% trail ~$38.34 (risk $4.26) vs 50-SMA $45.11 (0.6:1) / 20d high $46.42 (0.9:1); ATR(14) $1.88. Fails long-bias + no-chase. Pass.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 3; AGMH (-7.9%, $0.52) dropped on price. 2 qualifiers → deep dive covers all (cap 5, none quick-scan only).
+- Vol = Alpaca snapshot daily volume (no premarket field) — premarket participation unverified.
+- Sources: Apify web-search (RAG browser tool not exposed), Yahoo suffix + blockedDomains; 0 Yahoo URLs. CRWV SMA/ATR from Alpaca daily bars.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | STM | 43.03 | +7.68 | 6.90M | ST Lumiere AI optical-interconnect platform + Almae InP laser deal (PR 12/16); semis bid on China chip-export headline |
+| 2 | CRWV | 43.35 | +5.10 | 53.79M | No company PR; sector AI-infra/semis gap, extends Mon +5% bounce off 52w low |
+
+#### Deep dive: STM $43.03 +7.68%
+- Catalyst: Unchanged from 07:08 scan — ST Lumiere AI optical-engine platform (InP lasers + PIC100 silicon photonics + B55X BiCMOS), enabled by Almae InP laser deal; builds on 12/3 PICadvanced buy. Terms undisclosed; analyst call 9:30 ET.
+- Why: AI-optics (CPO/NPO) rerating bid on a cyclical auto/industrial chipmaker, amplified by sector semis gap.
+- Impact: Gap widened 6.61%→7.68% since 07:08. Still below 50-SMA $45.11 / 200-SMA $51.94; 12/3 pop faded in 8 sessions; Mon/Tue semis gaps faded.
+- Horizon: SHORT_TERM, structural news but downtrend below 50/200-SMA — don't carry.
+- Opportunity cost: 100% cash, 0/3 weekly trades → displaces nothing; competes with NET. R:R fails: entry ~$43.03, 10% trail ~$38.73 (risk $4.30) vs 50-SMA $45.11 (0.5:1) / 20d high $46.42 (0.8:1). Pass.
+
+#### Deep dive: CRWV $43.35 +5.10%
+- Catalyst: No fresh PR/filing for 12/16; tracks the sector AI-infra/semis gap. Backdrop: 12/7 >$9.5B financing (Jane Street $3B stock+warrants, closed 12/9; $4.3B 6-yr term loan ~7.4% vs ~15% on 2032 bonds; >$1.5B customer prepay) funds backlog through 2027. Mon +5% on above-avg volume off $37.40 52w low.
+- Why: High-beta, oversold AI-cloud name amplifies sector bid; funding overhang eased → short covering / dip buying.
+- Impact: Pure read-through on a tape whose semis gaps faded Mon/Tue. ~69% off 52w high $138.23; below 20-SMA $45.80, 50-SMA $55.29, 200-SMA $84.24. ATR(14) $4.33 (~10%) → gap <1.2 ATR. Fresh equity + warrants = supply overhead. Mean-revert risk.
+- Horizon: SHORT_TERM, no stock-specific catalyst, deep downtrend.
+- Opportunity cost: Displaces nothing (cash), ranks below STM/NET. R:R fails: entry ~$43.35, 10% trail ~$39.01 (risk $4.34) vs 20-SMA $45.80 (0.6:1); only 20d high $56.92 (3.1:1) clears 2:1 — unrealistic in downtrend. Correlated with STM (same semis bid). Pass.
