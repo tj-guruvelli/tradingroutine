@@ -32886,3 +32886,37 @@ No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
 
 No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
 `data/setup-scan_cloud_2026-12-15_1732ET.json` for `/trade` or `market-open.md` to pick up.
+
+## 2026-12-16 — Pre-market Research (Wed)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session; same actor family). Yahoo suffix + `blockedDomains` on every query; 0 Yahoo URLs returned. One fetched page (Rio Times) quoted Yahoo Finance commentary — those quotes discarded, only its own index/calendar data used.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count 0 (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-15
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Tue: S&P -1.30% to 6,893.46 (lowest close since Apr; ~11% off record, correction; YTD +0.70%), Dow -1.62% to 47,714 (erased 2026 gains), Nasdaq -0.87% to 23,106, RUT -1.34%. Early futures pop faded for 2nd straight day. NVDA -3.6%; banks (KBE) -2.0%. 10Y 4.84% (-2bp).
+- Nov PPI: headline -0.1% m/m, 5.7% y/y (cooler than 5.9% exp); core ex food/energy/trade +0.4% m/m, 4.9% y/y (sticky). Jan Fed hike odds ~76-85% (Polymarket / startupfortune). Fed at 4.00-4.25% after Dec 9 hike.
+- Futures (early Wed): Nasdaq 100 ~+1.2% on Xinhua report Trump told Xi US willing to export more chips to China (marketsunrise); S&P ~+0.8% (stocksetups, delayed). Caveat: rallies faded Mon + Tue.
+- Oil: Brent ~$83.4-83.9, WTI ~$76.4-76.6 (Bloomberg/CNBC/daily-markets), up ~0.6% off 4-month lows on surprise API draw (-1.43M bbl).
+- VIX: Tue close 25.4 (+3.2%); overnight ~24.7.
+- Releases today: **Nov retail sales 8:30 ET** (cons 0.0%, prior 0.2%), industrial production 9:15 ET (cons +0.1%), EIA crude 10:30 ET. Thu: Philly Fed, pending home sales. BMO earnings: none notable found.
+- Sector YTD: Energy best (+32% thru Dec 14), Comm Services worst; no fresh sector table this run.
+
+### Holdings news
+- None held. Watch name **NET**: closed $343.54 Tue, +10.27% on $8.6B 7-yr AI infra deal (+ raised Q4/FY26 guide), #1 market turnover ($4.1B). BTIG PT $430. Alpaca IEX: 20-SMA $322.87, 50-SMA $314.79, RSI(14) ~62, 20d high ~$384.7.
+
+### Trade ideas (watch only — retail sales first)
+1. **NET** — catalyst: $8.6B AI deal + guide raise. Above 20/50/200-SMA now. Tue +10% → no-chase rule; do NOT buy a gap-up open. Entry: pullback/retest $326-332 (prior AH high / 20-SMA zone) holding after first 30 min; stop 10% trail (~$295 on $328); target $385 (20d high) → ~1.7:1 — fails 2:1 unless entry ≤$322 or target lifted on breakout >$385. Size via `scripts/size.mjs NET`, corr-gate N/A (0 positions).
+2. **Semis (NVDA)** — catalyst: China chip-export headline (Xinhua). NVDA ~$120, below 200-SMA after -10% since Dec 9; headline-driven gap, reverses on any denial (Lutnick testimony risk). Fails long-bias filter. No entry.
+3. **ORCL** — still below 200-SMA (~$149). Watch only for 50-SMA (~$120) reclaim.
+
+### Risks
+- Retail sales hot → Jan hike odds ↑; weak → slowdown fear. Either can hit the tape.
+- 3rd straight "gap-up then fade" — no confirmation of bottom; S&P in correction, VIX mid-20s.
+- Chip-export headline reversal risk; NDX rebalance flows into Dec 21; thin holiday liquidity.
+
+### Decision
+**HOLD** — 100% cash. No setup clears 2:1 + no-chase today. Recheck NET on a pullback to $326-332 post-open. Weekly trades 0/3.
