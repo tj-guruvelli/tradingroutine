@@ -3894,3 +3894,65 @@ candidate trigger outstanding today.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-14`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open and midday runs: NET's entry trigger (hold >$320 on the 20-SMA after the first 30 min post-PPI) never got a live post-open test window this run cycle; ORCL fails the long-bias filter outright (200-SMA); REIT idea (PLD/WELL) stayed thesis-only with no ticker. Trades today: none. Weekly trade count: 0/3 (week of Dec 14). Day counter holds at 113 — 187th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Wed Dec 16): pre-market re-check NET's post-open confirmation and any overnight catalyst refresh. **Notification:** `scripts/clickup.sh` returned HTTP 400 again (re-confirmed — placeholder `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID`, `{"err":"Invalid workspace ID","ECODE":"SHARD_034"}`, ongoing since Sep 18, operator fix still pending); delivered via `scripts/telegram.sh` instead (`ok:true`, message_id 569), per CLAUDE.md's Telegram-primary/ClickUp-fallback precedent.
+
+### Dec 16, Market-Open (Day 114, Wednesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-16): **DECISION: HOLD**, 100% cash. S&P closed
+Tue in correction (-1.30%, lowest since Apr); Wed futures +0.8-1.2% on
+China chip-export headline (2nd straight day of fade-prone pops). NET
+flagged: +10.27% Tue on $8.6B AI-infra deal, no-chase — entry gated on
+pullback/retest $326-332 holding after first 30 min of regular session.
+NVDA/semis fails long-bias (below 200-SMA). ORCL still below 200-SMA.
+Gappers (07:08/08:08 ET): STM (+6.6-7.7%, AI-optics PR) and CRWV (+5.1%,
+no company PR) both fail R:R/downtrend — already logged. TRADE-LOG tail:
+weekly trade count 0/3 (week of Dec 14).
+
+STEP 2: setup-scan — today's file not present yet (run fired pre-open,
+before setup-scan-cloud's first same-day fire). Used latest prior file,
+`data/setup-scan_cloud_2026-12-15_1732ET.json` (60 checked, outside
+10:00-15:30 ET window so grade-A not evaluated): 1 hit — **CMBT** grade B
+(momentum confluence, ADX14 20.07, EMA9 $18.59 > EMA21 $18.29, RSI 44.32,
+px $14.36 at scan time). Merged into today's candidate list: NET (STEP 1),
+CMBT (STEP 2). STM/CRWV already disqualified in pre-market research, not
+re-run.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-15`). `positions` `[]`, `orders` `[]`. Quotes: NET
+ap $360.68/bp $327.53, CMBT bp $14.36/ap $0 — both timestamped
+2026-12-15T21:00:00Z (prior session close, not live pre-market — same
+sparse-feed gap as prior runs before the 09:30 ET open). Run clock: 08:34
+ET, **56 minutes before market open.**
+
+STEP 4 — hard-check pass/fail:
+- **NET** — FAIL: entry trigger is an explicit post-open confirmation
+  ("pullback/retest $326-332 holding after first 30 min of regular
+  session" per today's RESEARCH-LOG decision). Market has not opened yet
+  at this run's clock time and the quote feed carries no live pre-market
+  print to substitute — trigger structurally untestable this run, not
+  just unmet. No chase on the stale/prior-close print. Skip.
+- **CMBT** — fresh catalyst fetch run (Apify web-search, "CMBT CMB.TECH
+  stock news today catalyst" + Yahoo-exclusion suffix, dateFrom 2026-12-15):
+  10 results, all quote/stats/chart pages (stockanalysis.com, Barron's,
+  Morningstar, MarketBeat, Seeking Alpha, etc.) — no same-day headline in
+  any snippet. **No fresh catalyst found**, consistent with the Dec 14
+  finding (Q3 earnings beat, now stale/priced-in, "+90% rally" framing).
+  CMBT also down further since (~$19 high -> $14.36) with no news to
+  explain it — late-stage momentum fade, not a fresh setup. FAIL: no
+  documented catalyst, per market-open.md STEP 4 — skip.
+
+2 candidates evaluated (NET, CMBT), 0 pass — STEPs 5-6 (orders/stops)
+skipped. No trade fired.
+
+STEP 7 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 4 ran and logged a fresh catalyst
+fetch for CMBT, even though it returned nothing usable).
+
+Weekly trade count: 0/3 (week of Dec 14). 114th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 188th+ straight
+no-trade session, operator review pending. Risk regime: cautiously
+risk-on (chip-export headline bid) but tape has faded 2 straight days and
+this run landed pre-open — NET's pullback/retest trigger remains the only
+live candidate outstanding today, re-checkable at midday.

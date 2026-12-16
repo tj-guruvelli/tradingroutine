@@ -32960,3 +32960,22 @@ No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
 - Impact: Pure read-through on a tape whose semis gaps faded Mon/Tue. ~69% off 52w high $138.23; below 20-SMA $45.80, 50-SMA $55.29, 200-SMA $84.24. ATR(14) $4.33 (~10%) → gap <1.2 ATR. Fresh equity + warrants = supply overhead. Mean-revert risk.
 - Horizon: SHORT_TERM, no stock-specific catalyst, deep downtrend.
 - Opportunity cost: Displaces nothing (cash), ranks below STM/NET. R:R fails: entry ~$43.35, 10% trail ~$39.01 (risk $4.34) vs 20-SMA $45.80 (0.6:1); only 20d high $56.92 (3.1:1) clears 2:1 — unrealistic in downtrend. Correlated with STM (same semis bid). Pass.
+
+### Market-Open catalyst fetch — CMBT (Dec 16, cloud run)
+STEP 4 of market-open requires a fresh catalyst fetch before a STEP 2
+scanner candidate without one can pass. Fetched for CMBT (grade-B hit,
+setup-scan_cloud_2026-12-15_1732ET.json, px $14.36 at scan time):
+- `apify/web-search` "CMBT CMB.TECH stock news today catalyst
+  -site:finance.yahoo.com -site:uk.finance.yahoo.com
+  -site:sg.finance.yahoo.com", dateFrom 2026-12-15. 10 results, all
+  quote/stats/chart pages (stockanalysis.com, Barron's, Morningstar,
+  MarketBeat, Seeking Alpha, PortfoliosLab, MarketScreener, Public.com,
+  candlerank.com, US News) — zero same-day headline in any
+  title/snippet. 0 Yahoo URLs.
+- **Conclusion: nothing usable as a fresh, same-day catalyst** —
+  consistent with the Dec 14 determination (real catalyst was the Nov 24
+  Q3 earnings beat, already 3+ weeks stale and priced in per the "+90%
+  rally" framing then). Price has since fallen further (~$19 high ->
+  $14.36) with no offsetting news. Per market-open.md STEP 4, CMBT fails
+  the catalyst check and is skipped — do not trade on an undocumented
+  catalyst.
