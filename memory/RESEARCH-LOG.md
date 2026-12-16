@@ -32979,3 +32979,43 @@ setup-scan_cloud_2026-12-15_1732ET.json, px $14.36 at scan time):
   $14.36) with no offsetting news. Per market-open.md STEP 4, CMBT fails
   the catalyst check and is skipped — do not trade on an undocumented
   catalyst.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 5; AGMH (-6.87%, $0.53) dropped on price. 4 qualifiers → deep dive covers all (cap 5, none quick-scan only).
+- Vol = Alpaca snapshot daily volume (no premarket field) — premarket participation unverified.
+- Sources: Apify web-search (RAG browser tool not exposed), Yahoo suffix + blockedDomains; 0 Yahoo URLs. BE/AMKR SMA/ATR from Alpaca daily bars. STM/CRWV research carried from 08:08 scan (no new news).
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | STM | 43.38 | +8.56 | 6.90M | ST Lumiere AI optical-interconnect platform + Almae InP laser deal (PR 12/16); semis bid on China chip-export headline |
+| 2 | CRWV | 43.40 | +5.24 | 53.79M | No company PR; sector AI-infra/semis gap, extends Mon +5% bounce off 52w low |
+| 3 | BE | 187.30 | +5.13 | 6.99M | No same-day BE headline found; AI-power read-through on Nasdaq futures/chip-export bid after -8% week |
+| 4 | AMKR | 30.41 | +5.01 | 2.78M | No company PR; semis/packaging bounce on China chip-export headline off Tue 52w low $28.94 |
+
+#### Deep dive: STM $43.38 +8.56%
+- Catalyst: ST launched ST Lumiere, an AI data-center optical-engine platform (InP lasers + PIC100 silicon photonics + B55X BiCMOS), enabled by the Almae InP laser deal; builds on 12/3 PICadvanced buy. Terms undisclosed; analyst call 9:30 ET. No new facts vs 07:08/08:08 scans.
+- Why: AI-optics (CPO/NPO) rerating bid on a cyclical auto/industrial chipmaker, amplified by sector semis gap on Xinhua chip-export report.
+- Impact: Gap widened again 6.61%->7.68%->8.56%. Still below 50-SMA $45.11 / 200-SMA $51.94; 12/3 pop faded in 8 sessions; Mon/Tue semis gaps faded. Vol field = prior-day, premarket participation unverified.
+- Horizon: SHORT_TERM, structural news but downtrend below 50/200-SMA — don't carry.
+- Opportunity cost: 100% cash, 0/3 weekly trades -> displaces nothing; competes with NET. R:R fails: entry ~$43.38, 10% trail ~$39.04 (risk $4.34) vs 50-SMA $45.11 (0.4:1) / 20d high $46.42 (0.7:1). Pass.
+
+#### Deep dive: CRWV $43.40 +5.24%
+- Catalyst: No fresh PR/filing for 12/16; tracks the sector AI-infra/semis gap. Backdrop: 12/7 >$9.5B financing (Jane Street $3B stock+warrants, $4.3B term loan, >$1.5B customer prepay) funds backlog through 2027. Mon +5% off $37.40 52w low.
+- Why: High-beta, oversold AI-cloud name amplifies sector bid; funding overhang eased -> short covering / dip buying.
+- Impact: Pure read-through on a tape whose semis gaps faded Mon/Tue. ~69% off 52w high; below 20/50/200-SMA ($45.80/$55.29/$84.24). ATR(14) $4.33 -> gap <1.2 ATR. Fresh equity + warrants = supply overhead.
+- Horizon: SHORT_TERM, no stock-specific catalyst, deep downtrend.
+- Opportunity cost: Displaces nothing (cash); ranks below STM/NET; correlated with STM/AMKR (same semis bid). R:R fails: entry ~$43.40, trail ~$39.06 (risk $4.34) vs 20-SMA $45.80 (0.6:1). Pass.
+
+#### Deep dive: BE $187.30 +5.13%
+- Catalyst: No 12/16 PR or filing surfaced (all results quote pages). Recent drivers: 12/1 +18% on SpaceX Starbase permit listing 4.3 GW of Bloom fuel cells for a $24B AI data center (Bloomberg flagged manufacturing-capacity strain). Since then a shareholder suit alleges an undisclosed China scandium supply chain; stock -8% past week into Tue close $178.16. 2 customers = 69% of Q3 revenue.
+- Why: AI-data-center power proxy rebounds with the risk-on futures bid; oversold bounce after a week-long slide, not new company news.
+- Impact: Gap ~0.5 ATR (ATR(14) $16.99). Below 20/50/200-SMA ($183.65/$206.42/$226.56); ~47% off 52w high $350.90. Litigation overhang + customer concentration cap upside; tape has faded gap-ups 2 days running -> mean-revert risk.
+- Horizon: SHORT_TERM, no fresh catalyst; oversold bounce below 50/200-SMA with litigation overhang.
+- Opportunity cost: Cash -> displaces nothing, but would consume 1 of 3 weekly slots ahead of NET (better trend). R:R fails at sane target: entry ~$187.30, 10% trail ~$168.57 (risk $18.73) vs 50-SMA $206.42 (1.0:1); only 20d high $233.97 gives 2.5:1, unrealistic below 50/200-SMA. Fails long-bias. Pass.
+
+#### Deep dive: AMKR $30.41 +5.01%
+- Catalyst: No 12/16 company news found. Tue hit a new 52w low ($28.94) closing $28.96 (-2.49%). Recent context: UBS (12/1) and Nasdaq London (12/9) conferences pitched AI advanced packaging + $12B Arizona build; 2026 capex $2.5B vs ~$868M op cash flow. Stock ~66% off June peak despite trailing EPS +42%; ~12x P/E.
+- Why: Oversold OSAT bounce riding the sector semis gap (Nvidia/China chip-export headline lifts packaging names via read-through).
+- Impact: Gap ~0.75 ATR (ATR(14) $1.95). Below 20/50/200-SMA ($32.88/$37.67/$54.87); heavy capex/FCF drain is the overhang. Sector-wide move (STM, CRWV also gapping) -> beta, not idiosyncratic; mean-revert risk.
+- Horizon: SHORT_TERM, sector beta bounce off 52w low, no company catalyst.
+- Opportunity cost: Cash -> displaces nothing; correlated with STM/CRWV (same semis bid), ranks below them. R:R fails: entry ~$30.41, 10% trail ~$27.37 (risk $3.04) vs 20-SMA $32.88 (0.8:1); 20d high $37.22 (2.2:1) needs a 50-SMA reclaim first. Downtrend fails long-bias. Pass.
