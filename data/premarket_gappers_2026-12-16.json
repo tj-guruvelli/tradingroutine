@@ -1,0 +1,24 @@
+{
+  "scanned_at": "2026-12-16T12:08:20Z",
+  "deep_dive_cap": 5,
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "STM",
+      "price": 42.6,
+      "gap_pct": 6.61,
+      "premarket_volume": 6895661,
+      "catalyst": "ST unveils 'ST Lumiere' AI optical-interconnect platform + Almae InP laser tech/capacity deal (PR 12/16 01:00 ET); semis bid on China chip-export headline.",
+      "headlines": [
+        "STMicroelectronics acquires laser capabilities from Almae and unveils ST Lumiere (newsroom.st.com, 2026-12-16)",
+        "STMicroelectronics to expand silicon-photonics capabilities with acquisition of PICadvanced (newsroom.st.com, 2026-12-03)",
+        "STMicroelectronics Stock Jumps: What's Going On? (benzinga, 2026-12-03)"
+      ],
+      "catalyst_detail": "ST launched ST Lumiere, an optical-engine platform for AI data centers combining InP lasers, silicon photonics (PIC100), BiCMOS (B55X) and STM32 eNVM under one European supply chain. Enabled by a deal with France's Almae (R&D talent, sole InP laser tech license, existing capacity); HVM planned at Tours, advanced packaging/TSV line at Crolles. Builds on the 12/3 PICadvanced acquisition (stock +5% that day). Terms undisclosed; analyst call 9:30 ET today.",
+      "why": "Repositions a cyclical auto/industrial chipmaker as an AI-optics (CPO/NPO, 200G/lane) supplier -> AI-infra rerating bid; amplified by sector-wide semis gap on the Xinhua chip-export-to-China report (NQ futures ~+1.2%).",
+      "impact": "Volume field = prior session full-day (Alpaca snapshot has no premarket vol), so real premarket participation unverified. Stock is ~48% off 52w high ($81.41), below 50-SMA ($45.11) and 200-SMA ($51.94); gap only reclaims 20-SMA ($41.73). PICadvanced pop on 12/3 ($44.5) faded to ~$40 in 8 sessions -> precedent for mean reversion. Semis read-through gap also at risk (Mon/Tue gap-ups both faded).",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Account 100% cash, 0/3 weekly trades, so no holding displaced; would compete with NET (higher-ranked watch, above 20/50/200-SMA). R:R fails: entry ~$42.60 with 10% trail stop ~$38.34 (risk $4.26) vs target 50-SMA $45.11 (0.6:1) or 20d high $46.42 (0.9:1); ATR(14) $1.88. Fails long-bias filter (below 50/200-SMA) + no-chase. Pass."
+    }
+  ]
+}

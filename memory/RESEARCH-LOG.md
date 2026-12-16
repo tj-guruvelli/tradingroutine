@@ -32920,3 +32920,19 @@ No Telegram alert sent (0 grade-A hits, per rule). Candidate logged to
 
 ### Decision
 **HOLD** — 100% cash. No setup clears 2:1 + no-chase today. Recheck NET on a pullback to $326-332 post-open. Weekly trades 0/3.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 2; AGMH (-20.2%, $0.45) dropped on price. 1 qualifier → deep dive covers all (cap 5, none quick-scan only).
+- Vol = prior-session full-day volume (Alpaca snapshot has no premarket field).
+- Sources: Apify web-search/web-fetch (RAG browser tool not exposed), Yahoo suffix + blockedDomains; 0 Yahoo URLs.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | STM | 42.60 | +6.61 | 6.90M | ST Lumiere AI optical-interconnect platform + Almae InP laser deal (PR 12/16); semis bid on China chip-export headline |
+
+#### Deep dive: STM $42.60 +6.61%
+- Catalyst: ST launched ST Lumiere — optical-engine platform for AI data centers combining InP lasers, silicon photonics (PIC100), BiCMOS (B55X), STM32 eNVM under one European supply chain. Enabled by Almae (France) deal: R&D talent, sole InP laser license, existing capacity; HVM planned at Tours, TSV packaging line at Crolles. Builds on 12/3 PICadvanced buy (+5% that day). Terms undisclosed; analyst call 9:30 ET.
+- Why: Reframes cyclical auto/industrial chipmaker as AI-optics (CPO/NPO) supplier → AI-infra rerating bid; amplified by sector-wide semis gap on Xinhua chip-export report (NQ ~+1.2%).
+- Impact: Premarket participation unverified (vol field = prior day). ~48% off 52w high ($81.41); below 50-SMA $45.11 and 200-SMA $51.94, gap only reclaims 20-SMA $41.73. 12/3 PICadvanced pop ($44.5) faded to ~$40 in 8 sessions → mean-reversion precedent. Semis gap-ups faded Mon + Tue.
+- Horizon: SHORT_TERM, structural news but price in a downtrend below 50/200-SMA; headline gap into a failing tape — don't carry.
+- Opportunity cost: 100% cash, 0/3 weekly trades → displaces nothing; competes with NET (stronger trend). R:R fails: entry ~$42.60, 10% trail ~$38.34 (risk $4.26) vs 50-SMA $45.11 (0.6:1) / 20d high $46.42 (0.9:1); ATR(14) $1.88. Fails long-bias + no-chase. Pass.
