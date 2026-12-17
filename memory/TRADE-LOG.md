@@ -3993,3 +3993,59 @@ live candidate outstanding today, re-checkable at midday.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-15`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (NET's pullback/retest $326-332 trigger untestable pre-open; CMBT had no fresh catalyst) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 14). Day counter holds at 114 — 189th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Thu Dec 17): pre-market re-check NET's post-open confirmation and any overnight catalyst refresh.
+
+### Dec 17, Market-Open (Day 115, Thursday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-17): **DECISION: HOLD**, 100% cash. SOX +6% Wed
+(Samsung lifted Texas chip commitment $37B→$133B), Nasdaq futures ~+1% early
+Thu on AI-deal/chip-export optimism, but S&P still below 50/200-SMA
+(correction regime) and breadth narrow (PFE/CRM/DIS down Wed). NET never
+pulled back to the old $326-332 zone — ran instead to $348.65 close; new
+trigger is pullback ≤$322 (stop ~$290, target $389, 2.1:1) or daily close
+>$389 breakout. MU: FQ1 earnings tonight after close — explicitly deferred,
+"re-evaluate Fri: buy only if post-print holds above $811 after first 30
+min," not a today candidate. STM watch-only (R:R 0.3:1, fails 2:1). Gappers
+(07:08/08:08 ET): BMNR, LPG (suspect stale print), BE, RDW, UMAC, CRWV,
+ASTS, AMPX, LUNR all deep-dived — 0 actionable (fail 2:1 or no catalyst).
+TRADE-LOG tail: weekly trade count 0/3 (week of Dec 14).
+
+STEP 2: setup-scan — today's file not present yet (run fired pre-open,
+before setup-scan-cloud's first same-day fire). Used latest prior file,
+`data/setup-scan_cloud_2026-12-16_1732ET.json` (60 checked, grade-A not
+evaluated — outside 10:00-15:30 ET window): **0 hits**, 0 errors. No
+scanner candidates to merge.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-16`). `positions` `[]`, `orders` `[]`. Quote NET:
+bp $330.26/ap $365.88, timestamped 2026-12-16T21:00:00Z (prior session
+close, not live pre-market — same sparse-feed gap as prior runs before the
+09:30 ET open). Run clock: 08:33 ET, **57 minutes before market open.**
+
+STEP 4 — hard-check pass/fail:
+- **NET** — FAIL: trigger is pullback ≤$322 or daily close >$389; the
+  stale prior-close quote (bid $330.26/ask $365.88) shows neither condition
+  and carries no live pre-market print to test against anyway. No chase on
+  a stale print. Skip.
+- **MU** — not evaluated this run: RESEARCH-LOG explicitly defers MU to
+  Friday post-earnings-print (FQ1 reports tonight after close); today's
+  entry trigger doesn't exist yet. Not a candidate until tomorrow.
+- **STM** — not a candidate: pre-market research already found R:R 0.3:1
+  (fails 2:1 minimum), watch-only.
+
+1 live candidate evaluated (NET), 0 setup-scan candidates, 0 pass — STEPs
+5-6 (orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged a candidate
+evaluation this run).
+
+Weekly trade count: 0/3 (week of Dec 14). 115th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 190th+ straight
+no-trade session, operator review pending. Risk regime: cautiously
+risk-on (chip-export/AI-deal headlines, SOX +6%) but tape has faded each
+pop for 3 straight sessions and this run landed pre-open — NET's
+pullback/breakout trigger remains the only live setup; MU's Friday
+post-earnings evaluation is next up.
