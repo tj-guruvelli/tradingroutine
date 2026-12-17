@@ -4077,3 +4077,10 @@ baseline mismatch (flagged Jul 27) unresolved, 190th+ straight no-trade
 session, operator review pending. No position currently open for re-check;
 NET's pullback ≤$322 / breakout >$389 and MU's Friday post-earnings
 evaluation remain the only live candidates outstanding.
+
+### Dec 17, EOD Snapshot (Day 115, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-16`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (NET's pullback ≤$322/breakout >$389 trigger untestable pre-open; MU deferred to Friday post-earnings) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 14). Day counter holds at 115 — 191st+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Fri Dec 18): MU post-earnings evaluation (buy only if holds above $811 after first 30 min) is the headline new candidate; also weekly review day.
