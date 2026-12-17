@@ -1,75 +1,131 @@
 {
-  "scanned_at": "2026-12-17T14:08:00Z",
+  "scanned_at": "2026-12-17T15:10:02+00:00",
   "deep_dive_cap": 5,
   "gappers": [
     {
       "rank": 1,
-      "symbol": "LPG",
-      "price": 42.38,
-      "gap_pct": -7.59,
-      "catalyst": "SUSPECT PRINT (3rd scan): identical stale IEX $42.38; no news. Not a real gap.",
-      "headlines": [],
-      "catalyst_detail": "Same $42.38 latestTrade as 07:08 and 08:08 scans; price unchanged for 2h = stale/odd IEX print, not live selling. 07:05 ET Massive ext-hours showed $46.22 (+0.6%). Only fresh item a Weiss rating cut. Closed 12/16 $45.86 (+7%) on tanker/Hormuz risk premium.",
-      "why": "No mechanism; data artifact on thin IEX ext-hours tape.",
-      "impact": "Treat as no-gap. Below 20-SMA $46.70 / 50-SMA $49.86, above 200-SMA $44.47; ATR(14) $1.80. Verify on real prints after open.",
+      "symbol": "ASTS",
+      "price": 26.09,
+      "gap_pct": 13.34,
+      "premarket_volume": 3303458,
+      "catalyst": "FirstNet/AT&T live satellite-to-ground voice+data handoff demo (12/16 PR) plus space/AI risk-on bounce off 52w low.",
+      "headlines": [
+        "AST SpaceMobile and FirstNet, Built with AT&T Advance Public Safety Service Readiness with Seamless Voice and Data Handoff Integration (12/16)",
+        "ASTS Nears 52-Week Low Despite BlueBird 19 Shipment (Stocktwits)"
+      ],
+      "catalyst_detail": "12/16 3pm ET PR: ASTS + AT&T FirstNet showed live voice/data handoffs between a BlueBird satellite and FirstNet's ground network on unmodified phones; 7 US gateways integrated; not yet commercial. 3rd handoff milestone since Nov. Q3 rev $42.3M (vs $14.7M), FY26 guide $150-200M kept, ~$3.2B cash, ~45 BlueBirds targeted by mid-2027. Stock had slid to near 52w low on launch-timing/dilution worries (Firefly deal paid partly in 10-14M shares).",
+      "why": "Short-covering bounce from 52w low on an incremental execution milestone, amplified by Nasdaq-100 futures ~+2% on AI deals (Nvidia-Anthropic chip deal, Micron-Apple). Space small-caps (RDW, LUNR, RKLB) all bid.",
+      "impact": "Gap ~1.5 ATR ($2.10). Reclaims 20-SMA $26.11 only marginally; below 50-SMA $34.57 / 200-SMA $66.40; 52w low $21.75. Prior handoff PRs (11/02, 12/11) closed -11%/-4% \u2014 milestone PRs have faded. Sector-wide space bid = beta, not re-rating.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "N/A, invalid signal. If real ~$46: 10% trail $41.4 (risk $4.6) vs 50-SMA $49.86 (0.8:1) / 20d high $51.76 (1.2:1), fails 2:1. Pass."
+      "opportunity_cost": "Displaces nothing (100% cash, 0/3 weekly). Entry ~$26.09, 10% trail ~$23.48 (risk $2.61) vs 20d high $31.34 = 2.0:1 (borderline) / 50-SMA $34.57 = 3.2:1 \u2014 R:R technically clears, but fails trend confluence (below 50/200-SMA, 1.5-ATR chase). Ranks below NET trigger. Watch only; revisit on hold above $26.11 for 2+ sessions."
     },
     {
       "rank": 2,
-      "symbol": "BMNR",
-      "price": 11.44,
-      "gap_pct": 7.32,
-      "catalyst": "Ether overnight bounce (~$1,432) lifts ETH-treasury proxy; no new PR. Gap narrowed from +8.07% at 08:08.",
-      "headlines": [],
-      "catalyst_detail": "No new PR since 12/14 update: 6,109,405 ETH (~4.99% of supply), ~$9.5B total assets, ~$121M buyback (10.27M sh @ $11.81) last week, $385M preferred buyback authorized. Move tracks ETH rebound to ~$1,432.",
-      "why": "High-beta ETH proxy below rough NAV (~$15/sh); ETH bounce + buyback support pulls dip buyers.",
-      "impact": "Gap ~1.0 ATR ($0.79). Below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. Gap fading (+8.07%\u2192+7.32%); Wed buyback pop faded. Mean-revert risk high.",
+      "symbol": "NBIS",
+      "price": 104.05,
+      "gap_pct": 11.4,
+      "premarket_volume": 6533177,
+      "catalyst": "AI-neocloud bid: Nasdaq futures ~+2% on AI deals (Nvidia-Anthropic chip deal, Micron-Apple $8.5B); no new NBIS PR since 12/08 Cloudflare partnership.",
+      "headlines": [
+        "Stock Market Futures Today, Dec 17: Nasdaq-100 jumps nearly 2% ahead of Micron earnings (eurasiabusinessnews)",
+        "CoreWeave, Nebius and SanDisk jump as $4.3B loan eases financing concerns for neo-cloud (fxleaders, 12/16)",
+        "Nebius Group climbs 8% despite Baird downgrade (Seeking Alpha, undated)"
+      ],
+      "catalyst_detail": "No company release today (last: 12/08 Cloudflare partnership, 12/01 partner-ecosystem expansion). Q3 rev $980.8M (+571% y/y), op income $50.4M, adj. EBITDA $465.8M; but capex $7.3B/qtr, non-current debt $14.0B, $3.5B 364-day Citi facility. 12/16 neocloud names rallied on CRWV's $4.3B IG loan + Oracle results easing AI-financing fears; today extends on new AI deals.",
+      "why": "High-beta AI-infra proxy re-rating as AI-financing/return worries ease (2nd day of chip-led rebound); short covering after -16.8% Q3 reaction and slide to ~$93.",
+      "impact": "Gap ~1.2 ATR ($9.13). Reclaims 20-SMA $94.31; below 50-SMA $135.14 / 200-SMA $179.58; 52w low $73.53. Peer CRWV +9.8% same move = sector read-through. MU print after close is binary for the group; Mon/Tue AI gaps faded this week.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing (100% cash, 0/3), but crypto proxy not a rotation leader. Entry ~$11.44, 10% trail ~$10.30 (risk $1.14) vs 20-SMA $12.86 (1.2:1), fails. Pass."
+      "opportunity_cost": "Displaces nothing; competes with NET for the AI-infra slot (NET has the stronger trend + company catalyst). Entry ~$104.05, 10% trail ~$93.64 (risk $10.41) vs 20d high $116.91 = 1.2:1 \u2014 fails 2:1; 50-SMA $135 (3.0:1) unrealistic. Pass."
     },
     {
       "rank": 3,
       "symbol": "UMAC",
-      "price": 10.23,
-      "gap_pct": 6.01,
-      "catalyst": "No company PR since Dec Investor Day/RedChip conf.; drone small-cap sympathy (RCAT +5.8%) on risk-on futures.",
+      "price": 10.75,
+      "gap_pct": 11.4,
+      "premarket_volume": 418824,
+      "catalyst": "No company PR since Dec 3 Investor Day / Dec 9-10 RedChip conf.; drone small-cap sympathy (ONDS +10.6% on FAA waiver, RCAT +16%) on risk-on tape.",
       "headlines": [],
-      "catalyst_detail": "No release since Dec 3 Investor Day / Dec 9-10 RedChip conference. Q3 revenue $13.9M (+551% y/y, -17% q/q), net loss $25.0M incl. $18.4M unrealized investment loss; cash ~$162M; targets positive adj. EBITDA 2027.",
-      "why": "Sector beta: NDAA-compliant drone basket bid alongside RCAT/AMPX; thin liquidity amplifies.",
-      "impact": "Gap ~0.6 ATR ($1.01). Below 20-SMA $10.42 / 50-SMA $13.57 / 200-SMA $18.66; near 52w low $7.99. IEX avg vol ~89K/day, thin. Gap narrowing (+6.84%\u2192+6.01%). Likely fade.",
+      "catalyst_detail": "No release since Dec 3 Investor Day / Dec 9-10 RedChip conf. (carried forward from 08:08/09:08 deep dives; no new PR found). Q3 revenue $13.9M (+551% y/y, -17% q/q), net loss $25.0M incl. $18.4M unrealized investment loss; cash ~$162M; targets positive adj. EBITDA 2027. Gap widened from +6.0% at 09:08 to +11.4% after the open.",
+      "why": "Sector beta: NDAA drone basket ripping (ONDS FAA waiver PR, RCAT +16%) on Nasdaq ~+2% risk-on; thin liquidity amplifies.",
+      "impact": "Gap ~1.1 ATR ($1.01). Above 20-SMA $10.42; below 50-SMA $13.57 / 200-SMA $18.66; near 52w low $7.99. IEX avg vol ~89K/day \u2014 thin. No catalyst \u2192 fade risk high once basket cools.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing; fails trend/confluence. Entry ~$10.23, 10% trail ~$9.21 (risk $1.02) vs 20-SMA $10.42 (0.2:1), fails. Pass."
+      "opportunity_cost": "Displaces nothing; fails trend/confluence. Entry ~$10.75, 10% trail ~$9.68 (risk $1.07) vs 50-SMA $13.57 = 2.6:1 / 20d high $14.20 = 3.2:1 on paper, but targets need a catalyst it doesn't have; below 50/200-SMA + thin tape. Pass."
     },
     {
       "rank": 4,
-      "symbol": "AMPX",
-      "price": 7.7,
-      "gap_pct": 5.42,
-      "catalyst": "Follow-through on 12/16 PR: expanded 10 MWh NDAA-compliant SiCore pilot line opened in Fremont (DIU-funded).",
+      "symbol": "ONDS",
+      "price": 4.125,
+      "gap_pct": 10.59,
+      "premarket_volume": 6731964,
+      "catalyst": "Subsidiary Cyberhawk won a nationwide FAA BVLOS waiver to fly up to 4 inspection drones per pilot (PR 08:30 ET today); bounce off 12/16 52w low $3.48.",
       "headlines": [
-        "Amprius Advances U.S. Manufacturing for High-Performance, NDAA-Compliant Batteries (12/16, StockTitan)"
+        "Cyberhawk Secures Nationwide FAA Waiver to Fly Up to Four Inspection Drones per Pilot (12/17)",
+        "Ondas (NASDAQ:ONDS) Reaches New 12-Month Low (MarketBeat, 12/16)"
       ],
-      "catalyst_detail": "12/16 PR: opened expanded 10 MWh SiCore pilot line in Fremont, partly funded by $18.1M DIU contract; shipping NDAA-compliant cells, full domestic compliance 2027. CAMINUS Indianapolis volume production Q1 2027; $75M Dept of War line (12M cells/yr) due 2028. Q3 revenue $39.1M (+83% y/y), FY26 guide raised to $145M; cash $60.7M, burn rising.",
-      "why": "Domestic drone-battery supply narrative + drone small-cap sympathy (UMAC, RCAT) on risk-on Nasdaq futures.",
-      "impact": "Gap ~0.75 ATR ($0.53). Above 20-SMA $6.85, at 50-SMA $7.79 / 20d high $7.83 resistance; below 200-SMA $12.77. PR is incremental (event pre-announced 12/1), not new revenue. Likely fades at resistance.",
+      "catalyst_detail": "12/17 08:30 ET PR: Cyberhawk got a nationwide FAA waiver for one pilot to fly up to 4 drones simultaneously beyond visual line of sight, from docks or field, with extended range/poor-weather ops. Q3 rev $167.5M (vs $10.1M), backlog $835M, FY26 guide raised to \u2265$550M, 2027 \u2265$1.1B; but op loss $189.5M, GM fell to 21.8%; cash $820M. Stock hit 52w low $3.48 on 12/16 after a string of PRs closed red.",
+      "why": "Regulatory win scales commercial inspection economics + drone basket squeeze on risk-on tape; heavily shorted, oversold name at 52w low.",
+      "impact": "Gap ~1.5 ATR ($0.26). Reclaims 20-SMA $4.06; below 50-SMA $5.22 / 200-SMA $8.04. Snapshot vol 6.7M by 10:08 ET but 20d avg ~73M/day (MarketBeat) \u2014 not unusual. Inspection waiver is commercial, not the defense core. Ondas PRs have repeatedly faded (11/04-11/20 all closed red).",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing; ranks below NET. Entry ~$7.70, 10% trail ~$6.93 (risk $0.77) vs 20d high $7.83 (0.2:1), fails. Revisit only on daily close >$7.83."
+      "opportunity_cost": "Displaces nothing. Entry ~$4.13, 10% trail ~$3.71 (risk $0.41) vs 20d high $4.70 = 1.4:1 \u2014 fails; 50-SMA $5.22 (2.7:1) unrealistic in downtrend. Sub-$5 small-cap, below 50/200. Pass."
     },
     {
       "rank": 5,
-      "symbol": "KLIC",
-      "price": 62.5,
-      "gap_pct": 5.2,
-      "catalyst": "No new PR (last: $0.205 dividend 12/11); semis bid on Samsung Texas $133B + Asia chip rally into MU earnings tonight.",
-      "headlines": [
-        "Kulicke & Soffa Declares Quarterly Dividend of $0.205 (12/11, StockTitan)"
-      ],
-      "catalyst_detail": "No company release since 12/11 dividend. FQ4 (11/18): revenue $410.3M (+131% y/y), EPS $1.37, GM 47.8%; FQ1 guide ~$410M \u00b1$20M, adj. EPS ~$1.65; but stock fell 8% on print and is ~54% off July high $135.76. Advanced-packaging (TCB/CPO) exposure to AI.",
-      "why": "Semi-equipment beta: SOX +6% Wed, Asia chip rally, MU print tonight; advanced-packaging names re-rated with group.",
-      "impact": "Gap ~1.2 ATR ($2.66). Reclaims 20-SMA $59.78; below 50-SMA $69.88 / 200-SMA $86.12. IEX avg vol only ~34K/day. Fundamentals strong, but no company catalyst and MU binary tonight.",
+      "symbol": "BMNR",
+      "price": 11.735,
+      "gap_pct": 10.08,
+      "premarket_volume": 7832323,
+      "catalyst": "ETH-treasury proxy tracks Ether rebound (~$1,432 overnight) on risk-on tape; no new PR since 12/14 holdings update.",
+      "headlines": [],
+      "catalyst_detail": "No new PR since 12/14 update (carried forward): 6,109,405 ETH (~4.99% of supply), ~$9.5B total assets, ~$121M buyback (10.27M sh @ $11.81) last week, $385M preferred buyback authorized. Gap re-widened from +7.3% at 09:08 to +10.1% after the open with Nasdaq ~+2%.",
+      "why": "High-beta ETH proxy below rough NAV (~$15/sh); crypto + AI risk-on plus buyback support pulls dip buyers.",
+      "impact": "Gap ~1.4 ATR ($0.79). Below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. ETH -20% over 30d; Mon/Wed pops faded. Mean-revert risk high.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing; competes with NET/MU for AI-semi slot. Entry ~$62.50, 10% trail ~$56.25 (risk $6.25) vs 20d high $67.31 (0.8:1) / 50-SMA $69.88 (1.2:1), fails. Pass; revisit post-MU on close >$67.31."
+      "opportunity_cost": "Displaces nothing (100% cash, 0/3). Entry ~$11.74, 10% trail ~$10.56 (risk $1.17) vs 20-SMA $12.86 = 1.0:1 \u2014 fails. Pass."
+    },
+    {
+      "rank": 6,
+      "symbol": "CRWV",
+      "price": 51.8,
+      "gap_pct": 9.84,
+      "premarket_volume": 12527954,
+      "catalyst": "AI-neocloud bid extends (Nvidia-Anthropic chip deal, Micron-Apple) after 12/14 $4.3B IG loan eased financing fears; no new PR.",
+      "headlines": []
+    },
+    {
+      "rank": 7,
+      "symbol": "BE",
+      "price": 210.51,
+      "gap_pct": 9.63,
+      "premarket_volume": 2894564,
+      "catalyst": "AI-power basket extension (3rd day); now above 50-SMA $204.34; no new company PR.",
+      "headlines": []
+    },
+    {
+      "rank": 8,
+      "symbol": "QBTS",
+      "price": 9.385,
+      "gap_pct": 8.0,
+      "premarket_volume": 3691316,
+      "catalyst": "Quantum basket bid on risk-on tape (RGTI +7.9% too); no company PR found.",
+      "headlines": []
+    },
+    {
+      "rank": 9,
+      "symbol": "RGTI",
+      "price": 11.245,
+      "gap_pct": 7.92,
+      "premarket_volume": 3914443,
+      "catalyst": "Quantum basket bid with QBTS; above 50-SMA $10.87; no company PR found.",
+      "headlines": []
+    },
+    {
+      "rank": 10,
+      "symbol": "RDW",
+      "price": 6.01,
+      "gap_pct": 7.51,
+      "premarket_volume": 1993901,
+      "catalyst": "Space small-cap sympathy (ASTS +13%, LUNR/RKLB up); no PR since 12/15.",
+      "headlines": []
     }
   ]
 }

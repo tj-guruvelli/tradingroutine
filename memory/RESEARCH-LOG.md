@@ -33254,3 +33254,59 @@ No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 - Opportunity cost: Displaces nothing; competes with NET/MU for AI-semi slot. Entry ~$62.50, 10% trail ~$56.25 (risk $6.25) vs 20d high $67.31 (0.8:1) / 50-SMA $69.88 (1.2:1) — fails. Pass; revisit post-MU on close >$67.31.
 
 **Net: 0 actionable.** All 5 fail 2:1 at 10% trail; HOLD cash. NET trigger (≤$322 pullback / >$389 breakout) remains the only live setup.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 23; RCAT ($2.13, +16.4%), OPEN ($1.02, +10.9%), RR ($0.52), DPRO ($2.22) dropped on price. 19 qualifiers → top 10 kept; deep dive top 5 (cap 5); ranks 6-10 (CRWV, BE, QBTS, RGTI, RDW) quick-scan only. Ranks 11-19 not listed (SATS, OKLO, LUNR, AMPX, BW, RKLB, BKSY, AMKR, ORCL, all +5.2-7.4%).
+- Post-open run (10:08 ET): Vol = Alpaca snapshot session volume, not premarket.
+- vs 09:08: breadth exploded after the open — Nasdaq futures ~+2% on AI deals (Nvidia-Anthropic chip deal, Micron-Apple $8.5B, White House AI accord). LPG stale print gone (no longer flagged). BMNR +7.3→+10.1, UMAC +6.0→+11.4; KLIC/AMPX dropped from top 10; new: ASTS, NBIS, ONDS, CRWV, BE, QBTS, RGTI, RDW. Only ONDS has a same-day company PR.
+- Sources: Apify web-search/web-fetch (StockTitan feeds) w/ Yahoo suffix + blockedDomains; 0 Yahoo URLs returned. UMAC/BMNR: no new PRs, research carried forward from 08:08/09:08. SMA/ATR from Alpaca IEX daily bars through 12/16.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ASTS | 26.09 | +13.34 | 3.30M | FirstNet/AT&T live satellite-to-ground voice+data handoff demo (12/16 PR) plus space/AI risk-on bounce off 52w low. |
+| 2 | NBIS | 104.05 | +11.40 | 6.53M | AI-neocloud bid: Nasdaq futures ~+2% on AI deals (Nvidia-Anthropic chip deal, Micron-Apple $8.5B); no new NBIS PR since 12/08 Cloudflare partnership. |
+| 3 | UMAC | 10.75 | +11.40 | 419K | No company PR since Dec 3 Investor Day / Dec 9-10 RedChip conf.; drone small-cap sympathy (ONDS +10.6% on FAA waiver, RCAT +16%) on risk-on tape. |
+| 4 | ONDS | 4.12 | +10.59 | 6.73M | Subsidiary Cyberhawk won a nationwide FAA BVLOS waiver to fly up to 4 inspection drones per pilot (PR 08:30 ET today); bounce off 12/16 52w low $3.48. |
+| 5 | BMNR | 11.73 | +10.08 | 7.83M | ETH-treasury proxy tracks Ether rebound (~$1,432 overnight) on risk-on tape; no new PR since 12/14 holdings update. |
+| 6 | CRWV | 51.80 | +9.84 | 12.53M | AI-neocloud bid extends (Nvidia-Anthropic chip deal, Micron-Apple) after 12/14 $4.3B IG loan eased financing fears; no new PR. |
+| 7 | BE | 210.51 | +9.63 | 2.89M | AI-power basket extension (3rd day); now above 50-SMA $204.34; no new company PR. |
+| 8 | QBTS | 9.38 | +8.00 | 3.69M | Quantum basket bid on risk-on tape (RGTI +7.9% too); no company PR found. |
+| 9 | RGTI | 11.24 | +7.92 | 3.91M | Quantum basket bid with QBTS; above 50-SMA $10.87; no company PR found. |
+| 10 | RDW | 6.01 | +7.51 | 1.99M | Space small-cap sympathy (ASTS +13%, LUNR/RKLB up); no PR since 12/15. |
+
+#### Deep dive: ASTS $26.09 +13.34%
+- Catalyst: 12/16 3pm ET PR: ASTS + AT&T FirstNet showed live voice/data handoffs between a BlueBird satellite and FirstNet's ground network on unmodified phones; 7 US gateways integrated; not yet commercial. 3rd handoff milestone since Nov. Q3 rev $42.3M (vs $14.7M), FY26 guide $150-200M kept, ~$3.2B cash, ~45 BlueBirds targeted by mid-2027. Stock had slid to near 52w low on launch-timing/dilution worries (Firefly deal paid partly in 10-14M shares).
+- Why: Short-covering bounce from 52w low on an incremental execution milestone, amplified by Nasdaq-100 futures ~+2% on AI deals (Nvidia-Anthropic chip deal, Micron-Apple). Space small-caps (RDW, LUNR, RKLB) all bid.
+- Impact: Gap ~1.5 ATR ($2.10). Reclaims 20-SMA $26.11 only marginally; below 50-SMA $34.57 / 200-SMA $66.40; 52w low $21.75. Prior handoff PRs (11/02, 12/11) closed -11%/-4% — milestone PRs have faded. Sector-wide space bid = beta, not re-rating.
+- Horizon: SHORT_TERM, incremental PR on a deep downtrend; prior identical milestones faded within a session.
+- Opportunity cost: Displaces nothing (100% cash, 0/3 weekly). Entry ~$26.09, 10% trail ~$23.48 (risk $2.61) vs 20d high $31.34 = 2.0:1 (borderline) / 50-SMA $34.57 = 3.2:1 — R:R technically clears, but fails trend confluence (below 50/200-SMA, 1.5-ATR chase). Ranks below NET trigger. Watch only; revisit on hold above $26.11 for 2+ sessions.
+
+#### Deep dive: NBIS $104.05 +11.40%
+- Catalyst: No company release today (last: 12/08 Cloudflare partnership, 12/01 partner-ecosystem expansion). Q3 rev $980.8M (+571% y/y), op income $50.4M, adj. EBITDA $465.8M; but capex $7.3B/qtr, non-current debt $14.0B, $3.5B 364-day Citi facility. 12/16 neocloud names rallied on CRWV's $4.3B IG loan + Oracle results easing AI-financing fears; today extends on new AI deals.
+- Why: High-beta AI-infra proxy re-rating as AI-financing/return worries ease (2nd day of chip-led rebound); short covering after -16.8% Q3 reaction and slide to ~$93.
+- Impact: Gap ~1.2 ATR ($9.13). Reclaims 20-SMA $94.31; below 50-SMA $135.14 / 200-SMA $179.58; 52w low $73.53. Peer CRWV +9.8% same move = sector read-through. MU print after close is binary for the group; Mon/Tue AI gaps faded this week.
+- Horizon: SHORT_TERM, sector-beta gap with no company catalyst, still far below 50/200-SMA; MU binary tonight.
+- Opportunity cost: Displaces nothing; competes with NET for the AI-infra slot (NET has the stronger trend + company catalyst). Entry ~$104.05, 10% trail ~$93.64 (risk $10.41) vs 20d high $116.91 = 1.2:1 — fails 2:1; 50-SMA $135 (3.0:1) unrealistic. Pass.
+
+#### Deep dive: UMAC $10.75 +11.40%
+- Catalyst: No release since Dec 3 Investor Day / Dec 9-10 RedChip conf. (carried forward from 08:08/09:08 deep dives; no new PR found). Q3 revenue $13.9M (+551% y/y, -17% q/q), net loss $25.0M incl. $18.4M unrealized investment loss; cash ~$162M; targets positive adj. EBITDA 2027. Gap widened from +6.0% at 09:08 to +11.4% after the open.
+- Why: Sector beta: NDAA drone basket ripping (ONDS FAA waiver PR, RCAT +16%) on Nasdaq ~+2% risk-on; thin liquidity amplifies.
+- Impact: Gap ~1.1 ATR ($1.01). Above 20-SMA $10.42; below 50-SMA $13.57 / 200-SMA $18.66; near 52w low $7.99. IEX avg vol ~89K/day — thin. No catalyst → fade risk high once basket cools.
+- Horizon: SHORT_TERM, no company catalyst, deep downtrend, sympathy-only move.
+- Opportunity cost: Displaces nothing; fails trend/confluence. Entry ~$10.75, 10% trail ~$9.68 (risk $1.07) vs 50-SMA $13.57 = 2.6:1 / 20d high $14.20 = 3.2:1 on paper, but targets need a catalyst it doesn't have; below 50/200-SMA + thin tape. Pass.
+
+#### Deep dive: ONDS $4.12 +10.59%
+- Catalyst: 12/17 08:30 ET PR: Cyberhawk got a nationwide FAA waiver for one pilot to fly up to 4 drones simultaneously beyond visual line of sight, from docks or field, with extended range/poor-weather ops. Q3 rev $167.5M (vs $10.1M), backlog $835M, FY26 guide raised to ≥$550M, 2027 ≥$1.1B; but op loss $189.5M, GM fell to 21.8%; cash $820M. Stock hit 52w low $3.48 on 12/16 after a string of PRs closed red.
+- Why: Regulatory win scales commercial inspection economics + drone basket squeeze on risk-on tape; heavily shorted, oversold name at 52w low.
+- Impact: Gap ~1.5 ATR ($0.26). Reclaims 20-SMA $4.06; below 50-SMA $5.22 / 200-SMA $8.04. Snapshot vol 6.7M by 10:08 ET but 20d avg ~73M/day (MarketBeat) — not unusual. Inspection waiver is commercial, not the defense core. Ondas PRs have repeatedly faded (11/04-11/20 all closed red).
+- Horizon: SHORT_TERM, incremental subsidiary waiver; PR-pop pattern has faded repeatedly; deep downtrend.
+- Opportunity cost: Displaces nothing. Entry ~$4.13, 10% trail ~$3.71 (risk $0.41) vs 20d high $4.70 = 1.4:1 — fails; 50-SMA $5.22 (2.7:1) unrealistic in downtrend. Sub-$5 small-cap, below 50/200. Pass.
+
+#### Deep dive: BMNR $11.73 +10.08%
+- Catalyst: No new PR since 12/14 update (carried forward): 6,109,405 ETH (~4.99% of supply), ~$9.5B total assets, ~$121M buyback (10.27M sh @ $11.81) last week, $385M preferred buyback authorized. Gap re-widened from +7.3% at 09:08 to +10.1% after the open with Nasdaq ~+2%.
+- Why: High-beta ETH proxy below rough NAV (~$15/sh); crypto + AI risk-on plus buyback support pulls dip buyers.
+- Impact: Gap ~1.4 ATR ($0.79). Below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. ETH -20% over 30d; Mon/Wed pops faded. Mean-revert risk high.
+- Horizon: SHORT_TERM, moves only with ETH; no structural catalyst, not a rotation leader.
+- Opportunity cost: Displaces nothing (100% cash, 0/3). Entry ~$11.74, 10% trail ~$10.56 (risk $1.17) vs 20-SMA $12.86 = 1.0:1 — fails. Pass.
+
+**Net: 0 actionable.** ASTS (2.0:1 to 20d high $31.34) and UMAC (2.6:1 to 50-SMA) clear 2:1 only on paper — both fail trend confluence (below 50/200-SMA, >1 ATR chase; UMAC no catalyst, thin tape). All others fail 2:1 at 10% trail. HOLD cash; MU after close is the swing event. NET trigger (≤$322 pullback / >$389 breakout) remains the only live setup.
