@@ -33067,3 +33067,42 @@ No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 
 No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 `data/setup-scan_cloud_2026-12-16_1732ET.json` for `/trade` or `market-open.md` to pick up.
+
+## 2026-12-17 — Pre-market Research (Thu)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session; same actor family). Yahoo suffix + `blockedDomains` on every query; 0 Yahoo URLs returned. marketsunrise.com futures/yield/oil block is labeled "Yahoo Finance, delayed" — those numbers DISCARDED; only its calendar items used. Futures sourced from finobird instead. SMA/ATR from Alpaca IEX daily bars.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count 0 (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-16
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Wed: S&P +1.10% (SPY) to 6,974.08; QQQ +1.98%. SOX +6% on Samsung lifting Texas chip commitment $37B→$133B. AVGO +4.1% ($364.24), NVDA +4.0% ($123.99), META +3.5%, MU ~+7% (Apple ~$8.5B Micron purchase report). Breadth narrow: PFE -3.9%, CRM -2.7%, DIS -2.6% (finobird).
+- S&P still below 50-SMA (~7,477) and 200-SMA (~7,375) as of Dec 15 (streetstats) — correction regime, YTD ~+2.9% TR.
+- Futures (early Thu): Nasdaq futures ~+1% on AI deals; Asia chip rally (Taiex leads) (finobird). Rally now 2 days — Mon/Tue gap-ups faded.
+- Oil: WTI $79.29 (+0.7%), Brent $87.59 (priceofoil, 10:27 UTC). Brent +3.6% Wed on drone hits to tankers off Basra + US crude draw. Hormuz risk premium live.
+- VIX: 23.77 (finobird) — elevated, off Nov 25 peak 35.89.
+- Releases today: **Initial jobless claims 8:30 ET** (fcst ~194K, prior 193K), **Philly Fed 8:30 ET** (fcst ~12, prior 6.3), building permits 8:30. BoE/ECB/BoJ decisions today. Fed hiking cycle (4.00-4.25%) — strong labor data = Jan hike odds ↑.
+- Earnings: **MU after close** (rev est ~$62B vs $61.5B guide; implied move ~8-14%). Also ACN, CTAS, NKE today.
+- Sector YTD: Energy, shipping, cybersecurity, pharma, telecom ETFs beat S&P (Zacks Dec 14). Semis = short-term momentum leader this week, but below 200-SMA in many names.
+
+### Holdings news
+- None held. Watch names (Alpaca IEX, close Dec 16):
+  - **NET** $348.65 — 20-SMA $326.07, 50-SMA $314.66, 20d high $388.94, ATR(14) $26.89. Never pulled back to $326-332 trigger; ran instead.
+  - **STM** $43.81 — 50-SMA $44.81 (not reclaimed), 20d high $46.42, ATR $1.97. AWS laser deal catalyst intact.
+  - **MU** $801.03 — 50-SMA $801.00, 20d high $811.08, ATR $56.88. Earnings tonight.
+
+### Trade ideas (watch only — claims + MU first)
+1. **NET** — catalyst: $8.6B 7-yr AI infra deal + guide raise; above 20/50-SMA. At $348.65: 10% trail ~$313.8 (risk $34.9) vs 20d high $388.94 → 1.2:1. FAIL. Entry only on pullback ≤$322 (stop ~$290, target $389 → 2.1:1) or daily close >$389 breakout (target re-measured). No chase.
+2. **STM** — catalyst: 2nd multibillion AWS AI-optics deal (Amazon warrants). Trigger: daily close >$44.81 (50-SMA). Entry ~$45, trail ~$40.5, target 20d high $46.42 → 0.3:1 — fails until a higher target exists (100-SMA ~$48.3 still <1:1). Watch only.
+3. **MU** — catalyst: FQ1 print tonight + Apple $8.5B supply report. NO entry pre-earnings (binary, ~9-14% implied). Re-evaluate Fri: buy only if post-print holds above $811 after first 30 min with ≥2:1 to a defined target.
+
+### Risks
+- Hot claims/Philly Fed → 10Y up, Jan hike odds ↑ → kills tech gap (3rd fade pattern).
+- MU after-close binary sets Fri semis tone; Nvidia regulatory probes overhang.
+- Oil/Hormuz tanker attacks → inflation impulse; triple central bank day (BoE/ECB/BoJ), USD/JPY >162.
+- Narrow breadth; NDX rebalance flows into Dec 21; thin holiday liquidity.
+
+### Decision
+**HOLD** — 100% cash. No setup clears 2:1 + no-chase today. NET trigger now ≤$322 pullback or >$389 breakout. MU revisited Fri post-print. Weekly trades 0/3.
