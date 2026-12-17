@@ -1,0 +1,74 @@
+{
+  "scanned_at": "2026-12-17T12:08:05Z",
+  "deep_dive_cap": 5,
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "LPG",
+      "price": 42.38,
+      "gap_pct": -7.59,
+      "premarket_volume": 667485,
+      "catalyst": "SUSPECT PRINT \u2014 no news; Massive ext-hours $46.22 (+0.6%) at 07:05 ET vs Alpaca IEX latestTrade $42.38. Not a real gap.",
+      "headlines": [
+        "Dorian LPG (NYSE:LPG) Stock Gets Downgrade from Weiss Ratings (12/17)",
+        "Dorian LPG Shares Surge 6.9% (gurufocus, 12/16)"
+      ],
+      "catalyst_detail": "No PR, filing or dividend event found for 12/17. LPG closed 12/16 at $45.95 (+7.1%, MarketBeat) and Massive extended-hours shows $46.22 (+0.6%) at 07:05 ET. The -7.59% reading is from a stale/odd IEX latestTrade ($42.38); Alpaca IEX quote is also stale (12/16 21:00 UTC, bid $36.98). Only fresh headline: Weiss rating cut (Hold C+ \u2192 downgrade).",
+      "why": "No mechanism \u2014 data artifact on thin IEX extended-hours tape. Real recent move was +7% Wed on tanker/Hormuz risk premium (Brent +3.6% on Basra drone hits).",
+      "impact": "Treat as no-gap. Underlying: below 20-SMA $46.70 / 50-SMA $49.86, above 200-SMA $44.47; ATR(14) $1.80. Next ex-div expected ~Feb 2027. Re-check at 08:00/09:00 scans with real premarket prints.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "N/A \u2014 not a valid signal. Displaces nothing (100% cash, 0/3 weekly trades). If real price ~$46: 10% trail $41.4 (risk $4.6) vs 50-SMA $49.86 (0.8:1) / 20d high $51.76 (1.2:1) \u2192 fails 2:1. Pass."
+    },
+    {
+      "rank": 2,
+      "symbol": "BMNR",
+      "price": 11.44,
+      "gap_pct": 7.32,
+      "premarket_volume": 48407917,
+      "catalyst": "Ether +4.9% overnight to ~$1,432; ETH-treasury proxy rebounds after Wed -6%.",
+      "headlines": [
+        "BitMine Falls 6% As Ether Selling Outweighs Buybacks (stockstotrade, 12/16)",
+        "BitMine Buys 7,578 ETH, Rallies 4% as Tom Lee Sees Selloff 'Largely Behind Us' (Benzinga, 12/14)"
+      ],
+      "catalyst_detail": "No new company PR today. ETH ~$1,432 (+4.87% 24h, CryptoSlate). Last update 12/14: holds 6,109,405 ETH (4.99% of supply, ~99% of 5% goal), $9.5B total assets; bought back 10.27M shares (~$121M, avg $11.81) last week; authorized $385M preferred-stock buyback. ETH purchases slowed to 7,578/wk.",
+      "why": "High-beta ETH proxy \u2014 stock tracks ETH; overnight ETH bounce + buyback support (rough math: ~$9.2B assets / ~616M shares \u2248 $15/sh vs $11.44 \u2192 trading below NAV) pull in dip buyers.",
+      "impact": "Gap ~1.0 ATR ($0.79). Deep downtrend: below 20-SMA $12.86, 50-SMA $17.76, 200-SMA $19.64; 52w low $10.06, high $34.38. ETH -20% over 30d. Wed's buyback-driven pop faded same day. Mean-revert risk high; moves only with ETH.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Cash, displaces nothing, but crypto-proxy not in sector-rotation leaders. R:R: entry ~$11.44, 10% trail ~$10.30 (risk $1.14) vs 20-SMA $12.86 (1.2:1) \u2014 fails; only 20d high $16.39 (4.3:1) clears, unrealistic in downtrend. Pass."
+    },
+    {
+      "rank": 3,
+      "symbol": "BE",
+      "price": 202.05,
+      "gap_pct": 5.22,
+      "premarket_volume": 12318033,
+      "catalyst": "AI-power trade extension \u2014 Wed +7% on Trump chips-to-China report; no new company PR.",
+      "headlines": [
+        "Bloom Energy Stock Surges As AI Power Trade Heats Up Again (Benzinga, 12/16)",
+        "Why Is Bloom Energy Up Today? \u2014 sentiment, no company-specific news (MarketBeat)"
+      ],
+      "catalyst_detail": "No fresh BE release. Follows Wed +7% as AI/data-center power names rebounded on report Trump offered more chips to China, plus Nasdaq futures ~+1% on AI deals today. Backdrop: Nov 30 Bloomberg report SpaceX permit lists ~4.3 GW of Bloom fuel cells for $24B Starbase AI data center (+18% that day). Overhangs: shareholder suit alleging hidden China scandium supply chain; 2 customers = 69% of Q3 revenue; ~42x 2027 EPS.",
+      "why": "Sector beta \u2014 AI-infra/power basket bid on chip-export + AI-deal headlines; BE is highest-beta on-site power name.",
+      "impact": "Gap ~0.6 ATR ($16.73). Reclaims above 20-SMA $184.57 but still below 50-SMA $204.34 and 200-SMA $226.76; -8% prior week, 20d high $233.97. 3rd straight AI-tech gap this week \u2014 Mon/Tue gaps faded. Read-through w/ semis (MU earnings tonight).",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Cash, displaces nothing; competes with NET (AI infra, stronger trend). R:R: entry ~$202, 10% trail ~$181.85 (risk $20.2) vs 50-SMA $204.34 (0.1:1) / 20d high $233.97 (1.6:1) \u2192 fails 2:1. No-chase. Pass; revisit only on daily close >$204.34 50-SMA."
+    },
+    {
+      "rank": 4,
+      "symbol": "RDW",
+      "price": 5.87,
+      "gap_pct": 5.01,
+      "premarket_volume": 11126322,
+      "catalyst": "No company news; small-cap space/defense bounce off 52w low on risk-on futures.",
+      "headlines": [
+        "Redwire Lost 18% in a Month. Roth Sees 137% Upside (12/14)",
+        "Redwire (NYSE:RDW) Stock Price Down 7.4% (MarketBeat, 12/14)"
+      ],
+      "catalyst_detail": "No PR or filing since 12/15. Massive ext-hours $5.88 (+5.1%) confirms move. Recent flow: Needham/HC Wainwright initiations (12/7-12/12), Roth 137% upside call, NASA $40M lunar power contract (12/2), Stalker UAS follow-on (12/3). Q3: EPS -$0.06 beat, revenue $109M missed. Consensus Hold, PT ~$12.05.",
+      "why": "Oversold bounce \u2014 -18% in a month, near $5.41 52w low; risk-on Nasdaq futures lift beaten-down small-cap space names.",
+      "impact": "Gap ~0.6 ATR ($0.45). Below 20-SMA $6.50, 50-SMA $7.62, 200-SMA $10.58; ~78% off 52w high $26.64. No catalyst \u2192 likely fades with tape.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Cash, displaces nothing; ranks below NET. R:R: entry ~$5.87, 10% trail ~$5.28 (risk $0.59) vs 20-SMA $6.50 (1.1:1) \u2014 fails; 50-SMA $7.62 (3.0:1) unrealistic in downtrend without catalyst. Pass."
+    }
+  ]
+}

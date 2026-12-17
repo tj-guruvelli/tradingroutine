@@ -33106,3 +33106,44 @@ No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 
 ### Decision
 **HOLD** — 100% cash. No setup clears 2:1 + no-chase today. NET trigger now ≤$322 pullback or >$389 breakout. MU revisited Fri post-print. Weekly trades 0/3.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 6; RR ($0.51, +6.0%) and RCAT ($1.93, +5.8%) dropped on price. 4 qualifiers → deep dive covers all (cap 5, none quick-scan only).
+- Vol = Alpaca snapshot daily volume (no premarket field) — premarket participation unverified.
+- **DATA FLAG: LPG -7.59% is a suspect IEX print** — Massive ext-hours $46.22 (+0.6%) at 07:05 ET; Alpaca IEX quote stale (12/16 21:00 UTC). Treat as no-gap.
+- Sources: Apify web-search/web-fetch (RAG browser tool not exposed), Yahoo suffix + blockedDomains; 0 Yahoo URLs used (MarketBeat feed lists Yahoo-hosted headlines — ignored). LPG fundamentals query timed out; used MarketBeat news feed. SMA/ATR from Alpaca daily bars.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | LPG | 42.38 | -7.59 | 667K | SUSPECT PRINT — no news; Massive ext $46.22 (+0.6%). Not a real gap |
+| 2 | BMNR | 11.44 | +7.32 | 48.41M | Ether +4.9% overnight (~$1,432); ETH-treasury proxy bounce after Wed -6% |
+| 3 | BE | 202.05 | +5.22 | 12.32M | AI-power extension — Wed +7% on Trump chips-to-China report; no new PR |
+| 4 | RDW | 5.87 | +5.01 | 11.13M | No company news; oversold space/defense bounce near 52w low |
+
+#### Deep dive: LPG $42.38 -7.59%
+- Catalyst: No PR/filing/dividend event for 12/17. Closed 12/16 $45.95 (+7.1%, MarketBeat); Massive ext $46.22 (+0.6%) at 07:05 ET. -7.59% comes from a stale/odd IEX latestTrade. Only fresh headline: Weiss rating cut.
+- Why: No mechanism — data artifact on thin IEX ext-hours tape. Real recent move was Wed +7% on tanker/Hormuz risk premium.
+- Impact: Treat as no-gap. Below 20-SMA $46.70 / 50-SMA $49.86, above 200-SMA $44.47; ATR(14) $1.80. Re-check on later scans.
+- Horizon: SHORT_TERM, not a valid signal.
+- Opportunity cost: Displaces nothing (cash, 0/3). At real ~$46: 10% trail $41.4 (risk $4.6) vs 50-SMA $49.86 (0.8:1) / 20d high $51.76 (1.2:1) → fails 2:1. Pass.
+
+#### Deep dive: BMNR $11.44 +7.32%
+- Catalyst: No new PR. ETH ~$1,432 (+4.87% 24h, CryptoSlate). 12/14 update: 6,109,405 ETH (4.99% of supply), $9.5B total assets; ~$121M buyback (10.27M sh @ $11.81) last week; $385M preferred buyback authorized. ETH buying slowed to 7,578/wk.
+- Why: High-beta ETH proxy tracks ETH bounce; buyback + below-NAV (rough ~$15/sh) attracts dip buyers.
+- Impact: Gap ~1.0 ATR ($0.79). Below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. ETH -20% over 30d; Mon pop faded Wed. Mean-revert risk high.
+- Horizon: SHORT_TERM, moves only with ETH; no structural catalyst, not in rotation leaders.
+- Opportunity cost: Displaces nothing. R:R: entry ~$11.44, 10% trail ~$10.30 (risk $1.14) vs 20-SMA $12.86 (1.2:1) — fails; 20d high $16.39 (4.3:1) unrealistic in downtrend. Pass.
+
+#### Deep dive: BE $202.05 +5.22%
+- Catalyst: No fresh release. Extends Wed +7% (AI-power rebound on Trump chips-to-China report) with NQ futures ~+1% on AI deals. Backdrop: Nov 30 SpaceX permit listing ~4.3 GW Bloom fuel cells for $24B Starbase AI DC. Overhangs: shareholder suit on alleged hidden China scandium supply; 2 customers = 69% of Q3 revenue; ~42x 2027 EPS.
+- Why: Sector beta — AI-infra/power basket bid; BE is highest-beta on-site power name.
+- Impact: Gap ~0.6 ATR ($16.73). Above 20-SMA $184.57, below 50-SMA $204.34 / 200-SMA $226.76; 20d high $233.97. 3rd AI-tech gap this week; Mon/Tue gaps faded. MU earnings tonight sets semis/AI tone.
+- Horizon: SHORT_TERM, sentiment-driven extension, no company catalyst; still below 50/200-SMA.
+- Opportunity cost: Displaces nothing; competes with NET (stronger AI-infra trend). R:R: entry ~$202, 10% trail ~$181.85 (risk $20.2) vs 50-SMA $204.34 (0.1:1) / 20d high $233.97 (1.6:1) → fails. No-chase. Revisit only on daily close >$204.34.
+
+#### Deep dive: RDW $5.87 +5.01%
+- Catalyst: No PR/filing since 12/15; Massive ext $5.88 (+5.1%) confirms. Recent: Needham/HCW initiations, Roth 137% upside call (12/14), NASA $40M lunar power contract (12/2), Stalker UAS follow-on (12/3). Q3 EPS beat, revenue $109M miss. Consensus Hold, PT ~$12.05.
+- Why: Oversold bounce (-18% in a month, near $5.41 52w low) on risk-on Nasdaq futures.
+- Impact: Gap ~0.6 ATR ($0.45). Below 20-SMA $6.50 / 50-SMA $7.62 / 200-SMA $10.58; ~78% off 52w high. No catalyst → likely fades with tape.
+- Horizon: SHORT_TERM, no catalyst, deep downtrend.
+- Opportunity cost: Displaces nothing; ranks below NET. R:R: entry ~$5.87, 10% trail ~$5.28 (risk $0.59) vs 20-SMA $6.50 (1.1:1) — fails; 50-SMA $7.62 (3.0:1) unrealistic. Pass.
