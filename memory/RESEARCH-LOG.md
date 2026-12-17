@@ -33321,3 +33321,14 @@ No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 | NOC | B | Momentum confluence | daily swing | px $547.45, RSI14 42.96, ADX14 22.56, EMA9 $563.67 > EMA21 $560.63; below SMA200 $567.95 |
 
 Saved: `data/setup-scan_cloud_2026-12-17_1532ET.json`.
+
+### Setup Scan (17:32 ET, cloud)
+- `node scripts/setup-scan-cloud.mjs` — 60 candidates checked, watchlist_tiers.immediate.
+- `grade_a_possible: false` — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window; Setup A not evaluated for any symbol this run (next-day daily-swing candidates only).
+- 1 hit, grade B (Momentum confluence: ADX14>20 AND EMA9>EMA21). 0 grade-A hits (Telegram stays quiet per rule).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| NOC | B | Momentum confluence | daily swing | px $513.00, RSI14 42.96, ADX14 22.56, EMA9 $563.67 > EMA21 $560.63; below SMA200 $567.95 |
+
+Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
