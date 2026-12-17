@@ -33310,3 +33310,14 @@ No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 - Opportunity cost: Displaces nothing (100% cash, 0/3). Entry ~$11.74, 10% trail ~$10.56 (risk $1.17) vs 20-SMA $12.86 = 1.0:1 — fails. Pass.
 
 **Net: 0 actionable.** ASTS (2.0:1 to 20d high $31.34) and UMAC (2.6:1 to 50-SMA) clear 2:1 only on paper — both fail trend confluence (below 50/200-SMA, >1 ATR chase; UMAC no catalyst, thin tape). All others fail 2:1 at 10% trail. HOLD cash; MU after close is the swing event. NET trigger (≤$322 pullback / >$389 breakout) remains the only live setup.
+
+### Setup Scan (15:32 ET, cloud)
+- `node scripts/setup-scan-cloud.mjs` — 60 candidates checked, watchlist_tiers.immediate.
+- `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window; Setup A not evaluated for any symbol this run (next-day daily-swing candidates only).
+- 1 hit, grade B (Momentum confluence: ADX14>20 AND EMA9>EMA21). 0 grade-A hits (Telegram stays quiet per rule).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| NOC | B | Momentum confluence | daily swing | px $547.45, RSI14 42.96, ADX14 22.56, EMA9 $563.67 > EMA21 $560.63; below SMA200 $567.95 |
+
+Saved: `data/setup-scan_cloud_2026-12-17_1532ET.json`.
