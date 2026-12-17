@@ -33202,3 +33202,55 @@ No Telegram alert sent (0 grade-A hits, per rule). Empty result logged to
 - Opportunity cost: Displaces nothing; competes with NET. R:R: entry ~$203.28, 10% trail ~$182.95 (risk $20.33) vs 50-SMA $204.34 (~0:1) / 20d high $233.97 (1.5:1) — fails. Pass; revisit on daily close >$204.34.
 
 **Net: 0 actionable.** All 5 deep dives fail 2:1 at 10% trail; HOLD cash. NET pullback/breakout trigger remains the only live setup.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 8; RR ($0.52), RCAT ($1.93), WLDS ($1.17) dropped on price. 5 qualifiers → deep dive covers all (cap 5, none quick-scan only).
+- Vol = Alpaca snapshot daily volume (no premarket field) — premarket participation unverified.
+- **DATA FLAG: LPG -7.59% = identical stale IEX $42.38 print for 3rd straight scan** — treat as no-gap.
+- vs 08:08: BMNR faded +8.07→+7.32, UMAC +6.84→+6.01; CRWV, BE, ASTS, LUNR dropped below 5%; AMPX promoted to deep dive; new: KLIC. Gaps narrowing into the open.
+- Sources: Apify web-search/web-fetch (StockTitan feeds) w/ Yahoo suffix + blockedDomains; 0 Yahoo URLs used (tw.stock.yahoo.com result discarded). BMNR/UMAC/LPG: no new PRs since 08:08 deep dive, research carried forward. SMA/ATR from Alpaca daily bars.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | LPG | 42.38 | -7.59 | 667K | SUSPECT PRINT (3rd scan) — identical stale IEX $42.38; no news. Not a real gap. |
+| 2 | BMNR | 11.44 | +7.32 | 48.41M | Ether bounce (~$1,432) lifts ETH-treasury proxy; no new PR. Gap narrowing. |
+| 3 | UMAC | 10.23 | +6.01 | 1.80M | No company PR; drone small-cap sympathy (RCAT +5.8%) on risk-on futures. |
+| 4 | AMPX | 7.70 | +5.42 | 4.92M | Follow-through on 12/16 PR: expanded 10 MWh NDAA-compliant SiCore pilot line (DIU-funded). |
+| 5 | KLIC | 62.50 | +5.20 | 618K | No new PR; semi-equipment bid (Samsung Texas $133B, Asia chips) into MU earnings tonight. |
+
+#### Deep dive: LPG $42.38 -7.59%
+- Catalyst: Same $42.38 latestTrade as 07:08 and 08:08 — unchanged 2h = stale/odd IEX print, not live selling. 07:05 ET Massive ext-hours $46.22 (+0.6%). Only fresh item: Weiss rating cut. Closed 12/16 $45.86 (+7%) on tanker/Hormuz premium.
+- Why: No mechanism — data artifact on thin IEX tape.
+- Impact: Treat as no-gap. Below 20-SMA $46.70 / 50-SMA $49.86, above 200-SMA $44.47; ATR(14) $1.80. Verify on real prints after open.
+- Horizon: SHORT_TERM, not a valid signal.
+- Opportunity cost: N/A — invalid signal. If real ~$46: 10% trail $41.4 (risk $4.6) vs 50-SMA $49.86 (0.8:1) / 20d high $51.76 (1.2:1) — fails 2:1. Pass.
+
+#### Deep dive: BMNR $11.44 +7.32%
+- Catalyst: No new PR since 12/14 update: 6,109,405 ETH (~4.99% of supply), ~$9.5B total assets, ~$121M buyback (10.27M sh @ $11.81) last week, $385M preferred buyback authorized. Tracks ETH rebound to ~$1,432.
+- Why: High-beta ETH proxy below rough NAV (~$15/sh); ETH bounce + buyback support pulls dip buyers.
+- Impact: Gap ~1.0 ATR ($0.79). Below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. Gap already fading (+8.07%→+7.32%). Mean-revert risk high.
+- Horizon: SHORT_TERM, moves only with ETH; no structural catalyst, not a rotation leader.
+- Opportunity cost: Displaces nothing (100% cash, 0/3). Entry ~$11.44, 10% trail ~$10.30 (risk $1.14) vs 20-SMA $12.86 (1.2:1) — fails. Pass.
+
+#### Deep dive: UMAC $10.23 +6.01%
+- Catalyst: No release since Dec 3 Investor Day / Dec 9-10 RedChip conf. Q3 revenue $13.9M (+551% y/y, -17% q/q), net loss $25.0M incl. $18.4M unrealized investment loss; cash ~$162M; targets positive adj. EBITDA 2027.
+- Why: Sector beta — NDAA drone basket bid with RCAT/AMPX; thin liquidity amplifies.
+- Impact: Gap ~0.6 ATR ($1.01). Below 20-SMA $10.42 / 50-SMA $13.57 / 200-SMA $18.66; near 52w low $7.99. IEX avg vol ~89K/day. Gap narrowing (+6.84%→+6.01%). Likely fade.
+- Horizon: SHORT_TERM, no company catalyst, deep downtrend.
+- Opportunity cost: Displaces nothing; fails trend/confluence. Entry ~$10.23, 10% trail ~$9.21 (risk $1.02) vs 20-SMA $10.42 (0.2:1) — fails. Pass.
+
+#### Deep dive: AMPX $7.70 +5.42%
+- Catalyst: 12/16 PR — opened expanded 10 MWh SiCore pilot line (Fremont), partly funded by $18.1M DIU contract; shipping NDAA-compliant cells, full domestic compliance 2027. CAMINUS Indianapolis volume production Q1 2027; $75M Dept of War line (12M cells/yr) due 2028. Q3 rev $39.1M (+83% y/y), FY26 guide $145M; cash $60.7M, burn rising.
+- Why: Domestic drone-battery supply narrative + drone small-cap sympathy on risk-on Nasdaq futures.
+- Impact: Gap ~0.75 ATR ($0.53). Above 20-SMA $6.85, at 50-SMA $7.79 / 20d high $7.83 resistance; below 200-SMA $12.77. PR incremental (event pre-announced 12/1), no new revenue. Likely stalls at resistance.
+- Horizon: SHORT_TERM, pre-telegraphed event, no guidance change.
+- Opportunity cost: Displaces nothing; ranks below NET. Entry ~$7.70, 10% trail ~$6.93 (risk $0.77) vs 20d high $7.83 (0.2:1) — fails. Revisit only on daily close >$7.83.
+
+#### Deep dive: KLIC $62.50 +5.20%
+- Catalyst: No release since 12/11 dividend ($0.205). FQ4 (11/18): rev $410.3M (+131% y/y), EPS $1.37, GM 47.8%; FQ1 guide ~$410M ±$20M, adj. EPS ~$1.65 — yet stock fell 8% on print, ~54% off July high $135.76. AI advanced-packaging (TCB/CPO) exposure.
+- Why: Semi-equipment beta — SOX +6% Wed (Samsung Texas $133B), Asia chip rally, MU print tonight.
+- Impact: Gap ~1.2 ATR ($2.66). Reclaims 20-SMA $59.78; below 50-SMA $69.88 / 200-SMA $86.12. IEX avg vol ~34K/day. Strong fundamentals but no company catalyst; MU binary tonight.
+- Horizon: SHORT_TERM, sector beta into a binary event; still in downtrend below 50/200-SMA.
+- Opportunity cost: Displaces nothing; competes with NET/MU for AI-semi slot. Entry ~$62.50, 10% trail ~$56.25 (risk $6.25) vs 20d high $67.31 (0.8:1) / 50-SMA $69.88 (1.2:1) — fails. Pass; revisit post-MU on close >$67.31.
+
+**Net: 0 actionable.** All 5 fail 2:1 at 10% trail; HOLD cash. NET trigger (≤$322 pullback / >$389 breakout) remains the only live setup.

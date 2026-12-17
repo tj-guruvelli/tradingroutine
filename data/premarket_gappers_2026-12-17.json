@@ -1,120 +1,75 @@
 {
-  "scanned_at": "2026-12-17T13:08:05Z",
+  "scanned_at": "2026-12-17T14:08:00Z",
   "deep_dive_cap": 5,
   "gappers": [
     {
       "rank": 1,
-      "symbol": "BMNR",
-      "price": 11.52,
-      "gap_pct": 8.07,
-      "premarket_volume": 48407917,
-      "catalyst": "Ether overnight bounce (~$1,432, +4.9%) lifts ETH-treasury proxy; no new company PR (2nd scan, gap widened from +7.32%).",
-      "headlines": [
-        "BitMine Falls 6% As Ether Selling Outweighs Buybacks (stockstotrade, 12/16)",
-        "BitMine Buys 7,578 ETH, Rallies 4% as Tom Lee Sees Selloff 'Largely Behind Us' (Benzinga, 12/14)"
-      ],
-      "catalyst_detail": "No new company PR since 12/14 update: 6,109,405 ETH held (~4.99% of supply), ~$9.5B total assets, 10.27M shares bought back (~$121M, avg $11.81) last week, $385M preferred buyback authorized. Move tracks ETH's overnight rebound to ~$1,432.",
-      "why": "High-beta ETH proxy trading below rough NAV (~$15/sh); ETH bounce plus buyback support pulls dip buyers.",
-      "impact": "Gap ~1.1 ATR ($0.79). Deep downtrend: below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. Wed's buyback pop faded intraday. Mean-revert risk high; moves only with ETH.",
-      "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing (100% cash, 0/3 weekly trades), but crypto-proxy not a rotation leader. R:R: entry ~$11.52, 10% trail ~$10.37 (risk $1.15) vs 20-SMA $12.86 (1.2:1) \u2014 fails. Pass."
-    },
-    {
-      "rank": 2,
       "symbol": "LPG",
       "price": 42.38,
       "gap_pct": -7.59,
-      "premarket_volume": 667485,
-      "catalyst": "SUSPECT PRINT persists \u2014 identical stale IEX $42.38 as 07:08 scan; no news. Not a real gap.",
-      "headlines": [
-        "Dorian LPG (NYSE:LPG) Stock Gets Downgrade from Weiss Ratings (12/17)",
-        "Dorian LPG Shares Surge 6.9% (gurufocus, 12/16)"
-      ],
-      "catalyst_detail": "Same $42.38 latestTrade as the 07:08 scan \u2014 price has not updated in an hour, consistent with a stale/odd IEX print, not live selling. 07:05 ET Massive ext-hours showed $46.22 (+0.6%). Only fresh item: Weiss rating downgrade. LPG closed 12/16 $45.86 (+7%) on tanker/Hormuz risk premium.",
-      "why": "No mechanism \u2014 data artifact on thin IEX tape.",
-      "impact": "Treat as no-gap. Below 20-SMA $46.70 / 50-SMA $49.86, above 200-SMA $44.47; ATR(14) $1.80. Verify with real prints at 09:00 scan.",
+      "catalyst": "SUSPECT PRINT (3rd scan): identical stale IEX $42.38; no news. Not a real gap.",
+      "headlines": [],
+      "catalyst_detail": "Same $42.38 latestTrade as 07:08 and 08:08 scans; price unchanged for 2h = stale/odd IEX print, not live selling. 07:05 ET Massive ext-hours showed $46.22 (+0.6%). Only fresh item a Weiss rating cut. Closed 12/16 $45.86 (+7%) on tanker/Hormuz risk premium.",
+      "why": "No mechanism; data artifact on thin IEX ext-hours tape.",
+      "impact": "Treat as no-gap. Below 20-SMA $46.70 / 50-SMA $49.86, above 200-SMA $44.47; ATR(14) $1.80. Verify on real prints after open.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "N/A \u2014 invalid signal. If real ~$46: 10% trail $41.4 (risk $4.6) vs 50-SMA $49.86 (0.8:1) / 20d high $51.76 (1.2:1) \u2014 fails 2:1. Pass."
+      "opportunity_cost": "N/A, invalid signal. If real ~$46: 10% trail $41.4 (risk $4.6) vs 50-SMA $49.86 (0.8:1) / 20d high $51.76 (1.2:1), fails 2:1. Pass."
+    },
+    {
+      "rank": 2,
+      "symbol": "BMNR",
+      "price": 11.44,
+      "gap_pct": 7.32,
+      "catalyst": "Ether overnight bounce (~$1,432) lifts ETH-treasury proxy; no new PR. Gap narrowed from +8.07% at 08:08.",
+      "headlines": [],
+      "catalyst_detail": "No new PR since 12/14 update: 6,109,405 ETH (~4.99% of supply), ~$9.5B total assets, ~$121M buyback (10.27M sh @ $11.81) last week, $385M preferred buyback authorized. Move tracks ETH rebound to ~$1,432.",
+      "why": "High-beta ETH proxy below rough NAV (~$15/sh); ETH bounce + buyback support pulls dip buyers.",
+      "impact": "Gap ~1.0 ATR ($0.79). Below 20-SMA $12.86 / 50-SMA $17.76 / 200-SMA $19.64; 52w low $10.06. Gap fading (+8.07%\u2192+7.32%); Wed buyback pop faded. Mean-revert risk high.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Displaces nothing (100% cash, 0/3), but crypto proxy not a rotation leader. Entry ~$11.44, 10% trail ~$10.30 (risk $1.14) vs 20-SMA $12.86 (1.2:1), fails. Pass."
     },
     {
       "rank": 3,
       "symbol": "UMAC",
-      "price": 10.31,
-      "gap_pct": 6.84,
-      "premarket_volume": 1798419,
-      "catalyst": "No company PR since Dec 1 (RedChip conf.); drone small-cap sympathy on risk-on futures (RCAT +6.3% too).",
-      "headlines": [
-        "Unusual Machines to Host Investor Day on December 3, 2026 (StockTitan, 11/24)",
-        "Unusual Machines Third Quarter 2026 Shareholder Letter (StockTitan, 11/05)"
-      ],
-      "catalyst_detail": "No release since the Dec 3 Investor Day / Dec 9-10 RedChip conference. Q3: revenue $13.9M (+551% y/y, -17% q/q), gross margin 35.4%, net loss $25.0M incl. $18.4M unrealized investment loss; cash ~$162M; targets positive adj. EBITDA in 2027. Recent: $16.9M Powerus PO (10/22), Upgrade Energy battery acquisition closed (10/19).",
-      "why": "Sector beta \u2014 NDAA-compliant drone-component basket bid alongside RCAT on risk-on Nasdaq futures; low float/liquidity amplifies.",
-      "impact": "Gap ~0.65 ATR ($1.01). Deep downtrend: below 20-SMA $10.42 / 50-SMA $13.57 / 200-SMA $18.66; near 52w low $7.99 (high $34.82). IEX avg vol only ~89K/day \u2014 thin. No catalyst \u2192 likely fade.",
+      "price": 10.23,
+      "gap_pct": 6.01,
+      "catalyst": "No company PR since Dec Investor Day/RedChip conf.; drone small-cap sympathy (RCAT +5.8%) on risk-on futures.",
+      "headlines": [],
+      "catalyst_detail": "No release since Dec 3 Investor Day / Dec 9-10 RedChip conference. Q3 revenue $13.9M (+551% y/y, -17% q/q), net loss $25.0M incl. $18.4M unrealized investment loss; cash ~$162M; targets positive adj. EBITDA 2027.",
+      "why": "Sector beta: NDAA-compliant drone basket bid alongside RCAT/AMPX; thin liquidity amplifies.",
+      "impact": "Gap ~0.6 ATR ($1.01). Below 20-SMA $10.42 / 50-SMA $13.57 / 200-SMA $18.66; near 52w low $7.99. IEX avg vol ~89K/day, thin. Gap narrowing (+6.84%\u2192+6.01%). Likely fade.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing; fails trend/confluence. R:R: entry ~$10.31, 10% trail ~$9.28 (risk $1.03) vs 20-SMA $10.42 (0.1:1) \u2014 fails; 50-SMA $13.57 (3.2:1) unrealistic without catalyst. Pass."
+      "opportunity_cost": "Displaces nothing; fails trend/confluence. Entry ~$10.23, 10% trail ~$9.21 (risk $1.02) vs 20-SMA $10.42 (0.2:1), fails. Pass."
     },
     {
       "rank": 4,
-      "symbol": "CRWV",
-      "price": 50.06,
-      "gap_pct": 6.15,
-      "premarket_volume": 69574215,
-      "catalyst": "No new PR since $4.3B IG financing (12/14); AI-infra basket bid into MU earnings tonight.",
+      "symbol": "AMPX",
+      "price": 7.7,
+      "gap_pct": 5.42,
+      "catalyst": "Follow-through on 12/16 PR: expanded 10 MWh NDAA-compliant SiCore pilot line opened in Fremont (DIU-funded).",
       "headlines": [
-        "CoreWeave Closes $4.3 Billion Investment-Grade Financing Facility (StockTitan, 12/14)",
-        "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering (StockTitan, 12/07)"
+        "Amprius Advances U.S. Manufacturing for High-Performance, NDAA-Compliant Batteries (12/16, StockTitan)"
       ],
-      "catalyst_detail": "Last company news 12/14: closed $4.3B non-recourse IG delayed-draw facility (SOFR+300, A-/Baa1), lowering debt cost. 12/07: priced $3.0B equity raise at $60/sh to Jane Street with 50M warrants struck at $95; says backlog funded through 2027; FY26 guidance reaffirmed. Stock -32% over 12 months.",
-      "why": "High-beta AI-neocloud \u2014 moves with AI-infra tape (Nasdaq futures up on AI deals, MU print tonight); financing overhang easing.",
-      "impact": "Gap ~0.66 ATR ($4.38). Above 20-SMA $45.66, below 50-SMA $54.40 / 200-SMA $84.11; 52w low $37.41. Mon/Tue AI gaps faded this week; MU tonight is binary for the group.",
+      "catalyst_detail": "12/16 PR: opened expanded 10 MWh SiCore pilot line in Fremont, partly funded by $18.1M DIU contract; shipping NDAA-compliant cells, full domestic compliance 2027. CAMINUS Indianapolis volume production Q1 2027; $75M Dept of War line (12M cells/yr) due 2028. Q3 revenue $39.1M (+83% y/y), FY26 guide raised to $145M; cash $60.7M, burn rising.",
+      "why": "Domestic drone-battery supply narrative + drone small-cap sympathy (UMAC, RCAT) on risk-on Nasdaq futures.",
+      "impact": "Gap ~0.75 ATR ($0.53). Above 20-SMA $6.85, at 50-SMA $7.79 / 20d high $7.83 resistance; below 200-SMA $12.77. PR is incremental (event pre-announced 12/1), not new revenue. Likely fades at resistance.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing; competes with NET (AI infra, stronger trend). R:R: entry ~$50.06, 10% trail ~$45.05 (risk $5.01) vs 50-SMA $54.40 (0.9:1) / 20d high $56.92 (1.4:1) \u2014 fails. Pass; revisit only on close >$54.40."
+      "opportunity_cost": "Displaces nothing; ranks below NET. Entry ~$7.70, 10% trail ~$6.93 (risk $0.77) vs 20d high $7.83 (0.2:1), fails. Revisit only on daily close >$7.83."
     },
     {
       "rank": 5,
-      "symbol": "BE",
-      "price": 203.28,
-      "gap_pct": 5.86,
-      "premarket_volume": 12318033,
-      "catalyst": "AI-power trade extension after Wed +7% on chips-to-China report; no new company PR.",
+      "symbol": "KLIC",
+      "price": 62.5,
+      "gap_pct": 5.2,
+      "catalyst": "No new PR (last: $0.205 dividend 12/11); semis bid on Samsung Texas $133B + Asia chip rally into MU earnings tonight.",
       "headlines": [
-        "Bloom Energy Stock Surges As AI Power Trade Heats Up Again (Benzinga, 12/16)",
-        "Why Is Bloom Energy Up Today? \u2014 sentiment, no company-specific news (MarketBeat)"
+        "Kulicke & Soffa Declares Quarterly Dividend of $0.205 (12/11, StockTitan)"
       ],
-      "catalyst_detail": "No fresh BE release. Follows Wed +7% as AI/data-center power names rebounded on report Trump offered more chips to China; Nasdaq futures up on AI deals. Backdrop: Nov 30 report of ~4.3 GW Bloom fuel cells in SpaceX Starbase AI data-center permit. Overhangs: shareholder suit (China scandium supply), 2 customers = 69% of Q3 revenue, ~42x 2027 EPS.",
-      "why": "Sector beta \u2014 AI-infra/power basket bid; BE highest-beta on-site power name.",
-      "impact": "Gap ~0.7 ATR ($16.73). Above 20-SMA $184.57 but right at 50-SMA $204.34 resistance, below 200-SMA $226.76. 3rd AI gap this week; earlier ones faded. MU tonight read-through.",
+      "catalyst_detail": "No company release since 12/11 dividend. FQ4 (11/18): revenue $410.3M (+131% y/y), EPS $1.37, GM 47.8%; FQ1 guide ~$410M \u00b1$20M, adj. EPS ~$1.65; but stock fell 8% on print and is ~54% off July high $135.76. Advanced-packaging (TCB/CPO) exposure to AI.",
+      "why": "Semi-equipment beta: SOX +6% Wed, Asia chip rally, MU print tonight; advanced-packaging names re-rated with group.",
+      "impact": "Gap ~1.2 ATR ($2.66). Reclaims 20-SMA $59.78; below 50-SMA $69.88 / 200-SMA $86.12. IEX avg vol only ~34K/day. Fundamentals strong, but no company catalyst and MU binary tonight.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "Displaces nothing; competes with NET. R:R: entry ~$203.28, 10% trail ~$182.95 (risk $20.33) vs 50-SMA $204.34 (~0:1) / 20d high $233.97 (1.5:1) \u2014 fails. Pass; revisit on daily close >$204.34."
-    },
-    {
-      "rank": 6,
-      "symbol": "ASTS",
-      "price": 24.28,
-      "gap_pct": 5.49,
-      "premarket_volume": 14544498,
-      "catalyst": "No company PR found; space small-cap sympathy (LUNR, RDW-type bounce) on risk-on futures.",
-      "headlines": []
-    },
-    {
-      "rank": 7,
-      "symbol": "AMPX",
-      "price": 7.69,
-      "gap_pct": 5.34,
-      "premarket_volume": 4920332,
-      "catalyst": "No company PR found (last: Dec events schedule 12/01); battery/drone-supply beta.",
-      "headlines": [
-        "Amprius Technologies Sets December 2026 Events Schedule (Business Wire, 12/01)"
-      ]
-    },
-    {
-      "rank": 8,
-      "symbol": "LUNR",
-      "price": 9.07,
-      "gap_pct": 5.22,
-      "premarket_volume": 8731995,
-      "catalyst": "No company PR found; space-sector risk-on bounce.",
-      "headlines": []
+      "opportunity_cost": "Displaces nothing; competes with NET/MU for AI-semi slot. Entry ~$62.50, 10% trail ~$56.25 (risk $6.25) vs 20d high $67.31 (0.8:1) / 50-SMA $69.88 (1.2:1), fails. Pass; revisit post-MU on close >$67.31."
     }
   ]
 }
