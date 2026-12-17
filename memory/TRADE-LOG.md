@@ -4049,3 +4049,31 @@ risk-on (chip-export/AI-deal headlines, SOX +6%) but tape has faded each
 pop for 3 straight sessions and this run landed pre-open — NET's
 pullback/breakout trigger remains the only live setup; MU's Friday
 post-earnings evaluation is next up.
+
+### Dec 17, Midday Scan (Day 115, Thursday, cloud run)
+**No action — zero open positions, nothing to cut/tighten/re-check.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry: **DECISION: HOLD**, 100% cash. NET never pulled back to
+$326-332; new trigger pullback ≤$322 or daily close >$389. MU explicitly
+deferred to Friday post-earnings (FQ1 reports tonight after close). STM
+watch-only (R:R 0.3:1). This morning's Market-Open run (08:33 ET) found no
+live-testable candidate pre-open. Weekly trade count 0/3 (week of Dec 14)
+going in.
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, nothing held is moving. (NET's
+pullback/breakout and MU's post-print trigger are new-entry setups, not
+held-position thesis-checks — out of midday's scope.)
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Dec 14). 115th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-$10k-
+baseline mismatch (flagged Jul 27) unresolved, 190th+ straight no-trade
+session, operator review pending. No position currently open for re-check;
+NET's pullback ≤$322 / breakout >$389 and MU's Friday post-earnings
+evaluation remain the only live candidates outstanding.
