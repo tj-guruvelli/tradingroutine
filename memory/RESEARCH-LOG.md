@@ -33378,3 +33378,11 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | *no ticker cleared ≥5% at a price ≥ $3.00* |
+
+### Gappers (auto-scan 08:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 0. **0 qualifiers** → no catalyst/deep-dive fetches (cap 5 n/a). Feed verified live at 2% threshold.
+- Near misses: BMNR $11.91 −4.8%, DPRO $2.21 +2.5% (faded from +5.0% at 07:08), AMKR $32.74 −2.4%, BWLP $22.72 +2.3%.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | *no ticker cleared ≥5% at a price ≥ $3.00* |

@@ -1,6 +1,7 @@
 {
-  "scanned_at": "2026-12-18T12:08:33Z",
+  "scanned_at": "2026-12-18T13:08:30Z",
   "deep_dive_cap": 5,
-  "raw_hits": [{"symbol": "DPRO", "price": 2.2687, "gap_pct": 5.03, "volume": 914574, "dropped": "price < 3.00"}],
+  "raw_hits": [],
+  "near_misses": [{"symbol": "BMNR", "price": 11.91, "gap_pct": -4.8}, {"symbol": "DPRO", "price": 2.21, "gap_pct": 2.48}, {"symbol": "AMKR", "price": 32.74, "gap_pct": -2.43}, {"symbol": "BWLP", "price": 22.72, "gap_pct": 2.3}],
   "gappers": []
 }
