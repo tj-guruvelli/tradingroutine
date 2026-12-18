@@ -4084,3 +4084,60 @@ evaluation remain the only live candidates outstanding.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-16`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (NET's pullback ≤$322/breakout >$389 trigger untestable pre-open; MU deferred to Friday post-earnings) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 14). Day counter holds at 115 — 191st+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow (Fri Dec 18): MU post-earnings evaluation (buy only if holds above $811 after first 30 min) is the headline new candidate; also weekly review day.
+
+### Dec 18, Market-Open (Day 116, Friday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-18): **DECISION: HOLD**, 100% cash. Triple-witching
+Fri; futures soft on MU post-print slump dragging chips (NVDA/AMD/INTC pre).
+MU: FQ1 beat (rev $63.61B, EPS $39.93, GM 87%) but FQ2 guide only narrowly
+above est + heavy capex outlook -> -5.5-6% pre (~$815); no defined target
+supports 2:1 at that entry — research log marks it FAIL for today, not a
+live candidate pre-open regardless. STM: closed >50-SMA/20d-high (trigger
+technically hit) but R:R 0.3:1, fails 2:1 minimum — watch-only. NET: trail
+vs $389 target still only 0.6:1 — new trigger unchanged, pullback ≤$322 or
+daily close >$389. Gappers (07:08/08:08 ET): 0 qualifiers ≥5% at ≥$3. Weekly
+trade count 0/3 (week of Dec 14) per TRADE-LOG tail.
+
+STEP 2: setup-scan — latest file is prior day's 17:32 ET run,
+`data/setup-scan_cloud_2026-12-17_1732ET.json` (today's first same-day file
+not fired yet). 60 checked, grade-A not evaluated (outside 10:00-15:30 ET
+window). 1 hit: NOC grade B (momentum confluence, ADX14 22.56, EMA9 $563.67
+> EMA21 $560.63) — but px $513.00 is **below SMA200 $567.95**, failing the
+long-bias filter (entry checklist requires price > 200-SMA for any long).
+No catalyst documented for NOC in today's RESEARCH-LOG either; disqualified
+on the SMA200 filter alone so no Apify catalyst fetch spent on it.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-17`). `positions` `[]`, `orders` `[]`. Quotes: MU
+bp $809.43 (timestamped 2026-12-17T21:00:01Z, prior-session close, no live
+pre-market print); NET bp $345.38 (same stale 2026-12-17 close timestamp);
+STM bp $45.68/ap $45.71 (live, 13:34:36Z today). Run clock: 08:34 ET,
+**56 minutes before market open.**
+
+STEP 4 — hard-check pass/fail:
+- **MU** — not evaluated: trigger requires holding >$811 for the first 30
+  min *after* the 9:30 ET open; run landed pre-open, condition doesn't
+  exist yet. Not a candidate until the window opens.
+- **NET** — FAIL: trigger is pullback ≤$322 or daily close >$389; stale
+  close print $345.38 clears neither, and carries no live pre-market tape
+  to test against anyway.
+- **STM** — FAIL: pre-market research already found R:R 0.3:1 (needs ≥2:1),
+  watch-only regardless of live quote.
+- **NOC** (setup-scan hit) — FAIL: px $513.00 below SMA200 $567.95, breaks
+  long-bias filter; no documented catalyst either.
+
+4 candidates evaluated (MU deferred, NET/STM/NOC fail), 0 pass — STEPs 5-6
+(orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged candidate
+evaluations this run).
+
+Weekly trade count: 0/3 (week of Dec 14). 116th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 192nd+ straight
+no-trade session, operator review pending. MU's post-open/30-min hold
+trigger is the only live same-day setup outstanding once the market opens;
+NET's pullback/breakout trigger carries over unchanged.
