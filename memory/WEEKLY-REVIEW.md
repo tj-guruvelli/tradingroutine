@@ -847,3 +847,47 @@ Template for each entry:
 - Escalate the bundled operator item again: $10k/$100k baseline mismatch (~23+ weeks), ClickUp placeholder IDs (13th+ straight week), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
 - Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; this week's CMCSA/AVAV repeat-disqualifications on unmet watch conditions show the rules are being applied consistently across sessions, not just on first pass
 ### Overall Grade: B
+
+## Week ending 2026-12-18
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | +3.11% (SPY proxy: $705.35 → $727.31, Alpaca daily bars, Fri Dec 11 close → Fri Dec 18 close) |
+| Bot vs S&P | -3.11% |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no closed trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A (no trades) |
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| — | — | — | — | No trades closed this week |
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| — | — | — | — | 0 open positions |
+### What Worked
+- Discipline held all 5 sessions through a genuine round-trip week: Mon-Tue chip-export-scrutiny selloff pushed S&P into correction territory (Tue Dec 15 -1.30% to 6,893.46, 11% off highs, lowest close since April), then a Thu Dec 17 mechanical short-covering squeeze (+3.2%, best day since Nov 23, per CNBC "no external trigger") erased most of the week's losses, followed by a Fri MU-earnings-driven chip fade — zero forced trades into any leg of the whipsaw
+- NET's genuine $8.6B AI-infra catalyst was tracked across 4 straight sessions (Dec 15-18) without chasing — price ran from ~$311 to $366+ on no-chase; the entry trigger was correctly re-measured twice as the stock moved (hold >$320 → pullback $326-332 → pullback ≤$322/breakout >$389) and never filled because the trigger itself was never hit, not because it was ignored
+- MU's FQ1 print (beat on rev $63.61B/EPS $39.93, but FQ2 guide only narrowly above estimate + heavy capex outlook) was correctly deferred pre-earnings, then correctly failed post-print — the pre-planned "hold >$811" trigger nearly fired on the open but no defined target supported 2:1 R:R, so the mechanical trigger did not override the R:R gate
+- CMBT was re-disqualified consistently across repeat sessions (Dec 14, 16) for a stale, already-priced-in catalyst (Nov 24 earnings beat, 3+ weeks old) rather than re-litigating the same name fresh each day
+- STM's breakout trigger technically fired Dec 18 (close above 50-SMA + 20d high) but was still correctly rejected on R:R (0.3:1, nearest resistance too close for 2:1) — the hard rule held over a confirmed technical trigger
+- All 5 sessions logged a dedicated Market-Open TRADE-LOG entry this week — the intermittent logging gap that recurred in the Nov 13, Nov 20, and Dec 7-9 reviews did not recur this week
+- Account/position state re-confirmed live via `alpaca.sh` every session
+### What Didn't Work
+- 25th consecutive zero-entry week (116 trading days since launch, Jul 9) — sat in 100% cash through a net +3.11% S&P week; the correction-low-to-squeeze round trip inside the week means the headline number understates how much the tape actually moved
+- `tradingview-data` MCP still unavailable (reconfirmed via ToolSearch this review — no `mcp__tradingview-data__*` tools registered); confluence's technical leg remains structurally unsatisfiable via the primary path, the Alpaca-bars fallback still hasn't been wired into the pre-market/gappers confluence check
+- `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID` directly re-verified this review (env-var value check, not just inferred from HTTP logs) — still the literal placeholder strings `your_clickup_workspace_id_here` (30 chars) / `your_clickup_channel_id_here` (28 chars), confirmed broken every session since Sep 18 (14th+ straight week); this review's own STEP 6 ClickUp send is expected to fail for the same reason, Telegram used as fallback per established precedent
+- The $100k live equity vs $10k baseline mismatch (TRADING-STRATEGY.md/PROJECT-CONTEXT.md, flagged every session since Jul 27) and the 10%-stop/2:1-R:R structural conflict (quantified 17/17 and 28/29 in the Nov 13/Nov 20 reviews) both remain open with zero operator action — 25 consecutive weekly reviews flagging the baseline item
+### Key Lessons
+- NET's multi-session trigger-tracking (3 distinct re-measured entry levels over 4 days, never filled) is the clearest evidence yet that the no-chase rule works as designed on a real, moving catalyst — the stock being "right" about its catalyst and the bot still not entering are not in tension once the discipline is applied this consistently
+- Dedicated Market-Open logging discipline (5/5 clean this week) needs to stay a standing weekly re-check, not a one-time close-out — it broke for 3 of 5 sessions as recently as Dec 7-9, so this week's clean record is provisional evidence, not resolution
+- A correction-low-to-squeeze round trip inside a single week (Tue -1.30% to Thu +3.2%, net +3.11%) is a third clean example this phase (alongside Nov 5-6 and Nov 12-13) of real intra-week whipsaw the zero-entry stance sat through without adding risk at either extreme
+### Adjustments for Next Week
+- Escalate the bundled operator item again: $10k/$100k baseline mismatch (25 weeks), ClickUp placeholder IDs (14th+ straight week, directly re-verified this review), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
+- Re-verify the Market-Open TRADE-LOG logging gap stays clean next week before treating this week's 5/5 record as resolved rather than provisional
+- Wire the Alpaca-bars technical fallback into the pre-market/gappers confluence check — still the top open infra item, carried over multiple weeks running
+- Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; NET/MU/STM this week each show the discipline correctly tracking a real catalyst without either chasing it or forcing a stale/technical-only trigger
+### Overall Grade: C
