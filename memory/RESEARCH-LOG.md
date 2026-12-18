@@ -33452,3 +33452,9 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Setup A (TJL breakout) not evaluated — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`).
 - 0 hits across all grades (A/B/C). No Momentum confluence (ADX14>20 + EMA9>EMA21) or Mean-reversion (RSI<30 + px>SMA200) setups fired.
 - No candidates for `/trade` or `market-open.md` this run.
+
+### Setup Scan (17:32 ET, cloud)
+- Scanned 60/60 watchlist tickers via `setup-scan-cloud.mjs` (Alpaca bars/quotes, no MCP).
+- Setup A (TJL breakout) not evaluated — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`); after-close run, daily-swing (B/C) only.
+- 0 hits across all grades (A/B/C). No Momentum confluence (ADX14>20 + EMA9>EMA21) or Mean-reversion (RSI<30 + px>SMA200) setups fired.
+- No candidates for `/trade` or `market-open.md` this run.
