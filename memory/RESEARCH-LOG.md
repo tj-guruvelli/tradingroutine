@@ -33386,3 +33386,21 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | *no ticker cleared ≥5% at a price ≥ $3.00* |
+
+### Gappers (auto-scan 09:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 1, **1 qualifier** (BMNR). Deep-dive cap 5, only 1 eligible. Vol = Alpaca snapshot volume, not a clean premarket number.
+- vs 08:08: BMNR moved from −4.8% to −6.0% as ETH slid to ~$1,425 (Alpaca ETH/USD, from Thu high ~$1,488). No other watchlist name ≥5% on triple-witching Fri.
+- Sources: Apify web-search/web-fetch (StockTitan BMNR feed, GuruFocus) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs returned. 1 Apify search timed out (60s) and was not retried. SMA/ATR from Alpaca daily bars through 12/17.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BMNR | 11.76 | −5.99 | 44.76M | No company news (last PR 12/7). ETH −4% from Thu high gives back Thu's +11% crypto-rally pop. |
+
+#### Deep dive: BMNR $11.76 −5.99%
+- Catalyst: No new PR since 12/7 (OpenZeppelin/S&P Global tokenization tools). Last holdings update 12/14: ~6.11M ETH (~5% of supply), ~$121M common buyback, $385M preferred buyback authorized. Ran +11% Thu on the crypto/AI squeeze; ETH slid from ~$1,488 to ~$1,425 overnight as NQ turned red on the MU fade.
+- Why: High-beta ETH-treasury proxy. ETH −4% plus risk-off futures unwind Thursday's pop; nothing company-specific.
+- Impact: Gap ~0.85 ATR ($0.88). Back under the 20-SMA $12.71, far below the 50-SMA $17.51; 20d range $10.06–$16.39. Fourth gap-and-fade this week. Triple-witching noise. Mean-reverts with ETH, no trend.
+- Horizon: SHORT_TERM, tracks ETH day to day with no structural catalyst; not a rotation leader.
+- Opportunity cost: Down-gap on a long-only book, so no short entry exists. Displaces nothing (100% cash, 0/3). Dip-buy ~$11.76 with a 10% trail ~$10.58 (risk $1.18) to the 20-SMA $12.71 = 0.8:1, which fails 2:1; below the 50/200-SMA also fails confluence. Pass.
+
+**Net: 0 actionable.** HOLD cash. NET (≤$322 / >$389) and STM (hold >$46.42) are still the only live watch triggers.

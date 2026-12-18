@@ -1,7 +1,14 @@
 {
-  "scanned_at": "2026-12-18T13:08:30Z",
+  "scanned_at": "2026-12-18T14:08:30Z",
   "deep_dive_cap": 5,
-  "raw_hits": [],
-  "near_misses": [{"symbol": "BMNR", "price": 11.91, "gap_pct": -4.8}, {"symbol": "DPRO", "price": 2.21, "gap_pct": 2.48}, {"symbol": "AMKR", "price": 32.74, "gap_pct": -2.43}, {"symbol": "BWLP", "price": 22.72, "gap_pct": 2.3}],
-  "gappers": []
+  "gappers": [
+    {"rank": 1, "symbol": "BMNR", "price": 11.76, "gap_pct": -5.99, "premarket_volume": 44761086,
+     "catalyst": "No company news (last PR 12/7 OpenZeppelin/S&P Global tie-up); ETH retreating ~4% from Thu high (~$1,488 to ~$1,425) gives back Thu's +11% crypto-rally pop.",
+     "headlines": ["Bitmine Immersion (BMNR) Jumps 11% as Crypto Stocks Rally on Thursday (GuruFocus, 12/17)", "OpenZeppelin, now a part of S&P Global, and Bitmine to launch open source solutions for tokenized deposits and funds on Ethereum (StockTitan, 12/7)"],
+     "catalyst_detail": "No new BMNR press release since 12/7 (OpenZeppelin/S&P Global tokenization tools); latest holdings update 12/14 (~6.11M ETH, ~5% of supply, ~$121M common buyback, $385M preferred buyback authorized). BMNR ran +11% Thu on the crypto/AI risk-on squeeze; overnight ETH slid from ~$1,488 to ~$1,425 (Alpaca ETH/USD) as Nasdaq futures turned red on the MU post-print fade.",
+     "why": "High-beta ETH-treasury proxy: ETH -4% plus risk-off futures unwinds Thursday's pop; no company-specific driver.",
+     "impact": "Gap ~0.85 ATR ($0.88); 44.8M shares is Alpaca snapshot volume, not a clean premarket number. Price $11.76 is back under the 20-SMA $12.71 and far below the 50-SMA $17.51; 20d range $10.06-$16.39. Fourth gap-and-fade this week (Mon/Wed/Thu pops all faded). Triple witching adds pin/vol noise. Moves only with ETH: mean-revert in both directions, no sustained trend.",
+     "horizon": "SHORT_TERM",
+     "opportunity_cost": "Down-gap on a long-only book: there is no short entry. Displaces nothing (100% cash, 0/3 trades this week). A dip-buy at ~$11.76 with a 10% trail at ~$10.58 (risk $1.18) to the 20-SMA $12.71 is 0.8:1, which fails the 2:1 minimum; it is also below the 50/200-SMA, so it fails confluence. Pass."}
+  ]
 }
