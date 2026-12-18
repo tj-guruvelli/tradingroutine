@@ -33404,3 +33404,45 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Opportunity cost: Down-gap on a long-only book, so no short entry exists. Displaces nothing (100% cash, 0/3). Dip-buy ~$11.76 with a 10% trail ~$10.58 (risk $1.18) to the 20-SMA $12.71 = 0.8:1, which fails 2:1; below the 50/200-SMA also fails confluence. Pass.
 
 **Net: 0 actionable.** HOLD cash. NET (≤$322 / >$389) and STM (hold >$46.42) are still the only live watch triggers.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. 6 raw hits. RR ($0.63, +9.5%) and AGMH ($0.52, −5.2%) were dropped on price, leaving **4 qualifiers**. Deep-dive cap is 5, so all 4 get a deep dive and there is no rank 6–10. Market is open (post-09:30), so Gap% here means change vs Thu close. Vol = Alpaca snapshot volume.
+- vs 09:08: BMNR has dropped back under 5%. HAFN, AMPX, QBTS and RGTI are new.
+- Sources: Apify web-search/web-fetch (StockTitan news feeds, MarketBeat, 247wallst, stockanalysis snippet) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs returned. SMA/ATR come from Alpaca IEX daily bars through 12/17. The second "fundamentals" query per ticker was folded into the StockTitan feed fetch, which carries Q3 numbers plus recent PRs.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | HAFN | 8.28 | −12.84 | 423K | NYSE ex-div today: in-kind TORM share dividend worth ~$1.30/sh. Mechanical, not a selloff. |
+| 2 | AMPX | 8.21 | +7.25 | 1.18M | No PR today. Follow-through on the 12/16 NDAA pilot line + Thu call buying ~4.6x average. |
+| 3 | QBTS | 9.97 | +6.92 | 4.64M | Quantum basket extends Thu rally (quantum-security headlines). Last PR 12/16 $15M QuantumCT. |
+| 4 | RGTI | 12.03 | +6.89 | 4.22M | Same quantum basket move. Last PR 12/5 UK £8.5M contract. Still ~−50% YTD. |
+
+#### Deep dive: HAFN $8.28 −12.84%
+- Catalyst: Q3+Q4 dividend is paid in kind as the full 20.36M-share TORM Class A stake (~0.0380 TORM/HAFN share, indicative ~$1.30/sh at TORM's 12/16 close). Ex in Oslo 12/17, ex on NYSE today, delivery ~1/5/27. Q3 net $170.8M (vs $91.5M), 74% of Q4 days covered at ~$55.1k/day.
+- Why: A ~$1.30 dividend on a $9.50 close is ~13.7%, which more than covers the −12.8% print. Economically HAFN is about +0.9%.
+- Impact: Not a real move. Pre-ex SMAs and range ($9.10 / $9.71, $8.46–$9.88) are ~$1.30 stale. Tanker backdrop is firm (Iran tanker attacks), but nothing new.
+- Horizon: SHORT_TERM. It is a corporate-action artifact with no price signal.
+- Opportunity cost: No setup. Product tankers do fit the XLE leadership, but an entry needs ex-div-adjusted levels first. Displaces nothing (100% cash, 0/3). Pass today.
+
+#### Deep dive: AMPX $8.21 +7.25%
+- Catalyst: No PR today. On 12/16 Amprius opened its 10 MWh Fremont SiCore pilot line (part-funded by an $18.1M DIU contract) and is shipping NDAA-compliant cells; CAMINUS volume production starts Q1 '27. Thu call volume was 16,382 (~4.6x average). Q3 revenue $39.1M (+83%), FY26 guide $145M, cash $60.7M with ~$48M burned over nine months.
+- Why: Momentum plus options flow on a defense/drone-battery production story. Dealer hedging of short-dated calls on triple witching adds to it.
+- Impact: Move is ~1.0 ATR. Price is above the 20-SMA $6.90, the 50-SMA $7.76 and the 20d high $7.92, a technical breakout. But it is flow-driven, peers are not moving, and the 12/1 +11% pop faded.
+- Horizon: SHORT_TERM. No new fundamental fact today; this needs a close that holds above $7.92 before it counts as anything structural.
+- Opportunity cost: Entry ~$8.21 with a 10% trail ~$7.38 (risk $0.82) needs ≥$9.85 for 2:1, and no defined target supports that. It would burn 1 of 3 weekly slots on a sub-$10 cash burner outside the XLE/XLV leaders. Watch only.
+
+#### Deep dive: QBTS $9.97 +6.92%
+- Catalyst: No PR today. 12/16: first gate-model sale ($15M QuantumCT, 17-qubit) plus a $1.6M NSF grant (closed −0.9% that day). 12/8: Davidson Technologies acquisition (EBITDA+, >$100M revenue, closing Q1 '27). Q3 revenue $4.5M, net loss −$48.2M, cash $503M. Thu's quantum-security sector bid is carrying into Fri.
+- Why: High-beta theme-basket buying riding Thu's risk-on squeeze, not company news.
+- Impact: Move is ~0.74 ATR. Price is above the 20-SMA $8.59 but under the 50-SMA $10.17 (20d high $11.07). RGTI is moving the same %, so this is sector-wide. It is going against red futures (MU fade). QBTS news days have closed red lately.
+- Horizon: SHORT_TERM. Sentiment-driven basket pop with no structural change today.
+- Opportunity cost: Entry ~$9.97 with trail ~$8.97 (risk $1.00) needs ≥$11.96 for 2:1. The 50-SMA and 20d high cap it at ~1.1:1. FAIL, and below the 50-SMA also fails confluence. Correlated with RGTI: max one quantum name. Pass.
+
+#### Deep dive: RGTI $12.03 +6.89%
+- Catalyst: No PR since 12/5 (UK ProQure up to £8.5M, 108-qubit testbed). 11/30: $15M into Riverlane. Q3 revenue $1.4M (down y/y), operating loss −$33.2M, cash $497M with no debt. FY26 ~$20M guide hinges on C-DAC acceptance in Q4. +6% Thu with IonQ, still ~−50% YTD (247wallst).
+- Why: Same quantum basket and short-cover flow. A beaten-down name bouncing with the theme.
+- Impact: Move is ~0.77 ATR. Price is above the 20-SMA $9.77 and 50-SMA $10.81, just under the 20d high $12.35. A two-day squeeze into triple witching on a red tape. C-DAC is a binary Q4 risk.
+- Horizon: SHORT_TERM. Theme momentum with no new contract or guidance.
+- Opportunity cost: Entry ~$12.03 with trail ~$10.82 (risk $1.20) needs ≥$14.43 for 2:1. The 20d high at $12.35 makes it ~0.3:1. FAIL. If it breaks $12.35, it competes with QBTS for the one quantum slot. Pass.
+
+**Net: 0 actionable.** The HAFN "gap" is a dividend artifact. AMPX is a flow-driven breakout with an unproven 2:1, so it goes on the watch list (needs a close that holds >$7.92). QBTS and RGTI fail 2:1. HOLD cash. NET (≤$322 / >$389) and STM (hold >$46.42) are still the live triggers.
