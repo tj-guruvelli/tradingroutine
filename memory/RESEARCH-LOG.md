@@ -33446,3 +33446,9 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Opportunity cost: Entry ~$12.03 with trail ~$10.82 (risk $1.20) needs ≥$14.43 for 2:1. The 20d high at $12.35 makes it ~0.3:1. FAIL. If it breaks $12.35, it competes with QBTS for the one quantum slot. Pass.
 
 **Net: 0 actionable.** The HAFN "gap" is a dividend artifact. AMPX is a flow-driven breakout with an unproven 2:1, so it goes on the watch list (needs a close that holds >$7.92). QBTS and RGTI fail 2:1. HOLD cash. NET (≤$322 / >$389) and STM (hold >$46.42) are still the live triggers.
+
+### Setup Scan (15:32 ET, cloud)
+- Scanned 60/60 watchlist tickers via `setup-scan-cloud.mjs` (Alpaca bars/quotes, no MCP).
+- Setup A (TJL breakout) not evaluated — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`).
+- 0 hits across all grades (A/B/C). No Momentum confluence (ADX14>20 + EMA9>EMA21) or Mean-reversion (RSI<30 + px>SMA200) setups fired.
+- No candidates for `/trade` or `market-open.md` this run.
