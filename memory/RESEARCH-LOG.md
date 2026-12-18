@@ -33370,3 +33370,11 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 
 ### Decision
 **HOLD** — 100% cash. No setup clears 2:1 + no-chase. STM trigger hit but target fails 2:1; NET ≤$322 / >$389; MU passed. Weekly trades 0/3 (week of Dec 14). Weekly review today.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. Raw hits 1: DPRO ($2.27, +5.03%) dropped on price. **0 qualifiers** → no catalyst/deep-dive fetches (cap 5 n/a). Pre-open run; Vol = Alpaca snapshot volume.
+- Context: quiet pre-market on triple-witching Fri; Thu's AI/space/quantum gappers (ASTS, NBIS, ONDS, BMNR, CRWV…) not extending ≥5% this early.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | *no ticker cleared ≥5% at a price ≥ $3.00* |
