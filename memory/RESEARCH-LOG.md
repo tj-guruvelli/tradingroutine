@@ -33332,3 +33332,41 @@ Saved: `data/setup-scan_cloud_2026-12-17_1532ET.json`.
 | NOC | B | Momentum confluence | daily swing | px $513.00, RSI14 42.96, ADX14 22.56, EMA9 $563.67 > EMA21 $560.63; below SMA200 $567.95 |
 
 Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
+
+## 2026-12-18 — Pre-market Research (Fri)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session; same actor family). Yahoo suffix + `blockedDomains` on every query; 0 Yahoo URLs returned. globaloilshock.com Brent quote self-labels "(Yahoo Finance)" — DISCARDED; oil from TradingEconomics instead. 1 DDG query blocked (502), re-sourced. SMA/ATR from Alpaca IEX daily bars through Dec 17.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count 0 (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-17
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Thu: S&P +3.2% to 7,196.60 (YTD +5.13% price, SPY +6.3% TR), Nasdaq +4.1%, Dow +1,057 (+2.2%). NVDA/AMD ~+12%, AVGO ~+8%, INTC +9%; SOXX/SMH +8% (best day since Nov 23). CNBC: "mechanical" oversold short-cover, no external trigger (CNBC, historyofmarket).
+- Futures (early Fri): NQ -0.61%, ES -0.36%, YM -0.19% — MU post-print slump dragging chips (NVDA -1.9%, AMD -2.1%, INTC -2.7% pre) (CNBC).
+- Oil: WTI $80.58 (-1.1%), Brent $88.81 (-0.9%) (TradingEconomics). Still +5% on week on Iran tanker attacks (CNBC).
+- VIX: 20.38 close Thu (-14.3%) (portfolio-terminal/macromicro). 10Y 4.97% (+8bp), 2Y 4.81% (globicus).
+- Releases today: **Quarterly opex / triple witching** (vol + pin risk), Q3 current account 8:30, UMich final Dec sentiment 10:00, state employment 10:00, Bowman (FOMC voter) 11:00, Baker Hughes 13:00 (macrobullseye, CNBC).
+- Earnings BMO: CCL, DRI, WGO, CUK (earningswhispers). Novo's Glemway (CagriSema) FDA-approved — LLY read-through.
+- Sector YTD (SPDR TR, Dec 17): XLE +33.9%, XLV +16.3%, XLP +15.5%, XLK +15.4%, XLRE +12.2% … XLF +0.3%, XLY -2.8%, XLC -4.7%. XLK +7.3% 5D = short-term leader but still below 50/200-DMA (chartrow).
+
+### Holdings news
+- None held. Watch names (Alpaca IEX, close Dec 17):
+  - **MU** $862.03 (+7.6% Thu) — FQ1: rev $63.61B (vs ~$62.2B), EPS $39.93 (vs ~$38.40), GM 87%; FQ2 guide ~$68B "only narrowly" above est; heavy capex outlook → -5.5-6% pre (~$815) (Bloomberg, CNBC, MarketBeat). Wells Fargo cut to EW Thu. 50-SMA $796.49, prior 20d high $811.08, ATR $57.70.
+  - **NET** $366.17 — 20-SMA $329.32, 50-SMA $315.14, 20d high $388.94, ATR $27.16.
+  - **STM** $46.50 — **closed above 50-SMA $44.62 and 20d high $46.42** (trigger hit). ATR $2.07.
+
+### Trade ideas (watch only — opex + MU fade first)
+1. **MU** — catalyst: record print but guide/capex disappoint. Thu trigger "hold >$811 after first 30 min" may technically pass (~$815 pre), but entry ~$815 / 10% trail ~$733.5 (risk $81.5) needs target ≥$978 for 2:1 — no defined level supports it. FAIL. Pass; post-earnings fade in progress.
+2. **STM** — catalyst: AWS AI-optics deals; breakout close >50-SMA + 20d high. Entry ~$46.5, trail ~$41.85 (risk $4.65), needs target ≥$55.8 for 2:1 — 100-SMA ~$48.3 too close. FAIL until a higher measured target exists; and semis gapping down pre. Watch: hold >$46.42 into next week.
+3. **NET** — $366.17: trail ~$329.6 (risk $36.6) vs $389 → 0.6:1. FAIL. Trigger unchanged: pullback ≤$322 or daily close >$389.
+
+### Risks
+- Triple witching: pinning + late-day vol, distorted volume — no new breakout trust today.
+- MU fade could unwind Thu's mechanical semis squeeze (4th gap-fade pattern this month).
+- 10Y ~4.97%, Fed hiking cycle; Bowman 11:00 hawkish risk. Oil/Iran tanker headlines.
+- Nvidia China-smuggling/Lutnick scrutiny; thin holiday liquidity, NDX rebalance into Dec 21.
+
+### Decision
+**HOLD** — 100% cash. No setup clears 2:1 + no-chase. STM trigger hit but target fails 2:1; NET ≤$322 / >$389; MU passed. Weekly trades 0/3 (week of Dec 14). Weekly review today.
