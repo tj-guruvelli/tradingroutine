@@ -33551,3 +33551,51 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Impact: Up ~27% since 12/15. Fri vol was ~1.6x the 20d avg (better than ONDS), but the gap runs into the 20d high $23.58 and the 50-SMA $23.62 inside a downtrend (50d high $35.12). The MOU is non-binding with no revenue. Likely to stall at ~$23.6.
 - Horizon: SHORT_TERM. A non-binding MOU is not a structural reset, and pre-revenue nuclear sits outside XLE/XLV leadership.
 - Opportunity cost: Entry ~$23.26 with a 10% trail ~$20.93 (risk $2.33, ~1.5 ATR) needs ≥$27.92 for 2:1, through the $23.62 overhead. FAIL now. It would use 1 of 3 weekly slots (0/3 used). Revisit on a daily close >$23.62 that holds.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. 8 raw hits. RR ($0.76, +9.6%) and RCAT ($2.76, +10.0%) were dropped on price, leaving **6 qualifiers**. Deep-dive cap is 5: ranks 1–5 get a deep dive, OKLO (rank 6) is quick-scan only. **New this run: ASTS, UMAC, NBIS, AMPX.** Market is open, so Gap% = last trade vs Fri close and Vol = today's session volume so far.
+- Sources: Apify web-search/web-fetch (StockTitan PR feeds, Benzinga ASTS quote/news, about.att.com, verizon.com, Reuters via syndication, briefs.co, investing.com snippets) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs. 1 Apify search timed out (retried with a different query). SMA/ATR come from Alpaca IEX daily bars through 12/18.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ASTS | 34.40 | +22.33 | 14.8M | AT&T/T-Mobile/Verizon JV picked ASTS as its first D2D satellite partner (in principle). |
+| 2 | ONDS | 5.26 | +12.41 | 16.6M | No new PR. Drone basket follow-through; now above the 50-SMA $5.12. |
+| 3 | UMAC | 12.36 | +6.83 | 603K | No PR. Drone-basket sympathy. |
+| 4 | NBIS | 100.07 | −5.75 | 5.2M | No news. Giveback after a ~40% rebound off the $76 Dec low; AI-infra rotating out (QQQ red). |
+| 5 | AMPX | 9.20 | +5.60 | 819K | No new PR. Follow-through on Fri's +13.6% breakout (12/16 NDAA pilot line). |
+| 6 | OKLO | 23.10 | +5.51 | 4.6M | No new PR. 4th leg after the Lightbridge MOU; stalling under the 50-SMA $23.62. |
+
+#### Deep dive: ASTS $34.40 +22.33%
+- Catalyst: On 12/21 the JV formed by AT&T, T-Mobile and Verizon agreed in principle to make ASTS its first strategic D2D satellite partner. The deal is non-exclusive, uses spectrum from all 3 carriers and works with unmodified phones. Definitive agreements are still pending. Before this: AT&T/FirstNet voice+data handoff demos (12/11, 12/16), Q3 rev $42.3M, FY26 guide $150–200M, ~$3.2B cash.
+- Why: All 3 US carriers committing in principle makes ASTS the default US D2D supplier and a counter to Starlink. 25% of float is short (3.7 days to cover), so the squeeze adds fuel.
+- Impact: 14.8M shares by 10:08 ET vs a ~16.6M full-day average (Benzinga), so heavy participation. Reclaimed the 50-SMA $33.30 and the 20d high $31.34, but is still ~40% under the 50d high $55.83. 'In principle' leaves headline risk, and dilution history (Firefly shares, ATM) caps the upside.
+- Horizon: LONG_TERM. A structural, carrier-wide commercial commitment, not a one-off headline.
+- Opportunity cost: 0 positions, 0/3 weekly slots used, so it displaces nothing. Chasing $34.40 with a 10% trail $30.96 (risk $3.44) needs ≥$41.28 for 2:1. That is geometrically possible below $55.83, but it is a +22% gap chase (no-chase rule) in Comm Services, the YTD laggard sector. Best setup today: wait for a pullback that holds $31.34–33.30, then run /trade.
+
+#### Deep dive: ONDS $5.26 +12.41%
+- Catalyst: No PR since 12/17–18: the Army counter-drone IDIQ ($500M ceiling, 1st order $0.87M) and the FAA BVLOS waiver. FY26 guide ≥$550M, but GM 21.8% and op loss $189.5M.
+- Why: Drone basket momentum (UMAC/RCAT/RR/AMPX all up), plus short covering off the $3.48 low.
+- Impact: Broke above the 50-SMA $5.12 (it was pressing it at 09:08). 16.6M shares so far. This is the 4th up day; ONDS news days have faded repeatedly. Next overhead is the 50d high $7.08.
+- Horizon: SHORT_TERM. Basket momentum, no new fact.
+- Opportunity cost: Entry $5.26 with a 10% trail $4.73 needs ≥$6.31 for 2:1. That can technically clear, but it is a sub-$6, dilution-prone name, extended, outside XLE/XLV, and ASTS has the better claim to a weekly slot. Watch only; revisit on a daily close that holds above $5.12.
+
+#### Deep dive: UMAC $12.36 +6.83%
+- Catalyst: No PR since the 11/24 investor-day notice. On 12/16 it exercised 9.8M XTI prefunded warrants. Q3 rev $13.9M (+551% y/y, −17% q/q), net loss $25.0M, cash ~$162M. Needham Buy, PT $22.
+- Why: Pure sympathy with the drone/defense basket.
+- Impact: Below the 50-SMA $13.15 and the 20d high $14.20, inside a downtrend from $21.60. Sympathy moves without news usually fade.
+- Horizon: SHORT_TERM. No company-specific catalyst.
+- Opportunity cost: Entry $12.36 with a 10% trail $11.12 needs ≥$14.84 for 2:1, through $13.15/$14.20 overhead. FAIL. Pass.
+
+#### Deep dive: NBIS $100.07 −5.75%
+- Catalyst: No PR since the 12/8 Cloudflare partnership. Q3 rev $980.8M (+571%), but Q3 capex $7.3B and non-current debt $14.0B. The stock rebounded from ~$76 to a $106 close on 12/18 with the AI-infra bounce.
+- Why: Profit-taking on the rebound while AI-infra rotates out (QQQ −0.2% vs SPY +0.4%). Capex/debt overhang (Musk's 12/10 'DC money running out' warning).
+- Impact: About a 1-ATR ($9.27) giveback, still far below the 50-SMA $130. Reads as mean reversion, not a new negative catalyst.
+- Horizon: SHORT_TERM. A no-news fade.
+- Opportunity cost: Gap-down below the 50-SMA means no long setup, and the strategy does not short. $100 with a 10% trail $90 needs $120 for 2:1, through the $116.91 20d high. FAIL. Ignore.
+
+#### Deep dive: AMPX $9.20 +5.60%
+- Catalyst: No new PR. On 12/16 it opened the expanded 10 MWh SiCore pilot line (part-funded by the DIU contract) and is shipping NDAA-compliant cells. CAMINUS volume starts Q1 '27. Q3 rev $39.1M (+83%), FY26 guide raised to $145M. Cash $60.7M with rising burn.
+- Why: Drone-battery supplier in the NDAA/drone basket, plus a technical breakout over the $7.92 trigger and the $8.735 20d high.
+- Impact: Second day above the 20d high, but it runs into the 50d high $9.675. It is ~2.5 ATR above the 20-SMA $7.01, so extended.
+- Horizon: SHORT_TERM. Basket-driven follow-through with no new fact.
+- Opportunity cost: Entry $9.20 with a 10% trail $8.28 needs ≥$11.04 for 2:1, through the $9.675 overhead. FAIL. Watch only; revisit on a daily close >$9.68 or a pullback toward ~$8.0.
