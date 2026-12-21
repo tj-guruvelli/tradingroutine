@@ -33610,3 +33610,14 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 | AGMH | B | Momentum confluence | daily swing | px $0.55, RSI14 67.56, ADX14 21.92, EMA9 $0.52 > EMA21 $0.49; below SMA200 $0.87 |
 
 Saved: `data/setup-scan_cloud_2026-12-21_1532ET.json`.
+
+### Setup Scan (17:32 ET, cloud)
+- Scanned 60/60 watchlist tickers via `setup-scan-cloud.mjs` (Alpaca bars/quotes, no MCP).
+- Setup A (TJL breakout) not evaluated — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`); next-day daily-swing (B/C) candidates only.
+- 1 hit, grade B (Momentum confluence: ADX14>20 AND EMA9>EMA21). 0 grade-A hits (Telegram stays quiet per rule). 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| AGMH | B | Momentum confluence | daily swing | px $0.54, RSI14 67.56, ADX14 21.92, EMA9 $0.52 > EMA21 $0.49; below SMA200 $0.87 |
+
+Saved: `data/setup-scan_cloud_2026-12-21_1732ET.json`.
