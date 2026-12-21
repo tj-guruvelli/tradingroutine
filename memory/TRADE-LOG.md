@@ -4173,3 +4173,56 @@ trigger remain the only live candidates outstanding.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-17`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (MU's post-open 30-min hold trigger never confirmed live before this run; NET/STM/NOC all failed) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 14) — triple-witching Friday closes the week with zero entries. Day counter holds at 116 — 194th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow: weekly review (Fri close); Monday pre-market re-scan fresh, MU/NET/STM triggers all carry over unchanged if still in range.
+
+### Dec 21, Market-Open (Day 117, Monday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-21): **DECISION: HOLD**, 100% cash. Equity
+$100,000 flat (`balance_asof: 2026-12-18`). Fri triple-witching rally (S&P
++1.46%) carrying into soft-positive futures (ES +0.25%, NQ +0.7%); S&P still
+below 50/200-DMA. Candidates from pre-market: STM (breakout held 2 days,
+R:R 0.3:1, FAIL), NET (trail vs $389 target 0.4:1, FAIL — new trigger
+pullback ≤$322 or close >$389), AMPX (trigger >$7.92 hit, but no defined
+target beyond entry, FAIL), ONDS gappers (07:09/08:08 ET, 50-SMA $5.12
+directly overhead, FAIL both scans). MU dropped from pre-market watch
+(post-print fade, no live trigger). 0/0 setup-scan hits today (QBTS/RGTI/
+quantum-basket names also deep-dived, both FAIL 2:1). Weekly trade count
+0/3 — new week (week of Dec 21) per TRADE-LOG tail.
+
+STEP 2: setup-scan — latest file is prior trading day's after-close run,
+`data/setup-scan_cloud_2026-12-18_1732ET.json` (today's first same-day file
+not fired yet). `hits: []` — 0 candidates added from scanner.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-18`). `positions` `[]`, `orders` `[]`. Quotes
+(13:34 UTC / 08:34 ET, ~56 min pre-open): STM bp $47.42/ap $47.45 (live,
+today); ONDS bp $5.10/ap $5.12 (live, today); NET bp $358.29/ap $391.61 and
+AMPX bp $7.35/ap $9.95 both carry stale Dec-18-close timestamps (no
+pre-market print yet) — wide synthetic spreads, not tradeable quotes.
+
+STEP 4 — hard-check pass/fail:
+- **STM** — FAIL: live $47.42-47.45 still inside the pre-market research
+  R:R 0.3:1 zone (entry ~$47.1, trail ~$42.4, needs ≥$56.5 for 2:1); 100-SMA
+  ~$48.3 overhead unbroken.
+- **NET** — FAIL: no live pre-market tape to test the $322/$389 trigger
+  against; stale Dec-18 close ($374.77) clears neither side regardless.
+- **AMPX** — FAIL: no live pre-market tape; pre-market research already
+  found no defined 2:1 target above the $7.92 trigger.
+- **ONDS** — FAIL: live price $5.10-5.12 sitting exactly at the 50-SMA
+  $5.12 resistance that already capped today's two gapper deep-dives;
+  entry ~$5.03 needs ≥$6.03 for 2:1.
+- Setup-scan: 0 hits, no candidates to check.
+
+4 candidates evaluated (STM/NET/AMPX/ONDS), 0 pass — STEPs 5-6 (orders/
+stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged candidate
+evaluations this run).
+
+Weekly trade count: 0/3 (week of Dec 21). 117th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 195th+ straight
+no-trade session, operator review pending. STM/NET/AMPX/ONDS triggers all
+carry over unchanged pending a live pre-market print or intraday move.
