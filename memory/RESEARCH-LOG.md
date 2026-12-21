@@ -33498,3 +33498,18 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 
 ### Decision
 **HOLD** — 100% cash. No setup clears 2:1 + no-chase. Holiday week = patience. Weekly trades 0/3 (week of Dec 21).
+
+### Gappers (auto-scan 07:09 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. 3 raw hits. RR ($0.79, +14.0%) and RCAT ($2.74, +9.2%) were dropped on price, leaving **1 qualifier**. Deep-dive cap is 5, so ONDS gets a deep dive and there is no rank 6–10. Gap% = latest pre-market trade vs Fri close. Vol = Fri full-session volume (Alpaca has no pre-market volume field), so the vol filter was not applied.
+- Sources: Apify web-search/web-fetch (ir.ondas.com press releases, StockTitan ONDS feed) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs returned. SMA/ATR come from Alpaca IEX daily bars through 12/18.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ONDS | 4.98 | +6.41 | 56.6M | No PR today. 3rd up day after the 12/17 Cyberhawk FAA multi-drone BVLOS waiver; drone peer RCAT +9% too. |
+
+#### Deep dive: ONDS $4.98 +6.41%
+- Catalyst: No PR since 12/17, when subsidiary Cyberhawk won a nationwide FAA waiver to fly up to 4 BVLOS inspection drones per pilot from remote centers (stock +13% that day). Q3 revenue $167.5M (vs $10.1M), bookings $214M, backlog $835M, FY26 guide ≥$550M and FY27 ≥$1.1B. But gross margin fell to 21.8% from 43.1% and the op loss was $189.5M. Cash $820M; ARAN (Q4) and Stemme (Q1 '27) acquisitions pending.
+- Why: Drone/defense basket momentum (RCAT +9%, RR +14% pre-market) on top of the FAA waiver, plus short covering off the $3.48 Nov–Dec low.
+- Impact: Third leg: 12/17 +12.9%, 12/18 +11.6% to $4.70 (a 20d-high close), now ~1 ATR ($0.31) higher. Fri IEX volume was ~1.2x its 20d average, so participation is modest. Price is above the 20-SMA $4.07 and just under the 50-SMA $5.12. The move is sector-wide, but ONDS news days have faded repeatedly (Nov PRs closed −7% to −14%). Likely to stall near $5.12.
+- Horizon: SHORT_TERM. There is no new structural fact today, the tape is holiday-thin, and ONDS sits outside the XLE/XLV leaders.
+- Opportunity cost: Entry ~$4.98 with a 10% trail ~$4.48 (risk $0.50) needs ≥$5.98 for 2:1, and the 50-SMA $5.12 is directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash) on a sub-$5, dilution-prone name. Watch only; revisit on a close >$5.12 that holds.
