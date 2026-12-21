@@ -4251,3 +4251,10 @@ $10k-baseline mismatch (flagged Jul 27) still unresolved, 196th+ straight
 no-trade session, operator review pending. No position currently open for
 re-check; STM/NET/AMPX/ONDS/ASTS triggers from today's earlier runs remain
 the only live candidates outstanding.
+
+### Dec 21, EOD Snapshot (Day 117, Monday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-18`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (STM/NET/AMPX/ONDS all FAIL, 0/4 candidates passed) and midday (nothing to cut/tighten, zero positions; ASTS gapper also FAIL, no-chase) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 117 — 197th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow: Tuesday pre-market re-scan fresh; STM/NET/AMPX/ONDS/ASTS triggers all carry over unchanged if still in range.
