@@ -1,24 +1,46 @@
 {
-  "scanned_at": "2026-12-21T13:08:57Z",
+  "scanned_at": "2026-12-21T14:08:00Z",
   "deep_dive_cap": 5,
   "gappers": [
     {
       "rank": 1,
       "symbol": "ONDS",
-      "price": 5.03,
-      "gap_pct": 7.48,
+      "price": 5.07,
+      "gap_pct": 8.33,
       "premarket_volume": null,
-      "catalyst": "No new PR. Continuation of the 12/17-18 Army $500M-ceiling counter-drone IDIQ (DZYNE) + Cyberhawk FAA multi-drone BVLOS waiver; drone peers RCAT +8%, RR +17%.",
-      "headlines": [
-        "Ondas Holdings Jumps as Army Opens $500 Million Counter-Drone Order Window (ad-hoc-news, 12/19)",
-        "Ondas Rises on Cyberhawk FAA Multi-Drone BVLOS Waiver (GazeWire)",
-        "Lake Street cuts ONDS PT to $14 from $19, keeps Buy"
-      ],
-      "catalyst_detail": "Still no new PR today. The 12/17-18 catalysts: DZYNE subsidiary won a US Army counter-drone IDIQ with a $500M ceiling through 12/16/2029, but the first delivery order (Dronebuster) is only $865,716. Separately, Cyberhawk won a nationwide FAA waiver to fly up to 4 BVLOS drones per pilot. Lake Street cut its PT to $14 from $19 (Buy kept), citing lower drone-sector multiples. Q3 rev $167.5M, FY26 guide >=$550M, but GM 21.8% (from 43.1%) and op loss $189.5M; the ARAN deal closed 12/9 with ~5.02M shares issued.",
-      "why": "Drone/counter-UAS basket momentum (RCAT +8%, RR +17% pre-mkt) is re-rating the Army IDIQ headline ceiling, with short covering off the $3.48 Nov-Dec low on top.",
-      "impact": "4th leg up (12/17 +12.9%, 12/18 +11.6%, now $5.03 vs the 07:09 print $4.98). It is testing the 50-SMA $5.12. Fri volume was only ~1.2x the 20d avg. The $500M is a ceiling, not booked revenue (the first order is <$1M), and ONDS news days have faded repeatedly. Fade risk at $5.12 is high.",
-      "horizon": "SHORT_TERM. The IDIQ is structural but unfunded; today's move is basket momentum in holiday-thin tape, outside XLE/XLV leadership.",
-      "opportunity_cost": "Entry ~$5.03 / 10% trail ~$4.53 (risk $0.50) needs >=$6.03 for 2:1, with the 50-SMA $5.12 directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash) on a sub-$10, dilution-prone name. Watch only; revisit on a close >$5.12 that holds."
+      "catalyst": "No new PR. Follow-through on the Army $500M-ceiling counter-drone IDIQ (DZYNE) and the FAA BVLOS waiver; drone peers RCAT/RR are up too.",
+      "headlines": [],
+      "catalyst_detail": "No PR since 12/17-18. DZYNE won a US Army counter-drone IDIQ ($500M ceiling through 2029), but the first order is only $0.87M. Cyberhawk won a nationwide FAA multi-drone BVLOS waiver. Q3 rev $167.5M, FY26 guide >=$550M, but GM fell to 21.8% (from 43.1%) and the op loss was $189.5M.",
+      "why": "Drone/counter-UAS basket momentum (RCAT +8%, RR +17%) is re-rating the IDIQ ceiling headline, plus short covering off the $3.48 low.",
+      "impact": "5th leg up ($4.98 at 07:09, $5.03 at 08:08, $5.07 now), pressing the 50-SMA $5.12. Fri vol was only ~1.2x the 20d avg. ONDS news days have faded repeatedly, so fade risk at $5.12 is high.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Entry ~$5.07 with a 10% trail ~$4.56 (risk $0.51) needs >=$6.09 for 2:1, and the 50-SMA $5.12 is directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash) on a sub-$6, dilution-prone name. Watch only."
+    },
+    {
+      "rank": 2,
+      "symbol": "OKLO",
+      "price": 23.26,
+      "gap_pct": 6.26,
+      "premarket_volume": null,
+      "catalyst": "No new PR today. 3rd leg after the 12/17 expanded Lightbridge fuel MOU (uranium supply, Groves-1 fuel testing, recycling feasibility in 2027, through 2029).",
+      "headlines": [],
+      "catalyst_detail": "On 12/17, Oklo and Lightbridge extended their MOU through 2029 to explore uranium supply, fuel testing at Groves-1 and fuel for isotope reactors, with feasibility studies in 2027 (stock +8.9% on 12/17, +8.0% on 12/18). Earlier deals: a Zeno Power Am-241 isotope offtake, Centrus fuel supply and DOE clearance in Nov. Q3 rev was only $1.86M with a $71M op loss and $281M YTD capex, against ~$3.1B cash.",
+      "why": "A narrative re-rate: the fuel-cycle/isotope headlines stack onto nuclear-for-AI-power momentum and short covering off the $17.30 20-day low.",
+      "impact": "Up ~27% from the $18.25 close on 12/15. Fri IEX vol was ~1.6x the 20d avg, so participation is better than ONDS. But the gap runs straight into the 20d high $23.58 and the 50-SMA $23.62 (the 50d high is $35.12, a downtrend). The MOU is non-binding with no revenue. It reads as a momentum extension likely to stall at $23.6.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Entry ~$23.26 with a 10% trail ~$20.93 (risk $2.33, ~1.5 ATR) needs >=$27.92 for 2:1, through the 50-SMA $23.62 overhead. FAIL now. It would use 1 of 3 weekly slots (0/3 used, 100% cash), and pre-revenue nuclear sits outside XLE/XLV leadership. Revisit only on a daily close >$23.62 that holds."
+    }
+  ],
+  "dropped_on_price": [
+    {
+      "symbol": "RR",
+      "price": 0.81,
+      "gap_pct": 16.82
+    },
+    {
+      "symbol": "RCAT",
+      "price": 2.71,
+      "gap_pct": 7.97
     }
   ]
 }

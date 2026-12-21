@@ -33528,3 +33528,26 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Impact: 4th leg up, now testing the 50-SMA $5.12 ($4.98 at 07:09). Fri vol was only ~1.2x the 20d avg. The $500M is a ceiling, not revenue. ONDS news days have faded repeatedly, so fade risk at $5.12 is high.
 - Horizon: SHORT_TERM. The IDIQ is structural but unfunded, and the move is basket momentum into a holiday-thin tape outside XLE/XLV leadership.
 - Opportunity cost: Entry ~$5.03 with a 10% trail ~$4.53 (risk $0.50) needs ≥$6.03 for 2:1, and the 50-SMA $5.12 is directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash). Watch only; revisit on a close >$5.12 that holds.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. 4 raw hits. RR ($0.81, +16.8%) and RCAT ($2.71, +8.0%) were dropped on price, leaving **2 qualifiers**. Deep-dive cap is 5, so both get a deep dive and there is no rank 6–10. **New this run: OKLO.** Vol = Fri full-session (Alpaca has no pre-market vol field), so the vol filter was not applied.
+- Sources: Apify web-search (stockstotrade, investor.oklo.com, Seeking Alpha snippets, foreignpolicyjournal, Zacks) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs. OKLO SMA/ATR come from Alpaca IEX daily bars through 12/18.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ONDS | 5.07 | +8.33 | 56.6M | No new PR. Follow-through on the Army counter-drone IDIQ + FAA BVLOS waiver; drone basket (RCAT/RR) up. |
+| 2 | OKLO | 23.26 | +6.26 | 17.3M | No new PR. 3rd leg after the 12/17 expanded Lightbridge fuel MOU (through 2029). |
+
+#### Deep dive: ONDS $5.07 +8.33%
+- Catalyst: No PR since 12/17–18. DZYNE won a US Army counter-drone IDIQ ($500M ceiling, 1st order $0.87M), and Cyberhawk won a nationwide FAA BVLOS waiver. Q3 rev $167.5M, FY26 guide ≥$550M, but GM 21.8% (from 43.1%) and op loss $189.5M.
+- Why: Drone/counter-UAS basket momentum (RCAT +8%, RR +17%) is re-rating the IDIQ ceiling, plus short covering off the $3.48 low.
+- Impact: 5th leg up ($4.98 at 07:09, $5.03 at 08:08, $5.07 now), pressing the 50-SMA $5.12 on only ~1.2x avg vol. ONDS news days have faded repeatedly, so fade risk at $5.12 is high.
+- Horizon: SHORT_TERM. Basket momentum into a holiday-thin tape, with an unfunded IDIQ ceiling.
+- Opportunity cost: Entry ~$5.07 with a 10% trail ~$4.56 needs ≥$6.09 for 2:1, and the 50-SMA $5.12 is directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash). Watch only.
+
+#### Deep dive: OKLO $23.26 +6.26%
+- Catalyst: On 12/17, Oklo and Lightbridge extended their MOU through 2029 (uranium supply, Groves-1 fuel testing, isotope-reactor fuel, recycling feasibility in 2027). The stock rose +8.9% on 12/17 and +8.0% on 12/18. Nov deals: Zeno Am-241 offtake, Centrus fuel, DOE clearance. Q3 rev $1.86M, op loss $71M, YTD capex $281M, cash ~$3.1B.
+- Why: A narrative re-rate. The fuel-cycle/isotope headlines stack on nuclear-for-AI momentum, plus short covering off the $17.30 20-day low.
+- Impact: Up ~27% since 12/15. Fri vol was ~1.6x the 20d avg (better than ONDS), but the gap runs into the 20d high $23.58 and the 50-SMA $23.62 inside a downtrend (50d high $35.12). The MOU is non-binding with no revenue. Likely to stall at ~$23.6.
+- Horizon: SHORT_TERM. A non-binding MOU is not a structural reset, and pre-revenue nuclear sits outside XLE/XLV leadership.
+- Opportunity cost: Entry ~$23.26 with a 10% trail ~$20.93 (risk $2.33, ~1.5 ATR) needs ≥$27.92 for 2:1, through the $23.62 overhead. FAIL now. It would use 1 of 3 weekly slots (0/3 used). Revisit on a daily close >$23.62 that holds.
