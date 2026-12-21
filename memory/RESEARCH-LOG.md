@@ -33513,3 +33513,18 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Impact: Third leg: 12/17 +12.9%, 12/18 +11.6% to $4.70 (a 20d-high close), now ~1 ATR ($0.31) higher. Fri IEX volume was ~1.2x its 20d average, so participation is modest. Price is above the 20-SMA $4.07 and just under the 50-SMA $5.12. The move is sector-wide, but ONDS news days have faded repeatedly (Nov PRs closed −7% to −14%). Likely to stall near $5.12.
 - Horizon: SHORT_TERM. There is no new structural fact today, the tape is holiday-thin, and ONDS sits outside the XLE/XLV leaders.
 - Opportunity cost: Entry ~$4.98 with a 10% trail ~$4.48 (risk $0.50) needs ≥$5.98 for 2:1, and the 50-SMA $5.12 is directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash) on a sub-$5, dilution-prone name. Watch only; revisit on a close >$5.12 that holds.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3. 3 raw hits. RR ($0.81, +17.3%) and RCAT ($2.71, +8.0%) were dropped on price, leaving **1 qualifier**. Deep-dive cap is 5, so ONDS gets a deep dive and there is no rank 6–10. Vol = Fri full-session (Alpaca has no pre-market vol field), so the vol filter was not applied.
+- Sources: Apify web-search/web-fetch (ad-hoc-news, GazeWire) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | ONDS | 5.03 | +7.48 | 56.6M | No new PR. Follow-through on the Army $500M-ceiling counter-drone IDIQ (DZYNE) + FAA BVLOS waiver; drone peers RCAT/RR up too. |
+
+#### Deep dive: ONDS $5.03 +7.48%
+- Catalyst: Still no new PR. On 12/17–18, the DZYNE unit won a US Army counter-drone IDIQ ($500M ceiling through 12/16/2029), but the first Dronebuster order is only $865,716. Cyberhawk won a nationwide FAA waiver for up to 4 BVLOS drones per pilot. Lake Street cut its PT to $14 from $19 (Buy kept). Q3 rev $167.5M, FY26 guide ≥$550M, GM 21.8% (from 43.1%), op loss $189.5M. ARAN closed 12/9 with ~5.02M shares issued.
+- Why: Drone/counter-UAS basket momentum (RCAT +8%, RR +17%) is re-rating the IDIQ headline ceiling, plus short covering off the $3.48 low.
+- Impact: 4th leg up, now testing the 50-SMA $5.12 ($4.98 at 07:09). Fri vol was only ~1.2x the 20d avg. The $500M is a ceiling, not revenue. ONDS news days have faded repeatedly, so fade risk at $5.12 is high.
+- Horizon: SHORT_TERM. The IDIQ is structural but unfunded, and the move is basket momentum into a holiday-thin tape outside XLE/XLV leadership.
+- Opportunity cost: Entry ~$5.03 with a 10% trail ~$4.53 (risk $0.50) needs ≥$6.03 for 2:1, and the 50-SMA $5.12 is directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash). Watch only; revisit on a close >$5.12 that holds.

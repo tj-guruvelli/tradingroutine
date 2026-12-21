@@ -1,14 +1,24 @@
 {
-  "scanned_at": "2026-12-21T12:08:20Z",
+  "scanned_at": "2026-12-21T13:08:57Z",
   "deep_dive_cap": 5,
   "gappers": [
-    {"rank": 1, "symbol": "ONDS", "price": 4.98, "gap_pct": 6.41, "premarket_volume": null,
-     "catalyst": "No PR today; 3rd straight up day after the 12/17 Cyberhawk nationwide FAA multi-drone BVLOS waiver (+13% that day), with drone peer RCAT also gapping +9%.",
-     "headlines": ["Cyberhawk Secures Nationwide FAA Waiver to Fly Up to Four Inspection Drones per Pilot (12/17)", "Ondas Launches AI-Enhanced BRO Platform Through Regna AI's Sovereign Environment (12/3)", "Ondas Posts Record Q3 2026 Revenue of $167.5 Million; Raises Full-Year Outlook (11/12)"],
-     "catalyst_detail": "No new PR since 12/17, when subsidiary Cyberhawk got a nationwide FAA waiver to fly up to 4 inspection drones per pilot beyond visual line of sight from remote control centers. Fundamentals: Q3 revenue $167.5M (vs $10.1M a year ago), bookings $214M, backlog $835M, FY26 guide raised to >=$550M and >=$1.1B for 2027, but gross margin fell to 21.8% from 43.1% and the operating loss was $189.5M. Cash is $820M after six acquisitions (ARAN pending Q4, Stemme Q1 '27).",
-     "why": "Momentum continuation in the drone/defense basket (RCAT +9%, RR +14% pre-market) layered on the FAA waiver. Short covering after a Nov slide from ~$5+ to a $3.48 low.",
-     "impact": "Third leg: 12/17 +12.9%, 12/18 +11.6% to $4.70 (a 20d-high close), now $4.98, about 1 ATR ($0.31) higher. Fri IEX volume was 1.93M vs a 1.57M 20d average (~1.2x), so participation is modest. Price is above the 20-SMA $4.07 and just under the 50-SMA $5.12. This read is sector-wide, but ONDS news days have faded repeatedly (Nov PRs closed -7% to -14%). Likely to stall near $5.12.",
-     "horizon": "SHORT_TERM. No new structural fact today; basket momentum into holiday-thin tape, and the stock is outside XLE/XLV leadership.",
-     "opportunity_cost": "Entry ~$4.98 with a 10% trail ~$4.48 (risk $0.50) needs >=$5.98 for 2:1, and the 50-SMA at $5.12 sits directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash) on a sub-$5 dilution-prone name. Watch only; revisit on a close >$5.12 that holds."}
+    {
+      "rank": 1,
+      "symbol": "ONDS",
+      "price": 5.03,
+      "gap_pct": 7.48,
+      "premarket_volume": null,
+      "catalyst": "No new PR. Continuation of the 12/17-18 Army $500M-ceiling counter-drone IDIQ (DZYNE) + Cyberhawk FAA multi-drone BVLOS waiver; drone peers RCAT +8%, RR +17%.",
+      "headlines": [
+        "Ondas Holdings Jumps as Army Opens $500 Million Counter-Drone Order Window (ad-hoc-news, 12/19)",
+        "Ondas Rises on Cyberhawk FAA Multi-Drone BVLOS Waiver (GazeWire)",
+        "Lake Street cuts ONDS PT to $14 from $19, keeps Buy"
+      ],
+      "catalyst_detail": "Still no new PR today. The 12/17-18 catalysts: DZYNE subsidiary won a US Army counter-drone IDIQ with a $500M ceiling through 12/16/2029, but the first delivery order (Dronebuster) is only $865,716. Separately, Cyberhawk won a nationwide FAA waiver to fly up to 4 BVLOS drones per pilot. Lake Street cut its PT to $14 from $19 (Buy kept), citing lower drone-sector multiples. Q3 rev $167.5M, FY26 guide >=$550M, but GM 21.8% (from 43.1%) and op loss $189.5M; the ARAN deal closed 12/9 with ~5.02M shares issued.",
+      "why": "Drone/counter-UAS basket momentum (RCAT +8%, RR +17% pre-mkt) is re-rating the Army IDIQ headline ceiling, with short covering off the $3.48 Nov-Dec low on top.",
+      "impact": "4th leg up (12/17 +12.9%, 12/18 +11.6%, now $5.03 vs the 07:09 print $4.98). It is testing the 50-SMA $5.12. Fri volume was only ~1.2x the 20d avg. The $500M is a ceiling, not booked revenue (the first order is <$1M), and ONDS news days have faded repeatedly. Fade risk at $5.12 is high.",
+      "horizon": "SHORT_TERM. The IDIQ is structural but unfunded; today's move is basket momentum in holiday-thin tape, outside XLE/XLV leadership.",
+      "opportunity_cost": "Entry ~$5.03 / 10% trail ~$4.53 (risk $0.50) needs >=$6.03 for 2:1, with the 50-SMA $5.12 directly overhead. FAIL. It would burn 1 of 3 weekly slots (0/3 used, 100% cash) on a sub-$10, dilution-prone name. Watch only; revisit on a close >$5.12 that holds."
+    }
   ]
 }
