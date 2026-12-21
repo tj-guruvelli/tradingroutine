@@ -33458,3 +33458,43 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Setup A (TJL breakout) not evaluated — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`); after-close run, daily-swing (B/C) only.
 - 0 hits across all grades (A/B/C). No Momentum confluence (ADX14>20 + EMA9>EMA21) or Mean-reversion (RSI<30 + px>SMA200) setups fired.
 - No candidates for `/trade` or `market-open.md` this run.
+
+## 2026-12-21 — Pre-market Research (Mon)
+
+**Source note:** Apify `web-search` (RAG browser tool not exposed this session; same actor family). Yahoo suffix + `blockedDomains` on every query; 0 Yahoo URLs returned. 2 of 7 Apify queries (earnings BMO, econ calendar) timed out at 60s → **fell back to native WebSearch** (Yahoo domains blocked). SMA/ATR from Alpaca IEX daily bars through Dec 18.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count 0 (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-18
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Fri (triple witching, record ~$7.6T expiry): S&P +1.46% to 7,301.33 (YTD +6.66% price), Nasdaq +1.9%, Dow +601 (+1.2%) to 49,575 (historyofmarket, Marcus Today recap). S&P still **below 50-DMA 7,439 and 200-DMA 7,379** (streetstats).
+- Futures (early Mon): ES +0.25%, NQ +0.7% — AI-stock recovery carrying over (CNBC, Bloomberg).
+- Oil: Brent Feb $90.57 (+0.6%), WTI Jan $81.58 (+0.4%) — **WTI Jan contract expires today**; fresh Middle East attacks. WTI +5.25% last week (therighttrader, EnergyNow).
+- VIX: 17.39 close Fri (−14.7%), down from 20.38 (vixchart, ycharts).
+- Releases today: none major (Chicago Fed NAI only). Week: **Wed 12/23 8:30 — Nov PCE (core ~0.2% m/m), Q3 GDP 3rd est (~4.3%), durable goods**, new home sales; jobless claims possibly moved up a day; Tue consumer confidence. **Thu 12/24 early close 1:00 ET, Fri 12/25 closed** (TradingEconomics, heygotrade, traderfactor).
+- Earnings BMO: effectively none Mon (EBF only, conflicting timing); PAYX Tue BMO is the week's only S&P 500 report (Kiplinger, earningswhispers).
+- Sector YTD (Dec 18): Energy +36.1% leader; Comm Services −6.0% laggard (historyofmarket). Tech-led bounce off Nov lows short-term (Fundstrat).
+- Note: US exchanges trading 23/5 since Dec 6 — overnight moves already partly priced into "pre-market."
+
+### Holdings news
+- None held. Watch names (Alpaca IEX, close Dec 18):
+  - **STM** $47.07 — 2nd close above 50-SMA $44.51 and prior 20d high $46.70. 20-SMA $41.96, ATR $2.07.
+  - **NET** $374.77 (+2.3%) — 20-SMA $332.88, 50-SMA $315.80, 20d high $388.94, ATR $26.25.
+  - **AMPX** $8.71 (+13.6% Fri) — closed above $7.92 trigger; 20-SMA $7.01, 50-SMA $7.75, ATR $0.56.
+  - **MU** $806.55 (−6.4% Fri post-print fade) — back near 50-SMA $791.90. Dropped from watch.
+
+### Trade ideas (watch only)
+1. **STM** — catalyst: AWS AI-optics deals + semis bounce; breakout held 2 days. Entry ~$47.1 / 10% trail ~$42.4 (risk $4.7) → needs ≥$56.5 for 2:1; 100-SMA ~$48.3 near overhead. FAIL. Watch for pullback to ~$44.5 (50-SMA) w/ tighter structure.
+2. **NET** — $374.77: trail ~$337.3 (risk $37.5) vs $389 → 0.4:1. FAIL. Trigger unchanged: pullback ≤$322 or daily close >$389.
+3. **AMPX** — catalyst: NDAA pilot line + call flow; trigger close >$7.92 hit. Entry ~$8.7 / trail ~$7.84 (risk $0.87) → needs ≥$10.45; no defined level. Sub-$10 cash burner outside XLE/XLV leadership. FAIL. Watch only.
+
+### Risks
+- Holiday-thin liquidity; early close Thu, closed Fri — gap risk over 3-day weekend.
+- Wed PCE/GDP cluster; 10Y ~4.97%, Fed hiking cycle.
+- S&P below 50/200-DMA — bounce unconfirmed; repeat of Dec gap-and-fade pattern possible.
+- Oil/Iran tanker headlines; WTI Jan expiry noise today.
+
+### Decision
+**HOLD** — 100% cash. No setup clears 2:1 + no-chase. Holiday week = patience. Weekly trades 0/3 (week of Dec 21).
