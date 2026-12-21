@@ -33599,3 +33599,14 @@ Saved: `data/setup-scan_cloud_2026-12-17_1732ET.json`.
 - Impact: Second day above the 20d high, but it runs into the 50d high $9.675. It is ~2.5 ATR above the 20-SMA $7.01, so extended.
 - Horizon: SHORT_TERM. Basket-driven follow-through with no new fact.
 - Opportunity cost: Entry $9.20 with a 10% trail $8.28 needs ≥$11.04 for 2:1, through the $9.675 overhead. FAIL. Watch only; revisit on a daily close >$9.68 or a pullback toward ~$8.0.
+
+### Setup Scan (15:32 ET, cloud)
+- Scanned 60/60 watchlist tickers via `setup-scan-cloud.mjs` (Alpaca bars/quotes, no MCP).
+- Setup A (TJL breakout) not evaluated — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`); next-day daily-swing (B/C) candidates only.
+- 1 hit, grade B (Momentum confluence: ADX14>20 AND EMA9>EMA21). 0 grade-A hits (Telegram stays quiet per rule). 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| AGMH | B | Momentum confluence | daily swing | px $0.55, RSI14 67.56, ADX14 21.92, EMA9 $0.52 > EMA21 $0.49; below SMA200 $0.87 |
+
+Saved: `data/setup-scan_cloud_2026-12-21_1532ET.json`.
