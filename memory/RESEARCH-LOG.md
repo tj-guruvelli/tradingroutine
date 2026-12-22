@@ -33621,3 +33621,48 @@ Saved: `data/setup-scan_cloud_2026-12-21_1532ET.json`.
 | AGMH | B | Momentum confluence | daily swing | px $0.54, RSI14 67.56, ADX14 21.92, EMA9 $0.52 > EMA21 $0.49; below SMA200 $0.87 |
 
 Saved: `data/setup-scan_cloud_2026-12-21_1732ET.json`.
+
+## 2026-12-22 — Pre-market Research (Tue)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session; same actor family). Yahoo suffix + `blockedDomains` on every search; 0 Yahoo URLs returned. No WebSearch fallback needed. **Discarded:** raspberrytrades.com brief — its footer says it is built from Yahoo Finance prices; none of its numbers are used here. SMA/ATR/sector returns from Alpaca IEX daily bars through Dec 21.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-21
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Mon: S&P +0.7% (4th straight gain, best 4-day run since Apr 2025), Dow +225 (+0.5%), Nasdaq +0.5% (CNBC). SPY $731.55 — still **below 50-SMA $741.09 and 200-SMA $736.16**.
+- Futures: ES −0.42%, NQ −1.2%, Dow ~flat (CNBC, early Tue); Reuters 04:43 ET had ES −0.28%, NQ −1.0%.
+- **Driver: Congress passed the chip export-control package (House 331-0, Senate unanimous) incl. MATCH Act; awaits Trump's signature.** Pre-market: NVDA −4.3%, AMD −4.7%, AVGO −3.5%, MU −3.5%, INTC −3.2%, SOXX −3.9%; MSFT/AAPL +0.7% (Reuters). SK Hynix −5.2%, Samsung −3.3%, Kospi −2.2%; ASML flagged China servicing risk (CNBC). Stoxx 600 +0.65%, tech the only laggard.
+- Oil: Brent $90.73 (+0.1%), WTI $81.69 (flat) at 0100 GMT — Hormuz ship attacks vs. Saudi exports at highest since Feb (CNBC/Reuters).
+- VIX: 17.68, +4% vs prev close 17.00 (Cboe delayed feed, ~06:02 ET).
+- Rates: 10Y just above 5%, 30Y 5.39%, 2Y 4.85%; quarter-point Jan hike widely expected (CNBC).
+- Releases today: **10:00 ET Consumer Confidence (Dec)**, Richmond Fed 10:00, 20Y auction 1:00 PM (eOption, CNBC). **Wed 12/23: Nov PCE, Q3 GDP final, durable goods.** Thu early close 1:00 ET, Fri closed.
+- Earnings: PAYX BMO; KBH listed among today's reporters, appears AMC (earningswhispers).
+- Sector ETFs YTD (price): XLE +35.4%, XLK +17.0%, XLV +15.0%, XLP +12.4%; laggards XLC −2.1%, XLY −1.6%. 1-month: XLC +15.2%, XLK +13.0%; XLE 0.0%, XLP −3.6%. YTD leader XLE is below its 20- and 50-SMA.
+
+### Holdings news
+- None held. Watch names (Alpaca IEX, close Dec 21; no pre-market bars on IEX yet):
+  - **NET** $397.56 (+6.1%) — **>$389 daily-close trigger HIT**, 52-wk high. 6 up days, ~+28%. 20-SMA $339.03, 50-SMA $316.53, 200-SMA $272.01, ATR ~$27.1, RSI ~65.
+  - **STM** $47.13 — flat; 50-SMA $44.41, 100-SMA $48.32, **200-SMA $52.22 overhead**. Semis hit pre-market.
+  - **ASTS** $32.83 (+16.8%, faded from $35.45) — 50-SMA $32.94, 200-SMA $65.40.
+  - **ONDS** $5.16 — closed above 50-SMA $5.09, faded from $5.39; 200-SMA $7.95. **AMPX** $8.75 — faded from $9.23; 200-SMA $12.68.
+
+### Trade ideas (watch only)
+1. **NET** — catalyst: $8.6B 7-yr AI compute deal (Dec 14) + Q4 guide raise; Mon move had no new company news. Re-measured target ~$469 (Dec base $309→$389 projected).
+   - At $397.56: 10% trail ~$357.8 (risk $39.8) → 1.8:1. FAIL. Also a chase after +6.1%.
+   - Needs entry **≤$390.8** for 2:1, i.e. a retest of $389 that holds. That only works on the chart projection: against BofA's $450 PT, entry must be ≤$375. Avg PT ~$383 is already below price; ~47x 2026 sales.
+   - Watch: retest $385–390 that holds intraday, plus VWAP/RSI confluence. A close back <$388 = failed breakout. Old ≤$322 pullback level retired.
+2. **STM** — catalyst: AWS optics deal + semis bounce, now undercut by export curbs. ~$47.1 / trail ~$42.4 → needs ≥$56.5, through 100-/200-SMA. FAIL, and fails the >200-SMA long filter. Watch $44.4 (50-SMA) hold.
+3. **ASTS** — catalyst: AT&T/T-Mobile/Verizon JV pick (in principle, definitive deal pending). Now inside the $31.34–33.30 pullback zone, but ~$32.8 / trail ~$29.5 → needs ≥$39.4 through $35.45; far below 200-SMA. FAIL. Watch only.
+
+### Risks
+- Export-control signing/retaliation headlines; AI trade is the 4-day rally's engine and NET is AI-linked.
+- 10:00 confidence today, PCE/GDP Wed; 10Y >5% into a hiking Fed.
+- Holiday-thin tape, 3-day weekend gap risk; SPY below 50/200-SMA.
+- Hormuz/Iran shipping attacks.
+- **Tooling: `scripts/size.mjs` returns stale prices** — 40-day window with `limit=20` ascending drops the newest bars (NET shows $309.58, the Dec 11 close, → 39 sh). On current data: ~36 sh (~$14.3k). `corr-gate.mjs` has the same pattern (inactive at <2 positions). Pre-existing, not patched here; verify size by hand before any order.
+
+### Decision
+**HOLD** — 100% cash. NET breakout triggered but fails 2:1 at current price; no chase into a chip-led red open. Weekly trades 0/3 (week of Dec 21).
