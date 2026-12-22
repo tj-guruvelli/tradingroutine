@@ -1,0 +1,34 @@
+{
+  "scanned_at": "2026-12-22T22:32:19.433Z",
+  "ny_time": "17:32",
+  "candidates_checked": 60,
+  "grade_a_possible": false,
+  "setup_a_evaluated_at_ny": null,
+  "setup_a_skipped_reason": "outside 10:00-15:30 ET",
+  "hits": [
+    {
+      "symbol": "AGMH",
+      "result": "hit",
+      "grade": "B",
+      "setups": [
+        "B"
+      ],
+      "curr_px": 0.48,
+      "prev_daily_high": 0.54,
+      "prev_daily_close": 0.53,
+      "sma200": 0.86,
+      "sma200_window_days": 200,
+      "pmh": null,
+      "today_hod": 0.62,
+      "rsi14": 58.67,
+      "adx14": 22.09,
+      "ema9": 0.52,
+      "ema21": 0.49,
+      "premarket_volume": 0,
+      "daily_volume": 1865,
+      "avg_daily_volume_30": 969,
+      "setup_a_checkable": false
+    }
+  ],
+  "errors": []
+}
