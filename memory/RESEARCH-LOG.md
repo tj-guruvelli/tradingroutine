@@ -33778,3 +33778,14 @@ Below the volume filter, no company news found: AMKR $30.49 -5.92% (chip selloff
 
 **Read:** 0/5 deep dives pass; STM and NBIS are also below their 200-SMAs. Chip/AI selling is group-wide (SOXX −5.4%, QQQ −1.4%, SPY −0.4%).
 **NET watch:** $388.19 at 10:28 ET (−2.5%), inside the $385–390 retest zone from the pre-market plan and under the $390.8 limit for 2:1. Session low $383.66, VWAP $388.37. Whether $389 holds is not confirmed; needs the full /trade gate.
+
+### Setup Scan (15:32 ET, cloud)
+- Scanned 60/60 watchlist tickers via `setup-scan-cloud.mjs` (Alpaca bars/quotes, no MCP).
+- Setup A (TJL breakout) not evaluated — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window (`grade_a_possible: false`); next-day daily-swing (B/C) candidates only.
+- 1 hit, grade B (Momentum confluence: ADX14>20 AND EMA9>EMA21). 0 grade-A hits (Telegram stays quiet per rule). 0 errors.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| --- | --- | --- | --- | --- |
+| AGMH | B | Momentum confluence | daily swing | px $0.57, RSI14 58.67, ADX14 22.09, EMA9 $0.52 > EMA21 $0.49; below SMA200 $0.86 |
+
+Saved: `data/setup-scan_cloud_2026-12-22_1532ET.json`.
