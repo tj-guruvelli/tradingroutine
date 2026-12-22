@@ -1,36 +1,107 @@
 {
-  "scanned_at": "2026-12-22T09:18:24-05:00",
+  "scanned_at": "2026-12-22T10:31:23-05:00",
   "deep_dive_cap": 5,
+  "volume_note": "Post-open run: volume_since_0400 = pre-market + regular-session shares through ~10:15 ET, not pre-market only.",
   "gappers": [
     {
       "rank": 1,
       "symbol": "PEPG",
-      "price": 5.125,
-      "gap_pct": 17.01,
-      "premarket_volume": 297210,
-      "catalyst": "No news found. Holding most of an unexplained after-hours spike from 12/21.",
+      "price": 4.915,
+      "gap_pct": 12.21,
+      "volume_since_0400": 1697926,
+      "catalyst": "No news found. Unexplained after-hours spike from 12/21, now fading (+17% at 09:18 to +12%).",
       "headlines": [],
-      "catalyst_detail": "Still no company PR or analyst note dated 12/21 or 12/22; the newest item found is a 12/19 Wall Street Zen upgrade from sell to hold, too minor to explain this. Background: Phase 2 DM1 data on 11/10 (46.5% splicing correction) was followed by a 25M-share offering at $5.00. Longer-term extension data is due in January 2027. The FDA hold on the US part of the trial was still in place as of early December.",
+      "catalyst_detail": "No company news dated 12/21 or 12/22 found; the newest item is a 12/19 Wall Street Zen upgrade from sell to hold, too minor to explain this. Background: positive Phase 2 DM1 data on 11/10, then a 25M-share offering at $5.00. Longer-term extension data is due in January 2027.",
       "why": "Cause unknown. Positioning ahead of the January data is a guess, not confirmed.",
-      "impact": "Pre-market volume is 297k, up from 72k at the 07:10 scan, against a 2.3M daily average. Price is steady ($5.16 then, $5.13 now) in a $4.94-5.25 range. No sector read-through (XBI -0.2%). Without news, a fade is the base case; $5.00 is the level to hold and $5.29 the first resistance.",
+      "impact": "Fading. It opened at $5.23, hit $5.33, and is now under both $5.00 (the offering price) and session VWAP of $5.01. Volume is 1.7M by 10:15 against a 2.3M full-day average, so the trading is heavy but not lifting the price. No sector read-through (XBI -0.4%).",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "No holdings to displace (0 positions, 0/3 weekly trades); it would use a slot better kept for NET. Entry $5.13 with a 10% stop at $4.61 needs $6.15 for 2:1, above the $5.29 20-day high. FAIL: no catalyst, and the no-chase rule applies."
+      "opportunity_cost": "No holdings to displace (0 positions, 0/3 weekly trades); it would use a slot better kept for NET. Entry $4.92 with a 10% stop at $4.42 needs $5.90 for 2:1, above the $5.33 session high. FAIL: no catalyst, and the no-chase rule applies."
     },
     {
       "rank": 2,
-      "symbol": "BE",
-      "price": 199.13,
-      "gap_pct": -5.5,
-      "premarket_volume": 245407,
-      "catalyst": "No company news found. Falling with AI and chip names after the House passed the export-control package 331-0.",
+      "symbol": "AMKR",
+      "price": 30.15,
+      "gap_pct": -6.97,
+      "volume_since_0400": 880412,
+      "catalyst": "No company news found. Falling with chip stocks after Congress sent the export-control package to Trump.",
       "headlines": [
-        "Chip stocks slide after House passes AI export curbs 331-0, Nasdaq 100 futures down 0.8% (Money.it, 12/22)"
+        "ASML Stock Drops 5% After Congress Passes China Chip Curbs (Blockonomi, 12/22)"
       ],
-      "catalyst_detail": "No Bloom-specific news found today. On 12/21 the House voted 331-0 for the Senate-passed chip export package, which now awaits Trump's signature; the White House has not said whether he will sign. Bloom had run from a $137 low in late November to $210.72, helped by reports that SpaceX plans 4.3 GW of its fuel cells. Q3 revenue was $1.24B vs $1.05B expected.",
-      "why": "Likely sympathy selling plus profit-taking: Bloom trades as a high-beta AI-power name (beta 3.6). The bill does not target fuel cells, so the link is inferred.",
-      "impact": "The drop is about 0.8 ATR ($14.25), normal for this stock. Volume is 245k vs a 15.1M daily average, so the open will decide it. The whole group is down: VRT -6.5%, NVDA -4.9%, GEV -4.5%, FCEL -4.2%. Price sits just under the 50-SMA ($200.17), above the 20-SMA ($192.25) and below the 200-SMA ($227.64).",
+      "catalyst_detail": "No Amkor-specific news found today. The House voted 331-0 on 12/21 for the chip export package (including the MATCH Act), which now awaits Trump's signature. Amkor was already weak: Q3 EPS of $0.76 missed the $0.78 consensus, Q4 guidance of $0.65-0.75 was below $0.78, and several analysts cut targets.",
+      "why": "Group selling of chip names. Amkor packages AI chips and has large Nvidia-linked expansion deals, so it moves with that trade. The link to the bill is inferred.",
+      "impact": "The drop is about 1.2 ATR ($1.93), larger than a normal day. Volume is 0.9M by 10:15 against a 3.3M average. The whole group is down: SOXX -5.4%, TSM -3.9%, NVDA -3.7%. Price is about 4% above the $28.94 52-week low, the level that matters.",
       "horizon": "SHORT_TERM",
-      "opportunity_cost": "No holdings to displace, but it would use 1 of 3 weekly trades on a falling AI name. Entry $199.13 with a 10% stop at $179.22 needs $238.95 for 2:1, above the 200-SMA and the $234.15 20-day high. FAIL: also below the 200-SMA long filter."
+      "opportunity_cost": "No holdings to displace, but it would use 1 of 3 weekly trades on a falling chip name. Entry $30.15 with a 10% stop at $27.14 needs $36.18 for 2:1, right at the 50-SMA ($36.16). FAIL: far below the 200-SMA ($54.64) long filter."
+    },
+    {
+      "rank": 3,
+      "symbol": "GFS",
+      "price": 37.27,
+      "gap_pct": -5.65,
+      "volume_since_0400": 377278,
+      "catalyst": "No negative company news found. Falling with chip stocks; $0.12 of the drop is today's ex-dividend.",
+      "headlines": [
+        "GlobalFoundries Announces Dividend of $0.12 Per Share (Alpaca news, 12/21)"
+      ],
+      "catalyst_detail": "No negative GlobalFoundries news found today. Shares trade ex-dividend by $0.12, which explains only about 0.3 points of the drop. Recent company news was positive: a $300M Commerce Department research award (12/9) and a $412M first loan for its New York plant (reported about 12/18). Q3 EPS of $0.53 beat the $0.51 consensus.",
+      "why": "Group selling after the export-control vote. The offsetting worry is dilution: the company agreed on 12/8 to issue 9.46M shares to the Commerce Department.",
+      "impact": "The drop is about 1.2 ATR ($1.85). Volume is only 0.4M by 10:15 against a 3.5M average, so this looks like light sympathy selling rather than heavy exit. Price slipped below the 20-SMA ($38.12); the 20-day low is $34.05.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "No holdings to displace, but it would use 1 of 3 weekly trades. Entry $37.27 with a 10% stop at $33.54 needs $44.72 for 2:1, above the 50-SMA ($41.15) and the $42.09 20-day high. FAIL: also below the 200-SMA ($54.06) long filter."
+    },
+    {
+      "rank": 4,
+      "symbol": "RGTI",
+      "price": 12.065,
+      "gap_pct": -5.59,
+      "volume_since_0400": 3684167,
+      "catalyst": "Quantum stocks are falling as a group on the US chip-restriction news, after Friday's 17% jump.",
+      "headlines": [
+        "Quantum Computing Stocks Fall as Much as 4.6% Overnight amid U.S. AI Chip Restrictions (TipRanks, 12/22)"
+      ],
+      "catalyst_detail": "TipRanks tied overnight selling in quantum names to the US AI chip restrictions. No Rigetti-specific news found today. The stock had jumped 17% on Friday 12/18 in a sector rally. Trailing revenue is $12.8M against a market value of about $4.1B.",
+      "why": "Risk-off selling plus profit-taking after Friday's jump. The bill is not reported to target quantum firms directly.",
+      "impact": "The drop is about 0.6 ATR ($1.13), normal for this stock. Peers confirm a group move: IONQ -5.2%, QBTS -4.4%. Volume is 3.7M by 10:15 against a 23.9M average, so there is no panic. Price is still above the 20-SMA ($10.32) and 50-SMA ($10.77).",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "No holdings to displace, but it would use 1 of 3 weekly trades. Entry $12.07 with a 10% stop at $10.86 needs $14.48 for 2:1, above the $13.68 20-day high. FAIL: also below the 200-SMA ($15.68) long filter."
+    },
+    {
+      "rank": 5,
+      "symbol": "ASTS",
+      "price": 31.125,
+      "gap_pct": -5.19,
+      "volume_since_0400": 4796859,
+      "catalyst": "Giving back part of Monday's 16.8% jump on the AT&T/T-Mobile/Verizon venture deal; no new negative news found.",
+      "headlines": [
+        "US wireless carriers JV names AST as first satellite partner (Reuters, 12/21)"
+      ],
+      "catalyst_detail": "On 12/21 a joint venture of AT&T, T-Mobile and Verizon named AST its first direct-to-device satellite partner, and the stock closed up 16.8%. Barron's describes the agreement as preliminary. No new negative news found today. Q3 revenue was $42.3M and cash was over $3.2B.",
+      "why": "Likely profit-taking after the jump, made worse by a weak market for high-beta names (RKLB -4.7%).",
+      "impact": "Buyers have stepped in: it fell to $30.11, then recovered to $31.83 (-3.1%) by 10:31, back above session VWAP of $30.97 and under the 5% gap line. Volume is 4.8M by 10:15 against a 17.2M average. The 50-SMA ($32.95) is the first resistance.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "No holdings to displace; the best story of the five, but it ranks behind NET. Entry $31.13 with a 10% stop at $28.01 needs $37.35 for 2:1, above Monday's $35.46 high. FAIL: also far below the 200-SMA ($65.40) long filter."
+    },
+    {
+      "rank": 6,
+      "symbol": "STM",
+      "price": 44.75,
+      "gap_pct": -5.01,
+      "volume_since_0400": 2335715,
+      "catalyst": "No negative company news found; falling with chip stocks on the export-control vote, and holding near its 50-SMA ($44.41).",
+      "headlines": [
+        "STMicroelectronics Completes Acquisition of PICadvanced (Alpaca news, 12/21)"
+      ]
+    },
+    {
+      "rank": 7,
+      "symbol": "NBIS",
+      "price": 94.4,
+      "gap_pct": -5.0,
+      "volume_since_0400": 3896697,
+      "catalyst": "Second day of pressure after Cantor cut it to Neutral on 12/21 (target $125 from $182, capacity concerns), plus the AI selloff.",
+      "headlines": [
+        "Cantor Fitzgerald Downgrades Nebius to Neutral From Overweight (Alpaca news, 12/21)"
+      ]
     }
   ]
 }

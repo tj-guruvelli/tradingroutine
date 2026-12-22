@@ -33723,3 +33723,58 @@ Below the volume filter, no company news found: AMKR $30.49 -5.92% (chip selloff
 - Opportunity cost: No holdings to displace, but it would use 1 of 3 weekly trades on a falling AI name. Entry $199.13 with a 10% stop at $179.22 needs $238.95 for 2:1, above the 200-SMA and the $234.15 20-day high. FAIL: also below the 200-SMA long filter.
 
 **Read:** 0/2 pass. No trade setup from this scan; chip/AI selling is group-wide (SOXX −5.1%, QQQ −1.3%, SPY −0.4%).
+
+### Gappers (auto-scan 10:31 ET, cloud)
+- **Ran after the open**, so gaps are vs the 12/21 close at 10:31 ET, not pre-market gaps.
+- Filters: |gap| ≥5%, price ≥$3, volume ≥50k. 9 raw hits. RR ($0.74, +5.2%) dropped on price; KLIC ($56.70, −6.5%) dropped on volume (35k). **7 qualifiers.** Deep-dive cap is 5: ranks 6–7 got quick-scan only.
+- Vol = shares since 04:00 ET through ~10:15 ET (pre-market + session), summed from Alpaca 5-min bars. On pre-market volume alone GFS (17k) would not have qualified.
+- Sources: Apify web-search/web-fetch (stockanalysis, Blockonomi, TipRanks, Benzinga) and Alpaca news, with the Yahoo suffix + blockedDomains; 0 Yahoo URLs. SMA/ATR from Alpaca daily bars through 12/21. Gap: SEC filings not checked for PEPG.
+- BE, in both earlier scans, is now −4.1% and off the list.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PEPG | 4.92 | +12.21 | 1.7M | No news found. Unexplained after-hours spike from 12/21, now fading (+17% at 09:18 to +12%). |
+| 2 | AMKR | 30.15 | -6.97 | 880k | No company news found. Falling with chip stocks after Congress sent the export-control package to Trump. |
+| 3 | GFS | 37.27 | -5.65 | 377k | No negative company news found. Falling with chip stocks; $0.12 of the drop is today's ex-dividend. |
+| 4 | RGTI | 12.06 | -5.59 | 3.7M | Quantum stocks are falling as a group on the US chip-restriction news, after Friday's 17% jump. |
+| 5 | ASTS | 31.12 | -5.19 | 4.8M | Giving back part of Monday's 16.8% jump on the AT&T/T-Mobile/Verizon venture deal; no new negative news found. |
+| 6 | STM | 44.75 | -5.01 | 2.3M | No negative company news found; falling with chip stocks on the export-control vote, and holding near its 50-SMA ($44.41). |
+| 7 | NBIS | 94.40 | -5.00 | 3.9M | Second day of pressure after Cantor cut it to Neutral on 12/21 (target $125 from $182, capacity concerns), plus the AI selloff. |
+
+#### Deep dive: PEPG $4.92 +12.21%
+- Catalyst: No company news dated 12/21 or 12/22 found; the newest item is a 12/19 Wall Street Zen upgrade from sell to hold, too minor to explain this. Background: positive Phase 2 DM1 data on 11/10, then a 25M-share offering at $5.00. Longer-term extension data is due in January 2027.
+- Why: Cause unknown. Positioning ahead of the January data is a guess, not confirmed.
+- Impact: Fading. It opened at $5.23, hit $5.33, and is now under both $5.00 (the offering price) and session VWAP of $5.01. Volume is 1.7M by 10:15 against a 2.3M full-day average, so the trading is heavy but not lifting the price. No sector read-through (XBI -0.4%).
+- Horizon: SHORT_TERM, no documented catalyst; the next known event is the January data, a binary risk.
+- Opportunity cost: No holdings to displace (0 positions, 0/3 weekly trades); it would use a slot better kept for NET. Entry $4.92 with a 10% stop at $4.42 needs $5.90 for 2:1, above the $5.33 session high. FAIL: no catalyst, and the no-chase rule applies.
+
+#### Deep dive: AMKR $30.15 -6.97%
+- Catalyst: No Amkor-specific news found today. The House voted 331-0 on 12/21 for the chip export package (including the MATCH Act), which now awaits Trump's signature. Amkor was already weak: Q3 EPS of $0.76 missed the $0.78 consensus, Q4 guidance of $0.65-0.75 was below $0.78, and several analysts cut targets.
+- Why: Group selling of chip names. Amkor packages AI chips and has large Nvidia-linked expansion deals, so it moves with that trade. The link to the bill is inferred.
+- Impact: The drop is about 1.2 ATR ($1.93), larger than a normal day. Volume is 0.9M by 10:15 against a 3.3M average. The whole group is down: SOXX -5.4%, TSM -3.9%, NVDA -3.7%. Price is about 4% above the $28.94 52-week low, the level that matters.
+- Horizon: SHORT_TERM, sector headline; it turns longer-term only if the bill is signed and changes demand.
+- Opportunity cost: No holdings to displace, but it would use 1 of 3 weekly trades on a falling chip name. Entry $30.15 with a 10% stop at $27.14 needs $36.18 for 2:1, right at the 50-SMA ($36.16). FAIL: far below the 200-SMA ($54.64) long filter.
+
+#### Deep dive: GFS $37.27 -5.65%
+- Catalyst: No negative GlobalFoundries news found today. Shares trade ex-dividend by $0.12, which explains only about 0.3 points of the drop. Recent company news was positive: a $300M Commerce Department research award (12/9) and a $412M first loan for its New York plant (reported about 12/18). Q3 EPS of $0.53 beat the $0.51 consensus.
+- Why: Group selling after the export-control vote. The offsetting worry is dilution: the company agreed on 12/8 to issue 9.46M shares to the Commerce Department.
+- Impact: The drop is about 1.2 ATR ($1.85). Volume is only 0.4M by 10:15 against a 3.5M average, so this looks like light sympathy selling rather than heavy exit. Price slipped below the 20-SMA ($38.12); the 20-day low is $34.05.
+- Horizon: SHORT_TERM, sector headline; the US-manufacturing story is unchanged.
+- Opportunity cost: No holdings to displace, but it would use 1 of 3 weekly trades. Entry $37.27 with a 10% stop at $33.54 needs $44.72 for 2:1, above the 50-SMA ($41.15) and the $42.09 20-day high. FAIL: also below the 200-SMA ($54.06) long filter.
+
+#### Deep dive: RGTI $12.06 -5.59%
+- Catalyst: TipRanks tied overnight selling in quantum names to the US AI chip restrictions. No Rigetti-specific news found today. The stock had jumped 17% on Friday 12/18 in a sector rally. Trailing revenue is $12.8M against a market value of about $4.1B.
+- Why: Risk-off selling plus profit-taking after Friday's jump. The bill is not reported to target quantum firms directly.
+- Impact: The drop is about 0.6 ATR ($1.13), normal for this stock. Peers confirm a group move: IONQ -5.2%, QBTS -4.4%. Volume is 3.7M by 10:15 against a 23.9M average, so there is no panic. Price is still above the 20-SMA ($10.32) and 50-SMA ($10.77).
+- Horizon: SHORT_TERM, sentiment move in a stock trading on momentum, not earnings.
+- Opportunity cost: No holdings to displace, but it would use 1 of 3 weekly trades. Entry $12.07 with a 10% stop at $10.86 needs $14.48 for 2:1, above the $13.68 20-day high. FAIL: also below the 200-SMA ($15.68) long filter.
+
+#### Deep dive: ASTS $31.12 -5.19%
+- Catalyst: On 12/21 a joint venture of AT&T, T-Mobile and Verizon named AST its first direct-to-device satellite partner, and the stock closed up 16.8%. Barron's describes the agreement as preliminary. No new negative news found today. Q3 revenue was $42.3M and cash was over $3.2B.
+- Why: Likely profit-taking after the jump, made worse by a weak market for high-beta names (RKLB -4.7%).
+- Impact: Buyers have stepped in: it fell to $30.11, then recovered to $31.83 (-3.1%) by 10:31, back above session VWAP of $30.97 and under the 5% gap line. Volume is 4.8M by 10:15 against a 17.2M average. The 50-SMA ($32.95) is the first resistance.
+- Horizon: SHORT_TERM, today's dip is profit-taking; the carrier deal could be structural once a definitive agreement is signed.
+- Opportunity cost: No holdings to displace; the best story of the five, but it ranks behind NET. Entry $31.13 with a 10% stop at $28.01 needs $37.35 for 2:1, above Monday's $35.46 high. FAIL: also far below the 200-SMA ($65.40) long filter.
+
+**Read:** 0/5 deep dives pass; STM and NBIS are also below their 200-SMAs. Chip/AI selling is group-wide (SOXX −5.4%, QQQ −1.4%, SPY −0.4%).
+**NET watch:** $388.19 at 10:28 ET (−2.5%), inside the $385–390 retest zone from the pre-market plan and under the $390.8 limit for 2:1. Session low $383.66, VWAP $388.37. Whether $389 holds is not confirmed; needs the full /trade gate.
