@@ -33666,3 +33666,32 @@ Saved: `data/setup-scan_cloud_2026-12-21_1732ET.json`.
 
 ### Decision
 **HOLD** — 100% cash. NET breakout triggered but fails 2:1 at current price; no chase into a chip-led red open. Weekly trades 0/3 (week of Dec 21).
+
+### Gappers (auto-scan 07:10 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 5 raw hits. AGMH ($0.51, −9.1%) and WLDS ($1.09, −6.0%) dropped on price. AMKR ($30.62, −5.5%) dropped on volume (7.7k). **2 qualifiers**. Deep-dive cap is 5, so both get a deep dive and there is no rank 6–10.
+- Vol = actual pre-market shares, 04:00 to ~06:53 ET, summed from Alpaca 5-min bars (15-min delayed). Earlier runs showed the prior full session here, so the numbers are not comparable.
+- Sources: Apify web-search/web-fetch (stockanalysis, StockTitan, StockSetups) and Alpaca news, with the Yahoo suffix + blockedDomains; 0 Yahoo URLs. Export-bill context is from today's pre-market entry. SMA/ATR from Alpaca daily bars through 12/21.
+- Gap: SEC filings were not checked for PEPG (the EDGAR lookup was refused by a privacy plugin).
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PEPG | 5.16 | +17.81 | 72k | No news found. Unexplained after-hours spike on 12/21 (+25% to $5.48), already partly faded. |
+| 2 | BE | 198.54 | -5.78 | 85k | No company news. Falling with the AI trade after Congress passed the chip export-control package. |
+
+Below the volume filter: AMKR $30.62 -5.52%: chip group selloff on the export-control bill, no company news found; near its $28.94 52-week low.
+
+#### Deep dive: PEPG $5.16 +17.81%
+- Catalyst: No company PR since the 11/11 offering pricing. StockSetups had it +25.4% to $5.48 after hours on ~2.75M shares and also found no news. Background: 11/10 Phase 2 DM1 data (46.5% splicing correction vs 6.8% placebo) sent it up 93%, then it sold 25M shares at $5.00. Open-label extension data is due Jan 2027; a partial US clinical hold remains.
+- Why: Cause unknown. Best guess is positioning ahead of the January data, or news not yet public. Not confirmed.
+- Impact: After-hours volume topped the ~2.3M daily average, but pre-market is only 72k and price is off the $5.48 high. An unexplained low-priced biotech spike is prone to fade. $5.00 (offering price) is the level to hold; $5.29 (12/14 high) is first resistance. No sector read-through: XBI -0.5%, SRPT flat.
+- Horizon: SHORT_TERM, no documented catalyst; the next real event is the January data, a binary risk.
+- Opportunity cost: 0 positions and 0/3 weekly trades, so it displaces no holding, but would use a slot better kept for NET. Entry $5.16, 10% stop $4.64, needs $6.19 for 2:1, through $5.29 and $5.90 (11/11 high). FAIL: no catalyst, and the no-chase rule applies.
+
+#### Deep dive: BE $198.54 -5.78%
+- Catalyst: No Bloom-specific news found today. The backdrop is the export-control package (MATCH Act) awaiting signature, which is hitting AI names. Bloom had rallied from $137 to $218 in four weeks, helped by reports of a 4.3 GW SpaceX fuel-cell plan. Q3 revenue was $1.24B vs $1.05B expected and FY26 guidance rose to $4.4-4.6B. An executive's sale of 8,036 shares (reported 12/18) is minor.
+- Why: Likely sympathy selling: Bloom trades as an AI-power name (beta 3.6), so AI de-risking plus profit-taking hits it hard. The link to the export bill is inferred.
+- Impact: The drop is about 0.85 ATR ($14.25), normal for this stock. Peers confirm a group move: VRT -5.7%, NVDA -5.3%, FCEL -4.2%, GEV -3.9%. It slips just under the 50-SMA $200.17 and stays below the 200-SMA $227.64. Demand story unchanged.
+- Horizon: SHORT_TERM, sector headline, not a change in Bloom's business.
+- Opportunity cost: Displaces no holding, but would use 1 of 3 weekly trades on a falling AI name. Entry $198.54, 10% stop $178.69, needs $238.25 for 2:1, through the 200-SMA and the $234.15 Dec high. FAIL: also below the 200-SMA long filter.
+
+**Read:** 0/2 pass. No trade setup from this scan; chip/AI selling is group-wide (SOXX −4.6%, QQQ −1.2%, SPY −0.35%).

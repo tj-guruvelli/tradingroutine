@@ -1,0 +1,39 @@
+{
+  "scanned_at": "2026-12-22T12:10:55Z",
+  "deep_dive_cap": 5,
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "PEPG",
+      "price": 5.16,
+      "gap_pct": 17.81,
+      "premarket_volume": 71865,
+      "catalyst": "No news found. Unexplained after-hours spike on 12/21 (+25% to $5.48), already partly faded.",
+      "headlines": [
+        "After-Hours Movers Dec 21, 2026: Why PEPG, VBIO Jumped (StockSetups, 12/21): no news, filing or announcement explains it"
+      ],
+      "catalyst_detail": "No company PR since the 11/11 offering pricing. StockSetups had it +25.4% to $5.48 after hours on ~2.75M shares and also found no news. Background: 11/10 Phase 2 DM1 data (46.5% splicing correction vs 6.8% placebo) sent it up 93%, then it sold 25M shares at $5.00. Open-label extension data is due Jan 2027; a partial US clinical hold remains.",
+      "why": "Cause unknown. Best guess is positioning ahead of the January data, or news not yet public. Not confirmed.",
+      "impact": "After-hours volume topped the ~2.3M daily average, but pre-market is only 72k and price is off the $5.48 high. An unexplained low-priced biotech spike is prone to fade. $5.00 (offering price) is the level to hold; $5.29 (12/14 high) is first resistance. No sector read-through: XBI -0.5%, SRPT flat.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "0 positions and 0/3 weekly trades, so it displaces no holding, but would use a slot better kept for NET. Entry $5.16, 10% stop $4.64, needs $6.19 for 2:1, through $5.29 and $5.90 (11/11 high). FAIL: no catalyst, and the no-chase rule applies."
+    },
+    {
+      "rank": 2,
+      "symbol": "BE",
+      "price": 198.54,
+      "gap_pct": -5.78,
+      "premarket_volume": 84952,
+      "catalyst": "No company news. Falling with the AI trade after Congress passed the chip export-control package.",
+      "headlines": [
+        "The Big 3: BE, CRDO, TSM (Schwab Network, 12/21)",
+        "Chief Accounting Officer Maciej Krolikowski Sells Bloom Energy Shares (Benzinga, 12/18)"
+      ],
+      "catalyst_detail": "No Bloom-specific news found today. The backdrop is the export-control package (MATCH Act) awaiting signature, which is hitting AI names. Bloom had rallied from $137 to $218 in four weeks, helped by reports of a 4.3 GW SpaceX fuel-cell plan. Q3 revenue was $1.24B vs $1.05B expected and FY26 guidance rose to $4.4-4.6B. An executive's sale of 8,036 shares (reported 12/18) is minor.",
+      "why": "Likely sympathy selling: Bloom trades as an AI-power name (beta 3.6), so AI de-risking plus profit-taking hits it hard. The link to the export bill is inferred.",
+      "impact": "The drop is about 0.85 ATR ($14.25), normal for this stock. Peers confirm a group move: VRT -5.7%, NVDA -5.3%, FCEL -4.2%, GEV -3.9%. It slips just under the 50-SMA $200.17 and stays below the 200-SMA $227.64. Demand story unchanged.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "Displaces no holding, but would use 1 of 3 weekly trades on a falling AI name. Entry $198.54, 10% stop $178.69, needs $238.25 for 2:1, through the 200-SMA and the $234.15 Dec high. FAIL: also below the 200-SMA long filter."
+    }
+  ]
+}
