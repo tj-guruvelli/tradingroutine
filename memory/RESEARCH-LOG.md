@@ -33695,3 +33695,31 @@ Below the volume filter: AMKR $30.62 -5.52%: chip group selloff on the export-co
 - Opportunity cost: Displaces no holding, but would use 1 of 3 weekly trades on a falling AI name. Entry $198.54, 10% stop $178.69, needs $238.25 for 2:1, through the 200-SMA and the $234.15 Dec high. FAIL: also below the 200-SMA long filter.
 
 **Read:** 0/2 pass. No trade setup from this scan; chip/AI selling is group-wide (SOXX −4.6%, QQQ −1.2%, SPY −0.35%).
+
+### Gappers (auto-scan 09:18 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 5 raw hits. WLDS ($1.09, −6.0%) dropped on price; AMKR (23k) and KLIC (<1k) dropped on volume. **2 qualifiers**, same names as 07:10. Deep-dive cap is 5, so both get a deep dive and there is no rank 6–10.
+- Vol = actual pre-market shares from 04:00 ET, summed from Alpaca 5-min bars (15-min delayed, so through ~09:03 ET). Script's own `volume` field is the prior full session, not used.
+- Sources: Apify web-search/web-fetch (stockanalysis, Money.it, scanx.trade, MarketBeat, BioSpace) with the Yahoo suffix + blockedDomains; 0 Yahoo URLs. SMA/ATR from Alpaca daily bars through 12/21. Gap: SEC filings not checked for PEPG.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | PEPG | 5.12 | +17.01 | 297k | No news found. Holding most of an unexplained after-hours spike from 12/21. |
+| 2 | BE | 199.13 | -5.50 | 245k | No company news found. Falling with AI and chip names after the House passed the export-control package 331-0. |
+
+Below the volume filter, no company news found: AMKR $30.49 -5.92% (chip selloff, near its $28.94 low); KLIC $57.50 -5.15% (chip-equipment selloff; last earnings strong, Q4 revenue $410.3M, +131% y/y).
+
+#### Deep dive: PEPG $5.12 +17.01%
+- Catalyst: Still no company PR or analyst note dated 12/21 or 12/22; the newest item found is a 12/19 Wall Street Zen upgrade from sell to hold, too minor to explain this. Background: Phase 2 DM1 data on 11/10 (46.5% splicing correction) was followed by a 25M-share offering at $5.00. Longer-term extension data is due in January 2027. The FDA hold on the US part of the trial was still in place as of early December.
+- Why: Cause unknown. Positioning ahead of the January data is a guess, not confirmed.
+- Impact: Pre-market volume is 297k, up from 72k at the 07:10 scan, against a 2.3M daily average. Price is steady ($5.16 then, $5.13 now) in a $4.94-5.25 range. No sector read-through (XBI -0.2%). Without news, a fade is the base case; $5.00 is the level to hold and $5.29 the first resistance.
+- Horizon: SHORT_TERM, no documented catalyst; the next known event is the January data, a binary risk.
+- Opportunity cost: No holdings to displace (0 positions, 0/3 weekly trades); it would use a slot better kept for NET. Entry $5.13 with a 10% stop at $4.61 needs $6.15 for 2:1, above the $5.29 20-day high. FAIL: no catalyst, and the no-chase rule applies.
+
+#### Deep dive: BE $199.13 -5.50%
+- Catalyst: No Bloom-specific news found today. On 12/21 the House voted 331-0 for the Senate-passed chip export package, which now awaits Trump's signature; the White House has not said whether he will sign. Bloom had run from a $137 low in late November to $210.72, helped by reports that SpaceX plans 4.3 GW of its fuel cells. Q3 revenue was $1.24B vs $1.05B expected.
+- Why: Likely sympathy selling plus profit-taking: Bloom trades as a high-beta AI-power name (beta 3.6). The bill does not target fuel cells, so the link is inferred.
+- Impact: The drop is about 0.8 ATR ($14.25), normal for this stock. Volume is 245k vs a 15.1M daily average, so the open will decide it. The whole group is down: VRT -6.5%, NVDA -4.9%, GEV -4.5%, FCEL -4.2%. Price sits just under the 50-SMA ($200.17), above the 20-SMA ($192.25) and below the 200-SMA ($227.64).
+- Horizon: SHORT_TERM, sector headline, not a change in Bloom's business.
+- Opportunity cost: No holdings to displace, but it would use 1 of 3 weekly trades on a falling AI name. Entry $199.13 with a 10% stop at $179.22 needs $238.95 for 2:1, above the 200-SMA and the $234.15 20-day high. FAIL: also below the 200-SMA long filter.
+
+**Read:** 0/2 pass. No trade setup from this scan; chip/AI selling is group-wide (SOXX −5.1%, QQQ −1.3%, SPY −0.4%).
