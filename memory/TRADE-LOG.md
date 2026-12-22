@@ -4258,3 +4258,60 @@ the only live candidates outstanding.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-18`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (STM/NET/AMPX/ONDS all FAIL, 0/4 candidates passed) and midday (nothing to cut/tighten, zero positions; ASTS gapper also FAIL, no-chase) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 117 — 197th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow: Tuesday pre-market re-scan fresh; STM/NET/AMPX/ONDS/ASTS triggers all carry over unchanged if still in range.
+
+### Dec 22, Market-Open (Day 118, Tuesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-22): **DECISION: HOLD**, 100% cash. Equity
+$100,000 flat (`balance_asof: 2026-12-21`). Driver: Congress passed the
+chip export-control package (MATCH Act, awaiting signature) — pre-market
+semis selloff (NVDA/AMD/AVGO/MU/INTC/SOXX all -3 to -5%). Candidates from
+pre-market: NET (R:R 1.8:1 at $397.56, FAIL — chase, needs entry ≤$390.8),
+STM (R:R fail, below 200-SMA $52.22 overhead, FAIL), ASTS (R:R fail, far
+below 200-SMA $65.40, FAIL). Weekly trade count 0/3 (week of Dec 21).
+
+STEP 2: setup-scan — latest file is prior trading day's after-close run,
+`data/setup-scan_cloud_2026-12-21_1732ET.json` (today's first same-day file
+not fired yet). 1 hit: AGMH grade B (momentum confluence, daily swing),
+added to candidate list.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-21`). `positions` `[]`, `orders` `[]`. Quotes
+(13:34 UTC / 08:34 ET, ~56 min pre-open): ONDS bp $4.96/ap $4.97 (live,
+today); NET, STM, ASTS, AMPX, AGMH all carry stale Dec-21-close timestamps
+(21:00:00Z) with wide synthetic bid/ask spreads — no pre-market print yet,
+not tradeable quotes.
+
+STEP 4 — hard-check pass/fail:
+- **NET** — FAIL: no live pre-market tape to test the $390.8 retest trigger;
+  stale close equivalent already fails 2:1 R:R per pre-market research
+  (chase, 1.8:1).
+- **STM** — FAIL: no live pre-market tape; research already found R:R fail
+  and fails the >200-SMA long filter ($52.22 overhead).
+- **ASTS** — FAIL: no live pre-market tape; research already found R:R
+  fail, far below 200-SMA $65.40 long filter.
+- **AMPX** — FAIL: no live pre-market tape; pre-market research found no
+  defined 2:1 target above the $7.92 trigger.
+- **ONDS** — FAIL: live $4.96-4.97, below yesterday's 50-SMA $5.09
+  resistance and continuing to fade (closed $5.16 → now $4.97); no
+  documented catalyst, and price sits far below the 200-SMA $7.95 long-bias
+  filter.
+- **AGMH** (setup-scan grade B, 17:32ET file) — FAIL: no live pre-market
+  tape (stale, wide synthetic spread); also fails the >200-SMA long filter
+  ($0.54 vs SMA200 $0.87) and has no documented catalyst in RESEARCH-LOG —
+  momentum-confluence scanner hit only, not a catalyst-backed idea.
+
+6 candidates evaluated (NET/STM/ASTS/AMPX/ONDS/AGMH), 0 pass — STEPs 5-6
+(orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged candidate
+evaluations this run).
+
+Weekly trade count: 0/3 (week of Dec 21). 118th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 198th+ straight
+no-trade session, operator review pending. NET/STM/ASTS/AMPX/ONDS/AGMH
+triggers all carry over unchanged pending a live pre-market print or
+intraday move.
