@@ -33859,3 +33859,13 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | No qualifying gappers |
+
+### Gappers (auto-scan 08:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 0 raw hits at ≥5%. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Scan working: 58 watchlist symbols had a fresh price today. Largest move is DPRO ($2.27, +1.8%); largest over $3 is CMBT ($20.06, −1.7%).
+- 07:18 raw hits both faded to flat: WLDS $1.05 (0.0%), AGMH $0.56 (0.0%).
+- Prices are 15-min delayed, so this ran before the 08:30 ET PCE/GDP data; later runs may differ.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
