@@ -33800,3 +33800,53 @@ Saved: `data/setup-scan_cloud_2026-12-22_1532ET.json`.
 | AGMH | B | Momentum confluence | daily swing | px $0.48, RSI14 58.67, ADX14 22.09, EMA9 $0.52 > EMA21 $0.49; below SMA200 $0.86 |
 
 Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
+
+## 2026-12-23 — Pre-market Research (Wed)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session; same actor family). Yahoo suffix + `blockedDomains` on every search; no finance.yahoo.com URLs returned. **Discarded:** one www.yahoo.com news link (Politico used instead), and askthedate.com / fourweekmba.com results that say they use Yahoo prices. No WebSearch fallback needed. SMA/ATR/RSI/sector returns from Alpaca IEX daily bars through Dec 22; pre-market prices from Alpaca SIP, ~05:45 ET (15-min delayed). Written ~06:05 ET, **before the 08:30 data**.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-22
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Tue: S&P −0.4% (4-day streak over), Nasdaq −1.1%, Dow −19 pts (CNBC). SPY $728.70, still **below 50-SMA $740.10 and 200-SMA $736.41**.
+- Pre-market: SPY +0.1%, QQQ +0.1%, DIA +0.3% (thin), SOXX −0.3%, NVDA +0.8%. **Source conflict:** CNBC's early-Wed story says ES −0.42%, NQ down >1%; those match Tuesday's cash closes, so likely an error. No second futures source found; using the ETF tape (flat).
+- **Chip bill: Trump undecided on signing — "We'll see" (Politico, US News).** Semafor reports veto speculation. S&P Global cut NVDA's credit rating to AA- from AA (CNBC).
+- **China weighing broader rare earth export curbs, possibly an outright ban, if the bill goes ahead (Reuters via CNBC).** MP +5.2%, USAR +5.7%, CRML +11.1% pre-market.
+- Oil: Tue settle Brent $93.90 (+3.6%), WTI $84.34 (+3.3%) on Hormuz tanker / Saudi site attacks. Now Brent $92.20 (−1.8%), WTI $83.06 (−1.5%) at 02:45 ET after Trump said no immediate Iran strike plan (CNBC). API crude +2.48M bbl vs −0.8M expected.
+- VIX: 17.22, −0.7% vs prev close 17.35 (Cboe delayed feed, ~06:02 ET).
+- Rates: 85% odds of a January Fed hike (FedWatch via CNBC).
+- **Releases 08:30 ET:** Nov PCE (core +0.2% m/m; y/y consensus split 3.3–3.4%, prior 3.3%; headline y/y 3.7% vs 3.8%), Q3 GDP 3rd est. (4.3%), durable goods (−0.5 to −0.6%), jobless claims (~190k vs 181k). 10:00 new home sales. 10:30 EIA crude.
+- BofA and Morgan Stanley core at 0.25%, on the edge of rounding to 0.3% (investinglive).
+- Thu early close 1:00 ET, Fri closed.
+- Earnings: no major names; only MFCO BMO (earningswhispers).
+- Sector ETFs YTD (price): XLE +37.4%, XLV +15.3%, XLK +14.4%, XLP +13.2%; laggards XLC −1.2%, XLY −1.1%. 1-month: XLC +16.2%, XLK +10.5%, XLE +1.4%. XLE is above its 20-SMA, still below its 50-SMA.
+
+### Holdings news
+- None held. Watch names (close Dec 22 → pre-market):
+  - **NET** $388.59 (−2.4%) → $390.00, 3.2k sh only. Fell with tech, no negative company news found. 20-SMA $343.93, 50-SMA $317.30, 200-SMA $272.95, ATR ~$27.2, RSI 62.
+  - **STM** $45.31 (−3.9%) → $44.88. 50-SMA $44.30 just below, 200-SMA $52.27.
+  - **ASTS** $30.12 (−8.3%, profit-taking per Benzinga) → $30.29. **Lost the $31.34–33.30 pullback zone** and 50-SMA $32.51.
+  - **ONDS** $4.71 → $4.70, back below 50-SMA $5.05. **AMPX** $8.34, flat; 200-SMA $12.63.
+
+### Trade ideas (watch only)
+1. **NET** — catalyst: $8.6B 7-yr AI compute deal (Dec 14) + Q4 guide raise. **Retest of $389 is live**; Tue closed above the $388 failed-breakout line.
+   - Entry ≤$390.8. At $390.00: 10% trail $351.00 (risk $39.00), target ~$469 → 2.03:1. PASS, barely.
+   - That target is a chart projection only. Against BofA's $450 PT it is 1.5:1; avg PT $382.50 is below price. ~45–50x sales; insiders sold $639M in 12 months, no buys (GuruFocus).
+   - Confluence unproven: 200-SMA aligned, RSI 62 neutral, insider signal absent. **Needs VWAP** to make 2 of 4.
+   - Eligible only if ALL hold after the open: PCE is out and not hot (core ≤0.2% m/m), live price $388–390.8, VWAP confluence, `/trade` gate passes. Close <$388 = failed breakout, drop it.
+   - Size by hand: ~36 sh (~$14.0k, 14%) at 1% risk/ATR on $100k; `size.mjs` stale-price bug (12/22 entry) not re-checked.
+2. **MP** — catalyst: China rare earth curb report + chip-bill retaliation. $42.95 after +13.9% Tue and +5.2% pre-market; 20-day high $42.43. Trail ~$38.66 → needs ≥$51.5, through 200-SMA $50.73. FAIL: chase, and below the 200-SMA long filter. A veto would likely undercut the trade. Watch only.
+3. **CVX** (YTD leader sector) — catalyst: Gulf supply attacks, already fading. $206.04 (−1.1%), above 200-SMA $198.88, below 50-SMA $214.80. Trail ~$185.4 → needs ≥$247.3, above the $236.44 52-wk high. FAIL. Watch only.
+- **STM / ASTS / ONDS / AMPX** — all below their 200-SMAs. FAIL.
+
+### Risks
+- 08:30 data cluster; a 0.3% core print would push yields up and hit high-multiple names like NET first.
+- Chip-bill sign/veto headline can land any time and cuts both ways; China retaliation.
+- Early close Thu + closed Fri: thin tape, 3-day gap risk on anything opened today.
+- SPY below 50/200-SMA. Hormuz/Saudi attack headlines.
+
+### Decision
+**HOLD** — 100% cash. NET is the only idea in range, and it clears 2:1 only on a chart projection. No entry before PCE; market-open run re-tests it against the conditions above. Weekly trades 0/3 (week of Dec 21).
