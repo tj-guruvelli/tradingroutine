@@ -33850,3 +33850,12 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 ### Decision
 **HOLD** — 100% cash. NET is the only idea in range, and it clears 2:1 only on a chart projection. No entry before PCE; market-open run re-tests it against the conditions above. Weekly trades 0/3 (week of Dec 21).
+
+### Gappers (auto-scan 07:18 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 2 raw hits, both dropped on price (and volume): WLDS ($1.16, +10.5%, <1k sh) and AGMH ($0.59, +6.0%, ~5k sh). **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Scan working: 58 watchlist symbols had a fresh price today. Next largest move is RR ($0.72, +3.7%), also under $3.
+- Vol = pre-market shares from 04:00 ET, summed from Alpaca hourly bars (15-min delayed). Ran before the 08:30 ET PCE/GDP data; later runs may differ.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
