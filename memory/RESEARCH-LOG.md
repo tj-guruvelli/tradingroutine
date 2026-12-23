@@ -33869,3 +33869,14 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | No qualifying gappers |
+
+### Gappers (auto-scan 09:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 1 raw hit, dropped on price and volume: WLDS ($1.16, +10.5%, ~1.3k sh). **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Scan working: 58 watchlist symbols had a fresh price today. Largest move over $3 is APT ($6.60, +2.2%), then CMBT ($20.03, −1.9%).
+- Prices ~08:53 ET (15-min delayed), so after the 08:30 ET data: SPY $728.80 (0.0%), QQQ $667.85 (−0.2%), SOXX $138.60 (−1.4%).
+- **Not in scan universe:** MP (pre-market watch name, not in WATCHLIST.md) $43.20, +5.8%, ~1.9M sh pre-market. Pre-market verdict stands: FAIL (chase, below 200-SMA $50.73).
+- **NET** $385.02 (−0.9%, thin, last print 08:47 ET), below the $388–390.8 entry band. Not eligible unless it reclaims $388.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
