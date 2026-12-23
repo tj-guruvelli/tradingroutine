@@ -33880,3 +33880,14 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | No qualifying gappers |
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, vol ≥50k. 0 raw hits at ≥5%. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Scan working: 59 watchlist symbols had a fresh price today. Largest moves over $3: ONDS ($4.90, +3.9%), BW ($4.35, +3.3%), RKLB ($57.83, +2.8%).
+- Prices ~09:53 ET (15-min delayed), so ~23 min after the open: SPY $730.82 (+0.3%), QQQ $672.39 (+0.5%), SOXX $140.38 (−0.2%).
+- **NET** $388.04 (−0.1%), back at the bottom edge of the $388–390.8 entry band; session VWAP $387.36, range $383.78–392.95. Price condition only: PCE result, VWAP confluence and the `/trade` gate were not checked here. Re-quote before acting.
+- **Not in scan universe:** MP $44.23, +8.3%, ~9.2M sh. Pre-market verdict stands: FAIL (chase, below 200-SMA $50.73).
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
