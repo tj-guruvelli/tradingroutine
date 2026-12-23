@@ -4345,3 +4345,63 @@ triggers all carry over unchanged pending a live intraday move.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-21`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (NET/STM/ASTS/AMPX/ONDS/AGMH all FAIL, 0/6 candidates passed — chip export-control selloff in semis, no live pre-market tape or R:R/200-SMA fails) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 118 — 200th straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) and the 10%-stop/2:1-R:R structural conflict both still open, operator review pending. Tomorrow: Wednesday pre-market re-scan fresh; NET/STM/ASTS/AMPX/ONDS/AGMH triggers all carry over unchanged if still in range.
+
+### Dec 23, Market-Open (Day 119, Wednesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-23): **DECISION: HOLD**, 100% cash. Equity
+$100,000 flat (`balance_asof: 2026-12-22`). Driver: chip bill signature
+still undecided (Trump "we'll see"), China weighing rare-earth export
+curbs, SPY below its 50/200-SMA, 08:30 ET PCE/GDP/claims cluster just
+printed. Sole in-range idea: NET — conditionally eligible only if live
+price $388-390.8, VWAP confluence, and a non-hot PCE print all hold after
+the open; MP and CVX explicitly FAIL (chase/below-SMA) in the research log.
+Weekly trade count 0/3 (week of Dec 21).
+
+STEP 2: setup-scan — latest file is prior trading day's after-close run,
+`data/setup-scan_cloud_2026-12-22_1732ET.json` (today's first same-day file
+not fired yet). 1 hit: AGMH grade B (momentum confluence, daily swing;
+curr_px $0.48 vs SMA200 $0.86), added to candidate list.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-22`). `positions` `[]`. Quotes (13:35 UTC / 08:35
+ET, ~55 min pre-open): STM bp $44.66/ap $44.76 (live, today), ONDS bp
+$4.75/ap $4.76 (live, today); NET, MP, CVX, ASTS, AMPX, AGMH all carry
+stale Dec-22-close timestamps (21:00:00Z) with wide synthetic bid/ask
+spreads — no pre-market print yet, not tradeable quotes.
+
+STEP 4 — hard-check pass/fail:
+- **NET** — FAIL: no live pre-market tape to confirm the $388-390.8 entry
+  band or build VWAP; conditional eligibility from pre-market research
+  cannot be tested before the open.
+- **MP** — FAIL (per pre-market research): chase above 20-day high, and
+  below the 200-SMA $50.73 long filter.
+- **CVX** — FAIL (per pre-market research): needs a close above the
+  52-wk high $236.44 to hit 2:1 — chase.
+- **STM** — live $44.66-44.76. FAIL: below the 200-SMA $52.27 long-bias
+  filter.
+- **ASTS** — FAIL: no live pre-market tape; research already found it lost
+  the $31.34-33.30 pullback zone and the 50-SMA $32.51.
+- **ONDS** — live $4.75-4.76, below the 50-SMA $5.05 resistance; no
+  documented catalyst.
+- **AMPX** — FAIL: no live pre-market tape; flat at $8.34 close, far below
+  the 200-SMA $12.63 long-bias filter.
+- **AGMH** (setup-scan grade B, 17:32ET file) — FAIL: no live pre-market
+  tape (stale, wide synthetic spread); also fails the >200-SMA long filter
+  ($0.48 vs SMA200 $0.86) and has no documented catalyst in RESEARCH-LOG —
+  momentum-confluence scanner hit only, not a catalyst-backed idea.
+
+8 candidates evaluated (NET/MP/CVX/STM/ASTS/ONDS/AMPX/AGMH), 0 pass —
+STEPs 5-6 (orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged candidate
+evaluations this run).
+
+Weekly trade count: 0/3 (week of Dec 21). 119th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 201st+ straight
+no-trade session, operator review pending. NET/MP/CVX/STM/ASTS/ONDS/AMPX/
+AGMH triggers all carry over unchanged pending a live pre-market print or
+intraday move.
