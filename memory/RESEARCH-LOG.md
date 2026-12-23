@@ -33902,3 +33902,14 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | CMBT | B | Momentum confluence | daily swing | RSI 65.5, ADX 20.1, EMA9 $19.21 > EMA21 $18.70, px $20.49 |
 
 - No Telegram sent (0 grade-A hits, per rule).
+
+### Setup Scan (17:32 ET, cloud)
+- `grade_a_possible`: **false** — `setup_a_skipped_reason`: outside 10:00-15:30 ET (ran post-close at 17:32). 60 candidates checked, 0 errors, 3 grade-B hits, 0 grade-A.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| AGMH | B | Momentum confluence | daily swing | RSI 63.2, ADX 23.6, EMA9 $0.53 > EMA21 $0.50, px $0.56 |
+| CMBT | B | Momentum confluence | daily swing | RSI 65.5, ADX 20.1, EMA9 $19.21 > EMA21 $18.70, px $16.66 |
+| UFO | B | Momentum confluence | daily swing | RSI 58.1, ADX 20.7, EMA9 $40.42 > EMA21 $39.93, px $41.83 |
+
+- Same 3 symbols as the 15:32 ET run; CMBT px dropped $20.49 → $16.66 intraday (still above its SMA200 $16.31). No Telegram sent (0 grade-A hits, per rule).
