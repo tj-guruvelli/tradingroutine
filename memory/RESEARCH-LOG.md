@@ -34010,3 +34010,7 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | No qualifying gappers |
+
+### Setup Scan (15:32 ET, cloud)
+- `grade_a_possible`: **false** — `setup_a_skipped_reason`: outside 10:00-15:30 ET (ran at 15:32, 2 min past cutoff; also well after today's 1:00 ET early close). 60 candidates checked, 0 errors, **0 hits total** (no grade A/B/C).
+- No Telegram sent (0 grade-A hits, per rule).
