@@ -33986,3 +33986,15 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | No qualifying gappers |
+
+### Gappers (auto-scan 09:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, vol ≥50k. 0 raw hits at ≥5%. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Scan working: 57 watchlist symbols returned a price, 48 of them from pre-market trading (after 04:00 ET); the other 9 only had a Wed-evening print.
+- Largest moves over $3: PEPG ($4.80, +3.5%, ~500 sh, no trade since 06:31), BMNR ($13.69, +3.3%, ~1.2M sh; was +2.8% at 08:08), SATS ($80.75, +2.8%, ~2.9k sh), ONDS ($4.82, +2.6%, ~2.4M sh), ORCL ($119.92, +1.8%, ~475k sh; fading from +2.7% at 07:08).
+- Prices ~08:53 ET (15-min delayed): SPY $736.93 (+0.3%), just above its 200-SMA ($736.70); QQQ $679.51 (+0.3%), SOXX $142.89 (−0.2%).
+- **NET** $394.76 (−0.2%, ~22k sh), still above the ≤$390.8 entry limit. Not eligible.
+- **Not in scan universe:** MP $38.00 (−5.2%, ~606k sh), USAR $5.36 (−7.9%, ~2.7M sh; was −9.4% at 08:08). MP verdict stands: FAIL.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
