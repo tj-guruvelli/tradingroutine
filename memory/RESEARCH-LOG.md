@@ -33913,3 +33913,52 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | UFO | B | Momentum confluence | daily swing | RSI 58.1, ADX 20.7, EMA9 $40.42 > EMA21 $39.93, px $41.83 |
 
 - Same 3 symbols as the 15:32 ET run; CMBT px dropped $20.49 → $16.66 intraday (still above its SMA200 $16.31). No Telegram sent (0 grade-A hits, per rule).
+
+## 2026-12-24 — Pre-market Research (Thu, early close 1:00 ET)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed this session). Yahoo suffix + `blockedDomains` on every search; no Yahoo URLs in results. MarketBeat pages list Yahoo headlines; none used. Cboe's VIX feed blocked the request, so VIX is from secondary sources. No WebSearch fallback needed. SMA/ATR/RSI/sector returns from Alpaca IEX daily bars through Dec 23; closes and pre-market from Alpaca SIP, ~05:45 ET (15-min delayed). Written ~06:05 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-23
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- Wed: S&P +0.8% to 7,378.44, Nasdaq +1.1%, Dow +0.65% to 50,106. Chips led: NVDA +4.4%, AVGO +2.8% (CNBC).
+- **US-China trade truce extended 6 months to Jul 10, 2027** (Reuters via TrendForce). Chip export controls are outside it.
+- **Chip bill still undecided:** Trump has until Jan 1 to sign or veto; no action = becomes law. He warned of a "large-scale trade war"; Bloomberg says he leans veto. China still weighing rare earth curbs if signed.
+- Futures ~early Thu: S&P +0.17%, Nasdaq-100 +0.06%, Dow +0.31% (CNBC). SPY $736.28 (+0.3%), QQQ +0.2%, SOXX −0.3%, NVDA −0.5%.
+- SPY closed $734.44, **still below 50-SMA $739.23 and 200-SMA $736.70**; pre-market is just under the 200.
+- VIX: 15.68, −9.6% (Wed close; Ultima Markets, Rio Times). No live print.
+- Oil: Brent $90.34 (−0.3%), WTI $81.18 (−0.1%) at 01:04 GMT, after both fell >3% Wed; no immediate US action on Iran (CNBC). Other feeds quote Brent ~$88, likely a different contract. EIA crude +0.83M bbl vs −0.76M expected. Houthi attacks on Saudi sites and drone hits on 3 tankers near Basra keep supply risk live.
+- **Wed data:** core PCE +0.2% m/m (0.246% unrounded), **3.4% y/y, 3-year high**; consensus 3.3% per CNBC, others had 3.4%. Headline 3.8% vs 3.7%. Q3 GDP 4.3% (in line). Claims 181k vs 190k. Core capex orders −1.5% vs +0.7%. New home sales 562k, lowest since Sep 2022.
+- Rates: 10-yr 5.01%. 85% odds of a January Fed hike (FedWatch via Reuters).
+- **Releases today:** no major US data found; claims came out Wed. Fri closed.
+- Earnings: no major names found; one calendar shows 11 small reporters, none marked BMO.
+- Sector ETFs YTD (price): XLE +37.6%, XLV +16.1%, XLK +15.9%, XLP +13.7%; laggards XLC −1.0%, XLY −0.8%. 1-month: XLC +12.5%, XLRE +4.0%, XLI +3.8%, XLE +2.8%, XLK +2.7%.
+
+### Holdings news
+- None held. Watch names (close Dec 23 → pre-market):
+  - **NET** $395.37 (+1.7%) → $397.20 on 8.8k sh, at the $397.70 52-wk high. Says cyberattack response requests are up 3,000% since Dec 1 (TechCrunch). ATR ~$22.8, RSI 63, 200-SMA $273.88.
+  - **MP** $40.08 → $37.95 (−5.3%). Was up as much as 11% Wed, then reversed in the last minutes on the truce. USAR −9.1% pre-market.
+  - **ASTS** $28.56 (−5.2%) → $28.68. **STM** $45.28 → $45.32. **ONDS** $4.70 → $4.72. **AMPX** $7.99 (−4.2%) → $8.09.
+
+### Trade ideas (watch only)
+1. **NET** — catalyst: $8.6B 7-yr AI compute deal (Dec 14) + cyberattack demand. The $389 retest held; price has left the entry band.
+   - At $397.20: 10% trail $357.48 (risk $39.72), 2:1 needs $476.64. Chart projection is ~$469 → 1.81:1. **FAIL.**
+   - Entry stays ≤$390.8, stop ~$351.7, target ~$469. Needs VWAP confluence and the `/trade` gate. Close <$388 = drop it.
+   - The other condition set Wed (PCE not hot) is mixed: core m/m met the ≤0.2% limit, but y/y hit a 3-year high.
+2. **CMBT** (grade B, setup scan) — catalyst: Q3 EPS $1.29 vs $0.78 (Nov 24, a month old) + tanker rates on Hormuz. $20.51, above 20/50/200-SMA ($18.86/$18.03/$16.35), RSI 66.
+   - Trail $18.46 (risk $2.05), 2:1 needs $24.61, 16% above the $21.19 52-wk high. FAIL: no fresh catalyst, and easing Iran tension cuts against it.
+   - **Scan data error:** the 17:32 ET entry's "$20.49 → $16.66 intraday" drop did not happen. Wed range was $19.99–20.54, close $20.51. $16.66 was a bad after-hours quote.
+3. **MP** — catalyst: chip-bill signing would revive China's rare earth threat. $37.95: trail $34.16, 2:1 needs $45.53, just above Wed's $45.39 high. FAIL: below the 200-SMA $50.62, and the truce just removed the near-term driver.
+- **STM / ASTS / ONDS / AMPX** — all below their 200-SMAs. FAIL.
+
+### Risks
+- 1:00 ET close, thin tape, then a 3-day gap over a pending chip-bill decision (deadline Jan 1).
+- Hot core PCE + 10-yr above 5% + January hike odds weigh on high-multiple names like NET (~45x sales).
+- SPY below its 50/200-SMA; a failed test of the 200 would turn the bounce into a lower high.
+- Houthi / Basra attack headlines.
+
+### Decision
+**HOLD** — 100% cash. Nothing passes: NET is $6 above its entry limit, CMBT and MP fail 2:1. A half-day before a 3-day gap is a poor time to start. Weekly trades 0/3 (week of Dec 21).
