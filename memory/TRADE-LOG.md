@@ -4434,3 +4434,61 @@ AGMH triggers all carry over unchanged pending a live intraday move.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-22`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (0/8 candidates passed: NET/MP/CVX/STM/ASTS/ONDS/AMPX/AGMH all FAIL — chip-bill/China rare-earth uncertainty, SPY below 50/200-SMA) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 119 — 203rd+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: Thursday pre-market re-scan fresh; NET/MP/CVX/STM/ASTS/ONDS/AMPX/AGMH triggers all carry over unchanged if still in range.
+
+### Dec 24, Market-Open (Day 120, Thursday, early close 1:00 ET, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-24): **DECISION: HOLD**, 100% cash. Equity
+$100,000 flat (`balance_asof: 2026-12-23`). Driver: chip bill still
+undecided (Trump has until Jan 1), US-China trade truce extended but export
+controls outside it, SPY just under its 200-SMA ($736.70), hot core PCE
+y/y (3.4%, 3-year high) + 10-yr at 5.01%. NET left its entry band
+($397.20, above the $390.8 limit); MP and CMBT both FAIL 2:1 R:R. Weekly
+trade count 0/3 (week of Dec 21).
+
+STEP 2: setup-scan — latest file `data/setup-scan_cloud_2026-12-23_1732ET.json`
+(today's first same-day file not fired yet). 3 hits, all grade B: AGMH
+(already evaluated in today's RESEARCH-LOG, FAIL), CMBT (dup of a
+pre-market idea, FAIL), and **UFO** (new — space ETF, no catalyst
+documented). Merged into one candidate list with STEP 1's ideas.
+
+STEP 3: live re-validation — `alpaca.sh account`: equity $100,000.00, cash
+$100,000.00 (100%), buying power $400,000, 0 positions, 0 open orders
+(`balance_asof: 2026-12-23`). `positions` `[]`, `orders` `[]`. Quotes
+(~13:33 UTC / 08:33 ET, ~57 min pre-open): STM bp $45.25/ap $45.46 and
+ONDS bp $4.84/ap $4.93 are today's live pre-market prints; NET, MP, CMBT,
+ASTS, AMPX, AGMH, UFO all carry stale Dec-23-close timestamps (21:00:00Z)
+with wide synthetic bid/ask spreads — no pre-market print yet.
+
+STEP 4 — hard-check pass/fail (9 candidates):
+- **NET** — FAIL: no live pre-market tape; even the stale close ask
+  ($415.48) is far above the $390.8 entry limit.
+- **MP** — FAIL: stale quote, below the 200-SMA ($50.62 per Dec-23
+  research) and the truce removed the near-term rare-earth driver.
+- **CMBT** — FAIL: bad quote (ap $0, bp $16.66, a known bad after-hours
+  print per RESEARCH-LOG); no fresh catalyst, fails 2:1 R:R.
+- **STM** — live $45.25-45.46. FAIL: below its 200-SMA long-bias filter.
+- **ASTS** — FAIL: stale quote; lost the pullback zone and 50-SMA per
+  prior research.
+- **ONDS** — live $4.84-4.93, below the 50-SMA $5.05; no documented
+  catalyst.
+- **AMPX** — FAIL: stale quote, below the 200-SMA long-bias filter.
+- **AGMH** (setup-scan grade B) — FAIL: stale quote (bp $0.4721/ap
+  $0.6555), below 200-SMA $0.86, no documented catalyst.
+- **UFO** (setup-scan grade B, new) — FAIL: stale quote (bp $39.88/ap
+  $43.77), below 200-SMA $46.38, no documented catalyst — fails the
+  long-bias filter outright, catalyst lookup not attempted.
+
+9 candidates evaluated (NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO), 0 pass —
+STEPs 5-6 (orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged candidate
+evaluations this run).
+
+Weekly trade count: 0/3 (week of Dec 21). 120th trading day since launch
+(Jul 9) with zero entries. Equity flat at $100,000 — confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved, 204th+ straight
+no-trade session, operator review pending. NET/MP/CMBT/STM/ASTS/ONDS/AMPX/
+AGMH/UFO triggers all carry over unchanged pending a live pre-market print
+or intraday move.
