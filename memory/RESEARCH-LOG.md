@@ -33998,3 +33998,15 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | Rank | Sym | $Price | Gap% | Vol | Catalyst |
 | ---- | --- | ------ | ---- | --- | -------- |
 | — | — | — | — | — | No qualifying gappers |
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, vol ≥50k. 1 raw hit at ≥5%: RR ($0.74, +11.9%, ~1.2M sh), rejected on price (<$3). **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Market open since 9:30 ET, so these are regular-session moves vs Wed close, not pre-market gaps. RR opened flat at $0.659; its move came after the open. 59 watchlist symbols returned a price.
+- Closest over $3: PEPG ($4.87, +4.85%, ~94k sh), just under the 5% cut and now on real volume (~500 sh pre-market). Then BW ($4.65, +3.7%, ~277k sh), SATS ($80.80, +2.9%, ~16k sh), BMNR ($13.58, +2.5%, ~6.2M sh), ORCL ($120.58, +2.3%, ~2.2M sh).
+- Prices ~09:53 ET (15-min delayed): SPY $738.58 (+0.6%), above its 200-SMA ($736.70), just under its 50-SMA ($739.23); QQQ $682.09 (+0.7%), SOXX $143.54 (+0.3%).
+- **NET** $398.85 (+0.9%, ~219k sh), above the prior 52-wk high ($397.70) and further from the ≤$390.8 entry limit. Not eligible.
+- **Not in scan universe:** MP $37.88 (−5.5%, ~4.5M sh), USAR $5.54 (−4.9%, ~14.3M sh; was −7.9% at 09:08). MP verdict stands: FAIL.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
