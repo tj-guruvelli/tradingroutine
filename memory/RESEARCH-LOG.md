@@ -33962,3 +33962,15 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 ### Decision
 **HOLD** — 100% cash. Nothing passes: NET is $6 above its entry limit, CMBT and MP fail 2:1. A half-day before a 3-day gap is a poor time to start. Weekly trades 0/3 (week of Dec 21).
+
+### Gappers (auto-scan 07:08 ET, cloud)
+- Filters: |gap| ≥5%, price ≥$3, vol ≥50k. 0 raw hits at ≥5%. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Scan working: 56 watchlist symbols returned a price, 40 of them from actual pre-market trading (after 04:00 ET). The other 16 only had a Wed-evening print (after 19:00 ET), which the script counts as today because it uses UTC dates.
+- Largest pre-market moves over $3: PEPG ($4.80, +3.5%, only ~500 sh), ORCL ($121.05, +2.7%, ~215k sh), BW ($4.60, +2.7%, ~5.6k sh). LPG's +4.2% is an evening print (21:36 ET Wed), not a pre-market move.
+- Prices ~06:53 ET (15-min delayed): SPY $736.95 (+0.3%), QQQ $680.48 (+0.5%), SOXX $143.65 (+0.4%). SPY is just above its 200-SMA ($736.70).
+- **NET** $397.49 (+0.5%, ~9.6k sh), still above the ≤$390.8 entry limit. Not eligible.
+- **Not in scan universe:** MP $37.80 (−5.7%, ~285k sh) and USAR $5.27 (−9.5%, ~767k sh), both extending the truce-driven drop in the pre-market entry. MP verdict stands: FAIL.
+
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
