@@ -34094,3 +34094,9 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - 60/61 watchlist tickers checked, 0 errors, **0 hits total** (no grade A, B, or C). No fresh daily bars today (holiday, no prints) means Setup B/C also found nothing.
 - No ranked table — empty result. No Telegram/ClickUp (0 grade-A hits, per rule).
 - Raw JSON: `data/setup-scan_cloud_2026-12-25_1532ET.json`.
+
+### Setup Scan (17:32 ET, cloud)
+- **Market closed (Christmas).** `grade_a_possible: false` — 17:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so Setup A never evaluated (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`).
+- 60/60 watchlist tickers checked, 0 errors, **0 hits total** (no grade A, B, or C). Unchanged from the 15:32 ET run — no fresh daily bars today (holiday, no prints).
+- No ranked table — empty result. No Telegram/ClickUp (0 grade-A hits, per rule).
+- Raw JSON: `data/setup-scan_cloud_2026-12-25_1732ET.json`.
