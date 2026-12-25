@@ -891,3 +891,46 @@ Template for each entry:
 - Wire the Alpaca-bars technical fallback into the pre-market/gappers confluence check — still the top open infra item, carried over multiple weeks running
 - Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; NET/MU/STM this week each show the discipline correctly tracking a real catalyst without either chasing it or forcing a stale/technical-only trigger
 ### Overall Grade: C
+
+## Week ending 2026-12-25
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | +1.76% (SPY proxy: $727.31 → $740.08, Alpaca daily bars, Fri Dec 18 close → Thu Dec 24 close; Fri Dec 25 market closed for Christmas) |
+| Bot vs S&P | -1.76% |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no closed trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A (no trades) |
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| — | — | — | — | No trades closed this week |
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| — | — | — | — | 0 open positions |
+### What Worked
+- Discipline held across a holiday-shortened week (4 sessions, Thu early close) through the chip export-control bill (House 331-0, Senate unanimous, Trump reversing from "we'll see" to a Thu sign-lean) that whipsawed semis/AI-infra both directions, plus a hot core PCE print (3.4% y/y, 3-year high) — zero forced trades
+- NET's $8.6B AI-compute-deal breakout was tracked rigorously across all 4 sessions (Mon close $397.56, Tue-Wed retest of the $385-390 band, Thu/Fri extension to new highs $396-399) but every entry point failed the 2:1 R:R floor (1.8-2.03:1 on the chart-projection target, worse against BofA's $450 PT) — no-chase and R:R math held even as the breakout kept proving itself real
+- Correctly disqualified ASTS, STM, MP, ONDS, AMPX, CMBT repeatedly on the 200-SMA long-bias filter or failed 2:1 math despite real catalysts (AT&T/T-Mobile/Verizon D2D JV, AWS optics deal, chip-bill rare-earth retaliation, Army counter-drone IDIQ) — hard-rule enforcement stayed independent of the down `tradingview-data` MCP
+- Caught and discarded a Yahoo-laundering source (raspberrytrades.com, which disclosed Yahoo-sourced prices in its own footer) before using any of its figures — domain-ban enforcement working beyond a literal yahoo.com-suffix filter
+- Account/position state re-confirmed live via `alpaca.sh` every session — no reliance on stale cached figures
+### What Didn't Work
+- 26th consecutive zero-entry week (120 trading days since launch, Jul 9) — sat in 100% cash through a net +1.76% SPY week (Fri Dec 18 close to Thu Dec 24 close)
+- `tradingview-data` MCP still unavailable (no `mcp__tradingview-data__*` tools registered this session); confluence's technical leg remains structurally unsatisfiable via the primary path, the Alpaca-bars fallback still hasn't been wired into the pre-market/gappers confluence check — many straight weeks this fix has been proposed and not shipped
+- `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID` directly re-verified this review (env-var value check): still the literal placeholder strings `your_clickup_workspace_id_here` (30 chars) / `your_clickup_channel_id_here` (28 chars) — unresolved since first found Sep 18 (14th+ straight week); this review's own STEP 6 send is expected to fail for the same reason, Telegram used as fallback per established precedent
+- `scripts/size.mjs`'s stale-price/window-slicing bug recurred again (Dec 22, NET showed $309.58 — the Dec 11 close — vs a real ~$390, from a 40-day window with `limit=20` ascending dropping the newest bars) — still unfixed despite repeat recurrences since the bug was first flagged Dec 2
+- The $100k live equity vs $10k baseline mismatch (TRADING-STRATEGY.md/PROJECT-CONTEXT.md, flagged every session since Jul 27) and the 10%-stop/2:1-R:R structural conflict (quantified 17/17 and 28/29 in the Nov 13/Nov 20 reviews) both remain open with zero operator action — 26th consecutive weekly review flagging the baseline item
+### Key Lessons
+- NET's four-session trigger-tracking (Mon breakout, Tue-Wed retest, Thu/Fri fresh highs) without ever entering is the clearest evidence yet that the no-chase + 2:1 R:R combination can watch a real, working catalyst for an entire week and still correctly decline every price it offers — the discipline isn't holding out for a better entry, it's recognizing the stock ran too far for the fixed-stop math to clear 2:1 at any point this week
+- A holiday week with only 4 sessions (one a half day) and real binary catalysts in play (chip-bill, PCE, Fed-hike odds) still produced the same hard-rule rejection rate as a full week — thin-volume/holiday timing did not relax the bar
+- Multiple standing infra items (ClickUp 14+ weeks, baseline mismatch 26 weeks, the R:R structural conflict, and now a recurring `size.mjs` bug) continue to compound without a single fix shipping — same "re-flag without shipping" pattern seen before the gappers stale-baseline bug finally got root-caused after 5 recurrences
+### Adjustments for Next Week
+- Escalate the bundled operator item again: $10k/$100k baseline mismatch (26 weeks), ClickUp placeholder IDs (14th+ straight week), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
+- Fix `scripts/size.mjs`'s stale-price/window-slicing bug at the source — repeat recurrence since Dec 2, overdue for a root-cause fix rather than another manual workaround
+- Wire the Alpaca-bars technical fallback into the pre-market/gappers confluence check — still the top open infra item, carried over many weeks running
+- Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; NET's week-long trigger-tracking is further evidence the discipline correctly declines a real catalyst when the R:R math doesn't clear
+### Overall Grade: C
