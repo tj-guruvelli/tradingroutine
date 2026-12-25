@@ -34071,3 +34071,8 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 ### Decision
 **HOLD** — market closed, 100% cash, no exposure over the gap. No name passes for Monday. Weekly trades ended 0/3 (week of Dec 21); resets Mon Dec 28.
+
+### Gappers (auto-scan 07:08 ET, cloud)
+- **Market closed (Christmas).** Alpaca clock: next open Mon Dec 28 09:30 ET. Scan ran without error, 0 raw hits. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Empty result is the holiday, not a feed fault: spot check of SPY, NVDA, MP, NET shows last trades ~16:48-17:00 ET Thu Dec 24, no prints today. The script skips symbols with no trade today.
+- Nothing here says anything about Monday's gaps; first real read is Mon pre-market.
