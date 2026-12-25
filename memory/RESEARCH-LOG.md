@@ -34084,3 +34084,7 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 ### Gappers (auto-scan 09:08 ET, cloud)
 - **Market closed (Christmas).** Alpaca clock: next open Mon Dec 28 09:30 ET. Scan ran without error, 0 raw hits. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
 - Spot check SPY, NVDA, MP, NET: last trades still 16:48-17:00 ET Thu Dec 24, no prints today. Unchanged from the 08:08 run.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+- **Market closed (Christmas).** Alpaca clock: next open Mon Dec 28 09:30 ET. Scan ran without error, 0 raw hits. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Spot check SPY, NVDA, MP, NET: last trades still 16:48-17:00 ET Thu Dec 24, no prints today. Unchanged from the 09:08 run.
