@@ -4544,3 +4544,10 @@ Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 120 (no
 trading day today) — 207th+ straight no-trade session; confirmed-live-vs-
 $10k-baseline mismatch (flagged Jul 27) still unresolved. NET/MP/CMBT/STM/
 ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged to Monday's open.
+
+### Dec 25, EOD Snapshot (Day 120, Friday, MARKET CLOSED — Christmas)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Market closed for Christmas, no trading day — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-24`, buying power $400,000, 0 positions, 0 open orders). Matches today's midday run (market closed, zero positions). Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 120 — 208th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: Sat, market closed; next open Mon Dec 28 09:30 ET — pre-market re-scan fresh; NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged if still in range.
