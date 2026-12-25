@@ -34088,3 +34088,9 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 ### Gappers (auto-scan 10:08 ET, cloud)
 - **Market closed (Christmas).** Alpaca clock: next open Mon Dec 28 09:30 ET. Scan ran without error, 0 raw hits. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
 - Spot check SPY, NVDA, MP, NET: last trades still 16:48-17:00 ET Thu Dec 24, no prints today. Unchanged from the 09:08 run.
+
+### Setup Scan (15:32 ET, cloud)
+- **Market closed (Christmas).** `grade_a_possible: false` — 15:32 ET is outside the 10:00-15:30 ET intraday-breakout window, so Setup A never evaluated (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`).
+- 60/61 watchlist tickers checked, 0 errors, **0 hits total** (no grade A, B, or C). No fresh daily bars today (holiday, no prints) means Setup B/C also found nothing.
+- No ranked table — empty result. No Telegram/ClickUp (0 grade-A hits, per rule).
+- Raw JSON: `data/setup-scan_cloud_2026-12-25_1532ET.json`.
