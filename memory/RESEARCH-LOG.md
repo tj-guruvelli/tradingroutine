@@ -34076,3 +34076,7 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - **Market closed (Christmas).** Alpaca clock: next open Mon Dec 28 09:30 ET. Scan ran without error, 0 raw hits. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
 - Empty result is the holiday, not a feed fault: spot check of SPY, NVDA, MP, NET shows last trades ~16:48-17:00 ET Thu Dec 24, no prints today. The script skips symbols with no trade today.
 - Nothing here says anything about Monday's gaps; first real read is Mon pre-market.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+- **Market closed (Christmas).** Alpaca clock: next open Mon Dec 28 09:30 ET. Scan ran without error, 0 raw hits. **0 qualifiers.** No catalyst lookups, no deep dives, no Telegram.
+- Spot check SPY, NVDA, MP, NET: last trades still 16:48-17:00 ET Thu Dec 24, no prints today. Unchanged from the 07:08 run.
