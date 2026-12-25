@@ -34023,3 +34023,51 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | — | — | — | — | No qualifying setups |
 
 - No Telegram sent (0 grade-A hits, per rule).
+
+## 2026-12-25 — Pre-market Research (Fri, MARKET CLOSED — Christmas)
+
+**Source note:** Alpaca clock: closed, next open Mon Dec 28 09:30 ET. (The Dec 24 trade-log notes calling today an early close are wrong; that was Thursday.) Apify `web-search` + `web-fetch` (RAG browser tool not exposed). Yahoo suffix + `blockedDomains` used; two yahoo.com pages still surfaced and were discarded. One recap page (Meta Trading Club) mixes in Yahoo data; only its Reuters-attributed facts used. No fallback to WebSearch. Prices/SMA/ATR/RSI/sector returns from Alpaca SIP daily bars through Dec 24. No futures or pre-market check (closed). Written ~06:05 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-24
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- **Chip bill: Trump said Thu he will sign it** (Reuters, NBC), reversing Wed's veto lean. No confirmation of a signature found; deadline Jan 1. It keeps the ban on Blackwell-class exports to China for at least 18 months. China's embassy promised "resolute countermeasures"; Reuters says Beijing is weighing rare earth curbs up to a full ban.
+- Thu (half day): S&P +0.71% to 7,430.93, Nasdaq +0.63% to 25,187, Dow +0.86% to ~50,539. All 11 sectors up. Thin: 10.4B shares vs 18.6B average (Reuters).
+- SPY $740.23, **back above its 50-SMA $738.61 and 200-SMA $737.04**, by <0.5% on holiday volume. After hours $739.84. QQQ $680.84, still below its 200-SMA $688.55.
+- Chips lagged: SOXX −1.0% to $141.76, well below its 200-SMA $163.39. NVDA +0.7% to $141.83, $140.86 after hours.
+- VIX 14.82, −5.5% (Thu close; YCharts, InsiderFinance).
+- Oil (Thu settle): Brent $90.80 (+0.2%), WTI $80.93 (−0.4%). Trump played down more Iran strikes.
+- Rates: traders still largely price a January Fed hike (FedWatch via Reuters). 10-yr: no clean non-Yahoo Thu close found; gap.
+- **Releases/earnings today:** none, market closed.
+- **Next week (Schaeffer's):** Mon goods trade + inventories; Tue Case-Shiller; Wed Chicago PMI + Fed minutes; Thu jobless claims; Fri Jan 1 closed. No major earnings.
+- Sector ETFs YTD (price): XLE +38.9%, XLV +17.2%, XLK +16.4%, XLP +14.6%; laggards XLY −0.3%, XLC +0.3%. 1-month: XLC +13.0%, XLK +6.7%, XLI +5.0%, XLRE +3.9%.
+
+### Holdings news
+- None held. Watch names (Thu close):
+  - **MP** $41.56 (+3.7%), reversed from a $36.80 low on the chip-bill headline. $43.00 after hours (+3.5%, ~1.9M sh). USAR $6.10 (+4.7%), $6.44 after hours.
+  - **NET** $396.92 (+0.4%), new 52-wk high $400.31. RSI 64, ATR ~$22.5.
+  - **ONDS** $5.17 (+10.0%): US Army counter-drone contract, up to $500M ceiling (TipRanks), plus a $60M European award (GuruFocus).
+  - **CMBT** $20.54 (+0.2%). **ASTS** $27.83 (−2.6%). **STM** $44.83 (−1.0%). **AMPX** $8.23 (+3.0%).
+
+### Trade ideas (for Mon Dec 28, watch only)
+1. **MP** — catalyst: chip-bill signing and any formal China rare earth curb. At $43.00: 10% trail $38.70 (risk $4.30), 2:1 needs $51.60, just above the 200-SMA $50.52.
+   - **FAIL:** below the 200-SMA (long-bias rule). Truce to Jul 10, 2027 covers critical minerals, so a curb is a threat, not a fact. Two headline reversals in two days.
+   - A formal curb would make it a real catalyst, but the 200-SMA rule still blocks entry below ~$50.5.
+2. **NET** — catalyst: $8.6B AI compute deal (Dec 14) + cyberattack demand. At $396.92: trail $357.23 (risk $39.69), 2:1 needs $476.30 vs ~$469 projection = 1.82:1. **FAIL.**
+   - Entry unchanged: ≤$390.8, stop ~$351.7, target ~$469. Needs VWAP confluence and the `/trade` gate. Close <$388 = drop it.
+3. **ONDS** — catalyst is now documented (was the missing piece) and it is back above its 50-SMA $4.99. At $5.17: trail $4.65 (risk $0.52), 2:1 needs $6.20.
+   - **FAIL:** below the 200-SMA $7.88, and up >5% on the day (no-chase rule). $500M is a ceiling, not booked revenue.
+- **CMBT** — FAIL: 2:1 needs $24.65 vs the $21.19 52-wk high; no fresh catalyst.
+- **STM / ASTS / AMPX** — all below their 200-SMAs. FAIL.
+
+### Risks
+- 3-day gap: bill signing, China's response, or Iran/Houthi headlines could all land before Monday's open.
+- China retaliation would hit chips and supply chains broadly (AMD, AVGO, ASML named by Reuters).
+- SPY's reclaim of its 50/200-SMA is unconfirmed; it needs to hold on normal volume Mon.
+- Wed Fed minutes with a January hike largely priced.
+
+### Decision
+**HOLD** — market closed, 100% cash, no exposure over the gap. No name passes for Monday. Weekly trades ended 0/3 (week of Dec 21); resets Mon Dec 28.
