@@ -4523,3 +4523,24 @@ then tomorrow's early-close (1:00 ET) and the Jan 1 chip-bill deadline.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-23`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open (0/9 candidates passed: NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO all FAIL — NET left its entry band, chip-bill still undecided, SPY under 200-SMA) and midday (nothing to cut/tighten, zero positions) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 120 — 206th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: early close (1:00 ET); pre-market re-scan fresh; NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged if still in range.
+
+### Dec 25, Midday Scan (Day 120, Friday, MARKET CLOSED — Christmas, cloud run)
+**No action — market closed, zero open positions.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market: market closed for Christmas, next open Mon Dec 28 09:30 ET.
+**HOLD**, 100% cash. No name passes for Monday (NET/MP/CMBT/STM/ASTS/ONDS/
+AMPX carry over). Weekly trade count 0/3 (week of Dec 21).
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, market closed, 0 positions held.
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 120 (no
+trading day today) — 207th+ straight no-trade session; confirmed-live-vs-
+$10k-baseline mismatch (flagged Jul 27) still unresolved. NET/MP/CMBT/STM/
+ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged to Monday's open.
