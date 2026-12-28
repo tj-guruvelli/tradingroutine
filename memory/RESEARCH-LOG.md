@@ -34100,3 +34100,57 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - 60/60 watchlist tickers checked, 0 errors, **0 hits total** (no grade A, B, or C). Unchanged from the 15:32 ET run — no fresh daily bars today (holiday, no prints).
 - No ranked table — empty result. No Telegram/ClickUp (0 grade-A hits, per rule).
 - Raw JSON: `data/setup-scan_cloud_2026-12-25_1732ET.json`.
+
+## 2026-12-28 — Pre-market Research (Mon)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed); no WebSearch fallback. Yahoo suffix + `blockedDomains` used; one brief (raspberrytrades) states it is built on Yahoo prices, discarded. Prices/SMA/ATR/RSI/sector returns from Alpaca SIP bars; pre-market prints ~05:45 ET (15-min delayed). Written ~06:08 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed (intraday_adjustments 0)
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-25
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- **US struck Cuba overnight** (F-35s; drone sites, Havana port shipyard). Trump told WSJ more strikes aren't expected (CNBC).
+- **Chip bill: Trump reversed again Sun.** He won't sign it, but it becomes law Jan 1 without him (CNBC, AP). Ban on top AI chips to China for at least 18 months. He said the China relationship is "all washed away".
+- China: "resolute countermeasures" promised. No named measure found as of ~06:05 ET; Reuters has a rare earth ban as an option.
+- Futures: S&P −0.56%, Nasdaq-100 −1.18%, Dow −0.23% (CNBC, ~05:47 ET).
+- SPY $736.28 (−0.5%), back under its 50-SMA $738.61 and 200-SMA $737.04. Thursday's reclaim is not holding pre-market. QQQ $673.81 (−1.0%), 200-SMA $688.55, 50-SMA $672.84.
+- Chips lead down: SOXX −2.5% to $138.27, NVDA −2.9% to $137.68.
+- VIX 17.07, +15.2% from 14.82 (CNBC, 06:04 ET).
+- Oil: brief spike on Cuba, then steady (Reuters). WTI ~$81; Brent Feb ~$90.7 around 00:10 ET. Later Brent quotes ($81-89) appear to be other contracts, not a drop.
+- 10-yr ~5.02% (moomoo brief, single source). Fed raised to 4.00-4.25% Dec 9; Nov core PCE 3.4% y/y (CNBC).
+- **Today:** goods trade + inventories 8:30 ET, Dallas Fed 10:30, 2-yr + 5-yr auctions 1:00. No CPI/PPI/FOMC/jobs.
+- **Week:** Wed Fed minutes 2:00 ET; Thu jobless claims; Fri closed.
+- **Earnings:** ~9-15 small caps by calendar (AIV, ENGN, GDEV); no major names, none on the watchlist.
+- Sector ETFs YTD (price, thru Dec 24): XLE +38.9%, XLV +17.2%, XLK +16.4%, XLP +14.6%; laggards XLY −0.3%, XLC +0.3%. 1-month: XLC +13.0%, XLK +6.7%, XLI +5.0%, XLRE +3.9%. Pre-market tilt defensive: XLE +0.8%, XLP +0.8%, XLK −1.6%.
+
+### Holdings news
+- None held. Watch names (pre-market):
+  - **NET** $384.09 (−3.2%, ~18k sh, thin). No company news found; falling with tech. Status page shows minor incidents only.
+  - **MP** $42.88 (+3.2%, ~573k sh). **USAR** $6.70 (+9.9%, ~3.0M sh), chase, FAIL.
+  - **ONDS** $5.09 (−1.6%). **ASTS** $26.89 (−3.4%). **CMBT** $20.47 (−0.3%). **STM** $44.67 (−0.4%). **AMPX** $8.12 (−1.3%).
+
+### Trade ideas
+1. **NET** — closest to live. Catalyst: $8.6B AI compute deal (Dec 14) + Q4 guide raise.
+   - Now $384.09: **not eligible**, below the $388 failed-breakout line.
+   - Trigger: reclaim and hold $388-390.8 in regular hours, above session VWAP, with SPY back over $737.04. Re-quote.
+   - At $389: 10% trail $350.10 (risk $38.90), 2:1 needs $466.80 vs ~$469 projection. Clears 2:1 only just; above $390.8 it fails.
+   - Size at 1% risk / ATR $22.46: ~44 sh (~$17.1k, 17%). Needs the full `/trade` gate.
+   - **Daily close <$388 = drop it.**
+2. **MP** — catalyst: chip law now certain, China response pending. At $42.88: trail $38.59 (risk $4.29), 2:1 needs $51.46.
+   - **FAIL:** below the 200-SMA $50.52. No curb announced yet; headline-driven both ways.
+3. **CMBT** — tanker attacks near Hormuz/Oman, but US-Iran talks cut the other way. At $20.47: trail $18.42, 2:1 needs $24.57 vs the $21.19 52-wk high. **FAIL.**
+- **ONDS / ASTS / STM / AMPX** — all below their 200-SMAs. FAIL.
+
+### Risks
+- China's retaliation can land any hour before Jan 1; chips and supply chains most exposed.
+- Cuba response or a second strike; Iran/Hormuz headlines.
+- Thin year-end tape exaggerates moves; SPY sits on its 200-SMA.
+- 10-yr near 5%, two auctions today, Fed minutes Wed.
+
+### Tooling flag
+- **`scripts/size.mjs` sizes off stale prices.** It asks for bars from 40 days back with `limit=20` and no sort, so it gets the oldest 20. For NET it returned $366.17 (matches Dec 17-18, not $396.92 last close) and ATR $25.49 vs $22.46, so 39 sh vs ~44. Not fixed in this run. Until it is, size from a fresh quote.
+
+### Decision
+**HOLD** — risk-off open, no name passes at current prices. 100% cash. NET is the only conditional entry. Weekly trades 0/3 (week of Dec 28).
