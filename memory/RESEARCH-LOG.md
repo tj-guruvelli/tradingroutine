@@ -34229,3 +34229,12 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - Impact: Reads as sector beta with a slightly bigger drop than peers. The gap widened after the open ($9.77 open, $9.52 at the session low), below VWAP ($9.64). Volume was 1.15M, about 14% of the 8.1M 20-day average full day, so conviction is unproven. It is under the 20-SMA ($10.15), 50-SMA ($10.50) and 200-SMA ($18.24).
 - Horizon: SHORT_TERM, today's move has no structural catalyst; the backlog story is longer-term but the chart does not support a long.
 - Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use a weekly slot NET may need. From $9.52 a 10% stop is $8.57 (risk $0.95), so 2:1 needs $11.42, about 20% up and just under last week's $11.58 high. The stop is only about one ATR ($0.89) away. FAILS: below the 200-SMA, no bullish catalyst.
+
+### Setup Scan (15:32 ET, cloud)
+- `grade_a_possible`: **false** — `setup_a_skipped_reason`: outside 10:00-15:30 ET (ran at 15:32, 2 min past cutoff). 60 candidates checked, 0 errors, **0 hits total** (no grade A/B/C).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| — | — | — | — | No qualifying setups |
+
+- No Telegram sent (0 grade-A hits, per rule).
