@@ -4551,3 +4551,70 @@ ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged to Monday's open.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Market closed for Christmas, no trading day — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-24`, buying power $400,000, 0 positions, 0 open orders). Matches today's midday run (market closed, zero positions). Trades today: none. Weekly trade count: 0/3 (week of Dec 21). Day counter holds at 120 — 208th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: Sat, market closed; next open Mon Dec 28 09:30 ET — pre-market re-scan fresh; NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged if still in range.
+
+### Dec 28, Market-Open (Day 121, Monday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market entry (2026-12-28, ~06:08 ET): **DECISION: HOLD**, 100% cash.
+Equity $100,000 flat (`balance_asof: 2026-12-25`). Risk-off open: US struck
+Cuba overnight, chip bill becomes law Jan 1 without Trump's signature
+(China retaliation threatened, no named measure yet), futures red (S&P
+-0.56%, Nasdaq-100 -1.18%), SPY $736.28 back under 50/200-SMA, VIX +15.2%
+to 17.07. Candidates: NET (only conditional setup — needs to reclaim/hold
+$388-390.8 in regular hours above VWAP with SPY >$737.04; pre-market
+$384.09 not eligible), MP (FAIL, below 200-SMA $50.52), CMBT (FAIL, R:R
+0.4:1 vs 52-wk high), ONDS/ASTS/STM/AMPX (FAIL, below 200-SMAs). Gappers
+07:08/08:08 ET: RGTI -5.0/-5.2% (FAIL, below 20/50/200-SMA, no catalyst,
+sector-beta only); BLSH -5.3% dropped on volume (~11k pre-mkt). AGMH/UFO
+carried from prior days, no fresh catalyst. Weekly trade count 0/3 — new
+week (week of Dec 28) per TRADE-LOG tail.
+
+STEP 2: setup-scan — no same-day file yet (market-open fires before
+setup-scan-cloud's first same-day run). Latest file is the prior trading
+day's last run, `data/setup-scan_cloud_2026-12-25_1732ET.json` — `hits: []`
+(0 candidates added from scanner; market was closed Christmas, no fresh
+bars that day either).
+
+STEP 3: live re-validation (run fired 08:33 ET, 57 min pre-open, consistent
+with this routine's usual lead time). `alpaca.sh account`: equity
+$100,000.00, cash $100,000.00 (100%), buying power $400,000, 0 positions,
+0 open orders (`balance_asof: 2026-12-25`). `positions` `[]`, `orders` `[]`.
+Quotes (13:33-13:35 UTC / 08:33-08:35 ET): ONDS bp $5.12/ap $5.13 and RGTI
+bp $10.25/ap $10.31 both live/fresh (today); NET, MP, CMBT, STM, ASTS,
+AMPX, AGMH, UFO all returned stale Dec-24-close timestamps (no pre-market
+print yet) with wide synthetic spreads — not tradeable quotes. `bars SPY
+5Min` for today 08:00-14:00Z returned no bars yet.
+
+STEP 4 — hard-check pass/fail:
+- **NET** — FAIL: trigger explicitly requires regular-hours confirmation
+  (market not open yet); no live tape to test against regardless, and last
+  known pre-market print ($384.09) was already below the $388 eligibility
+  line.
+- **MP** — FAIL: below 200-SMA $50.52 per pre-market research; no live
+  pre-market tape to re-check.
+- **CMBT** — FAIL: R:R 0.4:1 vs 52-wk high per pre-market research; no
+  live tape.
+- **STM / ASTS / AMPX** — FAIL: below 200-SMAs per pre-market research; no
+  live pre-market tape to re-check.
+- **ONDS** — FAIL: live $5.12-5.13 sitting at/above the 50-SMA resistance
+  flagged pre-market; still below 200-SMA per research, long-only filter
+  fails.
+- **AGMH / UFO** — FAIL: carryover names, no fresh catalyst re-confirmed
+  today, no live tape change.
+- **RGTI** (gapper, no setup-scan hits to merge) — FAIL: live
+  $10.25-10.31, below 20/50/200-SMA ($10.78/$10.67/$15.59), no bullish
+  catalyst, sector-beta move only.
+
+9 candidates evaluated (NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO) + 1
+gapper (RGTI), 0 pass — STEPs 5-6 (orders/stops) skipped. No trade fired.
+
+STEP 8 notification: N/A — no trade placed this run.
+
+STEP 9: Commit/push — mandatory (STEP 2 + STEP 4 logged setup-scan read +
+candidate pass/fail reasons this run).
+
+Weekly trade count: 0/3 (week of Dec 28, new week). 121st trading day since
+launch (Jul 9) with zero entries. Equity flat at $100,000 — confirmed-
+live-vs-$10k-baseline mismatch (flagged Jul 27) still unresolved, 209th+
+straight no-trade session, operator review pending. NET/MP/CMBT/STM/ASTS/
+ONDS/AMPX/AGMH/UFO triggers all carry over unchanged pending a live
+regular-hours move post-9:30 ET open.
