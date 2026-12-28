@@ -1,0 +1,24 @@
+{
+  "scanned_at": "2026-12-28T12:08:47+00:00",
+  "deep_dive_cap": 5,
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "RGTI",
+      "price": 10.22,
+      "gap_pct": -5.19,
+      "premarket_volume": 149058,
+      "catalyst": "Quantum names are extending last week's selloff as chip stocks drop on US chip-export curbs; no RGTI-specific news found.",
+      "headlines": [
+        "Rigetti Stock Tumbles: What's Happening? (Benzinga, Dec 23)",
+        "Rigetti Computing Progress: Stock Falls 18.4% as Rally Fades (stocknewsroom, Dec 25)",
+        "Rigetti Computing is trading 4.37% down in pre-market amid quantum peer pressure, chip stock selloff (OpenBell, Dec 28)"
+      ],
+      "catalyst_detail": "No company-specific news found this morning. RGTI is falling with its group (IONQ -4.6%, QBTS -4.7%, QUBT -4.2%) while QQQ is down 1.1% on US chip-export curbs. It already lost 18.4% last week ($13.21 to $10.78) as a sharp pre-holiday quantum rally unwound. Background is weak: Q3 revenue of $1.41M missed the $3.50M estimate and fell 27.5% y/y (MarketBeat).",
+      "why": "Risk-off tape plus profit-taking in a high-beta group. With little revenue to anchor the price, RGTI moves more than the index; short interest is about 22% (Benzinga).",
+      "impact": "Reads as sector beta, not a new RGTI event. About 149k pre-market shares by 06:50 ET vs a 23.2M 20-day average full day, so conviction is unproven. At $10.22 it is under its 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59). Quantum peers are moving together; a chip rebound could reverse it quickly.",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use one of 3 weekly slots that NET, today's only conditional setup, may need. At $10.22 a 10% stop is $9.20 (risk $1.02), so 2:1 needs $12.26, about 20% up. That is below last week's $13.68 high, but the stop is under one ATR ($1.05) away. FAILS the long-only 200-SMA filter and has no bullish catalyst."
+    }
+  ]
+}
