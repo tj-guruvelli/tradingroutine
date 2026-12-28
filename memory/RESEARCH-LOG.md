@@ -34172,3 +34172,21 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - Impact: Reads as sector beta, not a new RGTI event. About 149k pre-market shares by 06:50 ET vs a 23.2M 20-day average full day, so conviction is unproven. At $10.22 it is under its 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59). Quantum peers are moving together; a chip rebound could reverse it quickly.
 - Horizon: SHORT_TERM, macro and sector headline move with no durable company thesis; do not carry.
 - Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use one of 3 weekly slots that NET, today's only conditional setup, may need. At $10.22 a 10% stop is $9.20 (risk $1.02), so 2:1 needs $12.26, about 20% up. That is below last week's $13.68 high, but the stop is under one ATR ($1.05) away. FAILS the long-only 200-SMA filter and has no bullish catalyst.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | RGTI | $10.24 | -5.01% | 269k pre-mkt | No new Rigetti-specific news found; still sliding with quantum peers as US chip-export curbs and the Cuba strike keep risk appetite low. |
+
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 2 raw hits, **1 qualifier**. BLSH ($24.82, -5.27%) was dropped on volume: ~11k pre-market shares, last print 07:09 ET. No BLSH-specific negative news found; crypto stocks are down as Bitcoin slipped to ~$48.3k (COIN -4.2%, CRCL -4.1%, MSTR -4.3%). Its $4.2B Equiniti deal is due to close Jan 6.
+- Just under the cutoff: NBIS -4.7%, CRWV -4.65%. Not researched.
+- Deep-dive cap 5; only 1 qualified, so none were left at quick-scan only.
+- Prices 15-min delayed. Re-quote before acting. Pre-market volume is summed from today's 5-min bars, not the script's `volume` field (prior session).
+- Source: Apify `web-search` + `web-fetch`, Yahoo suffix + `blockedDomains` used.
+
+#### Deep dive: RGTI $10.24 -5.01%
+- Catalyst: Same story as the 07:08 scan: no company news found today. Peers are down with it (IONQ -4.4%, QUBT -4.3%, QBTS -3.9%) while QQQ is -1.0% after Trump said the China AI-chip bill will become law without his signature. RGTI fell 18.4% last week ($13.21 to $10.78), giving back the Dec 18 quantum rally. Background: Q3 revenue was $1.41M, down 27.5% y/y, and the ~$20M 2026 guide leans on C-DAC accepting an $8.4M system by year-end (TIKR, via stockrow).
+- Why: Risk-off selling in a high-beta group. With little revenue to anchor the price, RGTI moves more than the index, and last week's rally left profits to take.
+- Impact: Reads as sector beta, not a new RGTI event. About 269k pre-market shares by ~07:55 ET, roughly 1% of the 23.2M 20-day average full day, so conviction is unproven. The gap is shrinking slightly (-5.19% at 07:08, -5.01% now, -4.9% on the last 5-min bar) and sits right at the 5% cutoff. Price is under the 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59).
+- Horizon: SHORT_TERM, macro and sector headline move with no durable company thesis; do not carry.
+- Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use a weekly slot that NET, today's only conditional setup, may need. At $10.24 a 10% stop is $9.22 (risk $1.02), so 2:1 needs $12.29, about 20% up. That is under last week's $13.68 high, but the stop is only one ATR ($1.02) away. FAILS: below the 200-SMA, no bullish catalyst.
