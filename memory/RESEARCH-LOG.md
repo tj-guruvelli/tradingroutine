@@ -34154,3 +34154,21 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 ### Decision
 **HOLD** — risk-off open, no name passes at current prices. 100% cash. NET is the only conditional entry. Weekly trades 0/3 (week of Dec 28).
+
+### Gappers (auto-scan 07:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | RGTI | $10.22 | -5.19% | 149k pre-mkt | Quantum names are extending last week's selloff as chip stocks drop on US chip-export curbs; no RGTI-specific news found. |
+
+- 1 hit after filters. RCAT (+7.8% at scan, $2.63) was dropped: under the $3 price floor. Catalyst not researched.
+- Deep-dive cap 5; only 1 qualified, so none were left at quick-scan only.
+- Prices 15-min delayed (last RGTI print 06:51 ET). Re-quote before acting. The script's `volume` field is the prior session's; pre-market volume here is summed from today's 5-min bars.
+- Source: Apify `web-search` + `web-fetch` (RAG browser tool not exposed), Yahoo suffix + `blockedDomains` used.
+- Schedule: the UTC cron now lands at 07:00-10:00 ET (standard time), not the 08:00-11:00 ET the routine states.
+
+#### Deep dive: RGTI $10.22 -5.19%
+- Catalyst: No company-specific news found this morning. RGTI is falling with its group (IONQ -4.6%, QBTS -4.7%, QUBT -4.2%) while QQQ is down 1.1% on US chip-export curbs. It already lost 18.4% last week ($13.21 to $10.78) as a sharp pre-holiday quantum rally unwound. Background is weak: Q3 revenue of $1.41M missed the $3.50M estimate and fell 27.5% y/y (MarketBeat).
+- Why: Risk-off tape plus profit-taking in a high-beta group. With little revenue to anchor the price, RGTI moves more than the index; short interest is about 22% (Benzinga).
+- Impact: Reads as sector beta, not a new RGTI event. About 149k pre-market shares by 06:50 ET vs a 23.2M 20-day average full day, so conviction is unproven. At $10.22 it is under its 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59). Quantum peers are moving together; a chip rebound could reverse it quickly.
+- Horizon: SHORT_TERM, macro and sector headline move with no durable company thesis; do not carry.
+- Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use one of 3 weekly slots that NET, today's only conditional setup, may need. At $10.22 a 10% stop is $9.20 (risk $1.02), so 2:1 needs $12.26, about 20% up. That is below last week's $13.68 high, but the stop is under one ATR ($1.05) away. FAILS the long-only 200-SMA filter and has no bullish catalyst.
