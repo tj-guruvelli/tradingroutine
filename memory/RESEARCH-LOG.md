@@ -34190,3 +34190,15 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - Impact: Reads as sector beta, not a new RGTI event. About 269k pre-market shares by ~07:55 ET, roughly 1% of the 23.2M 20-day average full day, so conviction is unproven. The gap is shrinking slightly (-5.19% at 07:08, -5.01% now, -4.9% on the last 5-min bar) and sits right at the 5% cutoff. Price is under the 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59).
 - Horizon: SHORT_TERM, macro and sector headline move with no durable company thesis; do not carry.
 - Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use a weekly slot that NET, today's only conditional setup, may need. At $10.24 a 10% stop is $9.22 (risk $1.02), so 2:1 needs $12.29, about 20% up. That is under last week's $13.68 high, but the stop is only one ATR ($1.02) away. FAILS: below the 200-SMA, no bullish catalyst.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 2 raw hits, **0 qualifiers**. Both dropped on the $3 price floor: RCAT ($2.59, +6.15%, ~777k pre-mkt) and RR ($0.72, -5.11%, ~87k pre-mkt). Catalysts not researched.
+- RGTI fell off the list: $10.30, -4.45% (was -5.01% at 08:08). Selling is easing, no longer a gapper.
+- Just under the cutoff: CRWV -4.19%, NBIS -4.16%. Both narrower than at 08:08. Not researched.
+- NET (conditional setup): $387.57 on the last 5-min bar, just under its $388 line. Thin (~42k pre-mkt). Trigger still needs regular hours. SPY $736.32, still under $737.04.
+- No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
+- Prices 15-min delayed (~08:50 ET bars). Re-quote before acting. Pre-market volume is summed from today's 5-min bars.

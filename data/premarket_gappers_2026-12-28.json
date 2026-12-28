@@ -1,23 +1,5 @@
 {
-  "scanned_at": "2026-12-28T13:09:18+00:00",
+  "scanned_at": "2026-12-28T14:08:28+00:00",
   "deep_dive_cap": 5,
-  "gappers": [
-    {
-      "rank": 1,
-      "symbol": "RGTI",
-      "price": 10.24,
-      "gap_pct": -5.01,
-      "premarket_volume": 269460,
-      "catalyst": "No new Rigetti-specific news found; still sliding with quantum peers as US chip-export curbs and the Cuba strike keep risk appetite low.",
-      "headlines": [
-        "Rigetti Computing Stock Is Skyrocketing Today (Motley Fool, Dec 18)",
-        "Prediction: This Quantum Computing Stock Will Plunge by 50% (or More) in 2027 (Motley Fool, Dec 22)"
-      ],
-      "catalyst_detail": "Same story as the 07:08 scan: no company news found today. Peers are down with it (IONQ -4.4%, QUBT -4.3%, QBTS -3.9%) while QQQ is -1.0% after Trump said the China AI-chip bill will become law without his signature. RGTI fell 18.4% last week ($13.21 to $10.78), giving back the Dec 18 quantum rally. Background: Q3 revenue was $1.41M, down 27.5% y/y, and the ~$20M 2026 guide leans on C-DAC accepting an $8.4M system by year-end (TIKR, via stockrow).",
-      "why": "Risk-off selling in a high-beta group. With little revenue to anchor the price, RGTI moves more than the index, and last week's rally left profits to take.",
-      "impact": "Reads as sector beta, not a new RGTI event. About 269k pre-market shares by ~07:55 ET, roughly 1% of the 23.2M 20-day average full day, so conviction is unproven. The gap is shrinking slightly (-5.19% at 07:08, -5.01% now, -4.9% on the last 5-min bar) and sits right at the 5% cutoff. Price is under the 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59).",
-      "horizon": "SHORT_TERM",
-      "opportunity_cost": "No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use a weekly slot that NET, today's only conditional setup, may need. At $10.24 a 10% stop is $9.22 (risk $1.02), so 2:1 needs $12.29, about 20% up. That is under last week's $13.68 high, but the stop is only one ATR ($1.02) away. FAILS: below the 200-SMA, no bullish catalyst."
-    }
-  ]
+  "gappers": []
 }
