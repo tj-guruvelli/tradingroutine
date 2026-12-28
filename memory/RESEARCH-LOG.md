@@ -34202,3 +34202,30 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - NET (conditional setup): $387.57 on the last 5-min bar, just under its $388 line. Thin (~42k pre-mkt). Trigger still needs regular hours. SPY $736.32, still under $737.04.
 - No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
 - Prices 15-min delayed (~08:50 ET bars). Re-quote before acting. Pre-market volume is summed from today's 5-min bars.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | RGTI | $10.11 | -6.23% | 3.02M today (446k pre-mkt) | No new Rigetti-specific news found; quantum stocks are falling together as the AI-chip export bill and the US strike on Cuba hit risk appetite. |
+| 2 | LUNR | $9.52 | -5.61% | 1.15M today (96k pre-mkt) | No company news found today; Wall Street Zen cut it from hold to sell on Dec 26, and space stocks are down as a group in a risk-off tape. |
+
+- Market already open: prices are 15-min delayed (~09:53 ET), so these are day moves vs the prior close, not pure pre-market gaps. Re-quote before acting.
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 4 raw hits, **2 qualifiers**. RCAT ($2.60, +6.56%) and RR ($0.72, -5.72%) dropped on the $3 price floor; catalysts not researched.
+- RGTI is back on the list (-4.45% at 09:08). LUNR is new today.
+- NET (conditional setup): $392.40, above its $388-390.8 zone and roughly at VWAP ($392.31), but SPY is $735.82, still under the $737.04 condition. Not triggered.
+- Deep-dive cap 5; only 2 qualified, so none were left at quick-scan only.
+- Source: Apify `web-search` + `web-fetch`, Yahoo suffix + `blockedDomains` used.
+
+#### Deep dive: RGTI $10.11 -6.23%
+- Catalyst: No company news found today. The whole quantum group is down (IONQ -5.6%, QBTS -5.0%, QUBT -4.6%) with QQQ -1.0%, after Trump let the AI-chip export bill become law and the US struck Cuba. RGTI already lost 18.4% last week ($13.21 to $10.78), giving back its Dec 18 rally. Background: Q3 revenue was $1.4M, down about 28% y/y, against a $33M operating loss; it has $497M in cash and securities and no debt.
+- Why: Risk-off selling in a high-beta group. With $12.8M of trailing revenue against a $3.5B market cap, little anchors the price, so it falls more than the index. The link to today's macro news is inferred from the group move; no source names RGTI.
+- Impact: Reads as sector beta, not a new RGTI event. The opening bounce to $10.63 failed and it was near the $10.08 session low at 09:53 ET, below VWAP ($10.30). Volume was 3.0M, about 13% of the 23.2M 20-day average full day, so not clearly abnormal this early. It is under the 20-SMA ($10.78), 50-SMA ($10.67) and 200-SMA ($15.59).
+- Horizon: SHORT_TERM, macro and sector headline move with no durable company thesis; do not carry.
+- Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use a weekly slot NET may need. From $10.11 a 10% stop is $9.10 (risk $1.01), so 2:1 needs $12.13, about 20% up. That is under last week's $13.68 high, but the stop is less than one ATR ($1.05) away. FAILS: below the 200-SMA, no bullish catalyst.
+
+#### Deep dive: LUNR $9.52 -5.61%
+- Catalyst: No company press release found today; the latest is a Dec 22 board appointment. Wall Street Zen cut LUNR from hold to sell on Saturday, Dec 26. Space peers are also lower (ASTS -4.2%, FLY -4.2%, PL -3.9%, RKLB -3.4%). Business background is strong: Q3 revenue was a record $269M against a $248M estimate, with a $1.9B backlog and 2026 revenue guidance of $920M-$950M.
+- Why: Mostly risk-off selling plus an unwind of the mid-December space rally, which took LUNR from $8.62 to $11.20 in three sessions. The downgrade is a minor ratings service and probably a small factor. This is inferred; no source explains today's drop.
+- Impact: Reads as sector beta with a slightly bigger drop than peers. The gap widened after the open ($9.77 open, $9.52 at the session low), below VWAP ($9.64). Volume was 1.15M, about 14% of the 8.1M 20-day average full day, so conviction is unproven. It is under the 20-SMA ($10.15), 50-SMA ($10.50) and 200-SMA ($18.24).
+- Horizon: SHORT_TERM, today's move has no structural catalyst; the backlog story is longer-term but the chart does not support a long.
+- Opportunity cost: No holdings to displace (0/6 positions, 0/3 weekly trades), but it would use a weekly slot NET may need. From $9.52 a 10% stop is $8.57 (risk $0.95), so 2:1 needs $11.42, about 20% up and just under last week's $11.58 high. The stop is only about one ATR ($0.89) away. FAILS: below the 200-SMA, no bullish catalyst.
