@@ -4618,3 +4618,10 @@ live-vs-$10k-baseline mismatch (flagged Jul 27) still unresolved, 209th+
 straight no-trade session, operator review pending. NET/MP/CMBT/STM/ASTS/
 ONDS/AMPX/AGMH/UFO triggers all carry over unchanged pending a live
 regular-hours move post-9:30 ET open.
+
+### Dec 28, EOD Snapshot (Day 121, Monday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-25`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open run (0/9 candidates passed: NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO all FAIL — risk-off open on Cuba strike + chip-bill uncertainty, SPY back under 50/200-SMA; RGTI gapper also FAIL, below all SMAs). No midday scan logged today. Trades today: none. Weekly trade count: 0/3 (week of Dec 28, new week). Day counter holds at 121 — 210th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: Tuesday pre-market re-scan fresh; NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged if still in range.
