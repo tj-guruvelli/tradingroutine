@@ -34238,3 +34238,12 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | — | — | — | — | No qualifying setups |
 
 - No Telegram sent (0 grade-A hits, per rule).
+
+### Setup Scan (17:32 ET, cloud)
+- `grade_a_possible`: **false** — `setup_a_skipped_reason`: outside 10:00-15:30 ET. 60 candidates checked, 0 errors, **0 hits total** (no grade A/B/C).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| — | — | — | — | No qualifying setups |
+
+- No Telegram sent (0 grade-A hits, per rule).
