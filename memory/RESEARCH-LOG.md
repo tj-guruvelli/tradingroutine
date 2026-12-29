@@ -34335,3 +34335,55 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - NET (conditional setup): $398.00, +1.06%, above its $388-390.8 zone. SPY $738.40, above its $737.40 condition. Trigger still needs regular hours.
 - No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
 - Prices 15-min delayed (~08:53 ET). Re-quote before acting.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | RGTI | 11.19 | +9.40% | 7.0M | C-DAC in India accepted Rigetti's 108-qubit system; ~$20M 2026 revenue outlook reaffirmed. |
+| 2 | QBTS | 9.35 | +7.22% | 5.1M | No company news found today; moving with quantum peers (IonQ index add, Rigetti acceptance). |
+| 3 | ASTS | 28.13 | +6.15% | 3.2M | No new company news found today; bounce after a slide from $32.83 to $26.50. |
+| 4 | RDW | 6.48 | +5.37% | 1.7M | No new news today; Monday's ESA onboard-computer selection was ignored at the time. |
+| 5 | ONDS | 5.20 | +5.16% | 10.5M | $15M follow-on order for IRONWAVE robotic systems, deliveries from Q1 2027. |
+
+- In-session scan: prices 15-min delayed (~09:53 ET), so these are day moves, not pure pre-market gaps. Vol = today so far, extended hours included. Re-quote before acting.
+- 8 raw hits, **5 qualifiers**. Dropped for price <$3: DPRO +6.16% ($2.47), RCAT +5.28% ($2.59), SATL +5.13% ($2.77). Pre-market volume >50k on all 5.
+- Deep-dive cap is 5; all 5 qualifiers covered, no ranks 6-10.
+- **None is tradeable under the rules:** all 5 are below their 200-SMAs and up >5% on the day (no chase). R:R below uses a 10% stop and the 20-day high as the ceiling.
+- Off-watchlist: IONQ $33.94, +14.8%, 17.8M sh (57% of 20-day average). Leading the quantum move; below its 200-SMA $40.31.
+- NET (conditional setup): $397.23, +0.9%; day low $396.50, so the $388-390.8 zone has not traded. New 52-wk high $401.49. SPY $737.79, barely over $737.40.
+- Source note: RAG browser tool not exposed; used Apify `web-search` + `web-fetch` with the Yahoo suffix and domain block. No Yahoo data used.
+
+#### Deep dive: RGTI $11.19 +9.40%
+- Catalyst: C-DAC installed and accepted the 108-qubit Cepheus system (8-K, 8:00 ET). Rigetti expects to book the revenue in Q4 and reaffirmed ~$20M for 2026. It had $10.9M through nine months; this order was worth $8.4M, so acceptance was the main condition on that outlook.
+- Why: It removes a known risk to Q4 revenue. The sector is also up: IonQ joins the S&P MidCap 400 on Jan 4 and is +14.8% today.
+- Impact: Volume 7.0M by ~09:53 ET, 30% of the 20-day average. But the outlook was reaffirmed, not raised, and this mostly recovers Monday's -5.1%. Fade risk is high. Read-through: QBTS, IONQ.
+- Horizon: SHORT_TERM, confirms existing guidance; price is under its 200-SMA ($15.56).
+- Opportunity cost: No holding to displace (0 positions, 0/3 weekly trades); it would compete with NET for a slot. 10% stop = $10.07, 2:1 needs $13.43, just under the 20-day high $13.68, so R:R could clear (2.2:1). Still fails the 200-SMA filter and the no-chase rule.
+
+#### Deep dive: QBTS $9.35 +7.22%
+- Catalyst: No D-Wave release dated today was found. The last real news was the $15M gate-model system sale (about Dec 16) and the Davidson Technologies deal (about Dec 8). Quantum names rose together pre-market after the IonQ index news.
+- Why: Sympathy buying plus a rebound from Monday's -5.0%.
+- Impact: Volume 5.1M by ~09:53 ET, 23% of the 20-day average. With no news of its own it depends on IONQ and RGTI holding. Trailing revenue is $13.2M against a ~$3.6B market cap.
+- Horizon: SHORT_TERM, peer-driven, no new thesis today.
+- Opportunity cost: Ranks behind RGTI, which has actual news. 10% stop = $8.42, 2:1 needs $11.22 vs the 20-day high $11.19 (1.97:1, a near miss). Fails the 200-SMA ($16.97), no-chase and catalyst checks.
+
+#### Deep dive: ASTS $28.13 +6.15%
+- Catalyst: Nothing dated today was found. The live story is Dec 21: the AT&T/T-Mobile/Verizon venture reached a preliminary agreement to make AST its first satellite partner. The stock closed at $32.83 that day, then gave it all back by Monday.
+- Why: Cause not confirmed. It looks like a rebound after five straight down days, with RDW also up.
+- Impact: Volume 3.2M by ~09:53 ET, 19% of the 20-day average, the move building after the open. A bounce without news can fade quickly. Q3 revenue missed, and the ~45-satellite target slipped to mid-2027.
+- Horizon: SHORT_TERM, the carrier deal is structural, but it is 8 days old and preliminary; today added nothing.
+- Opportunity cost: Would use a slot NET has a better claim to. 10% stop = $25.32, 2:1 needs $33.76, under the 20-day high $35.46 (2.6:1), so R:R could clear. Fails the 200-SMA ($64.20) by a wide margin, plus no-chase.
+
+#### Deep dive: RDW $6.48 +5.37%
+- Catalyst: Nothing dated today was found. On Monday D-Orbit picked Redwire's ADPMS-3 computer for ESA's RISE mission (2029 launch). No contract value was seen in the coverage. The stock fell 2.7% that day.
+- Why: Cause not confirmed. Likely a rebound in space and drone names (ASTS and ONDS also up) from Monday's selloff.
+- Impact: Volume 1.7M by ~09:53 ET, 15% of the 20-day average, the weakest of the five. Reads as a bounce. Q3 backlog was a record, but several analysts cut targets after the report.
+- Horizon: SHORT_TERM, no fresh catalyst; under its 20, 50 and 200-SMAs.
+- Opportunity cost: Weakest setup on the list; any other name here outranks it. 10% stop = $5.83, 2:1 needs $7.78 vs the 20-day high $7.56 (1.7:1). Fails R:R, 200-SMA ($10.48) and no-chase.
+
+#### Deep dive: ONDS $5.20 +5.16%
+- Catalyst: Ondas won a $15M follow-on order for IRONWAVE ground/air robots from an unnamed existing customer. It follows the Dec 24 Army counter-drone contract, which has a $500M ceiling but only ~$866K ordered so far.
+- Why: A second defense award in a week keeps momentum buyers in, though $15M is only ~9% of Q3 revenue ($167.5M).
+- Impact: Volume 10.5M by ~09:53 ET, 27% of the 20-day average, the best news-backed demand after RGTI. Against it: Q3 gross margin fell to ~22%, and a Form 144 (proposed insider sale) was filed Monday night.
+- Horizon: SHORT_TERM, order too small to change the outlook; the larger Army contract needs real orders first.
+- Opportunity cost: Above its 20 and 50-SMAs, but resistance is close: 20-day high $5.40. 10% stop = $4.68, 2:1 needs $6.23 (0.4:1 to that high). Fails R:R, 200-SMA ($7.85) and no-chase.

@@ -1,5 +1,97 @@
 {
-  "scanned_at": "2026-12-29T09:08:30-05:00",
+  "scanned_at": "2026-12-29T15:09:48+00:00",
   "deep_dive_cap": 5,
-  "gappers": []
+  "price_basis": "delayed_sip, ~09:53 ET (in session)",
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "RGTI",
+      "price": 11.19,
+      "gap_pct": 9.4,
+      "premarket_volume": 1161231,
+      "session_volume": 6954407,
+      "catalyst": "C-DAC in India accepted Rigetti's 108-qubit system; ~$20M 2026 revenue outlook reaffirmed.",
+      "headlines": [
+        "Rigetti Deploys India's Largest Operational Quantum Computer (GlobeNewswire, Dec 29 08:00 ET)"
+      ],
+      "catalyst_detail": "C-DAC installed and accepted the 108-qubit Cepheus system (8-K, 8:00 ET). Rigetti expects to book the revenue in Q4 and reaffirmed ~$20M for 2026. It had $10.9M through nine months; this order was worth $8.4M, so acceptance was the main condition on that outlook.",
+      "why": "It removes a known risk to Q4 revenue. The sector is also up: IonQ joins the S&P MidCap 400 on Jan 4 and is +14.8% today.",
+      "impact": "Volume 7.0M by ~09:53 ET, 30% of the 20-day average. But the outlook was reaffirmed, not raised, and this mostly recovers Monday's -5.1%. Fade risk is high. Read-through: QBTS, IONQ.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "confirms existing guidance; price is under its 200-SMA ($15.56).",
+      "opportunity_cost": "No holding to displace (0 positions, 0/3 weekly trades); it would compete with NET for a slot. 10% stop = $10.07, 2:1 needs $13.43, just under the 20-day high $13.68, so R:R could clear (2.2:1). Still fails the 200-SMA filter and the no-chase rule."
+    },
+    {
+      "rank": 2,
+      "symbol": "QBTS",
+      "price": 9.35,
+      "gap_pct": 7.22,
+      "premarket_volume": 695121,
+      "session_volume": 5134591,
+      "catalyst": "No company news found today; moving with quantum peers (IonQ index add, Rigetti acceptance).",
+      "headlines": [
+        "Quantum computing stocks buck trend to rise pre-market (hkmoneyclub, Dec 29)"
+      ],
+      "catalyst_detail": "No D-Wave release dated today was found. The last real news was the $15M gate-model system sale (about Dec 16) and the Davidson Technologies deal (about Dec 8). Quantum names rose together pre-market after the IonQ index news.",
+      "why": "Sympathy buying plus a rebound from Monday's -5.0%.",
+      "impact": "Volume 5.1M by ~09:53 ET, 23% of the 20-day average. With no news of its own it depends on IONQ and RGTI holding. Trailing revenue is $13.2M against a ~$3.6B market cap.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "peer-driven, no new thesis today.",
+      "opportunity_cost": "Ranks behind RGTI, which has actual news. 10% stop = $8.42, 2:1 needs $11.22 vs the 20-day high $11.19 (1.97:1, a near miss). Fails the 200-SMA ($16.97), no-chase and catalyst checks."
+    },
+    {
+      "rank": 3,
+      "symbol": "ASTS",
+      "price": 28.13,
+      "gap_pct": 6.15,
+      "premarket_volume": 183505,
+      "session_volume": 3166347,
+      "catalyst": "No new company news found today; bounce after a slide from $32.83 to $26.50.",
+      "headlines": [
+        "US wireless carriers JV names AST as first satellite partner (Reuters, Dec 21)"
+      ],
+      "catalyst_detail": "Nothing dated today was found. The live story is Dec 21: the AT&T/T-Mobile/Verizon venture reached a preliminary agreement to make AST its first satellite partner. The stock closed at $32.83 that day, then gave it all back by Monday.",
+      "why": "Cause not confirmed. It looks like a rebound after five straight down days, with RDW also up.",
+      "impact": "Volume 3.2M by ~09:53 ET, 19% of the 20-day average, the move building after the open. A bounce without news can fade quickly. Q3 revenue missed, and the ~45-satellite target slipped to mid-2027.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "the carrier deal is structural, but it is 8 days old and preliminary; today added nothing.",
+      "opportunity_cost": "Would use a slot NET has a better claim to. 10% stop = $25.32, 2:1 needs $33.76, under the 20-day high $35.46 (2.6:1), so R:R could clear. Fails the 200-SMA ($64.20) by a wide margin, plus no-chase."
+    },
+    {
+      "rank": 4,
+      "symbol": "RDW",
+      "price": 6.48,
+      "gap_pct": 5.37,
+      "premarket_volume": 209325,
+      "session_volume": 1657148,
+      "catalyst": "No new news today; Monday's ESA onboard-computer selection was ignored at the time.",
+      "headlines": [
+        "Redwire Selected to Provide Onboard Computer for ESA's First Commercial In-Orbit Servicing Mission (Business Wire, Dec 28)"
+      ],
+      "catalyst_detail": "Nothing dated today was found. On Monday D-Orbit picked Redwire's ADPMS-3 computer for ESA's RISE mission (2029 launch). No contract value was seen in the coverage. The stock fell 2.7% that day.",
+      "why": "Cause not confirmed. Likely a rebound in space and drone names (ASTS and ONDS also up) from Monday's selloff.",
+      "impact": "Volume 1.7M by ~09:53 ET, 15% of the 20-day average, the weakest of the five. Reads as a bounce. Q3 backlog was a record, but several analysts cut targets after the report.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "no fresh catalyst; under its 20, 50 and 200-SMAs.",
+      "opportunity_cost": "Weakest setup on the list; any other name here outranks it. 10% stop = $5.83, 2:1 needs $7.78 vs the 20-day high $7.56 (1.7:1). Fails R:R, 200-SMA ($10.48) and no-chase."
+    },
+    {
+      "rank": 5,
+      "symbol": "ONDS",
+      "price": 5.2,
+      "gap_pct": 5.16,
+      "premarket_volume": 1639512,
+      "session_volume": 10452811,
+      "catalyst": "$15M follow-on order for IRONWAVE robotic systems, deliveries from Q1 2027.",
+      "headlines": [
+        "Ondas Secures $15 Million Follow-On Order for Combat-Proven IRONWAVE (ACCESS Newswire, Dec 29)"
+      ],
+      "catalyst_detail": "Ondas won a $15M follow-on order for IRONWAVE ground/air robots from an unnamed existing customer. It follows the Dec 24 Army counter-drone contract, which has a $500M ceiling but only ~$866K ordered so far.",
+      "why": "A second defense award in a week keeps momentum buyers in, though $15M is only ~9% of Q3 revenue ($167.5M).",
+      "impact": "Volume 10.5M by ~09:53 ET, 27% of the 20-day average, the best news-backed demand after RGTI. Against it: Q3 gross margin fell to ~22%, and a Form 144 (proposed insider sale) was filed Monday night.",
+      "horizon": "SHORT_TERM",
+      "horizon_reason": "order too small to change the outlook; the larger Army contract needs real orders first.",
+      "opportunity_cost": "Above its 20 and 50-SMAs, but resistance is close: 20-day high $5.40. 10% stop = $4.68, 2:1 needs $6.23 (0.4:1 to that high). Fails R:R, 200-SMA ($7.85) and no-chase."
+    }
+  ]
 }
