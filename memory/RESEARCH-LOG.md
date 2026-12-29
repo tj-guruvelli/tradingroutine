@@ -34247,3 +34247,57 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | — | — | — | — | No qualifying setups |
 
 - No Telegram sent (0 grade-A hits, per rule).
+
+## 2026-12-29 — Pre-market Research (Tue)
+
+**Source note:** Apify `web-search` + `web-fetch` (RAG browser tool not exposed); no WebSearch fallback. Yahoo suffix + `blockedDomains` used; two Yahoo-fed pages (lastguardbot, price-chart) and one tw.stock.yahoo.com hit discarded. Prices/SMA/ATR/RSI/sector returns from Alpaca SIP bars; pre-market prints ~05:45 ET (15-min delayed). ATR is Wilder-smoothed. Written ~06:05 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-28
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- **Yields are the story.** 10-yr ~5.10%, on track for a 9th straight daily rise, longest since Sept 2017 (Barron's); Benzinga has 5.09%, 2-yr 4.89%. FedWatch ~83% odds of a January hike.
+- Futures: S&P −0.12%, Nasdaq-100 −0.24%, Dow −0.23% (CNBC, 05:46 ET). Monday: S&P −0.16% to 7,418.97, Nasdaq −0.38%.
+- SPY closed $738.58, back above its 50-SMA $737.95 and 200-SMA $737.40, barely. Pre-market $738.15. QQQ $677.35, under its 200-SMA $688.96.
+- Chips: SOXX closed +0.6%, pre-market −0.5% ($141.95). NVDA $142.00, flat. Asian chips rose.
+- VIX 15.90, +3.1% from 15.43 (CNBC, 06:02 ET). Monday's spike to 17 faded.
+- Oil up ~1%: WTI $80.95, Brent $91.29 (CNBC). Two tankers struck near Oman Monday. Iran's IRGC claims three more hit mines (state media, unconfirmed). Iran refuses talks unless sanctions and the blockade end.
+- China chip law takes effect Jan 1; no named countermeasure found. Rare earth limits still the threat.
+- **Today:** Case-Shiller 9:00 ET (fcst +2.4% y/y, prior +2.6%); 7-yr auction $44B 1:00 (Monday's 2-yr and 5-yr sold weak). No CPI/PPI/FOMC/jobs. Consumer confidence 10:00 per Benzinga, but some calendars omit it.
+- **Week:** Wed Fed minutes 2:00 ET; Thu jobless claims; Fri closed.
+- **Earnings:** 3 small caps listed (AVXL, VWAV, RR); none on the watchlist.
+- Sector ETFs YTD (price, thru Dec 28): XLE +39.3%, XLV +17.2%, XLK +16.2%, XLP +14.9%; laggards XLY −0.8%, XLC −0.6%. 1-month: XLC +11.0%, XLK +7.4%, XLI +4.1%. Pre-market: XLE +0.5%, XLK −0.3%.
+
+### Holdings news
+- None held. Watch names (Mon close → pre-market):
+  - **NET** $393.82 → $397.72 (+1.0%, ~4.6k sh, very thin). No dated company news found.
+  - **CMBT** $20.83 → $21.06 (+1.1%, ~6k sh, last print 05:00 ET). 52-wk high $21.19.
+  - **MP** $42.09 → $42.11. **USAR** $6.90 → $6.79. **ONDS** $4.94 → $4.95. **ASTS** $26.50 flat. **STM** $45.38 → $45.05. **AMPX** $8.28 → $8.52 (~1k sh).
+
+### Trade ideas
+1. **NET** — catalyst: $8.6B AI compute deal (Dec 14) + Q4 guide raise. Monday's close held above $388, so the setup is alive.
+   - At $397.72: trail $357.95 (risk $39.77), 2:1 needs $477.26 vs ~$469 projection = 1.79:1. **FAIL here.**
+   - Trigger unchanged: $388-390.8 in regular hours, above session VWAP, SPY >$737.40 (200-SMA). At $389: trail $350.10, 2:1 needs $466.80.
+   - Size at 1% risk / ATR $21.60: ~46 sh (~$17.9k, 18%). Needs the full `/trade` gate. Daily close <$388 = drop it.
+2. **CMBT** — catalyst: new Hormuz tanker attacks, talks stalled. Energy leads YTD; price above 20/50/200-SMAs; RSI 68.
+   - At $21.06: trail $18.95 (risk $2.11), 2:1 needs $25.28 vs $21.19 52-wk high. **FAIL** on R:R.
+   - A regular-hours break above $21.19 would remove that ceiling, but still needs a sourced target ≥$25.4. None documented.
+3. **IONQ** — joins the S&P MidCap 400 before the Jan 4 open. $31.12 (+5.2%, ~561k sh). Trail $28.01 (risk $3.11), 2:1 needs $37.34. **FAIL:** below the 200-SMA $40.31, and up >5% = no chase.
+- **MP / ONDS / ASTS / STM / AMPX** — all below their 200-SMAs. FAIL.
+
+### Risks
+- A weak 7-yr auction could push yields up again and hit tech.
+- China retaliation before Jan 1; Hormuz escalation; further Cuba action (Trump says possible).
+- Thin year-end tape; SPY only ~0.1% above its 200-SMA.
+
+### Tooling flags
+- **`market-open` fires an hour early.** `docs/CLOUD-ROUTINES.md` sets it at 8:30 America/Chicago = 9:30 ET. It runs ~13:33 UTC, which is 8:33 ET in standard time, 57 min before the bell. Its Dec 28 entry failed NET because the market was not open.
+  - Midday only manages open positions, so no scheduled run can act on a regular-hours trigger.
+  - Monday's cost: NET met all three price conditions on single 5-min closes at 11:45, 12:35 and 13:10 ET ($390.54-390.63, VWAP ~$390.24-390.44, SPY >$737.04). Brief and marginal; not proof the full gate would have passed.
+  - Fix: move the cron to ~14:33 UTC (or a New York timezone). Operator action; not changed here.
+- `scripts/size.mjs` stale-bar bug (flagged Dec 28) not rechecked. Size from a fresh quote.
+
+### Decision
+**HOLD** — no name passes at current prices; yields rising into an auction. 100% cash. NET is the only conditional entry. Weekly trades 0/3 (week of Dec 28).
