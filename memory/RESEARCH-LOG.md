@@ -34387,3 +34387,13 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - Impact: Volume 10.5M by ~09:53 ET, 27% of the 20-day average, the best news-backed demand after RGTI. Against it: Q3 gross margin fell to ~22%, and a Form 144 (proposed insider sale) was filed Monday night.
 - Horizon: SHORT_TERM, order too small to change the outlook; the larger Army contract needs real orders first.
 - Opportunity cost: Above its 20 and 50-SMAs, but resistance is close: 20-day high $5.40. 10% stop = $4.68, 2:1 needs $6.23 (0.4:1 to that high). Fails R:R, 200-SMA ($7.85) and no-chase.
+
+### Setup Scan (15:32 ET, cloud)
+- `grade_a_possible`: **false** — `setup_a_skipped_reason`: outside 10:00-15:30 ET (ran at 15:32, 2 min past cutoff). 60 candidates checked, 0 errors, **2 hits** (0 grade A, 2 grade B).
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| AGMH | B | Momentum confluence | daily swing | ADX14 24.8, EMA9 $0.53 > EMA21 $0.51 |
+| APT | B | Momentum confluence | daily swing | ADX14 35.6, EMA9 $6.36 > EMA21 $6.21 |
+
+- No Telegram sent (0 grade-A hits, per rule).

@@ -1,0 +1,57 @@
+{
+  "scanned_at": "2026-12-29T20:32:22.086Z",
+  "ny_time": "15:32",
+  "candidates_checked": 60,
+  "grade_a_possible": false,
+  "setup_a_evaluated_at_ny": null,
+  "setup_a_skipped_reason": "outside 10:00-15:30 ET",
+  "hits": [
+    {
+      "symbol": "AGMH",
+      "result": "hit",
+      "grade": "B",
+      "setups": [
+        "B"
+      ],
+      "curr_px": 0.49,
+      "prev_daily_high": 0.5,
+      "prev_daily_close": 0.5,
+      "sma200": 0.85,
+      "sma200_window_days": 200,
+      "pmh": null,
+      "today_hod": 0.52,
+      "rsi14": 49.67,
+      "adx14": 24.79,
+      "ema9": 0.53,
+      "ema21": 0.51,
+      "premarket_volume": 0,
+      "daily_volume": 2109,
+      "avg_daily_volume_30": 1097,
+      "setup_a_checkable": false
+    },
+    {
+      "symbol": "APT",
+      "result": "hit",
+      "grade": "B",
+      "setups": [
+        "B"
+      ],
+      "curr_px": 6.45,
+      "prev_daily_high": 6.57,
+      "prev_daily_close": 6.42,
+      "sma200": 5.39,
+      "sma200_window_days": 200,
+      "pmh": null,
+      "today_hod": null,
+      "rsi14": 61.28,
+      "adx14": 35.6,
+      "ema9": 6.36,
+      "ema21": 6.21,
+      "premarket_volume": 0,
+      "daily_volume": 2232,
+      "avg_daily_volume_30": 904,
+      "setup_a_checkable": false
+    }
+  ],
+  "errors": []
+}
