@@ -34369,7 +34369,7 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 #### Deep dive: ASTS $28.13 +6.15%
 - Catalyst: Nothing dated today was found. The live story is Dec 21: the AT&T/T-Mobile/Verizon venture reached a preliminary agreement to make AST its first satellite partner. The stock closed at $32.83 that day, then gave it all back by Monday.
-- Why: Cause not confirmed. It looks like a rebound after five straight down days, with RDW also up.
+- Why: Cause not confirmed. It looks like a rebound after four straight down days, with RDW also up.
 - Impact: Volume 3.2M by ~09:53 ET, 19% of the 20-day average, the move building after the open. A bounce without news can fade quickly. Q3 revenue missed, and the ~45-satellite target slipped to mid-2027.
 - Horizon: SHORT_TERM, the carrier deal is structural, but it is 8 days old and preliminary; today added nothing.
 - Opportunity cost: Would use a slot NET has a better claim to. 10% stop = $25.32, 2:1 needs $33.76, under the 20-day high $35.46 (2.6:1), so R:R could clear. Fails the 200-SMA ($64.20) by a wide margin, plus no-chase.
