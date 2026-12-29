@@ -34323,3 +34323,15 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - Largest watchlist moves: APT +3.50% ($6.58), NIO +2.36% ($2.60), AGMH +2.35% ($0.50), PEPG -2.19% ($4.47), RR +2.05% ($0.70), RGTI +1.91% ($10.43). Not researched.
 - No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
 - Prices 15-min delayed. Re-quote before acting.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3. 0 raw hits, **0 qualifiers**. Not a data failure: a rerun with no gap cutoff returned 57 watchlist symbols priced off today's prints.
+- Largest watchlist moves: NIO +3.92% ($2.64), RGTI +3.52% ($10.59), APT +3.50% ($6.58), QBTS +2.83% ($8.97), AGMH +2.35% ($0.50), AMKR -2.09% ($30.50). Not researched.
+- Off-watchlist: IONQ $31.75, +7.37% (was +5.61% at 07:08). Not in this scan's universe, so not ranked; FAIL in this morning's pre-market research.
+- NET (conditional setup): $398.00, +1.06%, above its $388-390.8 zone. SPY $738.40, above its $737.40 condition. Trigger still needs regular hours.
+- No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
+- Prices 15-min delayed (~08:53 ET). Re-quote before acting.
