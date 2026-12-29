@@ -4625,3 +4625,27 @@ regular-hours move post-9:30 ET open.
 |---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-25`, buying power $400,000, 0 positions, 0 open orders). Matches today's market-open run (0/9 candidates passed: NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO all FAIL — risk-off open on Cuba strike + chip-bill uncertainty, SPY back under 50/200-SMA; RGTI gapper also FAIL, below all SMAs). No midday scan logged today. Trades today: none. Weekly trade count: 0/3 (week of Dec 28, new week). Day counter holds at 121 — 210th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: Tuesday pre-market re-scan fresh; NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged if still in range.
+
+### Dec 29, Midday Scan (Day 122, Tuesday, cloud run)
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's gappers
+scans (07:08/08:08/09:08/10:08 ET) flagged RGTI/IONQ/QBTS/ASTS/RDW/ONDS all
+up on quantum-index sympathy / defense-order news but every deep-dive FAILED
+the 200-SMA, R:R, or no-chase gate (see RESEARCH-LOG). No open positions
+per TRADE-LOG tail (Dec 28 EOD: 0 positions, 0 orders, $100,000 flat).
+
+STEP 2: `alpaca.sh account` -> equity $100,000.00, cash $100,000.00 (100%),
+buying power $400,000, `balance_asof: 2026-12-28`. `positions` -> `[]`.
+`orders` -> `[]`.
+
+STEP 3: Cut losers — N/A, zero open positions.
+STEP 4: Tighten winners — N/A, zero open positions.
+STEP 5: Thesis check — N/A, zero open positions.
+STEP 6: Intraday research — not triggered, nothing held to check; today's
+gapper sympathy moves already covered in pre-market RESEARCH-LOG deep-dives.
+STEP 7: No notification — no action taken (nothing to cut/tighten/exit).
+
+Weekly trade count: 0/3 (week of Dec 28). Day counter holds at 122 —
+211th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch
+(flagged Jul 27) still open, operator review pending. NET/MP/CMBT/STM/
+ASTS/ONDS/AMPX/AGMH/UFO triggers unchanged pending a live regular-hours
+setup.
