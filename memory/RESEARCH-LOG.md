@@ -34313,3 +34313,13 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - NET (conditional setup): $397.02, +0.81%, very thin (~7k sh, last print 06:33 ET), above its $388-390.8 zone. SPY $737.54, barely over its $737.40 condition. Trigger still needs regular hours.
 - No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
 - Prices 15-min delayed (~06:52 ET). Re-quote before acting. Pre-market volume is summed from today's 5-min bars.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3. 0 raw hits, **0 qualifiers**. Not a data failure: a rerun with no gap cutoff returned 57 watchlist symbols priced off today's prints.
+- Largest watchlist moves: APT +3.50% ($6.58), NIO +2.36% ($2.60), AGMH +2.35% ($0.50), PEPG -2.19% ($4.47), RR +2.05% ($0.70), RGTI +1.91% ($10.43). Not researched.
+- No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
+- Prices 15-min delayed. Re-quote before acting.
