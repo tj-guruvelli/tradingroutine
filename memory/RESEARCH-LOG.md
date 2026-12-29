@@ -34397,3 +34397,13 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | APT | B | Momentum confluence | daily swing | ADX14 35.6, EMA9 $6.36 > EMA21 $6.21 |
 
 - No Telegram sent (0 grade-A hits, per rule).
+
+### Setup Scan (17:32 ET, cloud)
+- `grade_a_possible`: **false** — `setup_a_skipped_reason`: outside 10:00-15:30 ET (ran at 17:32, after close). 60 candidates checked, 0 errors, **2 hits** (0 grade A, 2 grade B) — same pair as the 15:32 ET run, unchanged.
+
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| AGMH | B | Momentum confluence | daily swing | ADX14 24.8, EMA9 $0.53 > EMA21 $0.51 |
+| APT | B | Momentum confluence | daily swing | ADX14 35.6, EMA9 $6.36 > EMA21 $6.21 |
+
+- No Telegram sent (0 grade-A hits, per rule).
