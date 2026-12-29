@@ -34301,3 +34301,15 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 ### Decision
 **HOLD** — no name passes at current prices; yields rising into an auction. 100% cash. NET is the only conditional entry. Weekly trades 0/3 (week of Dec 28).
+
+### Gappers (auto-scan 07:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 0 raw hits, **0 qualifiers**. Not a data failure: a rerun with no gap cutoff returned 56 watchlist symbols priced off today's prints.
+- Largest watchlist moves: AGMH +3.71% ($0.51) and RR +2.65% ($0.70), both under $3; RGTI +2.26% ($10.46, ~221k pre-mkt), a bounce after Monday's drop; PEPG -2.19%. Not researched.
+- Off-watchlist: IONQ $31.23, +5.61%, ~871k pre-mkt (S&P MidCap 400 add, covered in this morning's pre-market research, FAIL there). Not in this scan's universe, so not ranked.
+- NET (conditional setup): $397.02, +0.81%, very thin (~7k sh, last print 06:33 ET), above its $388-390.8 zone. SPY $737.54, barely over its $737.40 condition. Trigger still needs regular hours.
+- No catalyst lookups, no deep dives, no Telegram (0 hits, no scan error).
+- Prices 15-min delayed (~06:52 ET). Re-quote before acting. Pre-market volume is summed from today's 5-min bars.
