@@ -34407,3 +34407,57 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 | APT | B | Momentum confluence | daily swing | ADX14 35.6, EMA9 $6.36 > EMA21 $6.21 |
 
 - No Telegram sent (0 grade-A hits, per rule).
+
+## 2026-12-30 — Pre-market Research (Wed)
+
+**Source note:** Apify `web-search` + `web-fetch`; the RAG browser was tried once and timed out. No WebSearch fallback. Yahoo suffix used on every search; one Yahoo-fed page (raspberrytrades) opened and its numbers discarded. Closes and pre-market prints from `gappers-alpaca.sh` (15-min delayed, ~05:50 ET); SMA/RSI from Alpaca IEX daily bars, so they can differ slightly from Tuesday's SIP figures. Written ~06:10 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-29
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- **Cybersecurity is the move.** Pre-market: OKTA +4.2%, S +4.1%, AKAM +3.8%, ZS +3.8%, PANW +3.7%, FTNT +3.7%, CRWD +3.6%, NET +3.2%; CIBR +2.7%. Second day up.
+  - Drivers: banks in Malta, Belgium and the Netherlands suspended or limited online services (Reuters); Alphabet's 8-K on stolen Gemini code; Wyoming's cyber state of emergency. This is a spending narrative, not new contracts or guidance.
+- Futures: S&P +0.03% (7,457.50), Nasdaq-100 +0.33% (CNBC, 05:53 ET). Tuesday: SPY −0.3%, QQQ −0.6%, second straight loss.
+- SPY closed $736.27, back **below** its 50-SMA (~$737.4) and 200-SMA (~$737.5). Pre-market $736.36. QQQ $674.72, under its 200-SMA ~$689.
+- VIX 15.70, +1.0% from 15.55 (CNBC, 06:02 ET).
+- 10-yr 5.081%, +1.7bp (CNBC, 06:03 ET). Tuesday's 7-yr auction was weak: 4.985%, bid-to-cover 2.30, a five-year low (Seeking Alpha).
+- Oil down over 2%: WTI $77.13, Brent $87.36 (CNBC/Reuters). API showed crude stocks +8.5M bbl vs a −0.5M forecast. That outweighed Houthi claims of strikes on Saudi energy sites.
+- China chip law takes effect Jan 1; Beijing has promised countermeasures, none named yet.
+- **Today:** Fed minutes 2:00 ET (Dec hike to 4.00-4.25%); EIA crude inventories. No CPI/PPI/jobs. **Thu:** jobless claims 8:30 (consensus 189K, prior 181K). **Fri:** closed.
+- **Earnings:** very light, e.g. TAYD, NRT, YRD (Earnings Whispers). None on the watchlist.
+- Sector ETFs YTD (price, thru Dec 29): XLE +41.2%, XLV +17.4%, XLK +15.5%, XLP +14.8%; laggards XLC −1.5%, XLY −0.8%. 1-month: XLC +7.9%, XLK +3.8%. CIBR +23.6% 1-month, +68.9% YTD.
+
+### Holdings news
+- None held. Watch names (Tue close → pre-market):
+  - **NET** $397.54 → $410.11 (+3.2%), above Tuesday's 52-wk high $403.26. Moving with the cyber group; no company news found.
+  - **CMBT** $21.71 → $21.60 (−0.5%, last print 03:20 ET). Closed above the old $21.19 high; new 52-wk high $21.82.
+  - **MP** $42.77 → $43.00. **USAR** $7.24 → $7.27. **ONDS** $4.98 → $5.00. **ASTS** $26.48 → $26.49. **STM** $44.78 → $45.10. **AMPX** $8.26 → $8.38. **IONQ** $32.05 → $32.83.
+
+### Trade ideas
+1. **NET** — catalyst: cyber bid + $8.6B AI compute deal (Dec 14).
+   - At $410.11: trail $369.10 (risk $41.01), 2:1 needs $492.13 vs ~$469 projection = 1.44:1. **FAIL.**
+   - Trigger unchanged: $388-390.8 in regular hours, above session VWAP, SPY >~$737.5 (200-SMA). That needs a ~5% drop, and SPY fails its condition now. At $389: trail $350.10, 2:1 needs $466.80. Daily close <$388 = drop it.
+   - `size.mjs`: 40 sh (ATR $24.60). Re-quote before sizing.
+2. **PANW / CRWD / OKTA** — catalyst: same cyber headlines. All above 20/50/200-SMAs (CRWD adjusted for its July 4:1 split). Ceiling = highest analyst target found.
+   - PANW $526.29: trail $473.66, 2:1 needs $631.55 vs $560 (BofA) = 0.6:1. RSI 73. **FAIL.**
+   - CRWD $272.70: trail $245.43, 2:1 needs $327.24 vs $300 (Jefferies) = 1.0:1. **FAIL.**
+   - OKTA $252.60: trail $227.34, 2:1 needs $303.12 vs $260 (Jefferies) = 0.3:1. **FAIL.**
+   - FTNT not pursued: RSI 75 and BofA's target is $190, below the price.
+   - Gap risk: CRWD, ZS and OKTA fell up to 8% on Dec 7 on profit-taking. Look for a pullback, not the gap.
+3. **CMBT** — catalyst: tanker attacks, strong Q3 (EPS $1.29 vs $1.03). Broke out Tuesday.
+   - At $21.60: trail $19.44 (risk $2.16), 2:1 needs $25.92. The only sourced target is DNB Carnegie's $21.50, already passed. RSI 73, oil falling. **FAIL.**
+- **MP / ONDS / ASTS / STM / AMPX / IONQ** — all below their 200-SMAs. FAIL.
+
+### Risks
+- Fed minutes at 2:00 ET: a hawkish read could lift yields and hit high-multiple software, cyber included.
+- Cyber gap could fade at the open; thin year-end tape.
+- China retaliation before or on Jan 1; Hormuz and Saudi escalation; Cuba.
+
+### Tooling flags
+- **No `market-open` run logged for Dec 29** (no commit, no TRADE-LOG entry; cause unknown). The last three logged ones (Dec 23, 24, 28) committed ~13:36 UTC = 8:36 ET, before the bell. Details and fix in the Dec 29 entry; cron change is an operator action.
+
+### Decision
+**HOLD** — no name clears 2:1 at current prices, SPY is below its 200-SMA, and Fed minutes land at 2:00 ET. 100% cash. Weekly trades 0/3 (week of Dec 28).
