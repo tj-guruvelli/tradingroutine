@@ -1,15 +1,29 @@
 {
-  "scanned_at": "2026-12-30T12:10:01+00:00",
+  "scanned_at": "2026-12-30T13:08:37+00:00",
   "deep_dive_cap": 5,
-  "price_basis": "delayed_sip, ~06:54 ET",
+  "price_basis": "delayed_sip, ~07:52 ET",
   "gappers": [],
   "excluded": [
     {
       "symbol": "BCI",
       "price": 17.63,
       "gap_pct": -22.61,
-      "premarket_volume": 434,
+      "premarket_volume": 312,
       "reason": "Pre-market volume under 50k. Gap is an ex-distribution artifact: $5.20129/share, ex-date 2026-12-30 (Alpaca corporate actions). Adjusted move about +0.3%."
+    },
+    {
+      "symbol": "AGMH",
+      "price": 0.4348,
+      "gap_pct": -16.01,
+      "premarket_volume": 50807,
+      "reason": "Price under $3."
+    },
+    {
+      "symbol": "WLDS",
+      "price": 1.0001,
+      "gap_pct": -5.65,
+      "premarket_volume": 2525,
+      "reason": "Price under $3; pre-market volume under 50k."
     }
   ]
 }

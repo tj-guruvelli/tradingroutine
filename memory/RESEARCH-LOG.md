@@ -34474,3 +34474,17 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - Off-watchlist cyber group still up: CRWD +3.6%, PANW +3.2%, NET +3.1% ($409.93, still above its $388-390.8 zone), CIBR +2.7%. Covered in this morning's pre-market research; verdicts there unchanged.
 - No deep dives (0 qualifiers; cap is 5). No Telegram (0 hits, no scan error). The Apify RAG browser worked once and timed out once.
 - Prices 15-min delayed (~06:54 ET). Re-quote before acting.
+
+### Gappers (auto-scan 08:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 3 raw hits, **0 qualifiers**.
+- **BCI $17.63, -22.61%: excluded.** 312 sh pre-market, and the gap is the $5.20129/share distribution (ex today, Alpaca corporate actions). Adjusted move about +0.3%. Same as the 07:08 scan.
+- **AGMH $0.4348, -16.01%** (~51k sh) and **WLDS $1.0001, -5.65%** (~2.5k sh): excluded, under $3. Catalysts not researched.
+- Largest other watchlist moves: BMNR +2.98% ($13.13, ~405k sh pre-mkt); BW +2.60% ($4.50, ~16k sh). Not researched.
+- Cyber still up, little changed to slightly lower since 07:08: CRWD +3.3% ($271.69), PANW +3.2% ($523.73), NET +2.5% ($407.28, still above its $388-390.8 zone), CIBR +2.6%.
+- SPY $737.95 pre-market (+0.23%), just above the ~$737.5 200-SMA it closed under. NET's SPY condition needs this in regular hours.
+- No deep dives (0 qualifiers; cap is 5), so no Apify queries. No Telegram (0 hits, no scan error).
+- Prices 15-min delayed (~07:52 ET). Re-quote before acting.
