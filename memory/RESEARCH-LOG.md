@@ -34461,3 +34461,16 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 
 ### Decision
 **HOLD** — no name clears 2:1 at current prices, SPY is below its 200-SMA, and Fed minutes land at 2:00 ET. 100% cash. Weekly trades 0/3 (week of Dec 28).
+
+### Gappers (auto-scan 07:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3, pre-market vol ≥50k. 1 raw hit (BCI), **0 qualifiers**.
+- **BCI $17.63, -22.61%: excluded, not a real drop.** Only 434 sh pre-market. The commodity ETF trades ex its year-end distribution today: $5.20129/share, payable Dec 31 (Alpaca corporate actions; not yet on StockAnalysis, which shows last year's $3.22, also ex Dec 30). Adjusted prior close $17.58, so the real move is about +0.3%.
+- **Watch for later runs today:** BCI will keep showing about -23% and will likely pass the volume filter after the open. Ignore it. Unadjusted SMA/RSI on BCI will also be wrong until its bars are dividend-adjusted.
+- Largest real watchlist moves: BMNR +3.14% ($13.15, ~188k pre-mkt); DPRO +2.63% ($2.34, under $3). NOC's -3.47% was an outlier print at $562.50; other trades were ~$581 (-0.3%). Not researched.
+- Off-watchlist cyber group still up: CRWD +3.6%, PANW +3.2%, NET +3.1% ($409.93, still above its $388-390.8 zone), CIBR +2.7%. Covered in this morning's pre-market research; verdicts there unchanged.
+- No deep dives (0 qualifiers; cap is 5). No Telegram (0 hits, no scan error). The Apify RAG browser worked once and timed out once.
+- Prices 15-min delayed (~06:54 ET). Re-quote before acting.
