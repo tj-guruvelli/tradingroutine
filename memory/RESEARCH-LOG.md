@@ -34502,3 +34502,20 @@ Saved: `data/setup-scan_cloud_2026-12-22_1732ET.json`.
 - SPY $737.15 pre-market (+0.12%), back just under the ~$737.5 200-SMA. NET's SPY condition is not met at this price.
 - No deep dives (0 qualifiers; cap is 5), so no Apify queries. No Telegram (0 hits, no scan error).
 - Prices 15-min delayed (~08:52 ET). Re-quote before acting.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers |
+
+- Filters: |gap| ≥5%, price ≥$3, volume ≥50k (session volume now, market open). 2 raw hits, **0 qualifiers**.
+- **BCI $17.42, -23.53%: excluded by judgment.** It now passes all three numeric filters (~723k sh), but the gap is the $5.20129/share distribution (ex today, re-checked in Alpaca corporate actions). Adjusted prior close $17.58, so the real move is about -0.9%.
+- **AGMH $0.42, -18.87%** (~168k sh): excluded, under $3. Catalyst not researched.
+- Largest other watchlist moves: WLDS -3.77% ($1.02, under $3); ASTS -3.76% ($25.48, ~3.3M sh); BE +3.04% ($214.85). Not researched.
+- **Off-watchlist cyber has broken higher since 09:08, now past 5%:** OKTA +7.5% ($260.75), ZS +6.0% ($311.35), NET +5.9% ($421.15), CRWD +5.9% ($278.59), PANW +5.3% ($534.83), CIBR +4.0%. Not ranked: outside this scan's universe.
+  - Same story as pre-market: Wyoming's cyber emergency and Google's stolen Gemini code (beinsure). New today: RS Group warned a cyber incident will hurt sales and profit (TipRanks). From search snippets, not full articles.
+  - **NET:** now ~8% above its $388-390.8 zone, so the trigger is further away. At $421.15: trail $379.04, 2:1 needs $505.38 vs ~$469 projection = 1.1:1. **FAIL**, worse than this morning's 1.44:1.
+  - OKTA is already at Jefferies' $260 target. No chase.
+- SPY $735.91 (-0.05%), below the ~$737.5 200-SMA. NET's SPY condition is not met.
+- No deep dives (0 qualifiers; cap is 5). No Telegram (0 hits, no scan error).
+- Prices 15-min delayed (~09:53 ET). Fed minutes 2:00 ET. Re-quote before acting.
