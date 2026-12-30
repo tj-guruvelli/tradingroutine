@@ -34564,3 +34564,23 @@ CMBT    B      Momentum confluence  daily swing   ADX 25.6, EMA9 20.28 > EMA21 1
 - CMBT: px $21.79, prev daily high $21.81 (today's HOD $22.11 already above
   it), SMA200 $16.48 (px ~32% above SMA200, RSI 72.8 — extended).
 - 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible: false` — 17:32 ET is past the 15:30 ET intraday cutoff,
+so Setup A (TJL breakout) was not evaluated this run; a 0-grade-A result
+here reflects the window, not an absence of breakouts. 60/60 watchlist
+symbols checked, 0 errors.
+
+```
+TICKER  GRADE  SETUP(S)             TIMEFRAME     TRIGGER
+AGMH    B      Momentum confluence  daily swing   ADX 24.5, EMA9 0.53 > EMA21 0.51, RSI 49.7
+CMBT    B      Momentum confluence  daily swing   ADX 25.6, EMA9 20.28 > EMA21 19.41, RSI 72.8
+```
+
+- AGMH: px $0.31, prev daily high $0.52, SMA200 $0.85 (px well below — not
+  a mean-reversion-up read despite RSI near 50). Unchanged setup from the
+  15:32 ET run, price down further intraday.
+- CMBT: px $21.89, prev daily high $21.81 (today's HOD $22.11 already above
+  it), SMA200 $16.48 (px ~33% above SMA200, RSI 72.8 — extended). Same
+  as 15:32 ET run.
+- 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
