@@ -34546,3 +34546,21 @@ Weekly trade count: 0/3 (week of Dec 28). Day counter holds at 123 —
 (flagged Jul 27) still open, operator review pending. NET/MP/CMBT/STM/
 ASTS/ONDS/AMPX/AGMH/UFO triggers unchanged pending a live regular-hours
 setup.
+
+### Setup Scan (15:32 ET, cloud)
+`grade_a_possible: false` — 15:32 ET is past the 15:30 ET intraday cutoff,
+so Setup A (TJL breakout) was not evaluated this run; a 0-grade-A result
+here reflects the window, not an absence of breakouts. 60/60 watchlist
+symbols checked, 0 errors.
+
+```
+TICKER  GRADE  SETUP(S)             TIMEFRAME     TRIGGER
+AGMH    B      Momentum confluence  daily swing   ADX 24.5, EMA9 0.53 > EMA21 0.51, RSI 49.7
+CMBT    B      Momentum confluence  daily swing   ADX 25.6, EMA9 20.28 > EMA21 19.41, RSI 72.8
+```
+
+- AGMH: px $0.35, prev daily high $0.52, SMA200 $0.85 (px well below — not
+  a mean-reversion-up read despite RSI near 50).
+- CMBT: px $21.79, prev daily high $21.81 (today's HOD $22.11 already above
+  it), SMA200 $16.48 (px ~32% above SMA200, RSI 72.8 — extended).
+- 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
