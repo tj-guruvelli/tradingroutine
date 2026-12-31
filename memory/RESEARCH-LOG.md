@@ -34717,3 +34717,25 @@ APT     B      Momentum confluence  daily swing   ADX 35.52, EMA9 6.46 > EMA21 6
 - APT: px $6.61, prev daily high $6.83, SMA200 $5.41 (px ~22% above SMA200,
   RSI 71.16 — extended). New hit vs the prior two runs.
 - 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
+
+### Setup Scan (17:32 ET, cloud)
+`grade_a_possible: false` — 17:32 ET is past the 15:30 ET intraday cutoff and
+after the close, so Setup A (TJL breakout) was not evaluated this run; a
+0-grade-A result here reflects the window, not an absence of breakouts.
+60/60 watchlist symbols checked, 0 errors. Same three grade-B hits as the
+15:32 ET run this afternoon, unchanged.
+
+```
+TICKER  GRADE  SETUP(S)             TIMEFRAME     TRIGGER
+AGMH    B      Momentum confluence  daily swing   ADX 23.56, EMA9 0.50 > EMA21 0.49, RSI 32.7
+CMBT    B      Momentum confluence  daily swing   ADX 27.51, EMA9 20.58 > EMA21 19.63, RSI 73.2
+APT     B      Momentum confluence  daily swing   ADX 35.52, EMA9 6.46 > EMA21 6.28, RSI 71.16
+```
+
+- AGMH: px $0.39, prev daily high $0.43, SMA200 $0.84 (px well below — not
+  a mean-reversion-up read despite RSI near 33).
+- CMBT: px $21.65, prev daily high $22.11, today's HOD $22.22, SMA200
+  $16.53 (px ~31% above SMA200, RSI 73.2 — extended).
+- APT: px $5.72, prev daily high $6.83, SMA200 $5.41 (px ~6% above SMA200,
+  RSI 71.16 — extended; price pulled back from $6.61 at 15:32 to $5.72 now).
+- 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
