@@ -34686,3 +34686,13 @@ Ceiling = highest analyst target found, as in prior entries.
 - Impact: Looks like a sector bounce that could fade. Price is flat across all three scans today ($13.24 / $13.25 / $13.25), just above Wednesday's ~$13.21 open, which sold off to $12.55. Volume could not be confirmed this run. Crypto-wide read-through: ASST +6.8%, MSTR +6.0% (was +6.8% at 08:09), IBIT +5.4%, SBET +4.9%, COIN +3.8%. Below its 50-SMA ($15.90) and 200-SMA ($19.28).
 - Horizon: SHORT_TERM, driven by crypto positioning, not a structural company change; crypto also trades through the 3-day weekend while the stock is closed.
 - Opportunity cost: No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.25 a 10% stop is $11.93, so 2:1 needs $15.90, right at the 50-SMA; the recent high (~$14.50) gives only 0.9:1.
+
+### Gappers (auto-scan 10:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No qualifying gappers (0 at \|gap\| >= 5% and price >= $3) |
+
+- **BMNR dropped off:** $13.00, +3.55% (was +5.54% at 09:08). It has given back over a third of the gap since the open.
+- Excluded, under $3: **AGMH** $0.42 (+11.7%), **RR** $0.62 (-5.8%). Catalysts not researched.
+- Context: MSTR +5.8%, IBIT +4.7%, ETHA +4.5%, COIN +2.6%; SPY -0.6%. FRO +1.7% ($54.93), COP +0.3% ($138.80, was +3.0% pre-market).
+- No deep dives (0 of max 5), so no catalyst searches run and no Telegram sent. Prices are Alpaca 15-min delayed. Re-quote before acting.
