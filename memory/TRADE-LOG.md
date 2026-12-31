@@ -4664,6 +4664,13 @@ setup.
 | — | — | — | — | — | — | — |
 **Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-29`, buying power $400,000, 0 positions, 0 open orders). Gappers scans (07:08/08:08/09:08/10:08 ET) and today's midday run logged no actionable setups (see RESEARCH-LOG) — nothing cleared the 200-SMA/R:R/no-chase gates, so no entries fired and nothing was held to cut or tighten. Trades today: none. Weekly trade count: 0/3 (week of Dec 28). Day counter rolls to 123 — 213th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: Thursday pre-market re-scan fresh; carry-over tickers re-evaluated against live tape at next open.
 
+### Dec 31, EOD Snapshot (Day 124, Thursday)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Flat day, zero trades, zero open positions — confirmed via `alpaca.sh account`/`positions`/`orders` (equity/cash unchanged at $100,000.00, `balance_asof: 2026-12-30`, buying power $400,000, 0 positions, 0 open orders). Pre-market (FRO/COP single-analyst-target HOLD, BMNR ETH-proxy gap failed 200-SMA/no-chase) and midday (0 qualifying gappers at 10:08 ET, BMNR faded to +3.55%, SPY -0.6%) both logged no actionable setups. Trades today: none. Weekly trade count: 0/3 (week of Dec 28). Day counter holds at 124 — 215th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: market closed Fri Jan 1 (New Year's Day holiday); next session Mon Jan 4 — FRO/COP re-test, NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over.
+
 ### Dec 31, Midday Scan (Day 124, Thursday, cloud run)
 STEP 1: Memory read — TRADING-STRATEGY rules unchanged. No open positions
 per TRADE-LOG tail (Dec 30 EOD: 0 positions, 0 orders, $100,000 flat).
