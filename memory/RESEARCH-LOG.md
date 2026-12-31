@@ -34696,3 +34696,24 @@ Ceiling = highest analyst target found, as in prior entries.
 - Excluded, under $3: **AGMH** $0.42 (+11.7%), **RR** $0.62 (-5.8%). Catalysts not researched.
 - Context: MSTR +5.8%, IBIT +4.7%, ETHA +4.5%, COIN +2.6%; SPY -0.6%. FRO +1.7% ($54.93), COP +0.3% ($138.80, was +3.0% pre-market).
 - No deep dives (0 of max 5), so no catalyst searches run and no Telegram sent. Prices are Alpaca 15-min delayed. Re-quote before acting.
+
+### Setup Scan (15:32 ET, cloud)
+`grade_a_possible: false` — 15:32 ET is past the 15:30 ET intraday cutoff,
+so Setup A (TJL breakout) was not evaluated this run; a 0-grade-A result
+here reflects the window, not an absence of breakouts. 60/60 watchlist
+symbols checked, 0 errors.
+
+```
+TICKER  GRADE  SETUP(S)             TIMEFRAME     TRIGGER
+AGMH    B      Momentum confluence  daily swing   ADX 23.56, EMA9 0.50 > EMA21 0.49, RSI 32.7
+CMBT    B      Momentum confluence  daily swing   ADX 27.51, EMA9 20.58 > EMA21 19.63, RSI 73.2
+APT     B      Momentum confluence  daily swing   ADX 35.52, EMA9 6.46 > EMA21 6.28, RSI 71.16
+```
+
+- AGMH: px $0.39, prev daily high $0.43, SMA200 $0.84 (px well below — not
+  a mean-reversion-up read despite RSI near 33).
+- CMBT: px $21.78, prev daily high $22.11 (today's HOD $22.22 already above
+  it), SMA200 $16.53 (px ~32% above SMA200, RSI 73.2 — extended).
+- APT: px $6.61, prev daily high $6.83, SMA200 $5.41 (px ~22% above SMA200,
+  RSI 71.16 — extended). New hit vs the prior two runs.
+- 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
