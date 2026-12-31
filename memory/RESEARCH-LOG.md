@@ -34584,3 +34584,55 @@ CMBT    B      Momentum confluence  daily swing   ADX 25.6, EMA9 20.28 > EMA21 1
   it), SMA200 $16.48 (px ~33% above SMA200, RSI 72.8 — extended). Same
   as 15:32 ET run.
 - 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
+
+## 2026-12-31 — Pre-market Research (Thu, last session of 2026; full day, closed Fri)
+
+**Source note:** Apify `web-search` + `web-fetch`. The RAG browser worked for oil but returned junk for the futures query. No WebSearch fallback. Yahoo suffix used on every search; no Yahoo page opened. Pre-market prints from `gappers-alpaca.sh` (15-min delayed, ~05:48 ET); SMA/RSI from Alpaca IEX daily bars thru Dec 30. Analyst targets from StockAnalysis. Written ~06:10 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-30
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- **Oil is the move.** WTI $80.97, +6.0% (CNBC, 05:52 ET); Brent $89.31, +5.9% (CNBC, 05:30 ET). NYT reports Trump is seriously weighing major new strikes on Iran; no decision made. Houthi attacks on Saudi energy sites add to it. EIA crude stocks +4.96M bbl (Wed) was ignored.
+- **Copper tariff:** 15% on refined copper from Jan 1, 30% from Jan 1, 2028. US copper futures +11%, LME +2.6% after a 9% spike (CNBC).
+- Futures: S&P 7,362.25, −0.40% (05:52 ET); Nasdaq-100 −0.4%, Dow −0.5% (CNBC).
+- Wednesday: S&P −0.8%, Nasdaq −0.8%, Dow −1.0%, all 11 sectors down, third straight loss. Fed minutes were hawkish: almost all participants see more hikes, a couple saw merit in 50bp. CME odds ~85% for a quarter-point hike at the next meeting (IBD).
+- SPY closed $729.61, **below** its 50-SMA (~$736.7) and 200-SMA (~$738.1); pre-market $727.79. S&P formed a death cross Tuesday (CNBC). QQQ $669.63, under its 200-SMA ~$689.7.
+- VIX 17.66, +5.0% from 16.82 (CNBC, 06:02 ET). 10-yr 5.146%, +9bp (06:01 ET).
+- **Today:** jobless claims 8:30 (consensus ~190K, prior 181K; last week's had estimated state data). Nat gas storage 10:30. No CPI/PPI/FOMC. **Fri:** closed.
+- **Earnings:** no large reports; next Jan 5 (Earnings Watcher).
+- Sector ETFs YTD (price, thru Dec 30): XLE +40.1%, XLV +16.7%, XLK +14.8%, XLP +13.4%; laggards XLC −2.7%, XLY −1.4%. 1-month: XLC +4.8%, XLK +2.2%; XLB −5.2%, XLP −3.4%. CIBR +74.0% YTD.
+
+### Holdings news
+- None held. Watch names (Wed close → pre-market):
+  - **NET** $417.01 → $428.80 (+2.8%), above its 52-wk high ~$428.14. Cyber up a third day: OKTA +3.1%, CRWD +2.8%, FTNT +2.6%, PANW +2.2%, CIBR +1.6%.
+  - **CMBT** $21.82 → $22.00. **MP** $42.05 → $42.60. **USAR** $6.63 → $6.67. **ONDS** $4.89 → $4.86. **ASTS** $25.19 → $25.09. **STM** $44.28 → $44.13. **AMPX** $7.89 → $7.87. **IONQ** $33.92 → $34.16.
+
+### Trade ideas
+Ceiling = highest analyst target found, as in prior entries.
+1. **FRO** (new) — catalyst: Iran strike report + Hormuz tanker risk. $54.03 → $55.28 (+2.3%). Above 20/50/200-SMAs ($48.37/$48.68/$42.56), RSI 65.
+   - At $55.28: trail $49.75 (risk $5.53), 2:1 needs $66.34 vs $70 (BTIG, Dec 18) = 2.7:1. **Passes 2:1 on that one target only.** Average target $58.75 = 0.6:1.
+   - Conditional, for Mon Jan 4 at the earliest: regular hours, above session VWAP, ≤$58.33 (above that $70 no longer gives 2:1), strike risk still live, not >5% up on the day.
+   - Tanker group is not confirming: INSW −2.2%, DHT +1.1%, CMBT +0.8%, STNG/TNK no print.
+   - Size by hand: 361 sh (20% cap on $100k). Re-quote first.
+2. **COP** (new) — catalyst: oil +6%; energy is the top 2026 sector. $138.39 → $142.50 (+3.0%). Above 20/50/200-SMAs ($133.58/$138.11/$126.82), RSI 57.
+   - At $142.50: trail $128.25 (risk $14.25), 2:1 needs $171.00 vs $185 (Wells Fargo, Dec 14) = 3.0:1. **Passes on that one target only**; the next highest found, $168 (Scotiabank), misses. Average $154.31 = 0.8:1.
+   - Same conditions as FRO, ≤$154.16. Size by hand: 140 sh (20% cap). Take FRO **or** COP, not both: same Iran headline drives each.
+3. **FCX** (new) — catalyst: copper tariff. $50.03 → $56.06 (+12.1%). Below its 200-SMA $63.34 and a >5% gap. **FAIL** (long-only filter + no chase). SCCO (+6.7%), TECK (+6.3%), HBM (+11.7%) fail the same two rules.
+- **NET** at $428.80: trail $385.92, 2:1 needs $514.56 vs ~$469 projection = 0.9:1. **FAIL.** ~10% above its $388-390.8 zone; SPY condition also fails.
+- **CMBT** at $22.00: trail $19.80, 2:1 needs $26.40 vs $24.70 top target = 1.2:1. RSI 73. **FAIL.**
+- **MP / USAR / ONDS / ASTS / STM / AMPX / IONQ** — all below their 200-SMAs. FAIL.
+
+### Risks
+- Iran is binary over a 3-day weekend: a strike gaps oil up, a denial or deal gaps FRO/COP down. A trailing stop does not protect against a gap.
+- Rising oil + 5.15% 10-yr + hawkish Fed is a bad mix for multiples; thin year-end tape.
+- China chip law and copper tariff both start Jan 1. China countermeasures not rechecked today.
+
+### Tooling flags
+- **`market-open` has not run for two sessions (Dec 29 and 30).** No commit on main or any remote branch, no TRADE-LOG entry. Last run: Dec 28, 13:36 UTC. Cause unknown; check the routine. It is the only scheduled run that places entries. When it does run it fires ~8:33 ET, before the bell (see Dec 29 entry).
+- **`scripts/size.mjs` stale-price bug confirmed again.** It returns the Dec 21 close: FRO $48.39 (actual $54.03), COP $132.37 (actual $138.39). Would oversize FRO at 413 sh vs 361. Not fixed in this run.
+
+### Decision
+**HOLD** — 100% cash, no entries today. FRO and COP are the first names in this stretch to reach 2:1, but each on a single outlier target, with VWAP unconfirmed, SPY below its 200-SMA and an unresolved Iran headline over a 3-day weekend. Re-test both Mon Jan 4. Weekly trades 0/3 (week of Dec 28).
