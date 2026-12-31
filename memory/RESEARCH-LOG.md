@@ -34636,3 +34636,19 @@ Ceiling = highest analyst target found, as in prior entries.
 
 ### Decision
 **HOLD** — 100% cash, no entries today. FRO and COP reach 2:1, but each on a single outlier target, with VWAP unconfirmed, SPY below its 200-SMA and an unresolved Iran headline over a 3-day weekend. Re-test both Mon Jan 4. Weekly trades 0/3 (week of Dec 28).
+
+### Gappers (auto-scan 07:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BMNR | $13.24 | +5.49% | 352K pre-mkt | No new company news found; ether is up overnight (~$1,637, best level since early December) on short liquidations and quantum-security headlines, lifting ETH-treasury stocks. |
+
+- 1 watchlist hit at the 5% threshold; deep-dive cap is 5, so nothing was dropped.
+- Vol is today's pre-market sum from Alpaca 15-min bars (thru ~06:53 ET, delayed); the scan's own 35.5M figure is Wednesday's full session.
+- Sources: Apify `web-search`/`web-fetch` with Yahoo suffix (RAG browser not used). Crypto articles read as search excerpts, not full pages. MSTR/COIN/SBET/ETHA moves from Alpaca.
+
+#### Deep dive: BMNR $13.24 +5.49%
+- Catalyst: No BMNR-specific headline found today. ETH hit ~$1,660 overnight, up about 4.5-6.5% over 24h, and BTC cleared $50K. Coverage cites forced short liquidations plus progress on post-quantum security (Buterin's revised account plan, a dropped rule in the Bitcoin proposal), but one outlet says no ETH-specific driver is confirmed. Latest company news is Monday's: 6.117M ETH held (5% of supply), $27M of stock bought back last week at ~$13.48.
+- Why: BMNR is effectively an ETH proxy: ~$9.6B of its $10.1B reported holdings is ether. Its +5.5% matches the ETH ETF (ETHA +5.3%) and peer SBET (+5.3%), so the market is repricing the ether, not the company.
+- Impact: Reads as a sector bounce that could fade. The gap only gets back to Wednesday's $13.22 open, which sold off to $12.55. Pre-market volume ~352K vs a 39M 20-day average, too thin to confirm. Read-through is crypto-wide: MSTR +7.2%, COIN +4.0%. Stock is under its 50-SMA ($15.91) and 200-SMA ($19.29), RSI 42.7 (Wed close).
+- Horizon: SHORT_TERM, driven by crypto positioning, not a structural company change; crypto also trades through the 3-day weekend while the stock is closed.
+- Opportunity cost: No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.24 a 10% stop is $11.92, so 2:1 needs $15.89, right at the 50-SMA; the 20-day high ($14.49) gives only 0.9:1. The $45.30 average target rests on 2 analysts, so not relied on.
