@@ -34669,3 +34669,20 @@ Ceiling = highest analyst target found, as in prior entries.
 - Impact: Looks like a sector bounce that could fade. Price is flat vs the 07:08 scan ($13.24) and has held $13.11-13.26 since 04:00 ET, back at Wednesday's $13.22 open, which sold off to $12.55. Pre-market volume 546K vs a 39M 20-day daily average: too thin to confirm. Crypto-wide read-through: MSTR +6.8%, IBIT +5.5%, SBET +4.0%, COIN +3.9%; SBET has eased from +5.3% at 07:08. Below its 50-SMA ($15.90) and 200-SMA ($19.27).
 - Horizon: SHORT_TERM, driven by crypto positioning, not a structural company change; crypto also trades through the 3-day weekend while the stock is closed.
 - Opportunity cost: No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.25 a 10% stop is $11.93, so 2:1 needs $15.90, right at the 50-SMA; the recent high (~$14.50) gives only 0.9:1.
+
+### Gappers (auto-scan 09:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BMNR | $13.25 | +5.54% | n/a (546K at 08:09) | No BMNR-specific headline found today; crypto stocks are up with ether (~$1,640 vs ~$1,557 at Wednesday's stock close) and bitcoin (~$51K) after an overnight short squeeze. |
+
+- 1 qualifier, same name as 07:08 and 08:09; deep-dive cap is 5, so nothing was dropped.
+- **AGMH** excluded: under $3 ($0.41, +10.4%; $0.39, +5.1% on a re-scan a minute later). Catalyst not researched.
+- Vol: `alpaca.sh bars` is IEX-only (~24K sh, partial), so no full pre-market figure this run; JSON field is null. Robinhood's page shows 2.48M today, session basis unclear. The scan's 35.5M is Wednesday's full session.
+- Sources: Apify RAG browser + `web-search` with Yahoo suffix; crypto articles read as search excerpts. Benzinga quote page returned 403. Prices and SMAs from Alpaca (scan prices 15-min delayed; IEX quote $13.26/$13.27 at 09:08 ET). Re-quote before acting.
+
+#### Deep dive: BMNR $13.25 +5.54%
+- Catalyst: No BMNR-specific headline found today. ETH peaked near $1,660 overnight and is holding ~$1,640; BTC is ~$50.9K. Coverage credits forced short liquidations (one tracker: ~$506M of crypto shorts in 24h vs ~$78M longs) plus post-quantum security headlines. Latest company news is Monday's: $10.1B in crypto, cash and securities.
+- Why: BMNR trades as an ETH proxy, since most of its reported holdings are ether. Its +5.5% is in line with the ETH ETF (ETHA +5.2%), so the market is repricing the ether, not the company.
+- Impact: Looks like a sector bounce that could fade. Price is flat across all three scans today ($13.24 / $13.25 / $13.25), just above Wednesday's ~$13.21 open, which sold off to $12.55. Volume could not be confirmed this run. Crypto-wide read-through: ASST +6.8%, MSTR +6.0% (was +6.8% at 08:09), IBIT +5.4%, SBET +4.9%, COIN +3.8%. Below its 50-SMA ($15.90) and 200-SMA ($19.28).
+- Horizon: SHORT_TERM, driven by crypto positioning, not a structural company change; crypto also trades through the 3-day weekend while the stock is closed.
+- Opportunity cost: No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.25 a 10% stop is $11.93, so 2:1 needs $15.90, right at the 50-SMA; the recent high (~$14.50) gives only 0.9:1.
