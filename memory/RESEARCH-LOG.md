@@ -34635,4 +34635,4 @@ Ceiling = highest analyst target found, as in prior entries.
 - **`scripts/size.mjs` stale-price bug confirmed again.** It returns the Dec 21 close: FRO $48.39 (actual $54.03), COP $132.37 (actual $138.39). Would oversize FRO at 413 sh vs 361. Not fixed in this run.
 
 ### Decision
-**HOLD** — 100% cash, no entries today. FRO and COP are the first names in this stretch to reach 2:1, but each on a single outlier target, with VWAP unconfirmed, SPY below its 200-SMA and an unresolved Iran headline over a 3-day weekend. Re-test both Mon Jan 4. Weekly trades 0/3 (week of Dec 28).
+**HOLD** — 100% cash, no entries today. FRO and COP reach 2:1, but each on a single outlier target, with VWAP unconfirmed, SPY below its 200-SMA and an unresolved Iran headline over a 3-day weekend. Re-test both Mon Jan 4. Weekly trades 0/3 (week of Dec 28).
