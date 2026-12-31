@@ -34652,3 +34652,20 @@ Ceiling = highest analyst target found, as in prior entries.
 - Impact: Reads as a sector bounce that could fade. The gap only gets back to Wednesday's $13.22 open, which sold off to $12.55. Pre-market volume ~352K vs a 39M 20-day average, too thin to confirm. Read-through is crypto-wide: MSTR +7.2%, COIN +4.0%. Stock is under its 50-SMA ($15.91) and 200-SMA ($19.29), RSI 42.7 (Wed close).
 - Horizon: SHORT_TERM, driven by crypto positioning, not a structural company change; crypto also trades through the 3-day weekend while the stock is closed.
 - Opportunity cost: No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.24 a 10% stop is $11.92, so 2:1 needs $15.89, right at the 50-SMA; the 20-day high ($14.49) gives only 0.9:1. The $45.30 average target rests on 2 analysts, so not relied on.
+
+### Gappers (auto-scan 08:09 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| 1 | BMNR | $13.25 | +5.58% | 546K pre-mkt | No new company headline found; ether is up overnight (~$1,635 vs ~$1,557 at Wednesday's stock close) on short liquidations and quantum-security headlines, lifting crypto stocks. |
+
+- 1 watchlist hit at the 5% threshold, same name as 07:08; deep-dive cap is 5, so nothing was dropped.
+- Vol is today's pre-market sum from Alpaca 15-min bars (delayed ~15 min); the scan's own 35.5M figure is Wednesday's full session.
+- Sources: Apify `web-search` with Yahoo suffix, read as search excerpts, not full pages. Prices, volume and SMAs from Alpaca.
+- **Yahoo suffix gap:** the RAG browser returned only hk./fr.finance.yahoo.com pages, which the 3-domain suffix does not exclude. Both discarded, nothing used.
+
+#### Deep dive: BMNR $13.25 +5.58%
+- Catalyst: No BMNR-specific headline found today. ETH peaked near $1,660 overnight and is now ~$1,635; BTC is ~$50.9K. Coverage credits forced short liquidations plus progress on post-quantum security plans. Latest company news is Monday's: 6.117M ETH held (5% of supply, its self-imposed cap) and ~$27M of stock bought back last week at ~$13.48.
+- Why: BMNR trades as an ETH proxy: about $9.6B of its $10.1B reported holdings was ether as of Dec 27. Its +5.6% is in line with the ETH ETF (ETHA +5.3%), so the market is repricing the ether, not the company.
+- Impact: Looks like a sector bounce that could fade. Price is flat vs the 07:08 scan ($13.24) and has held $13.11-13.26 since 04:00 ET, back at Wednesday's $13.22 open, which sold off to $12.55. Pre-market volume 546K vs a 39M 20-day daily average: too thin to confirm. Crypto-wide read-through: MSTR +6.8%, IBIT +5.5%, SBET +4.0%, COIN +3.9%; SBET has eased from +5.3% at 07:08. Below its 50-SMA ($15.90) and 200-SMA ($19.27).
+- Horizon: SHORT_TERM, driven by crypto positioning, not a structural company change; crypto also trades through the 3-day weekend while the stock is closed.
+- Opportunity cost: No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.25 a 10% stop is $11.93, so 2:1 needs $15.90, right at the 50-SMA; the recent high (~$14.50) gives only 0.9:1.
