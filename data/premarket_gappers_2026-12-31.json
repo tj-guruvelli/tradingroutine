@@ -1,0 +1,24 @@
+{
+  "scanned_at": "2026-12-31T12:09:52+00:00",
+  "deep_dive_cap": 5,
+  "gappers": [
+    {
+      "rank": 1,
+      "symbol": "BMNR",
+      "price": 13.24,
+      "gap_pct": 5.49,
+      "premarket_volume": 352183,
+      "catalyst": "No new company news found; ether is up overnight (~$1,637, best level since early December) on short liquidations and quantum-security headlines, lifting ETH-treasury stocks.",
+      "headlines": [
+        "Ethereum Price Tops $1,600 as Shorts Unwind: Is $1,800 Next? (Blockonomi, Dec 31)",
+        "BTC and ETH Jump Nearly 5% as a Quantum Fix Deal Gets Closer (Coindoo, Dec 31)",
+        "Bitmine Announces ETH Holdings Reach 6.117 Million Tokens (PR Newswire, Dec 28)"
+      ],
+      "catalyst_detail": "No BMNR-specific headline found today. ETH hit ~$1,660 overnight, up about 4.5-6.5% over 24h, and BTC cleared $50K. Coverage cites forced short liquidations plus progress on post-quantum security (Buterin's revised account plan, a dropped rule in the Bitcoin proposal), but one outlet says no ETH-specific driver is confirmed. Latest company news is Monday's: 6.117M ETH held (5% of supply), $27M of stock bought back last week at ~$13.48.",
+      "why": "BMNR is effectively an ETH proxy: ~$9.6B of its $10.1B reported holdings is ether. Its +5.5% matches the ETH ETF (ETHA +5.3%) and peer SBET (+5.3%), so the market is repricing the ether, not the company.",
+      "impact": "Reads as a sector bounce that could fade. The gap only gets back to Wednesday's $13.22 open, which sold off to $12.55. Pre-market volume ~352K vs a 39M 20-day average, too thin to confirm. Read-through is crypto-wide: MSTR +7.2%, COIN +4.0%. Stock is under its 50-SMA ($15.91) and 200-SMA ($19.29), RSI 42.7 (Wed close).",
+      "horizon": "SHORT_TERM",
+      "opportunity_cost": "No holdings to displace and 3/3 weekly slots are open; it would compete with FRO/COP from this morning's research. Fails anyway: below the 200-SMA and up >5% (no-chase). At $13.24 a 10% stop is $11.92, so 2:1 needs $15.89, right at the 50-SMA; the 20-day high ($14.49) gives only 0.9:1. The $45.30 average target rests on 2 analysts, so not relied on."
+    }
+  ]
+}
