@@ -34802,3 +34802,12 @@ Analyst targets carried over from the Dec 31 entry, not re-pulled.
 - Alpaca clock: closed; next open Mon Jan 4 09:30 ET. No pre-market today.
 - 51 symbols returned a price, but the ones checked are Thu Dec 31 after-hours prints (up to 20:00 ET), which the scanner counts as "today" because it uses the UTC date. Largest move vs Thu close: BKSY $16.38 (-1.44%), then BLSH -1.39%, DPRO +1.37%.
 - 0 hits at 5%, so no catalyst research or deep dives (cap is 5). No Telegram (0 hits, no scan error).
+
+### Gappers (auto-scan 08:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No gappers: market closed (New Year's Day) |
+
+- Alpaca clock: closed; next open Mon Jan 4 09:30 ET. Same result as the 07:08 run.
+- 51 symbols returned a price; the 5 checked are all Thu Dec 31 after-hours prints, not new trading. Largest move still BKSY $16.38 (-1.44%).
+- 0 hits at 5%, so no catalyst research or deep dives (cap is 5). No Telegram (0 hits, no scan error).
