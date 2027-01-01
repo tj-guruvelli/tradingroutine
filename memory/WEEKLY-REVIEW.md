@@ -934,3 +934,51 @@ Template for each entry:
 - Wire the Alpaca-bars technical fallback into the pre-market/gappers confluence check — still the top open infra item, carried over many weeks running
 - Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; NET's week-long trigger-tracking is further evidence the discipline correctly declines a real catalyst when the R:R math doesn't clear
 ### Overall Grade: C
+
+## Week ending 2027-01-01
+### Stats
+| Metric | Value |
+|--------|-------|
+| Starting portfolio | $100,000.00 |
+| Ending portfolio | $100,000.00 |
+| Week return | $0.00 (0.00%) |
+| S&P 500 week | -2.30% (SPY proxy: $740.08 → $723.07, Alpaca daily bars, Thu Dec 24 close → Thu Dec 31 close; Fri Jan 1 market closed, New Year's Day) |
+| Bot vs S&P | +2.30% |
+| Trades | 0 (W:0 / L:0 / open:0) |
+| Win rate | N/A (no closed trades) |
+| Best trade | N/A |
+| Worst trade | N/A |
+| Profit factor | N/A (no trades) |
+### Closed Trades
+| Ticker | Entry | Exit | P&L | Notes |
+| — | — | — | — | No trades closed this week |
+### Open Positions at Week End
+| Ticker | Entry | Close | Unrealized | Stop |
+| — | — | — | — | 0 open positions |
+### What Worked
+- Discipline held across all 4 trading sessions (Dec 28-31; Jan 1 closed for New Year's) through a dense catalyst tape — an overnight US strike on Cuba, the AI-chip export bill becoming law Jan 1 without Trump's signature, a 9th-straight-day 10-yr yield rise to 5.21% (highest since October), SPY forming a death cross and closing below both its 50- and 200-SMA three sessions running, a ~6% oil spike on fresh Iran-strike reports, and a new 15%/30% copper tariff — zero forced trades into any of it
+- NET's genuine $8.6B AI-compute-deal catalyst was tracked across all 4 sessions (entry band $388-390.8, above session VWAP, SPY back over its 200-SMA) without ever chasing, even as the stock ran from ~$384 to a new 52-wk high $428.80 (+11.6%) on an unrelated cybersecurity-sector bid — no-chase + the 2:1 R:R floor correctly declined every price it offered, the same pattern as the Dec 18/25 reviews
+- Correctly caught a fabricated gap: BCI's -22.6% to -23.5% print across three straight gappers scans (Dec 30) was its $5.20/sh year-end distribution going ex-dividend, not a real move (adjusted ~+0.3% to -0.9%) — identified and excluded before any research time was spent, and flagged that unadjusted SMA/RSI on BCI would also be wrong until its bars are dividend-adjusted
+- Correctly disqualified the Dec 29-30 cybersecurity-sector spike (CRWD/PANW/OKTA/ZS/NET, +3% to +7.5% on a Wyoming cyber state of emergency + Alphabet's stolen-Gemini-code 8-K) and the recurring quantum/space gapper clusters (RGTI/QBTS/ASTS/RDW/ONDS/LUNR, Dec 28-29) on R:R, the 200-SMA long-bias filter, or no-chase — catalyst/confluence discipline held independent of `tradingview-data` MCP uptime
+- Account/position state re-confirmed live via `alpaca.sh` every session — no reliance on stale cached figures
+### What Didn't Work
+- **New confirmed operational failure, the most serious standing item to date**: `market-open` — the only routine that places entries — left no trace (no commit, no TRADE-LOG entry) for 3 consecutive sessions, Dec 29, 30, and 31. Flagged in each day's pre-market research as it recurred; cause unknown, not fixed this review. No trade is confirmed missed (nothing cleared the gate those 3 days per gappers/midday/setup-scan), but for 3 straight sessions the one mechanism able to open a position was silently offline — a materially bigger risk than any prior missing-log-entry gap
+- 27th consecutive zero-entry week (124 trading days since launch, Jul 9) — sat in 100% cash through a -2.30% S&P week
+- `market-open`'s cron still fires ~57 minutes before the bell (~08:33 ET) on the sessions it does run, so it cannot act on a regular-hours trigger — flagged Dec 29; real cost Dec 28, when NET briefly met all three price conditions at 11:45, 12:35 and 13:10 ET with no routine positioned to act on it
+- `scripts/size.mjs`'s stale-price/window-slicing bug recurred twice more this week (Dec 28: NET $366.17 vs real $396.92; Dec 31: FRO $48.39 vs real $54.03, COP $132.37 vs real $138.39) — still unfixed since first flagged Dec 2
+- `tradingview-data` MCP still unavailable (no `mcp__tradingview-data__*` tools registered this session); the Alpaca-bars fallback remains unwired into the pre-market/gappers confluence check
+- `CLICKUP_WORKSPACE_ID`/`CLICKUP_CHANNEL_ID` directly re-verified this review (env-var value check): still the literal placeholder strings `your_clickup_workspace_id_here` (30 chars) / `your_clickup_channel_id_here` (28 chars) — 15th+ straight week confirmed broken since first found Sep 18; this review's own STEP 6 send is expected to fail for the same reason, Telegram used as fallback
+- `scripts/perplexity.sh` directly re-verified this review: still HTTP 401 (credential invalid, 6th+ straight week) — moot for future routine runs since Perplexity has now been retired from this workflow, but the credential itself remains unrotated
+- The $100k live equity vs $10k baseline mismatch (TRADING-STRATEGY.md/PROJECT-CONTEXT.md, flagged every session since Jul 27) and the 10%-stop/2:1-R:R structural conflict both remain open with zero operator action — 27th consecutive weekly review flagging the baseline item
+### Key Lessons
+- The market-open 3-session outage is a new, higher-severity class of failure than any prior standing item: past gaps were a missing log *entry* alongside evidence the underlying routine still ran (traceable via RESEARCH-LOG); this is the routine itself not executing at all, on the one step that can place a trade — had a qualifying setup appeared Dec 29-31, nothing was positioned to act on it
+- NET's full-week trigger-tracking — now spanning its entire move from ~$384 to a new 52-wk high $428.80 without a single entry — is the strongest evidence yet that no-chase + the 2:1 R:R floor holds under sustained pressure from a real, working catalyst, not just a momentary temptation
+- Multiple standing infra items (ClickUp 15+ weeks, baseline mismatch 27 weeks, `size.mjs` since Dec 2, the R:R structural conflict) continue to compound with zero operator action; the market-open outage is a new addition to that list and, unlike the others, has the potential to directly cost a missed trade rather than just degrade data quality or notifications
+### Adjustments for Next Week
+- Investigate and fix the `market-open` routine's 3-session outage (Dec 29-31) as the #1 priority — it is the only routine that places entries, and a silent multi-day outage there outranks every data-quality or notification-channel flag in severity
+- Fix `market-open`'s pre-open cron fire time (~08:33 ET) so it can evaluate regular-hours triggers like NET's — flagged since Dec 29, still unaddressed
+- Fix `scripts/size.mjs`'s stale-price/window-slicing bug at the source — recurring since Dec 2, now confirmed on at least 5 separate occasions across 3 tickers (NET, FRO, COP)
+- Escalate the bundled operator item again: $10k/$100k baseline mismatch (27 weeks), ClickUp placeholder IDs (15th+ straight week), and the 10%-stop/2:1-R:R structural conflict — zero operator action on any of the three to date
+- Re-test COP (preferred, clears 2:1 on two analyst targets) and FRO (one target only) Monday Jan 4 per the Dec 31/Jan 1 research queue, re-quoting and re-checking the Iran headline first
+- Keep trade limits and confluence rule unchanged — no strategy rule proven wrong; discipline held through a dense catalyst week, every blocker this week is operational/data-pipeline, not the rules themselves
+### Overall Grade: B
