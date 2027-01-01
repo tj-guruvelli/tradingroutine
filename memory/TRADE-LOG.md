@@ -1,5 +1,21 @@
 # Trade Log
 
+### Jan 01, Market-Open (New Year's Day — market holiday, Friday, cloud run)
+**No trades — market closed.** Not a trading day, not counted toward the
+trading-day tally. Account re-confirmed live: $100,000 equity, $100,000
+cash, 0 positions, 0 open orders (`balance_asof: 2026-12-31`). Today's
+pre-market RESEARCH-LOG entry already established the holiday (Decision:
+HOLD, 100% cash, no orders — next session Mon Jan 4) and both gappers
+auto-scans (07:08/08:08 ET) logged "market closed." Confirmed independently
+here: `alpaca.sh quote SPY` last-trade timestamp is
+2026-12-31T21:00:00Z (Thursday's close), no Fri print — live-data
+re-validation (STEP 2) is unsatisfiable for any symbol today, so STEP 3-5
+are skipped rather than trading on stale Dec 31 prints. No planned tickers
+to execute (FRO/COP re-test explicitly deferred to Mon Jan 4 in RESEARCH-LOG).
+Weekly trade count: 0/3 (week of Dec 28). Equity flat at $100,000 — still
+the confirmed-live-vs-$10k-baseline mismatch flagged Jul 27, unresolved,
+operator review pending. No trades fired -> no commit/push per STEP 8.
+
 ### Oct 29, EOD Snapshot (Day 80, Thursday)
 **Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
 | Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
