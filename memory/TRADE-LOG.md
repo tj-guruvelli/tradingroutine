@@ -4709,3 +4709,26 @@ Weekly trade count: 0/3 (week of Dec 28). Day counter holds at 124 —
 214th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch
 (flagged Jul 27) still open, operator review pending. FRO/COP re-test set
 for Mon Jan 4 (3-day weekend, market closed Fri Jan 1).
+
+### Jan 1, Midday Scan (Day 124, Friday, MARKET CLOSED — New Year's Day, cloud run)
+**No action — market closed, zero open positions.**
+
+STEP 1: Memory read — TRADING-STRATEGY rules unchanged. Today's RESEARCH-LOG
+pre-market: market closed for New Year's Day, next open Mon Jan 4 09:30 ET.
+**HOLD**, 100% cash. COP (preferred) / FRO re-test queued for Monday;
+NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO/IONQ all FAIL (below 200-SMA or R:R).
+Weekly trade count 0/3 (week of Dec 28).
+
+STEP 2: `alpaca.sh positions` -> `[]`, `alpaca.sh orders` -> `[]`.
+
+STEP 3: Cut losers — N/A, no open positions.
+STEP 4: Tighten winners — N/A, no open positions.
+STEP 5: Thesis check — N/A, no open positions.
+STEP 6: Intraday research — not triggered, market closed, 0 positions held.
+STEP 7: No notification — no action taken.
+
+Weekly trade count: 0/3 (week of Dec 28). Day counter holds at 124 (no
+trading session elapsed) — 216th+ straight no-trade session; confirmed-
+live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator
+review pending. Next session Mon Jan 4: COP/FRO re-test, other triggers
+carry over unchanged if still in range.
