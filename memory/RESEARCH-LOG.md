@@ -34739,3 +34739,57 @@ APT     B      Momentum confluence  daily swing   ADX 35.52, EMA9 6.46 > EMA21 6
 - APT: px $5.72, prev daily high $6.83, SMA200 $5.41 (px ~6% above SMA200,
   RSI 71.16 — extended; price pulled back from $6.61 at 15:32 to $5.72 now).
 - 0 grade-A hits -> no Telegram/ClickUp notification (per rule).
+
+## 2027-01-01 — Pre-market Research (Fri, MARKET CLOSED — New Year's Day)
+
+**Source note:** Apify `web-search` + `web-fetch`; no WebSearch fallback. Yahoo suffix on every search; no Yahoo page opened and no Yahoo-sourced figure used. Most web facts below are read from search excerpts; the Investopedia recap and the Market Catalysts calendar were read in full. Closes, SMA, RSI are from Alpaca IEX daily bars thru Dec 31 (can differ by cents from the official close). Futures query skipped (holiday). Written ~06:05 ET.
+
+### Account snapshot
+- Equity $100,000.00 | Cash $100,000.00 | Buying power $400,000 | Daytrade count: field not returned by API; no trades placed
+- Positions: 0 | Open orders: 0 | `balance_asof` 2026-12-31
+- Standing flag: $100k live-vs-$10k baseline mismatch still unresolved.
+
+### Market context
+- **US stocks closed today. Next session Mon Jan 4.**
+- **Iran risk eased overnight, not gone.** Trump says "nothing imminent" (Bloomberg, CNN), but also "I wouldn't tell you if I was going to be doing it" (Times of Israel). Told Axios Thursday no decision made. Iran says it is ready for war (Al Jazeera).
+- **Oil (Thu settle; unclear how much of those remarks is priced in):** WTI $80.87, +5.9%; Brent $90.33, +7.1% (edgeconsultancykw, Eastern Herald, Longbridge agree). Brent +48% in 2026.
+- **Indices Thu:** S&P 7,265.61, −0.9%; Dow −0.9%; Nasdaq −1.0%. Fourth straight loss; fourth straight down month, first since 2011. 2026: S&P +6.1%, Nasdaq +5.4%, Dow +3.0% (Investopedia, NY Post).
+- SPY $723.07, still **below** 50-SMA $735.77 and 200-SMA $738.32; just above 20-SMA $721.85. QQQ $662.41, below 200-SMA $689.98.
+- VIX 17.69, +5.2% (Cboe data via InsiderFinance). 10-yr 5.21%, highest since October. Dollar index 107.47 (Investopedia).
+- **Copper tariff live today:** 15% on refined copper, 30% from Jan 1, 2028 (White House).
+- **China chip curbs become law Sat Jan 2.** Beijing expected to start with small retaliation: critical minerals, farm goods (Bloomberg via The Edge; The Inference).
+- **Releases today:** none. **Next week:** Mon Jan 4 ISM manufacturing 10:00; Tue JOLTS 10:00; Thu jobless claims 8:30; **Fri Jan 8 jobs report 8:30**, UMich 10:00. Then CPI Jan 13, PPI Jan 14, FOMC Jan 26-27.
+- **Earnings today:** none. Jan 4-8 is light: RPM, MSM, CMC, PSMT, APLD the biggest (Tickzen; days not checked).
+- Sector ETFs, full-year 2026 (price): XLE +40.4%, XLV +16.1%, XLK +13.2%, XLP +13.1%; laggards XLC −3.1%, XLY −2.1%, XLU −0.2%. 1-month: XLC +2.8%; XLB −5.3%, XLY −3.8%, XLF −3.4%.
+
+### Holdings news
+- None held. Watch names (Thu close): NET $410.43 (−1.6%), CMBT $21.84 (+0.1%), MP $42.13 (+0.2%), USAR $6.44 (−2.9%), ONDS $4.82 (−1.5%), ASTS $24.83 (−1.5%), STM $44.21 (−0.2%), AMPX $7.86 (−0.5%), IONQ $32.46 (−4.3%).
+
+### Trade ideas (for Mon Jan 4 at the earliest; re-quote first)
+Analyst targets carried over from the Dec 31 entry, not re-pulled.
+1. **FRO** — catalyst: Iran / Hormuz tanker risk, **weaker** after "nothing imminent". $54.86 (+1.5% Thu, gave back part of its +2.3% pre-market gain). Above 20/50/200-SMAs ($48.67/$48.77/$42.67), RSI 67.
+   - Entry ~$54.86, 10% trail $49.37 (risk $5.49), 2:1 needs $65.83 vs $70 (BTIG) = 2.8:1. Still that one target only; average $58.75 = 0.7:1.
+   - Conditions: regular hours, above session VWAP, ≤$58.33, strike risk still live, not >5% up on the day.
+   - Tanker group now confirms mildly: INSW +1.1%, DHT +0.7%, TNK +0.3%, STNG +0.1%.
+   - Size by hand: 364 sh (20% cap on $100k).
+2. **COP** — catalyst: oil +6%, energy top 2026 sector. $139.36 (+0.7% Thu, gave back most of its +3.0% pre-market gain). Above 20/50/200-SMAs ($133.52/$137.98/$126.91), RSI 59.
+   - Entry ~$139.36, 10% trail $125.42 (risk $13.94), 2:1 needs $167.23. **Now passes on two targets:** $185 (Wells Fargo) = 3.3:1 and $168 (Scotiabank) = 2.1:1, the second only at ≤$140.00. Average $154.31 = 1.1:1.
+   - Same conditions as FRO. Prefer ≤$140.00; hard ceiling $154.16. Size by hand: 143 sh (20% cap).
+   - Take FRO **or** COP, not both. COP is the better-supported of the two.
+3. **FCX** — copper tariff. $56.27 (+12.5% Thu). Below its 200-SMA $63.33. **FAIL.** Revisit only above the 200-SMA.
+- **NET** at $410.43: 2:1 needs $492.52 vs ~$469 projection = 1.4:1. **FAIL.**
+- **CMBT** at $21.84: 2:1 needs $26.21 vs $24.70 top target = 1.3:1. RSI 73. **FAIL.**
+- **MP / USAR / ONDS / ASTS / STM / AMPX / IONQ** — all below their 200-SMAs. FAIL.
+
+### Risks
+- Iran headline is two-sided until Monday: a strike gaps oil up, calm unwinds Thursday's ~6% oil jump and hits FRO/COP. A trailing stop does not protect against a gap.
+- 10-yr at 5.21% + hawkish Fed + SPY under both long SMAs: poor backdrop for new longs.
+- China's response to the chip law could land over the weekend; MP/USAR most exposed.
+- Jobs report Fri Jan 8 caps how much to add early in the week.
+
+### Tooling flags
+- **`market-open` has left no trace for three sessions (Dec 29, 30, 31).** No commit on main, no TRADE-LOG entry. Last one: Dec 28, 13:36 UTC; before that it logged every session checked (Dec 15-28). The routine may skip its commit only when it finds zero candidates, and Dec 31 had FRO/COP listed, so it most likely did not run. Cause unknown; run history is not visible from here. It is the only scheduled run that places entries: if still down Monday, nothing gets bought.
+- `scripts/size.mjs` stale-price bug (see Dec 31) not fixed; size by hand.
+
+### Decision
+**HOLD** — market closed, 100% cash, no orders. Mon Jan 4: re-test COP first, FRO second. New trade week starts Monday at 0/3.
