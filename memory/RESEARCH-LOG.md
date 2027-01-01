@@ -34829,3 +34829,12 @@ Analyst targets carried over from the Dec 31 entry, not re-pulled.
 - Same result as the earlier runs today: 51 symbols returned a price, largest move still BKSY $16.38 (-1.44%).
 - Prints checked (SPY, NVDA, BKSY, BLSH) are all from Thu Dec 31 after-hours, 19:09-20:00 ET (the 09:08 entry's "16:00 ET" is wrong). No new trading today. Next open Mon Jan 4 09:30 ET.
 - 0 hits at 5%, so no catalyst research or deep dives (cap is 5). No Telegram (0 hits, no scan error).
+
+### Setup Scan (15:32 ET, cloud)
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| — | — | — | — | No hits: 0/60 watchlist symbols graded A/B/C |
+
+- Market closed (New Year's Day) — all 60 watchlist symbols checked against stale Thu Dec 31 data, 0 errors.
+- `grade_a_possible: false` — 15:32 ET is past the 15:30 ET intraday-breakout cutoff, so Setup A (TJL breakout) was never evaluated this run (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`). Only Setup B/C (daily-swing) could have fired; none did.
+- 0 grade-A hits → no Telegram per rule. JSON: `data/setup-scan_cloud_2027-01-01_1532ET.json`.
