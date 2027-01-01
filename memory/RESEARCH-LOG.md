@@ -34838,3 +34838,12 @@ Analyst targets carried over from the Dec 31 entry, not re-pulled.
 - Market closed (New Year's Day) — all 60 watchlist symbols checked against stale Thu Dec 31 data, 0 errors.
 - `grade_a_possible: false` — 15:32 ET is past the 15:30 ET intraday-breakout cutoff, so Setup A (TJL breakout) was never evaluated this run (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`). Only Setup B/C (daily-swing) could have fired; none did.
 - 0 grade-A hits → no Telegram per rule. JSON: `data/setup-scan_cloud_2027-01-01_1532ET.json`.
+
+### Setup Scan (17:32 ET, cloud)
+| TICKER | GRADE | SETUP(S) | TIMEFRAME | TRIGGER |
+| ------ | ----- | -------- | --------- | ------- |
+| — | — | — | — | No hits: 0/60 watchlist symbols graded A/B/C |
+
+- Market closed (New Year's Day) — all 60 watchlist symbols checked against the same stale Thu Dec 31 data as the 15:32 ET run, 0 errors.
+- `grade_a_possible: false` — 17:32 ET is past the 15:30 ET intraday-breakout cutoff, so Setup A (TJL breakout) was never evaluated this run (`setup_a_skipped_reason: "outside 10:00-15:30 ET"`). Only Setup B/C (daily-swing) could have fired; none did.
+- 0 grade-A hits → no Telegram per rule. JSON: `data/setup-scan_cloud_2027-01-01_1732ET.json`.
