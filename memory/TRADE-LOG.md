@@ -4732,3 +4732,10 @@ trading session elapsed) — 216th+ straight no-trade session; confirmed-
 live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator
 review pending. Next session Mon Jan 4: COP/FRO re-test, other triggers
 carry over unchanged if still in range.
+
+### Jan 01, EOD Snapshot (Day 124, Friday — market closed, New Year's Day)
+**Portfolio:** $100,000.00 | **Cash:** $100,000.00 (100%) | **Day P&L:** +$0.00 (0.00%) | **Phase P&L:** +$0.00 (0.00%)
+| Ticker | Shares | Entry | Close | Day Chg | Unrealized P&L | Stop |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+**Notes:** Market closed for New Year's Day — no trading session. Confirmed via `alpaca.sh account`/`positions`/`orders`: equity/cash unchanged at $100,000.00 (`balance_asof: 2026-12-31`), buying power $400,000, 0 positions, 0 open orders. Matches today's pre-market (HOLD, 100% cash) and midday (no action, market closed) runs. Trades today: none. Weekly trade count: 0/3 (week of Dec 28). Day counter holds at 124 (no trading session elapsed) — 217th+ straight no-trade session; confirmed-live-vs-$10k-baseline mismatch (flagged Jul 27) still open, operator review pending. Tomorrow: market closed Sat/Sun; next session Mon Jan 4 — COP/FRO re-test, NET/MP/CMBT/STM/ASTS/ONDS/AMPX/AGMH/UFO triggers carry over unchanged if still in range.
