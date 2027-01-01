@@ -34811,3 +34811,12 @@ Analyst targets carried over from the Dec 31 entry, not re-pulled.
 - Alpaca clock: closed; next open Mon Jan 4 09:30 ET. Same result as the 07:08 run.
 - 51 symbols returned a price; the 5 checked are all Thu Dec 31 after-hours prints, not new trading. Largest move still BKSY $16.38 (-1.44%).
 - 0 hits at 5%, so no catalyst research or deep dives (cap is 5). No Telegram (0 hits, no scan error).
+
+### Gappers (auto-scan 09:08 ET, cloud)
+| Rank | Sym | $Price | Gap% | Vol | Catalyst |
+| ---- | --- | ------ | ---- | --- | -------- |
+| — | — | — | — | — | No gappers: market closed (New Year's Day) |
+
+- Same result as the 07:08 and 08:08 runs: 51 symbols returned a price, largest move still BKSY $16.38 (-1.44%).
+- Latest quotes checked (SPY, NVDA, BKSY, BLSH) all stamped Thu Dec 31 16:00 ET: no new trading today. Next open Mon Jan 4 09:30 ET.
+- 0 hits at 5%, so no catalyst research or deep dives (cap is 5). No Telegram (0 hits, no scan error).
